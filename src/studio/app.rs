@@ -170,6 +170,8 @@ pub struct Studio {
     pub egui_ctx: Option<egui::Context>,
     /// The Skitch: the connection, and what was sent to it.
     pub machine: crate::machine::Machine,
+    pub quick_outline: bool,
+    pub outline_margin: f32,
     /// Sending over Wi-Fi to a machine on the network.
     pub wlan: crate::wlan::WlanSend,
     pub(crate) rehearsal: crate::rehearse::Rehearsal,
@@ -849,6 +851,8 @@ impl Studio {
             zoom: Default::default(),
             egui_ctx: None,
             machine: Default::default(),
+            quick_outline: false,
+            outline_margin: 0.0,
             wlan: Default::default(),
             rehearsal: Default::default(),
             names_window: None,
@@ -3695,6 +3699,9 @@ impl Studio {
         self.draw_path_brackets(&painter, rect);
         self.draw_markers(&painter, rect);
         self.draw_issue_spot(&ctx, &painter, rect);
+        if self.quick_outline && !self.machine.open {
+            self.quick_outline_panel(&painter, rect);
+        }
         self.draw_rulers(&outer_painter, outer, rect, ruler_pointer);
         self.draw_snap(&painter, rect);
         self.isolation_bar(&ctx, ui.make_persistent_id("isolation-bar"), rect);

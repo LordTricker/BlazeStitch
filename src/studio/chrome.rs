@@ -185,6 +185,17 @@ impl Studio {
                 // The design as it is drawn, or as the machine has the hoop:
                 // put in with its mounting plate away from the person.
                 ui.add_space(crate::theme::space::S);
+                if ui.selectable_label(self.quick_outline, trc("stitch", "Outline"))
+                    .on_hover_text(tr("Preview"))
+                    .clicked()
+                {
+                    self.quick_outline = !self.quick_outline;
+                    if self.quick_outline {
+                        self.machine.open = false;
+                        self.plan_now();
+                    }
+                }
+                ui.add_space(crate::theme::space::XS);
                 let mut turned = self.ws.view.flip;
                 if crate::theme::segmented(
                     ui,

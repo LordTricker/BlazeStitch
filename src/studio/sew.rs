@@ -518,6 +518,69 @@ impl Studio {
         }
     }
 
+    /// Local, live stitch bounds. No connection or machine command is involved.
+    pub(crate) fn quick_outline_panel(&mut self, painter: &egui::Painter, rect: Rect) {
+        let ctx = painter.ctx();
+        let mut open = true;
+        let bounds = if self.ed.drag_preview.is_some() {
+            self.canvas_plan().0.bounds()
+        } else {
+            self.design_bounds()
+        };
+        let mut outline = None;
+        egui::Window::new(format!("{} · {}", zigzag::i18n::trc("stitch", "Outline"), tr("Preview")))
+            .id(egui::Id::unique("quick-outline"))
+            .default_pos(rect.right_top() + Vec2::new(-258., 10.))
+            .default_width(226.)
+            .resizable(false)
+            .collapsible(false)
+            .open(&mut open)
+            .show(ctx, |ui| {
+                ui.set_width(226.);
+                if bounds.is_empty() {
+                    caption(ui, tr("Nothing to sew yet"));
+                    return;
+                }
+                if self.ed.drag_preview.is_none() && let Some(reason) = self.plan_problem() {
+                    ui.label(reason);
+                    return;
+                }
+                let (w, h) = self.hoop_dims();
+                let half = zigzag::geom::P::new(w * 5., h * 5.);
+                let outside = bounds.min.x < -half.x || bounds.min.y < -half.y
+                    || bounds.max.x > half.x || bounds.max.y > half.y;
+                ui.horizontal(|ui| {
+                    ui.label(tr("Margin"));
+                    ui.spacing_mut().slider_width = 88.;
+                    ui.add(egui::Slider::new(&mut self.outline_margin, 0.0..=protocol::MAX_TRIAL_MARGIN_MM)
+                        .step_by(0.5).suffix(" mm"));
+                });
+                let m = f64::from(self.outline_margin) * 10.;
+                let mut b = bounds;
+                let pal = pal_ui(ui);
+                if outside {
+                    ui.colored_label(pal.error, tr("Part of it is outside the hoop: move it in, or choose Centered."));
+                } else {
+                    b.min.x = (b.min.x - m).max(-half.x);
+                    b.min.y = (b.min.y - m).max(-half.y);
+                    b.max.x = (b.max.x + m).min(half.x);
+                    b.max.y = (b.max.y + m).min(half.y);
+                }
+                ui.strong(format!("{:.1} × {:.1} mm", b.width()/10., b.height()/10.));
+                ui.monospace(format!("X {:.1}   Y {:.1} mm", (b.min.x + half.x)/10., (half.y - b.max.y)/10.));
+                if ui.button(tr("Zoom to Fit")).clicked() {
+                    self.request_fit();
+                }
+                let view = self.ws.view;
+                let area = Rect::from_two_pos(view.to_screen(rect, b.min), view.to_screen(rect, b.max));
+                outline = Some((area, if outside { pal.error } else { pal.accent }));
+            });
+        self.quick_outline = open;
+        if let Some((area, color)) = outline {
+            painter.rect_stroke(area, 0., Stroke::new(2., color), egui::StrokeKind::Outside);
+        }
+    }
+
     /// The Skitch window.
     pub fn machine_window(&mut self, ctx: &egui::Context) {
         if !self.machine.open {
@@ -531,7 +594,7 @@ impl Studio {
         let mut open = true;
         let screen = ctx.content_rect();
         let (name, id) = match session {
-            Session::Skitch(_) => ("Skitch", "skitch-window"),
+            Session::Skitch(_) => ("Skitch", "skitch-window-compact"),
             Session::Simulation(name) | Session::Wifi(name) => (name, "file-machine"),
         };
         let title_frame = crate::theme::title_frame(ctx);
@@ -541,9 +604,9 @@ impl Studio {
             .open(&mut open)
             .collapsible(false)
             .resizable(true)
-            .default_size([780.0, 590.0])
+            .default_size(if matches!(session, Session::Skitch(_)) { [706., 472.] } else { [780., 590.] })
             .min_width(620.0)
-            .max_width(1100.0)
+            .max_width(1100.0_f32.min((screen.width() - 40.).max(620.)))
             .default_pos(Pos2::new(screen.right() - 800.0, 70.0))
             .show(ctx, |ui| {
                 ui.spacing_mut().item_spacing.y = space::S;
@@ -551,7 +614,7 @@ impl Studio {
                 crate::theme::hline(ui);
                 ui.add_space(space::XS);
                 ui.horizontal_top(|ui| {
-                    let w = (ui.available_width() * 0.5).clamp(260.0, 420.0);
+                    let w = (ui.available_width() - 380.).clamp(230.0, 420.0);
                     ui.allocate_ui_with_layout(
                         Vec2::new(w, ui.available_height()),
                         egui::Layout::top_down(egui::Align::Min),
@@ -570,7 +633,7 @@ impl Studio {
                             egui::ScrollArea::vertical()
                                 .id_salt("skitch-side")
                                 .auto_shrink([false, true])
-                                .max_height(ui.available_height().max(380.0))
+                                .max_height(ui.available_height().max(260.0))
                                 .show(ui, |ui| {
                                     // Clear of the scroll bar.
                                     egui::Frame::NONE
@@ -857,6 +920,34 @@ impl Studio {
             generation,
             &mut self.preview_mesh.borrow_mut(),
         );
+        // One scale for stitches, frame and trial bounds.
+        if let Session::Skitch(s) = session
+            && !zoom && !b.is_empty()
+            && matches!(s.status, Some(Status::Idle | Status::MaskTraceComplete) | None)
+            && self.machine.trial.kind == protocol::TrialKind::DesignArea
+        {
+            let center = if centered { mid } else { zigzag::geom::P::default() };
+            let half = zigzag::geom::P::new(hoop.0 * 5., hoop.1 * 5.);
+            let mut extent = b;
+            if let Some(job) = sent.as_ref()
+                && let Some((l, t, r, bottom)) = zigzag::formats::pen::needle_extent(&job.pen.bytes)
+            {
+                extent.min = zigzag::geom::P::new(l as f64, t as f64);
+                extent.max = zigzag::geom::P::new(r as f64, bottom as f64);
+            }
+            let m = f64::from(self.machine.trial.margin_units());
+            let lo = center - half;
+            let hi = center + half;
+            let a = zigzag::geom::P::new((extent.min.x-m).max(lo.x), (extent.min.y-m).max(lo.y));
+            let z = zigzag::geom::P::new((extent.max.x+m).min(hi.x), (extent.max.y+m).min(hi.y));
+            if a.x <= z.x && a.y <= z.y {
+                let area = Rect::from_two_pos(view.to_screen(rect, a), view.to_screen(rect, z));
+                painter.rect_stroke(area, 0., Stroke::new(1.5, p.accent), egui::StrokeKind::Outside);
+                painter.text(rect.center_bottom() - Vec2::new(0., 4.), egui::Align2::CENTER_BOTTOM,
+                    format!("{:.1} × {:.1} mm", (z.x-a.x)/10., (z.y-a.y)/10.),
+                    egui::FontId::proportional(12.), Color32::from_rgb(135, 62, 18));
+            }
+        }
         let marker = Color32::from_rgb(255, 60, 60);
         if let Some(t) = trial {
             let r = Rect::from_two_pos(view.to_screen(rect, b.min), view.to_screen(rect, b.max));
@@ -1392,7 +1483,8 @@ impl Studio {
                         ));
                 });
                 if let Some(trial) = trial {
-                    row(ui, tr("Trial area"), &mut |ui| Self::trial_controls(ui, trial));
+                    ui.add_space(space::XS);
+                    Self::trial_controls(ui, trial);
                 }
             }
             ui.add_space(space::XS);
@@ -1551,31 +1643,6 @@ impl Studio {
             }),
         }
         self.machine.trial = trial;
-        if trial.kind == protocol::TrialKind::DesignArea
-            && matches!(st, Status::Idle | Status::MaskTraceComplete)
-            && let Some(sent) = self.machine.ours(s)
-        {
-            let layout = if sent.centered {
-                protocol::Layout::centered(sent.pen.bounds)
-            } else {
-                protocol::Layout::as_placed(sent.pen.bounds)
-            };
-            let extent = zigzag::formats::pen::needle_extent(&sent.pen.bytes);
-            if let Some((l, t, r, b)) = layout.trial_box(extent, trial) {
-                let half = protocol::FRAME_HALF[usize::from(layout.frame.min(1))] as f32;
-                let side = ui.available_width().min(128.0);
-                let (frame, _) = ui.allocate_exact_size(Vec2::splat(side), Sense::hover());
-                let point = |x: i32, y: i32| {
-                    frame.center() + Vec2::new(x as f32, y as f32) * (side * self.ws.view.sign() as f32 / (2.0 * half))
-                };
-                let area = Rect::from_two_pos(point(l, t), point(r, b));
-                let painter = ui.painter();
-                painter.rect_stroke(frame, 0., Stroke::new(1., p.secondary), egui::StrokeKind::Inside);
-                painter.rect_filled(area, 0., p.accent.gamma_multiply(0.25));
-                painter.rect_stroke(area, 0., Stroke::new(2., p.accent), egui::StrokeKind::Inside);
-                ui.label(format!("{:.1} × {:.1} mm", (r - l) as f32 / 10., (b - t) as f32 / 10.));
-            }
-        }
     }
 
     pub(crate) fn running_card(

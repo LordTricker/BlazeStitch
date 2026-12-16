@@ -13,6 +13,11 @@ see [docs/hardware-status.md](docs/hardware-status.md).
 
 ### Workspace and Skitch
 
+- Outline on the editor toolbar previews current stitch bounds, margin and
+  bottom-left coordinates in mm without connecting to a machine.
+- The compact Skitch window shows the outline directly over the pattern.
+  Trial options wrap below placement in the send form.
+
 - Before the first stitch, return to Trial from the Skitch progress bar or
   choose Trial Again. Confirm Whole Hoop separately to repeat the native
   trial without sending the design again.
