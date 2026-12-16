@@ -602,6 +602,115 @@ pub fn draw_outline(painter: &egui::Painter, rect: Rect, view: &View, shape: &Sh
 #[allow(unused_imports)]
 pub use zigzag::editor::hit::{dist_to_polyline, hit_test, hit_test_where, is_two_rails, outline_hit_where};
 
+/// What the hoop's frame takes up (see `hoop_frame`): the centre of the
+/// ring and mounting plate together, in design units from the field's centre,
+/// and their width and height in mm. For fitting the view to the hoop.
+pub fn hoop_frame_extent(w_mm: f64, h_mm: f64) -> (P, f64, f64) {
+    let t = (w_mm.min(h_mm) * 0.16).max(6.0);
+    let (ow, oh) = (w_mm + 2.0 * t, h_mm + 2.0 * t);
+    let plate = ow * 0.26;
+    (P::new(0.0, plate * 10.0 / 2.0), ow, oh + plate)
+}
+
+/// The hoop's frame as it's put in the machine, drawn round the sewing
+/// field `field` (which is to scale: the design's own coordinates): a grey
+/// plastic ring with its four magnet strips, and the mounting plate with its
+/// notch and screws at the **bottom**, where it clips to the machine. The
+/// ring and plate are a drawing, not a measurement; only the field is exact.
+/// Returns the ring's outer rectangle.
+fn hoop_frame(
+    painter: &egui::Painter,
+    rect: Rect,
+    view: &View,
+    field: Rect,
+    w_mm: f64,
+    h_mm: f64,
+    dark: bool,
+) -> Rect {
+    let mm = (view.to_screen(rect, P::new(10.0, 0.0)) - view.to_screen(rect, P::default())).x.abs();
+    // The ring is a sixth of the field wide, 6 mm at least.
+    let t = (w_mm.min(h_mm) * 0.16).max(6.0) as f32 * mm;
+    let outer = field.expand(t);
+    let (body, edge, light, steel) = if dark {
+        (
+            Color32::from_rgb(96, 96, 101),
+            Color32::from_rgb(64, 64, 68),
+            Color32::from_rgb(196, 197, 201),
+            Color32::from_rgb(178, 180, 186),
+        )
+    } else {
+        (
+            Color32::from_rgb(158, 158, 162),
+            Color32::from_rgb(118, 118, 122),
+            Color32::from_rgb(240, 240, 242),
+            Color32::from_rgb(226, 227, 230),
+        )
+    };
+    let corner = (t * 1.6).min(outer.width().min(outer.height()) * 0.2);
+    // The mounting plate, below the ring: a notch in its free end and two
+    // screws either side of it, two smaller ones nearer the ring.
+    let plate_w = outer.width() * 0.5;
+    let plate_h = outer.width() * 0.26;
+    let plate = Rect::from_min_size(
+        egui::pos2(outer.center().x - plate_w / 2.0, outer.bottom() - t * 0.6),
+        Vec2::new(plate_w, plate_h + t * 0.6),
+    );
+    painter.rect_filled(plate, t * 0.18, steel);
+    painter.rect_stroke(plate, t * 0.18, Stroke::new(1.0, edge), egui::StrokeKind::Inside);
+    let notch_w = plate_w * 0.34;
+    let notch = Rect::from_min_size(
+        egui::pos2(outer.center().x - notch_w / 2.0, plate.bottom() - plate_h * 0.62),
+        Vec2::new(notch_w, plate_h * 0.62 + 1.0),
+    );
+    painter.rect_filled(notch, 0.0, crate::theme::pal(painter.ctx()).desk);
+    painter.rect_stroke(notch, 0.0, Stroke::new(1.0, edge), egui::StrokeKind::Inside);
+    let screw = |c: egui::Pos2, r: f32| {
+        painter.circle_filled(c, r, light);
+        painter.circle_stroke(c, r, Stroke::new(1.0, edge));
+        painter.line_segment([c - Vec2::new(r * 0.55, 0.0), c + Vec2::new(r * 0.55, 0.0)], Stroke::new(1.0, edge));
+    };
+    for dx in [-1.0f32, 1.0] {
+        screw(egui::pos2(outer.center().x + dx * plate_w * 0.36, plate.bottom() - plate_h * 0.74), t * 0.2);
+        screw(egui::pos2(outer.center().x + dx * plate_w * 0.2, plate.bottom() - plate_h * 0.28), t * 0.14);
+    }
+    // The ring itself, over the plate's top edge.
+    painter.add(
+        egui::Shadow {
+            offset: [0, 3],
+            blur: 14,
+            spread: 0,
+            color: Color32::from_black_alpha(if dark { 110 } else { 38 }),
+        }
+        .as_shape(outer, corner),
+    );
+    painter.rect_filled(outer, corner, body);
+    painter.rect_stroke(outer, corner, Stroke::new(1.0, edge), egui::StrokeKind::Inside);
+    // The magnet strips, one in the middle of each side.
+    let strip = |c: egui::Pos2, horizontal: bool| {
+        let (len, thick) = (outer.width().min(outer.height()) * 0.36, t * 0.5);
+        let size = if horizontal { Vec2::new(len, thick) } else { Vec2::new(thick, len) };
+        let m = Rect::from_center_size(c, size);
+        painter.rect_filled(m, thick * 0.3, light);
+        painter.rect_stroke(m, thick * 0.3, Stroke::new(1.0, edge), egui::StrokeKind::Inside);
+    };
+    let mid = t / 2.0;
+    strip(egui::pos2(outer.center().x, outer.top() + mid), true);
+    strip(egui::pos2(outer.center().x, outer.bottom() - mid), true);
+    strip(egui::pos2(outer.left() + mid, outer.center().y), false);
+    strip(egui::pos2(outer.right() - mid, outer.center().y), false);
+    // Short slots beside them, as on the real frame.
+    let slot = Stroke::new((mm * 0.5).clamp(1.0, 2.5), edge);
+    for f in [0.2f32, 0.8] {
+        let x = outer.left() + outer.width() * f;
+        painter.line_segment([egui::pos2(x - t * 0.25, outer.top() + mid), egui::pos2(x + t * 0.25, outer.top() + mid)], slot);
+        painter.line_segment([egui::pos2(x - t * 0.25, outer.bottom() - mid), egui::pos2(x + t * 0.25, outer.bottom() - mid)], slot);
+        let y = outer.top() + outer.height() * f;
+        painter.line_segment([egui::pos2(outer.left() + mid, y - t * 0.25), egui::pos2(outer.left() + mid, y + t * 0.25)], slot);
+        painter.line_segment([egui::pos2(outer.right() - mid, y - t * 0.25), egui::pos2(outer.right() - mid, y + t * 0.25)], slot);
+    }
+    outer
+}
+
 /// The hoop: a sheet of fabric in the hoop's shape, lifted off the desk with
 /// a soft shadow, a faint center mark and a small size label.
 #[allow(clippy::too_many_arguments)]
@@ -620,6 +729,7 @@ pub fn draw_hoop(
     let b = view.to_screen(rect, P::new(w_mm * 5.0, h_mm * 5.0));
     let r = Rect::from_two_pos(a, b);
     let radius = (8.0 * view.scale / 8.0).clamp(4.0, 24.0);
+    let frame = hoop_frame(painter, rect, view, r, w_mm, h_mm, p.dark);
     let shadow = egui::Shadow {
         offset: [0, 4],
         blur: 18,
@@ -645,7 +755,7 @@ pub fn draw_hoop(
     painter.line_segment([c - Vec2::new(8.0, 0.0), c + Vec2::new(8.0, 0.0)], s);
     painter.line_segment([c - Vec2::new(0.0, 8.0), c + Vec2::new(0.0, 8.0)], s);
     painter.text(
-        r.left_top() + Vec2::new(2.0, -6.0),
+        frame.left_top() + Vec2::new(2.0, -6.0),
         egui::Align2::LEFT_BOTTOM,
         label,
         egui::FontId::proportional(11.0),

@@ -258,6 +258,22 @@ thread_local! {
     static CURRENT: Cell<Unit> = const { Cell::new(Unit::Mm) };
 }
 
+thread_local! {
+    /// The grid spacing the person chose, in design units (0.1 mm): 0 is
+    /// the automatic one, which follows the zoom (see [`Unit::grid`]).
+    static GRID: Cell<f64> = const { Cell::new(0.0) };
+}
+
+/// The grid spacing chosen (design units), or 0 for the automatic one.
+pub fn grid_override() -> f64 {
+    GRID.with(Cell::get)
+}
+
+/// Set the grid spacing (design units; 0 for the automatic one).
+pub fn set_grid_override(units: f64) {
+    GRID.with(|c| c.set(if units.is_finite() && units > 0.0 { units } else { 0.0 }));
+}
+
 /// The unit lengths are shown in.
 pub fn current() -> Unit {
     CURRENT.with(Cell::get)

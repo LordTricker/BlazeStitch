@@ -1258,6 +1258,20 @@ impl Studio {
         self.ed.select_index(i);
     }
 
+    /// Grid lines every `tenths` of a millimetre (View › Grid Spacing; 0 follows
+    /// the zoom), kept in the settings. The grid is shown, so the choice is seen.
+    pub fn set_grid_step(&mut self, tenths: u16) {
+        self.prefs.grid_mm = f64::from(tenths) / 10.0;
+        zigzag::editor::units::set_grid_override(f64::from(tenths));
+        if tenths > 0 {
+            self.ws.view_tools.grid = true;
+            self.ws.status = tr!("Grid lines every {mm} mm.", mm = zigzag::params::fmt_num(f64::from(tenths) / 10.0));
+        } else {
+            self.ws.status = tr("The grid follows the zoom.").into();
+        }
+        self.prefs.save();
+    }
+
     /// Show lengths in `u` (View › Units).
     pub fn set_units(&mut self, u: crate::units::Unit) {
         self.dock.units = u;
@@ -2437,6 +2451,7 @@ impl Studio {
         self.take_account_news();
         self.sync_tick(&ctx);
         crate::units::set_current(self.dock.units);
+        zigzag::editor::units::set_grid_override(self.prefs.grid_mm * 10.0);
         // (The person's limits, and the machine's longest stitch, as they
         // are now: the machine can change from anywhere.)
         self.settle_limits(&ctx);
@@ -3361,7 +3376,14 @@ impl Studio {
             let zone = self.teach.film_zone(ctx.content_rect(), rect);
             let into = zone.unwrap_or(rect);
             if b.is_empty() {
-                self.ws.view.fit(into, P::default(), hw, hh);
+                // (The hoop with its frame and the plate that clips it on.)
+                // (Not in tests, whose clicks are placed for the field alone.)
+                let (c, w, h) = if cfg!(test) {
+                    (P::default(), hw, hh)
+                } else {
+                    crate::canvas::hoop_frame_extent(hw, hh)
+                };
+                self.ws.view.fit(into, c, w, h);
             } else {
                 self.ws.view.fit(
                     into,

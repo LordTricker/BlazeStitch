@@ -639,6 +639,38 @@ msgstr "Steekrichting bewerkbaar"
 msgid "Editable Connections"
 msgstr "Verbindingen bewerkbaar"
 
+#: src/studio/commands.rs
+msgid "Grid Spacing"
+msgstr "Grid Spacing"
+
+#: src/studio/commands.rs src/studio/dock.rs src/studio/settings.rs src/studio/trace_ui/models.rs
+msgid "Automatic"
+msgstr "Automatisch"
+
+#: src/studio/commands.rs
+msgid "0.5 mm"
+msgstr "0.5 mm"
+
+#: src/studio/commands.rs
+msgid "1 mm"
+msgstr "1 mm"
+
+#: src/studio/commands.rs
+msgid "2 mm"
+msgstr "2 mm"
+
+#: src/studio/commands.rs
+msgid "5 mm"
+msgstr "5 mm"
+
+#: src/studio/commands.rs
+msgid "10 mm"
+msgstr "10 mm"
+
+#: src/studio/commands.rs
+msgid "20 mm"
+msgstr "20 mm"
+
 #: src/studio/commands.rs src/studio/settings.rs
 msgid "Units"
 msgstr "Eenheden"
@@ -4563,6 +4595,14 @@ msgid "Couldn't update the stitches ({error}); showing the last plan."
 msgstr "Kan de steken niet bijwerken ({error}); het laatste plan wordt getoond."
 
 #: src/studio/app.rs
+msgid "Grid lines every {mm} mm."
+msgstr "Grid lines every {mm} mm."
+
+#: src/studio/app.rs
+msgid "The grid follows the zoom."
+msgstr "The grid follows the zoom."
+
+#: src/studio/app.rs
 msgid "Showing lengths in {unit}."
 msgstr "Lengtes worden getoond in {unit}."
 
@@ -6450,10 +6490,6 @@ msgstr "Eindpunt wissen"
 #: src/studio/dock.rs src/studio/settings.rs
 msgid "Connection"
 msgstr "Verbinding"
-
-#: src/studio/dock.rs src/studio/settings.rs src/studio/trace_ui/models.rs
-msgid "Automatic"
-msgstr "Automatisch"
 
 #: src/studio/dock.rs
 msgid "Let the planner choose the connection to the next object"

@@ -149,6 +149,8 @@ pub struct Prefs {
     /// trips across the window are cut to a dash (the Video button's
     /// Quick Cuts).
     pub teach_cuts: bool,
+    /// The grid spacing, in mm (View › Grid Spacing): 0 follows the zoom.
+    pub grid_mm: f64,
     /// Keep each document's chats with the agent on this computer (see
     /// `history`).
     pub agent_history: bool,
@@ -238,6 +240,7 @@ impl Default for Prefs {
             teach_speed: 1.0,
             teach_shape: crate::teach::Shape::Window,
             teach_cuts: true,
+            grid_mm: 0.0,
             agent_history: true,
             exports_folder: None,
             export_folder: None,
@@ -480,6 +483,9 @@ impl Prefs {
         if let Some(s) = v["teach_shape"].as_str().and_then(crate::teach::Shape::from_key) {
             p.teach_shape = s;
         }
+        if let Some(mm) = v["grid_mm"].as_f64().filter(|mm| mm.is_finite() && (0.0..=100.0).contains(mm)) {
+            p.grid_mm = mm;
+        }
         if let Some(b) = v["teach_cuts"].as_bool() {
             p.teach_cuts = b;
         }
@@ -565,6 +571,7 @@ impl Prefs {
             "teach_speed": self.teach_speed,
             "teach_shape": self.teach_shape.key(),
             "teach_cuts": self.teach_cuts,
+            "grid_mm": self.grid_mm,
             "agent_history": self.agent_history,
             "exports_folder": self.exports_folder,
             "export_folder": self.export_folder,

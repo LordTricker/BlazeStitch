@@ -639,6 +639,38 @@ msgstr "스티치 방향 편집 가능"
 msgid "Editable Connections"
 msgstr "연결 편집 가능"
 
+#: src/studio/commands.rs
+msgid "Grid Spacing"
+msgstr "Grid Spacing"
+
+#: src/studio/commands.rs src/studio/dock.rs src/studio/settings.rs src/studio/trace_ui/models.rs
+msgid "Automatic"
+msgstr "자동"
+
+#: src/studio/commands.rs
+msgid "0.5 mm"
+msgstr "0.5 mm"
+
+#: src/studio/commands.rs
+msgid "1 mm"
+msgstr "1 mm"
+
+#: src/studio/commands.rs
+msgid "2 mm"
+msgstr "2 mm"
+
+#: src/studio/commands.rs
+msgid "5 mm"
+msgstr "5 mm"
+
+#: src/studio/commands.rs
+msgid "10 mm"
+msgstr "10 mm"
+
+#: src/studio/commands.rs
+msgid "20 mm"
+msgstr "20 mm"
+
 #: src/studio/commands.rs src/studio/settings.rs
 msgid "Units"
 msgstr "단위"
@@ -4510,6 +4542,14 @@ msgid "Couldn't update the stitches ({error}); showing the last plan."
 msgstr "스티치를 업데이트할 수 없습니다({error}). 마지막 계획을 표시합니다."
 
 #: src/studio/app.rs
+msgid "Grid lines every {mm} mm."
+msgstr "Grid lines every {mm} mm."
+
+#: src/studio/app.rs
+msgid "The grid follows the zoom."
+msgstr "The grid follows the zoom."
+
+#: src/studio/app.rs
 msgid "Showing lengths in {unit}."
 msgstr "길이를 {unit} 단위로 표시합니다."
 
@@ -6370,10 +6410,6 @@ msgstr "끝점 지우기"
 #: src/studio/dock.rs src/studio/settings.rs
 msgid "Connection"
 msgstr "연결"
-
-#: src/studio/dock.rs src/studio/settings.rs src/studio/trace_ui/models.rs
-msgid "Automatic"
-msgstr "자동"
 
 #: src/studio/dock.rs
 msgid "Let the planner choose the connection to the next object"

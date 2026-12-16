@@ -69,6 +69,17 @@ all fixed in code and *unverified* on hardware:
   well as in the send form and the ••• menu. Unverified on hardware, like the trial area
   itself.
 
+### The hoop on the canvas
+
+- The hoop is drawn as its frame, as it is put in the machine: a grey ring with its four
+  magnet strips and the mounting plate (notch and screws) **at the bottom**. It is a drawing
+  made for BlazeStitch (the photo of Brother's frame is not used). The sewing field inside
+  it is to scale and is the design's own coordinate system, so nothing is mirrored or
+  changed in what is sewn. Zoom to fit now takes in the frame and plate.
+- **View › Grid Spacing** sets the grid to lines every 0.5, 1, 2, 5, 10 or 20 mm, or back to
+  Automatic (following the zoom). Kept in the settings. Rulers (View › Rulers, Ctrl+R: top
+  and left) and guides (drag out of a ruler) are as before.
+
 ### Identity and independence
 
 - New name, icon (a flame outlined in running stitches), ember-orange accent and warm

@@ -636,6 +636,38 @@ msgstr ""
 msgid "Editable Connections"
 msgstr ""
 
+#: src/studio/commands.rs
+msgid "Grid Spacing"
+msgstr ""
+
+#: src/studio/commands.rs src/studio/dock.rs src/studio/settings.rs src/studio/trace_ui/models.rs
+msgid "Automatic"
+msgstr ""
+
+#: src/studio/commands.rs
+msgid "0.5 mm"
+msgstr ""
+
+#: src/studio/commands.rs
+msgid "1 mm"
+msgstr ""
+
+#: src/studio/commands.rs
+msgid "2 mm"
+msgstr ""
+
+#: src/studio/commands.rs
+msgid "5 mm"
+msgstr ""
+
+#: src/studio/commands.rs
+msgid "10 mm"
+msgstr ""
+
+#: src/studio/commands.rs
+msgid "20 mm"
+msgstr ""
+
 #: src/studio/commands.rs src/studio/settings.rs
 msgid "Units"
 msgstr ""
@@ -4560,6 +4592,14 @@ msgid "Couldn't update the stitches ({error}); showing the last plan."
 msgstr ""
 
 #: src/studio/app.rs
+msgid "Grid lines every {mm} mm."
+msgstr ""
+
+#: src/studio/app.rs
+msgid "The grid follows the zoom."
+msgstr ""
+
+#: src/studio/app.rs
 msgid "Showing lengths in {unit}."
 msgstr ""
 
@@ -6446,10 +6486,6 @@ msgstr ""
 
 #: src/studio/dock.rs src/studio/settings.rs
 msgid "Connection"
-msgstr ""
-
-#: src/studio/dock.rs src/studio/settings.rs src/studio/trace_ui/models.rs
-msgid "Automatic"
 msgstr ""
 
 #: src/studio/dock.rs

@@ -92,6 +92,8 @@ pub enum Action {
     ToggleSmartGuides,
     /// Show lengths in this unit (View › Units).
     Units(crate::units::Unit),
+    /// Grid lines every this many tenths of a millimetre (0: follow the zoom).
+    GridStep(u16),
     /// The contextual task bar under the selection.
     ToggleTaskBar,
     /// Collapse the right dock to icons (or expand it).
@@ -601,6 +603,18 @@ pub fn menus() -> Vec<(&'static str, Vec<Entry>)> {
                 Item(Action::ToggleSmartGuides, "Smart Guides", cmd(Key::U)),
                 Item(Action::ToggleEditDirection, "Editable Stitch Direction", None),
                 Item(Action::ToggleEditConnections, "Editable Connections", None),
+                Sub(
+                    "Grid Spacing",
+                    vec![
+                        Item(Action::GridStep(0), "Automatic", None),
+                        Item(Action::GridStep(5), "0.5 mm", None),
+                        Item(Action::GridStep(10), "1 mm", None),
+                        Item(Action::GridStep(20), "2 mm", None),
+                        Item(Action::GridStep(50), "5 mm", None),
+                        Item(Action::GridStep(100), "10 mm", None),
+                        Item(Action::GridStep(200), "20 mm", None),
+                    ],
+                ),
                 Sub(
                     "Units",
                     crate::units::Unit::ALL
@@ -1229,6 +1243,7 @@ impl Studio {
             Action::ToggleGrid => self.ws.view_tools.grid,
             Action::ToggleSmartGuides => self.prefs.smart_guides,
             Action::Units(u) => self.dock.units == u,
+            Action::GridStep(t) => (self.prefs.grid_mm * 10.0).round() as u16 == t,
             Action::ChangeCase(c) => {
                 let i = self.sel_index()?;
                 self.ed.doc.lettering(i)?.case == c
@@ -1462,6 +1477,7 @@ impl Studio {
             Action::LockGuides => self.ws.view_tools.lock_guides = !self.ws.view_tools.lock_guides,
             Action::ToggleGrid => self.ws.view_tools.grid = !self.ws.view_tools.grid,
             Action::Units(u) => self.set_units(u),
+            Action::GridStep(t) => self.set_grid_step(t),
             Action::ToggleSmartGuides => {
                 self.prefs.smart_guides = !self.prefs.smart_guides;
                 self.prefs.save();

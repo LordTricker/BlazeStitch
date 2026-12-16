@@ -13,6 +13,18 @@ use epaint::{Color32, Stroke};
 /// labelled major step, at nice steps of the current unit (see
 /// [`crate::editor::units::Unit::grid`]).
 pub fn grid_steps(view: &View) -> (f64, f64) {
+    // A spacing the person chose, as long as its lines aren't crowded
+    // (under 4 screen points apart): lines every `step`, labelled and
+    // stronger every few of them, at a distance the labels have room for.
+    let chosen = crate::editor::units::grid_override();
+    if chosen > 0.0 && chosen * view.scale as f64 >= 4.0 {
+        let major = [1.0, 2.0, 5.0, 10.0, 20.0, 50.0, 100.0]
+            .into_iter()
+            .map(|k| chosen * k)
+            .find(|m| m * view.scale as f64 >= 70.0)
+            .unwrap_or(chosen * 100.0);
+        return (chosen, major);
+    }
     let u = crate::editor::units::current();
     let (minor, major) = u.grid(view.scale as f64);
     (u.to_units(minor), u.to_units(major))
