@@ -74,7 +74,7 @@ jobs:
 
       - name: Test the Skitch, protocol and PEN code
         shell: pwsh
-        run: cargo test --locked -p zigzag-core --features ble --lib -- machine:: formats::pen
+        run: 'cargo test --locked -p zigzag-core --features ble --lib -- machine:: formats::pen'
 
       - name: Build release binaries
         shell: pwsh

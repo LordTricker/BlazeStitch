@@ -25,4 +25,4 @@ jobs:
       - name: Check the studio with Bluetooth
         run: cargo check --locked --features gui,ble --bin blazestitch-studio
       - name: Test the Skitch, protocol and PEN code
-        run: cargo test --locked -p zigzag-core --features ble --lib -- machine:: formats::pen
+        run: 'cargo test --locked -p zigzag-core --features ble --lib -- machine:: formats::pen'
