@@ -1,18 +1,19 @@
-; ZigZag's Windows installer (Inno Setup 6.3 or later).
+; Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
+; BlazeStitch's Windows installer (Inno Setup 6.3 or later).
 ;
 ; Built by .github/workflows/windows-release.yml from the same staged folder
 ; that becomes the zip:
 ;
-;   ISCC /DAppVersion=0.1.0 /DSourceDir=C:\...\ZigZag-0.1.0-x86_64-windows ^
+;   ISCC /DAppVersion=0.1.0 /DSourceDir=C:\...\BlazeStitch-0.1.0-x86_64-windows ^
 ;        /DIconFile=C:\...\AppIcon.ico /DOutputDir=C:\...\dist ^
-;        /DOutputName=ZigZag-0.1.0-x86_64-windows-setup installer.iss
+;        /DOutputName=BlazeStitch-0.1.0-x86_64-windows-setup installer.iss
 ;
 ; It installs for the current user without asking for administrator rights
-; (into %LOCALAPPDATA%\Programs\ZigZag); /ALLUSERS on the command line
+; (into %LOCALAPPDATA%\Programs\BlazeStitch); /ALLUSERS on the command line
 ; installs for everyone instead. It adds a Start menu shortcut, the
-; zigzag:// link the share pages open, ZigZag in Open with for the files it
+; blazestitch:// link the share pages open, BlazeStitch in Open with for the files it
 ; reads (without taking any of them over), and an uninstaller. Putting
-; zigzag-cli on the PATH and a desktop shortcut are choices.
+; blazestitch-cli on the PATH and a desktop shortcut are choices.
 
 #ifndef AppVersion
   #error Pass /DAppVersion=<version>
@@ -27,21 +28,22 @@
   #define OutputDir "."
 #endif
 #ifndef OutputName
-  #define OutputName "ZigZag-" + AppVersion + "-x86_64-windows-setup"
+  #define OutputName "BlazeStitch-" + AppVersion + "-x86_64-windows-setup"
 #endif
 
 [Setup]
-; Identifies ZigZag to Windows across versions: never change it.
-AppId={{8A3F5864-AD0F-4B12-B0E0-D922FDFD53E9}
-AppName=ZigZag
+; Identifies BlazeStitch to Windows across versions: never change it.
+; (A new GUID of this fork's own: never BlazeStitch's, so the two install side by side.)
+AppId={{1DF18E0F-19A4-4DEC-9302-CA66EF7F708B}
+AppName=BlazeStitch
 AppVersion={#AppVersion}
-AppVerName=ZigZag {#AppVersion}
-AppPublisher=ZigZag
-AppPublisherURL=https://zigzag.diy
-AppSupportURL=https://github.com/simpsoka/zigzag/issues
-AppUpdatesURL=https://github.com/simpsoka/zigzag/releases/latest
+AppVerName=BlazeStitch {#AppVersion}
+AppPublisher=BlazeCode (Oskar Moszczyński)
+AppPublisherURL=https://github.com/LordTricker/BlazeStitch
+AppSupportURL=https://github.com/LordTricker/BlazeStitch/issues
+AppUpdatesURL=https://github.com/LordTricker/BlazeStitch/releases/latest
 VersionInfoVersion={#AppVersion}
-DefaultDirName={autopf}\ZigZag
+DefaultDirName={autopf}\BlazeStitch
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
 PrivilegesRequiredOverridesAllowed=commandline
@@ -50,8 +52,8 @@ ArchitecturesInstallIn64BitMode=x64compatible
 ; Windows 10 version 1709, which Bluetooth to the Skitch needs.
 MinVersion=10.0.16299
 SetupIconFile={#IconFile}
-UninstallDisplayIcon={app}\ZigZag.exe
-UninstallDisplayName=ZigZag
+UninstallDisplayIcon={app}\BlazeStitch.exe
+UninstallDisplayName=BlazeStitch
 WizardStyle=modern
 Compression=lzma2/max
 SolidCompression=yes
@@ -60,10 +62,10 @@ ChangesAssociations=yes
 OutputDir={#OutputDir}
 OutputBaseFilename={#OutputName}
 
-; One installer for every language ZigZag has (zigzag::i18n::LANGUAGES): it
-; asks which at the start, offering Windows' own first, and ZigZag starts in
-; the one chosen (Software\ZigZag\Language, below). Each is named by the
-; code ZigZag uses for it.
+; One installer for every language BlazeStitch has (zigzag::i18n::LANGUAGES): it
+; asks which at the start, offering Windows' own first, and BlazeStitch starts in
+; the one chosen (Software\BlazeStitch\Language, below). Each is named by the
+; code BlazeStitch uses for it.
 ShowLanguageDialog=yes
 LanguageDetectionMethod=uilanguage
 ; Every install starts from Windows' own language, not the one the last
@@ -72,11 +74,11 @@ LanguageDetectionMethod=uilanguage
 UsePreviousLanguage=no
 
 [Languages]
-; Inno Setup's own text for each, then ZigZag's (messages\*.isl: UTF-8 with
+; Inno Setup's own text for each, then BlazeStitch's (messages\*.isl: UTF-8 with
 ; a byte order mark, which Inno Setup needs to read anything but ASCII).
 ; Simplified Chinese, Vietnamese, Hindi and Bengali have no Inno Setup
 ; translation of their own: the setup wizard's own words are English there,
-; ZigZag's are in the language.
+; BlazeStitch's are in the language.
 Name: "en"; MessagesFile: "compiler:Default.isl,messages\en.isl"
 Name: "de"; MessagesFile: "compiler:Languages\German.isl,messages\de.isl"
 Name: "fr"; MessagesFile: "compiler:Languages\French.isl,messages\fr.isl"
@@ -99,9 +101,9 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; Flags: unchecked
 Name: "addtopath"; Description: "{cm:AddToPath}"; Flags: unchecked
 
 [Files]
-Source: "{#SourceDir}\ZigZag.exe"; DestDir: "{app}"; Flags: ignoreversion
-Source: "{#SourceDir}\zigzag-cli.exe"; DestDir: "{app}"; Flags: ignoreversion
-Source: "{#SourceDir}\zigzag-mcp.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#SourceDir}\BlazeStitch.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#SourceDir}\blazestitch-cli.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#SourceDir}\blazestitch-mcp.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#SourceDir}\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#SourceDir}\NOTICE"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#SourceDir}\THIRD-PARTY-NOTICES.md"; DestDir: "{app}"; Flags: ignoreversion
@@ -109,40 +111,40 @@ Source: "{#SourceDir}\README.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#SourceDir}\fonts\*"; DestDir: "{app}\fonts"; Flags: ignoreversion
 
 [Icons]
-Name: "{autoprograms}\ZigZag"; Filename: "{app}\ZigZag.exe"
-Name: "{autodesktop}\ZigZag"; Filename: "{app}\ZigZag.exe"; Tasks: desktopicon
+Name: "{autoprograms}\BlazeStitch"; Filename: "{app}\BlazeStitch.exe"
+Name: "{autodesktop}\BlazeStitch"; Filename: "{app}\BlazeStitch.exe"; Tasks: desktopicon
 
 [Registry]
-; The language chosen above: what ZigZag starts in, until one's picked in
+; The language chosen above: what BlazeStitch starts in, until one's picked in
 ; its Settings (src/studio/language.rs).
-Root: HKA; Subkey: "Software\ZigZag"; ValueType: string; ValueName: "Language"; ValueData: "{language}"; Flags: uninsdeletekey
-; zigzag:// links, the same keys ZigZag.exe writes for itself when it starts
+Root: HKA; Subkey: "Software\BlazeStitch"; ValueType: string; ValueName: "Language"; ValueData: "{language}"; Flags: uninsdeletekey
+; blazestitch:// links, the same keys BlazeStitch.exe writes for itself when it starts
 ; (src/studio/link.rs), so Open on a share page works before the first run.
-Root: HKA; Subkey: "Software\Classes\zigzag"; ValueType: string; ValueName: ""; ValueData: "URL:ZigZag"; Flags: uninsdeletekey
-Root: HKA; Subkey: "Software\Classes\zigzag"; ValueType: string; ValueName: "URL Protocol"; ValueData: ""
-Root: HKA; Subkey: "Software\Classes\zigzag\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: """{app}\ZigZag.exe"",0"
-Root: HKA; Subkey: "Software\Classes\zigzag\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\ZigZag.exe"" ""%1"""
-; Installed for everyone, ZigZag.exe still writes the link under the user
+Root: HKA; Subkey: "Software\Classes\blazestitch"; ValueType: string; ValueName: ""; ValueData: "URL:BlazeStitch"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\blazestitch"; ValueType: string; ValueName: "URL Protocol"; ValueData: ""
+Root: HKA; Subkey: "Software\Classes\blazestitch\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: """{app}\BlazeStitch.exe"",0"
+Root: HKA; Subkey: "Software\Classes\blazestitch\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\BlazeStitch.exe"" ""%1"""
+; Installed for everyone, BlazeStitch.exe still writes the link under the user
 ; who runs it: take that away too when uninstalling.
-Root: HKCU; Subkey: "Software\Classes\zigzag"; Flags: dontcreatekey uninsdeletekey; Check: IsAdminInstallMode
+Root: HKCU; Subkey: "Software\Classes\blazestitch"; Flags: dontcreatekey uninsdeletekey; Check: IsAdminInstallMode
 
-; Open with: ZigZag is offered for the files it reads and stays out of the
+; Open with: BlazeStitch is offered for the files it reads and stays out of the
 ; way of whatever opens them now.
-Root: HKA; Subkey: "Software\Classes\Applications\ZigZag.exe"; ValueType: string; ValueName: "FriendlyAppName"; ValueData: "ZigZag"; Flags: uninsdeletekey
-Root: HKA; Subkey: "Software\Classes\Applications\ZigZag.exe\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\ZigZag.exe"" ""%1"""
-Root: HKA; Subkey: "Software\Classes\Applications\ZigZag.exe\SupportedTypes"; ValueType: string; ValueName: ".svg"; ValueData: ""
-Root: HKA; Subkey: "Software\Classes\Applications\ZigZag.exe\SupportedTypes"; ValueType: string; ValueName: ".pes"; ValueData: ""
-Root: HKA; Subkey: "Software\Classes\Applications\ZigZag.exe\SupportedTypes"; ValueType: string; ValueName: ".pec"; ValueData: ""
-Root: HKA; Subkey: "Software\Classes\Applications\ZigZag.exe\SupportedTypes"; ValueType: string; ValueName: ".dst"; ValueData: ""
-Root: HKA; Subkey: "Software\Classes\Applications\ZigZag.exe\SupportedTypes"; ValueType: string; ValueName: ".exp"; ValueData: ""
-Root: HKA; Subkey: "Software\Classes\Applications\ZigZag.exe\SupportedTypes"; ValueType: string; ValueName: ".jef"; ValueData: ""
-Root: HKA; Subkey: "Software\Classes\Applications\ZigZag.exe\SupportedTypes"; ValueType: string; ValueName: ".vp3"; ValueData: ""
-Root: HKA; Subkey: "Software\Classes\Applications\ZigZag.exe\SupportedTypes"; ValueType: string; ValueName: ".zhs"; ValueData: ""
-Root: HKA; Subkey: "Software\Classes\Applications\ZigZag.exe\SupportedTypes"; ValueType: string; ValueName: ".cse"; ValueData: ""
-Root: HKA; Subkey: "Software\Classes\Applications\ZigZag.exe\SupportedTypes"; ValueType: string; ValueName: ".bx"; ValueData: ""
+Root: HKA; Subkey: "Software\Classes\Applications\BlazeStitch.exe"; ValueType: string; ValueName: "FriendlyAppName"; ValueData: "BlazeStitch"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\Applications\BlazeStitch.exe\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\BlazeStitch.exe"" ""%1"""
+Root: HKA; Subkey: "Software\Classes\Applications\BlazeStitch.exe\SupportedTypes"; ValueType: string; ValueName: ".svg"; ValueData: ""
+Root: HKA; Subkey: "Software\Classes\Applications\BlazeStitch.exe\SupportedTypes"; ValueType: string; ValueName: ".pes"; ValueData: ""
+Root: HKA; Subkey: "Software\Classes\Applications\BlazeStitch.exe\SupportedTypes"; ValueType: string; ValueName: ".pec"; ValueData: ""
+Root: HKA; Subkey: "Software\Classes\Applications\BlazeStitch.exe\SupportedTypes"; ValueType: string; ValueName: ".dst"; ValueData: ""
+Root: HKA; Subkey: "Software\Classes\Applications\BlazeStitch.exe\SupportedTypes"; ValueType: string; ValueName: ".exp"; ValueData: ""
+Root: HKA; Subkey: "Software\Classes\Applications\BlazeStitch.exe\SupportedTypes"; ValueType: string; ValueName: ".jef"; ValueData: ""
+Root: HKA; Subkey: "Software\Classes\Applications\BlazeStitch.exe\SupportedTypes"; ValueType: string; ValueName: ".vp3"; ValueData: ""
+Root: HKA; Subkey: "Software\Classes\Applications\BlazeStitch.exe\SupportedTypes"; ValueType: string; ValueName: ".zhs"; ValueData: ""
+Root: HKA; Subkey: "Software\Classes\Applications\BlazeStitch.exe\SupportedTypes"; ValueType: string; ValueName: ".cse"; ValueData: ""
+Root: HKA; Subkey: "Software\Classes\Applications\BlazeStitch.exe\SupportedTypes"; ValueType: string; ValueName: ".bx"; ValueData: ""
 
 [Run]
-Filename: "{app}\ZigZag.exe"; Description: "{cm:LaunchProgram,ZigZag}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\BlazeStitch.exe"; Description: "{cm:LaunchProgram,BlazeStitch}"; Flags: nowait postinstall skipifsilent
 
 [Code]
 function EnvRoot: Integer;

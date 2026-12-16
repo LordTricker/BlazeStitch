@@ -1,7 +1,7 @@
 # Sending to a machine
 
 The toolbar's **Send** button (and File › Send to Machine…) shows for a
-document whose machine ZigZag sends to. A machine's **link** in Settings ›
+document whose machine BlazeStitch sends to. A machine's **link** in Settings ›
 Machines says how:
 
 - **Bluetooth (Brother Skitch):** the Skitch window below, which follows
@@ -43,11 +43,11 @@ machine and its reported sewing field, if available. The open document’s
 hoop has no effect. Conversions use the machine’s stitch settings.
 Matching machine files keep their original bytes after the fit check. Each row shows the name on the machine or why that
 file couldn’t be sent. To stop, click the blue **Sending** button
-(it shows **Stop** on hover). ZigZag finishes writes already underway
+(it shows **Stop** on hover). BlazeStitch finishes writes already underway
 and skips the remaining files. Use **Eject** before unplugging a USB cable.
 For a USB stick, use **Export**.
 
-ZigZag writes up to four designs together on recognized USB machine
+BlazeStitch writes up to four designs together on recognized USB machine
 drives with multi-design storage. Wi-Fi uploads and unrecognized models
 go one at a time in the order shown, with no extra clicks. The USB
 model comes from the device itself. A generic name uses the one-at-a-time
@@ -61,7 +61,7 @@ and the manuals for the [PR650](https://download.brother.com/welcome/doch000601/
 [PR1050X](https://download.brother.com/welcome/doch100781/pr1050x_om01a_en.pdf#page=163)
 and [VE2200, Innov-is V3 and BP2100](https://download.brother.com/welcome/doch000972/ve2200v3bp2100ug01en.pdf#page=111).
 These describe storage for multiple designs. The limit of four concurrent
-writes is ZigZag’s own choice.
+writes is BlazeStitch’s own choice.
 
 The **Brother Innov-is NV880E** profile offers PES over Wi-Fi and frames
 of 160 × 260, 150 × 150 and 100 × 100 mm. The default is the largest frame.
@@ -82,7 +82,7 @@ keep it. **Eject** before unplugging the cable. On the command line:
 `zigzag usb list` and `zigzag usb send design.svg [--to NAME] [--eject]`.
 
 A BERNINA design on a USB stick is an `.exp` with an `.inf` beside it
-holding its thread colors: ZigZag's Export writes both.
+holding its thread colors: BlazeStitch's Export writes both.
 
 ## Wi-Fi (Brother and Baby Lock Wireless LAN)
 
@@ -95,7 +95,7 @@ Enable on, then its Wireless LAN Setup Wizard); if it isn't found, wake it
 by touching its screen and click Refresh. A machine the search can't reach
 (on another part of the network) can be added by its address under
 Advanced Options (the machine shows it under Wireless LAN › Others). On a Mac,
-allow ZigZag to find devices on the local network when asked (Privacy &
+allow BlazeStitch to find devices on the local network when asked (Privacy &
 Security › Local Network).
 
 Send Design checks the design fits the machine's field and memory, sends
@@ -104,14 +104,14 @@ Wi-Fi pocket: on the machine, press the pocket key, then the Wi-Fi
 pocket, pick the design and press Set. The threads to have ready are
 listed in sewing order. The machine clears its Wi-Fi pocket when it's
 turned off or goes to sleep, so save a design in its memory to keep it.
-ZigZag remembers the machine last sent to. Agents use `send_to_machine`
+BlazeStitch remembers the machine last sent to. Agents use `send_to_machine`
 (with `host`, or `drive` for one on its USB cable, when there's more than
 one) and `machine_status`.
 
 The protocol is Brother's Design Database Transfer's, reverse-engineered
 by others (see NOTICE): HTTPS to the machine with no pairing or password,
 through the system's `curl`, which speaks the machine's old TLS. **Not
-yet tested from ZigZag on a real machine**; others' clients built from the
+yet tested from BlazeStitch on a real machine**; others' clients built from the
 same protocol send to an SE700 and an Innov-is BP1530L. Machines from other
 makers with Wi-Fi (Janome, Bernina, Husqvarna Viking and Pfaff's mySewnet,
 commercial machines on a network) use protocols that aren't public, so
@@ -128,7 +128,7 @@ on the left, what to do on the right, and the steps across the top
   Skitch's Bluetooth button until it beeps, then Connect (or Try Again);
   if the computer asks to pair, accept. On a Mac the Skitch never appears
   in System Settings › Bluetooth (it's a Bluetooth LE device): it pairs
-  when ZigZag connects. Allow ZigZag to use Bluetooth if macOS asks
+  when BlazeStitch connects. Allow BlazeStitch to use Bluetooth if macOS asks
   (Privacy & Security › Bluetooth). Close Artspira first: the Skitch talks
   to one app at a time.
 - **Home.** A machine just turned on asks to be homed (frame off, Accept,
@@ -138,9 +138,16 @@ on the left, what to do on the right, and the steps across the top
   **Centered**; the threads to have ready, in sewing order, by Brother
   Embroidery name and number; a "before you sew" checklist; Send Design.
 - **Trial run** (Brother's name for it; on by default after sending): press
-  Accept on the machine and the needle goes around the design's outline
-  without sewing, so you can check it clears the frame's magnets, seams and
-  the brim. Trial Again whenever you rehoop.
+  Accept on the machine and the hoop goes around the trial area without
+  sewing, so you can check it clears the frame's magnets, seams and the brim.
+  Trial Again whenever you rehoop. **Trial area** (in the send form and the
+  ••• menu) is **Design Area** (the default: the box the needle really
+  reaches, as the design is placed, turned and sized in the hoop) or **Whole
+  Hoop** (the frame's whole sewing field), and a **Margin** of 0 to 5 mm
+  (default 0) widens Design Area on every side, never past the frame. The
+  area travels with the design, so changing it after sending sends the design
+  again. **Unverified on a real Skitch**: see
+  [Hardware verification status](hardware-status.md).
 - **Sew:** Start, then press Start on the machine. The picture shows what's
   sewn, faded where it hasn't been yet, with the needle and the thread on
   now; under it, a timeline of the threads with the needle's place. The
@@ -168,6 +175,19 @@ on the left, what to do on the right, and the steps across the top
 Agents can `send_to_skitch` and follow along with `machine_status`. The
 protocol was reverse-engineered (see NOTICE), so avoid firmware updates.
 
+### When Bluetooth drops
+
+A Skitch answers one command at a time, over a link that can stall. BlazeStitch
+only accepts a reply that belongs to the command it sent, asks again (up to three
+times) after a silence, puts the link right between tries, sends a dropped upload
+chunk again, and reconnects before it calls a machine lost. What happened is kept
+in `skitch-bluetooth.log` in BlazeStitch's settings folder, and the message shown
+for a failure names the command and says where the log is. **no answer in time**
+means the machine or Windows' Bluetooth did not reply: move closer, close
+Artspira (the Skitch talks to one app at a time), turn the Skitch's Bluetooth off
+and on, and try again. Not yet verified on a real machine; see
+[Hardware verification status](hardware-status.md).
+
 ## Necchi and VERITAS machines
 
 Choose a machine in Settings › Machines and open a design. For the
@@ -193,10 +213,10 @@ software receivers. Firmware compatibility and sew-out are unverified.
    MyPatterns so another client isn’t operating it. Select **Wi-Fi
    (experimental)** to search automatically. Allow local network access if
    the system asks. No address entry is needed. If no machine answers,
-   ZigZag checks again every 20 seconds for up to ten minutes while the
+   BlazeStitch checks again every 20 seconds for up to ten minutes while the
    window is open. **Refresh** tries again immediately. Use **••• › Search**
    to start a new search after a machine has answered.
-2. Choose **Test Connection** on the matching address. ZigZag checks the
+2. Choose **Test Connection** on the matching address. BlazeStitch checks the
    machine identity again and reads its status, hoop, stored design and,
    when available, current stitch. Expand **Machine details** for firmware,
    address and hoop. **••• › Refresh** repeats the check. A matching
@@ -208,7 +228,7 @@ software receivers. Firmware compatibility and sew-out are unverified.
    the same identity, a matching hoop and no stored design.
 4. **Transfer verified** means the machine reported matching size and
    checksum after the file packets were acknowledged. Check the machine
-   before sewing. ZigZag does not clear data, change settings, switch pages
+   before sewing. BlazeStitch does not clear data, change settings, switch pages
    or control the needle over Wi-Fi. If the transfer fails or is cancelled,
    inspect the machine before retrying. A partial file may remain.
 
@@ -228,7 +248,7 @@ It excludes packet contents, file names, addresses and device identifiers.
 For the **Necchi Creator C2000** or **VERITAS Isabelle**, click the Send
 icon (**Export PES…**) or choose **File › Send to Machine…**. Save the
 PES file to a USB stick, then plug it into the machine and import the file.
-ZigZag remembers the folder while the stick is available.
+BlazeStitch remembers the folder while the stick is available.
 
 For the **VERITAS Florence**, use the same command to save a PES file,
 then import it in MyPatterns and send it from the app. These three
@@ -264,5 +284,5 @@ screen, so two tools are here for working out what else it can do:
   - **Android:** Developer options › Enable Bluetooth HCI snoop log, then
     `adb bugreport` and take `btsnoop_hci.log` from it.
 
-Writing settings stays out of ZigZag until a layout is known and a
+Writing settings stays out of BlazeStitch until a layout is known and a
 write of the machine's own settings, unchanged, reads back the same.

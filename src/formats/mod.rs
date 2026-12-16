@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Output formats. PES/PEC/DST share a flat command stream (like pyembroidery's);
 //! the Brother Skitch's PEN format is encoded straight from the [`Design`].
 
@@ -22,7 +23,7 @@ pub mod worksheet;
 use crate::design::Design;
 use crate::geom::{Bounds, P};
 
-/// Machine formats ZigZag writes: (extension, description).
+/// Machine formats BlazeStitch writes: (extension, description).
 pub const MACHINE_FORMATS: [(&str, &str); 7] = [
     ("pes", "PES (Brother, Baby Lock: PE800, PE900, Skitch USB)"),
     ("dst", "DST (Tajima: most commercial machines)"),
@@ -33,7 +34,7 @@ pub const MACHINE_FORMATS: [(&str, &str); 7] = [
     ("pen", "PEN (Brother Skitch over Bluetooth)"),
 ];
 
-/// Machine files ZigZag can open.
+/// Machine files BlazeStitch can open.
 pub const READABLE_FORMATS: [&str; 8] = ["pes", "pec", "dst", "exp", "jef", "vp3", "zhs", "cse"];
 
 /// The furthest a stitch coordinate may be from the origin, in units
@@ -70,7 +71,7 @@ pub fn write_file_with(
 
 /// Write the [`companions`] of the machine file at `path` beside it: the
 /// paths written, and those left as they were. One that's there already
-/// and isn't ZigZag's own (BERNINA's software's `.inf`, with the real
+/// and isn't BlazeStitch's own (BERNINA's software's `.inf`, with the real
 /// thread names) is left: only the machine file was asked to be replaced.
 pub fn write_companions(
     d: &Design,
@@ -90,7 +91,7 @@ pub fn write_companions(
     Ok((written, kept))
 }
 
-/// Only a missing file or a recognized ZigZag thread chart may be
+/// Only a missing file or a recognized BlazeStitch thread chart may be
 /// replaced. A read error is not evidence that the file is ours.
 fn keep_companion(path: &std::path::Path) -> std::io::Result<bool> {
     match std::fs::read(path) {
@@ -240,7 +241,7 @@ pub struct Lock {
 }
 
 impl Default for Lock {
-    /// What ZigZag has always sewn: four 0.4 mm stitches back and forth.
+    /// What BlazeStitch has always sewn: four 0.4 mm stitches back and forth.
     fn default() -> Self {
         Lock {
             style: LockStyle::Back,
@@ -629,7 +630,7 @@ fn build_commands(
 }
 
 /// The longest stitch a machine format holds, mm, where it has a limit
-/// ZigZag knows: the machine's longest stitch for the checks.
+/// BlazeStitch knows: the machine's longest stitch for the checks.
 pub fn longest_stitch_mm(ext: &str) -> Option<f64> {
     max_step(ext).map(|u| u / 10.0)
 }
@@ -1267,14 +1268,14 @@ mod ciede2000_tests {
 mod mac_document_types {
     use super::READABLE_FORMATS;
 
-    /// The Finder offers ZigZag in Open With only for the types its
-    /// Info.plist names: every format ZigZag reads is there.
+    /// The Finder offers BlazeStitch in Open With only for the types its
+    /// Info.plist names: every format BlazeStitch reads is there.
     #[test]
     fn the_mac_app_names_every_format_it_reads() {
         let plist = include_str!("../../packaging/macos/Info.plist");
         for ext in READABLE_FORMATS {
             assert!(
-                plist.contains(&format!("<string>dev.zigzag.{ext}</string>"))
+                plist.contains(&format!("<string>pl.blazecode.blazestitch.{ext}</string>"))
                     && plist.contains(&format!("<string>{ext}</string>")),
                 "Info.plist doesn't declare .{ext}"
             );

@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Lettering in the studio: the "Add text" window and the editor for a
 //! selected lettering object.
 
@@ -30,7 +31,7 @@ pub struct LetteringState {
     /// that's under the pointer (see `path_text`).
     /// A text field had the keyboard, the last time typing looked.
     pub in_field: bool,
-    /// Fonts added since ZigZag opened (Add Fonts): marked new in the menu.
+    /// Fonts added since BlazeStitch opened (Add Fonts): marked new in the menu.
     pub added: std::collections::HashSet<String>,
 }
 
@@ -308,7 +309,7 @@ fn pct_field(v: &mut f64) -> egui::DragValue<'_> {
 
 /// What a font menu lists: a search field (the keyboard's when the menu
 /// opens, so typing narrows the list straight away) and the fonts: those
-/// on this computer, and the rest of ZigZag's catalogue greyed out with a
+/// on this computer, and the rest of BlazeStitch's catalogue greyed out with a
 /// download mark (picking one downloads it). Fonts made for embroidery
 /// carry a stitch mark. ↑ and ↓ step through the fonts listed that are
 /// here (not the catalogue's, which a click picks: each stepped past would
@@ -390,7 +391,7 @@ pub(crate) fn font_list(
                 egui::vec2(side, side),
             )
         };
-        // (Added since ZigZag opened: a blue dot.)
+        // (Added since BlazeStitch opened: a blue dot.)
         if item.new {
             ui.painter().circle_filled(mark(x).center(), 3.5, crate::teach::BLUE);
             x -= side + 4.0;
@@ -2105,12 +2106,12 @@ mod tests {
     use eframe::egui::Vec2;
     use egui_kittest::Harness;
 
-    /// Embrilliance's free BX fonts, where `ZIGZAG_BX_SAMPLES` says
+    /// Embrilliance's free BX fonts, where `BLAZESTITCH_BX_SAMPLES` says
     /// (see `zigzag::formats::bx`'s tests).
     #[test]
     fn picking_a_bx_font_sets_its_letters_edge_to_edge_at_their_size() {
-        let Some(dir) = std::env::var_os("ZIGZAG_BX_SAMPLES") else {
-            eprintln!("ZIGZAG_BX_SAMPLES not set: skipped");
+        let Some(dir) = std::env::var_os("BLAZESTITCH_BX_SAMPLES") else {
+            eprintln!("BLAZESTITCH_BX_SAMPLES not set: skipped");
             return;
         };
         let f = zigzag::formats::bx::add_font(&std::path::Path::new(&dir).join("BlockishFont.bx")).unwrap();
@@ -2730,7 +2731,7 @@ mod tests {
         s.update_lettering(0, &spec).unwrap();
         assert_eq!(s.new_text_spec().font, other, "in this session");
         assert_eq!(s.prefs.last_font.as_deref(), Some(other.as_str()));
-        // And the next time ZigZag opens, by the font alone.
+        // And the next time BlazeStitch opens, by the font alone.
         let mut fresh = Studio::with_file(None, None);
         fresh.prefs.last_font = Some(other.clone());
         assert_eq!(fresh.new_text_spec().font, other, "next session");
@@ -2796,8 +2797,8 @@ mod tests {
 
     #[test]
     fn an_added_font_is_used_and_marked_new() {
-        let Some(dir) = std::env::var_os("ZIGZAG_BX_SAMPLES") else {
-            eprintln!("ZIGZAG_BX_SAMPLES not set: skipped");
+        let Some(dir) = std::env::var_os("BLAZESTITCH_BX_SAMPLES") else {
+            eprintln!("BLAZESTITCH_BX_SAMPLES not set: skipped");
             return;
         };
         // (Registered as Add Fonts would, without keeping a copy in the

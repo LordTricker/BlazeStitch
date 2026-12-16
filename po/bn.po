@@ -1,4 +1,4 @@
-# ZigZag in বাংলা (Bengali).
+# BlazeStitch in বাংলা (Bengali).
 # First drafted by Claude, to be checked by someone whose language it is:
 # a translation that's been checked can lose this line.
 msgid ""
@@ -203,11 +203,11 @@ msgstr "স্টিচের ধরন"
 msgid "Fill"
 msgstr "ফিল"
 
-#: src/editor/tools/brush.rs src/editor/tools/pen.rs src/studio/commands.rs src/studio/dock.rs src/studio/trace_ui/controls.rs src/studio/widgets.rs
+#: src/editor/tools/brush.rs src/editor/tools/pen.rs src/studio/commands.rs src/studio/dock.rs src/studio/layout.rs src/studio/trace_ui/controls.rs src/studio/widgets.rs
 msgid "Satin"
 msgstr "সাটিন"
 
-#: src/editor/tools/brush.rs src/studio/commands.rs src/studio/lettering.rs src/studio/trace_ui/controls.rs src/studio/widgets.rs
+#: src/editor/tools/brush.rs src/studio/commands.rs src/studio/layout.rs src/studio/lettering.rs src/studio/trace_ui/controls.rs src/studio/widgets.rs
 msgid "Run"
 msgstr "রান"
 
@@ -215,7 +215,7 @@ msgstr "রান"
 msgid "Contour Fill"
 msgstr "কনট্যুর ফিল"
 
-#: src/studio/commands.rs src/studio/widgets.rs
+#: src/studio/commands.rs src/studio/layout.rs src/studio/widgets.rs
 msgid "Blanket"
 msgstr "ব্ল্যাঙ্কেট"
 
@@ -343,9 +343,13 @@ msgstr "পাথ"
 msgid "Offset Path…"
 msgstr "অফসেট পাথ…"
 
-#: src/studio/commands.rs src/studio/dock.rs
+#: src/studio/commands.rs src/studio/dock.rs src/studio/layout.rs
 msgid "Add Outline"
 msgstr "আউটলাইন যোগ"
+
+#: src/studio/commands.rs
+msgid "Custom Outline…"
+msgstr "Custom Outline…"
 
 #: src/studio/commands.rs src/studio/dock.rs
 msgid "Remove Outline"
@@ -735,7 +739,7 @@ msgstr "সিকোয়েন্স"
 msgid "Issues"
 msgstr "সমস্যা"
 
-#: src/studio/commands.rs src/studio/dock.rs src/studio/lettering.rs src/studio/trace_ui/controls.rs
+#: src/studio/commands.rs src/studio/dock.rs src/studio/layout.rs src/studio/lettering.rs src/studio/trace_ui/controls.rs
 msgid "Stitch"
 msgstr "স্টিচ"
 
@@ -764,8 +768,8 @@ msgid "Help"
 msgstr "সাহায্য"
 
 #: src/studio/commands.rs
-msgid "What's New in ZigZag"
-msgstr "ZigZag-এ নতুন কী"
+msgid "What's New in BlazeStitch"
+msgstr "BlazeStitch-এ নতুন কী"
 
 #: src/studio/commands.rs
 msgid "Getting Started"
@@ -776,8 +780,8 @@ msgid "Tools Glossary"
 msgstr "টুলের পরিচিতি"
 
 #: src/studio/commands.rs
-msgid "ZigZag on GitHub"
-msgstr "GitHub-এ ZigZag"
+msgid "BlazeStitch on GitHub"
+msgstr "GitHub-এ BlazeStitch"
 
 #: src/studio/commands.rs
 msgid "Report an Issue…"
@@ -792,8 +796,8 @@ msgid "Show Crash Logs"
 msgstr "ক্র্যাশ লগ দেখান"
 
 #: src/studio/commands.rs
-msgid "About ZigZag"
-msgstr "ZigZag সম্পর্কে"
+msgid "About BlazeStitch"
+msgstr "BlazeStitch সম্পর্কে"
 
 #: src/studio/commands.rs
 msgid "Check for Updates…"
@@ -804,8 +808,8 @@ msgid "Settings…"
 msgstr "সেটিংস…"
 
 #: src/studio/commands.rs src/studio/update.rs
-msgid "Quit ZigZag"
-msgstr "ZigZag থেকে বেরোন"
+msgid "Quit BlazeStitch"
+msgstr "BlazeStitch থেকে বেরোন"
 
 #: src/machine/profile.rs
 msgid "Bluetooth (Brother Skitch)"
@@ -904,8 +908,8 @@ msgid "Machine error"
 msgstr "মেশিন এরর"
 
 #: src/machine/protocol.rs
-msgid "The machine reported a problem ZigZag doesn't know."
-msgstr "মেশিন এমন একটি সমস্যা জানিয়েছে, যা ZigZag চেনে না।"
+msgid "The machine reported a problem BlazeStitch doesn't know."
+msgstr "মেশিন এমন একটি সমস্যা জানিয়েছে, যা BlazeStitch চেনে না।"
 
 #: src/machine/protocol.rs
 msgid "Check the machine's lights and the error code."
@@ -2637,8 +2641,8 @@ msgid "Something else"
 msgstr "অন্য কিছু"
 
 #: src/studio/support.rs
-msgid "ZigZag"
-msgstr "ZigZag"
+msgid "BlazeStitch"
+msgstr "BlazeStitch"
 
 #: src/studio/support.rs
 msgid "System"
@@ -2753,8 +2757,8 @@ msgid "You've been signed out. Sign in again in Settings › Account to change y
 msgstr "আপনি সাইন আউট হয়ে গেছেন। শেয়ার বদলাতে সেটিংস › অ্যাকাউন্ট থেকে আবার সাইন ইন করুন।"
 
 #: src/cloud/share.rs
-msgid "This computer's shares aren't known to zigzag.diy any more, so they can't be changed. Delete shares.json in ZigZag's settings folder to share as someone new."
-msgstr "zigzag.diy এই কম্পিউটারের শেয়ারগুলো আর চেনে না, তাই বদলানো যাবে না। নতুন পরিচয়ে শেয়ার করতে ZigZag-এর সেটিংস ফোল্ডার থেকে shares.json মুছুন।"
+msgid "This computer's shares aren't known to zigzag.diy any more, so they can't be changed. Delete shares.json in BlazeStitch's settings folder to share as someone new."
+msgstr "zigzag.diy এই কম্পিউটারের শেয়ারগুলো আর চেনে না, তাই বদলানো যাবে না। নতুন পরিচয়ে শেয়ার করতে BlazeStitch-এর সেটিংস ফোল্ডার থেকে shares.json মুছুন।"
 
 #: src/cloud/share.rs
 msgid "zigzag.diy didn't make a file for it."
@@ -2966,7 +2970,7 @@ msgstr "রানিং স্টিচের লাইন আঁকা হয�
 msgid "Brush style"
 msgstr "ব্রাশের ধরন"
 
-#: src/editor/tools/brush.rs src/studio/dock.rs src/studio/lettering.rs src/studio/shapes.rs src/studio/trace_ui/controls.rs
+#: src/editor/tools/brush.rs src/studio/dock.rs src/studio/layout.rs src/studio/lettering.rs src/studio/shapes.rs src/studio/trace_ui/controls.rs
 msgid "Width"
 msgstr "চওড়া"
 
@@ -4028,8 +4032,8 @@ msgid "{server} {tool} failed."
 msgstr "{server} {tool} ব্যর্থ হয়েছে।"
 
 #: src/studio/agent.rs
-msgid "Codex cancelled the edit: it wanted approval for ZigZag's tools, which it can't ask for when run from here. Updating Codex (`npm i -g @openai/codex`) should fix it."
-msgstr "Codex এডিট বাতিল করেছে: ZigZag-এর টুলের জন্য অনুমতি চেয়েছিল, যা এখান থেকে চালালে চাওয়া যায় না। Codex আপডেট করলে (`npm i -g @openai/codex`) ঠিক হওয়ার কথা।"
+msgid "Codex cancelled the edit: it wanted approval for BlazeStitch's tools, which it can't ask for when run from here. Updating Codex (`npm i -g @openai/codex`) should fix it."
+msgstr "Codex এডিট বাতিল করেছে: BlazeStitch-এর টুলের জন্য অনুমতি চেয়েছিল, যা এখান থেকে চালালে চাওয়া যায় না। Codex আপডেট করলে (`npm i -g @openai/codex`) ঠিক হওয়ার কথা।"
 
 #: src/studio/agent.rs
 msgid "{tool} failed."
@@ -4277,8 +4281,8 @@ msgid "{agent} is working on {name}: it works on one document at a time. Send th
 msgstr "{agent} এখন {name}-এ কাজ করছে: একবারে একটি ডকুমেন্টেই কাজ করে। শেষ হলে এটি পাঠান, বা থামাতে /stop লিখুন।"
 
 #: src/studio/agent.rs
-msgid "couldn't start on port {port} ({error}): another copy of ZigZag may be using it. Quit that one, or pick another port in Settings and reopen ZigZag"
-msgstr "পোর্ট {port}-এ চালু হতে পারেনি ({error}): হয়তো আরেকটি ZigZag এটি ব্যবহার করছে। সেটি বন্ধ করুন, বা সেটিংসে অন্য পোর্ট বেছে ZigZag আবার খুলুন"
+msgid "couldn't start on port {port} ({error}): another copy of BlazeStitch may be using it. Quit that one, or pick another port in Settings and reopen BlazeStitch"
+msgstr "পোর্ট {port}-এ চালু হতে পারেনি ({error}): হয়তো আরেকটি BlazeStitch এটি ব্যবহার করছে। সেটি বন্ধ করুন, বা সেটিংসে অন্য পোর্ট বেছে BlazeStitch আবার খুলুন"
 
 #: src/studio/agent.rs
 msgid "couldn't start ({error})"
@@ -4365,8 +4369,8 @@ msgid "It works on your design while you watch."
 msgstr "আপনার সামনেই আপনার ডিজাইনে কাজ করে।"
 
 #: src/studio/agent.rs
-msgid "The installer finished, but ZigZag can't find `{program}` yet. Quit ZigZag and open it again."
-msgstr "ইনস্টলার শেষ হয়েছে, কিন্তু ZigZag এখনো `{program}` খুঁজে পাচ্ছে না। ZigZag বন্ধ করে আবার খুলুন।"
+msgid "The installer finished, but BlazeStitch can't find `{program}` yet. Quit BlazeStitch and open it again."
+msgstr "ইনস্টলার শেষ হয়েছে, কিন্তু BlazeStitch এখনো `{program}` খুঁজে পাচ্ছে না। BlazeStitch বন্ধ করে আবার খুলুন।"
 
 #: src/studio/agent.rs
 msgid "Install from a terminal instead"
@@ -4827,8 +4831,8 @@ msgid "Looking in the folder…"
 msgstr "ফোল্ডারে খোঁজা হচ্ছে…"
 
 #: src/studio/browse.rs
-msgid "No embroidery files here. ZigZag shows PES, PEC, DST, EXP, JEF, VP3, ZHS and CSE files, and the folders they may be in."
-msgstr "এখানে কোনো এমব্রয়ডারি ফাইল নেই। ZigZag PES, PEC, DST, EXP, JEF, VP3, ZHS ও CSE ফাইল এবং যেসব ফোল্ডারে এগুলো থাকতে পারে, তা দেখায়।"
+msgid "No embroidery files here. BlazeStitch shows PES, PEC, DST, EXP, JEF, VP3, ZHS and CSE files, and the folders they may be in."
+msgstr "এখানে কোনো এমব্রয়ডারি ফাইল নেই। BlazeStitch PES, PEC, DST, EXP, JEF, VP3, ZHS ও CSE ফাইল এবং যেসব ফোল্ডারে এগুলো থাকতে পারে, তা দেখায়।"
 
 #: src/studio/browse.rs src/studio/library.rs
 msgid "Modified"
@@ -5310,8 +5314,8 @@ msgid "There's no settings folder to keep crash logs in."
 msgstr "ক্র্যাশ লগ রাখার মতো সেটিংস ফোল্ডার নেই।"
 
 #: src/studio/crash.rs
-msgid "ZigZag stopped unexpectedly last time"
-msgstr "গতবার ZigZag হঠাৎ বন্ধ হয়ে গিয়েছিল"
+msgid "BlazeStitch stopped unexpectedly last time"
+msgstr "গতবার BlazeStitch হঠাৎ বন্ধ হয়ে গিয়েছিল"
 
 #: src/studio/crash.rs
 msgid "It kept a short log of what went wrong. Reporting it helps get the problem fixed: a GitHub issue opens with the gist of the log already in it, and the log file is shown so you can attach it. Nothing is sent unless you post it."
@@ -5815,12 +5819,12 @@ msgid "The thread is sewn on to the next letter, uncut"
 msgstr "সুতা না কেটে সেলাই করে পরের অক্ষরে যায়"
 
 #: src/studio/dock.rs
-msgid "ZigZag cuts the thread after this letter"
-msgstr "ZigZag এই অক্ষরের পর সুতা কাটে"
+msgid "BlazeStitch cuts the thread after this letter"
+msgstr "BlazeStitch এই অক্ষরের পর সুতা কাটে"
 
 #: src/studio/dock.rs
-msgid "ZigZag sews the thread on to the next letter"
-msgstr "ZigZag সেলাই করে সুতা পরের অক্ষরে নেয়"
+msgid "BlazeStitch sews the thread on to the next letter"
+msgstr "BlazeStitch সেলাই করে সুতা পরের অক্ষরে নেয়"
 
 #: src/studio/dock.rs
 msgid "After this letter"
@@ -5871,12 +5875,12 @@ msgid "The thread is cut after this object"
 msgstr "এই অবজেক্টের পর সুতা কাটা হয়"
 
 #: src/studio/dock.rs
-msgid "ZigZag cuts the thread after this object"
-msgstr "ZigZag এই অবজেক্টের পর সুতা কাটে"
+msgid "BlazeStitch cuts the thread after this object"
+msgstr "BlazeStitch এই অবজেক্টের পর সুতা কাটে"
 
 #: src/studio/dock.rs
-msgid "ZigZag sews the thread on to the next object"
-msgstr "ZigZag সেলাই করে সুতা পরের অবজেক্টে নেয়"
+msgid "BlazeStitch sews the thread on to the next object"
+msgstr "BlazeStitch সেলাই করে সুতা পরের অবজেক্টে নেয়"
 
 #: src/studio/dock.rs
 msgid "The thread changes after this object"
@@ -5887,8 +5891,8 @@ msgid "The last object sewn"
 msgstr "সবার শেষে সেলাই হওয়া অবজেক্ট"
 
 #: src/studio/dock.rs
-msgid "After this object: left to ZigZag"
-msgstr "এই অবজেক্টের পর: ZigZag ঠিক করবে"
+msgid "After this object: left to BlazeStitch"
+msgstr "এই অবজেক্টের পর: BlazeStitch ঠিক করবে"
 
 #: src/studio/dock.rs
 msgid "After this object"
@@ -6390,7 +6394,7 @@ msgstr "স্ট্রাইপ আয়নার মতো উল্টে �
 msgid "Row spacing within each stripe"
 msgstr "প্রতিটি স্ট্রাইপে সারির স্পেসিং"
 
-#: src/studio/dock.rs
+#: src/studio/dock.rs src/studio/layout.rs
 msgid "Passes"
 msgstr "পাস"
 
@@ -6923,8 +6927,8 @@ msgid "That isn't a font file"
 msgstr "এটি ফন্ট ফাইল নয়"
 
 #: src/studio/fonts.rs
-msgid "ZigZag can't read it as a font"
-msgstr "ZigZag এটিকে ফন্ট হিসেবে পড়তে পারছে না"
+msgid "BlazeStitch can't read it as a font"
+msgstr "BlazeStitch এটিকে ফন্ট হিসেবে পড়তে পারছে না"
 
 #: src/studio/fonts.rs
 msgid "Downloading the font {font}…"
@@ -6943,8 +6947,8 @@ msgid "{font} isn't on this computer"
 msgstr "{font} এই কম্পিউটারে নেই"
 
 #: src/studio/fonts.rs
-msgid "This design's lettering is set in {font}, which isn't installed here and isn't one ZigZag can download. It's shown, and would sew, in a stand-in font. Install {font} and open the design again to see it as it was made."
-msgstr "এই ডিজাইনের লেটারিং {font} ফন্টে, যা এখানে ইনস্টল নেই এবং ZigZag ডাউনলোডও করতে পারে না। বদলি ফন্টে দেখানো হচ্ছে, সেলাইও সেভাবেই হবে। আসল রূপে দেখতে {font} ইনস্টল করে ডিজাইনটি আবার খুলুন।"
+msgid "This design's lettering is set in {font}, which isn't installed here and isn't one BlazeStitch can download. It's shown, and would sew, in a stand-in font. Install {font} and open the design again to see it as it was made."
+msgstr "এই ডিজাইনের লেটারিং {font} ফন্টে, যা এখানে ইনস্টল নেই এবং BlazeStitch ডাউনলোডও করতে পারে না। বদলি ফন্টে দেখানো হচ্ছে, সেলাইও সেভাবেই হবে। আসল রূপে দেখতে {font} ইনস্টল করে ডিজাইনটি আবার খুলুন।"
 
 #: src/studio/fonts.rs
 msgid "BX fonts"
@@ -6979,8 +6983,8 @@ msgid "Couldn't download {font}"
 msgstr "{font} ডাউনলোড করা যায়নি"
 
 #: src/studio/fonts.rs
-msgid "This lettering is set in {font}, which ZigZag couldn't download ({why}). It's shown, and would sew, in a stand-in font until {font} is here."
-msgstr "এই লেটারিং {font} ফন্টে, যা ZigZag ডাউনলোড করতে পারেনি ({why})। {font} না আসা পর্যন্ত বদলি ফন্টে দেখানো হবে, সেলাইও সেভাবেই হবে।"
+msgid "This lettering is set in {font}, which BlazeStitch couldn't download ({why}). It's shown, and would sew, in a stand-in font until {font} is here."
+msgstr "এই লেটারিং {font} ফন্টে, যা BlazeStitch ডাউনলোড করতে পারেনি ({why})। {font} না আসা পর্যন্ত বদলি ফন্টে দেখানো হবে, সেলাইও সেভাবেই হবে।"
 
 #: src/studio/fonts.rs src/studio/sew.rs src/studio/trace_ui/models.rs src/studio/update.rs src/studio/wlan.rs src/studio/wlan/connect/firmware.rs
 msgid "Try Again"
@@ -7269,6 +7273,32 @@ msgid "Made {n} corner sharp."
 msgid_plural "Made {n} corners sharp."
 msgstr[0] "{n}টি কোনা চোখা করা হয়েছে।"
 msgstr[1] "{n}টি কোনা চোখা করা হয়েছে।"
+
+#: src/studio/layout.rs
+msgid "How many times the running stitch goes over its line: more is bolder"
+msgstr "How many times the running stitch goes over its line: more is bolder"
+
+#: src/studio/layout.rs
+msgid "Distance"
+msgstr "Distance"
+
+#: src/studio/layout.rs
+msgid "The outline follows the edge of each selected shape."
+msgstr "The outline follows the edge of each selected shape."
+
+#: src/studio/layout.rs
+msgid "The outline goes round a new line this far outside each shape (inside, if negative). That line isn't sewn."
+msgstr "The outline goes round a new line this far outside each shape (inside, if negative). That line isn't sewn."
+
+#: src/studio/layout.rs
+msgid "Select a filled shape to outline."
+msgstr "Select a filled shape to outline."
+
+#: src/studio/layout.rs
+msgid "Added {n} outline."
+msgid_plural "Added {n} outlines."
+msgstr[0] "Added {n} outline."
+msgstr[1] "Added {n} outlines."
 
 #: src/studio/layout.rs
 msgid "Offset Path"
@@ -7628,8 +7658,8 @@ msgid "Sign in to keep designs in the cloud."
 msgstr "ক্লাউডে ডিজাইন রাখতে সাইন ইন করুন।"
 
 #: src/studio/library.rs
-msgid "Couldn't find ZigZag's folder to save it in."
-msgstr "সেভ করার জন্য ZigZag-এর ফোল্ডার পাওয়া যায়নি।"
+msgid "Couldn't find BlazeStitch's folder to save it in."
+msgstr "সেভ করার জন্য BlazeStitch-এর ফোল্ডার পাওয়া যায়নি।"
 
 #: src/studio/library.rs
 msgid "Saved here. Sign in to update it in the cloud too."
@@ -7760,8 +7790,8 @@ msgid "{file} is no longer in front: save it again there to choose."
 msgstr "{file} আর সামনে নেই: বাছতে সেখানে আবার সেভ করুন।"
 
 #: src/studio/link.rs
-msgid "That ZigZag link can't be opened: {why}."
-msgstr "ZigZag লিংকটি খোলা যাচ্ছে না: {why}।"
+msgid "That BlazeStitch link can't be opened: {why}."
+msgstr "BlazeStitch লিংকটি খোলা যাচ্ছে না: {why}।"
 
 #: src/studio/link.rs
 msgid "it's too long"
@@ -7772,12 +7802,12 @@ msgid "it has spaces or control characters in it"
 msgstr "এতে স্পেস বা কন্ট্রোল ক্যারেক্টার আছে"
 
 #: src/studio/link.rs
-msgid "it isn't a zigzag:// link"
-msgstr "এটি zigzag:// লিংক নয়"
+msgid "it isn't a blazestitch:// link"
+msgstr "এটি blazestitch:// লিংক নয়"
 
 #: src/studio/link.rs
-msgid "ZigZag only knows zigzag://open"
-msgstr "ZigZag শুধু zigzag://open চেনে"
+msgid "BlazeStitch only knows blazestitch://open"
+msgstr "BlazeStitch শুধু blazestitch://open চেনে"
 
 #: src/studio/link.rs
 msgid "it isn't encoded properly"
@@ -7808,8 +7838,8 @@ msgid "the file's address has no host"
 msgstr "ফাইলের ঠিকানায় হোস্ট নেই"
 
 #: src/studio/link.rs
-msgid "the file isn't an SVG or a stitch file ZigZag reads"
-msgstr "ফাইলটি SVG বা ZigZag পড়তে পারে এমন স্টিচ ফাইল নয়"
+msgid "the file isn't an SVG or a stitch file BlazeStitch reads"
+msgstr "ফাইলটি SVG বা BlazeStitch পড়তে পারে এমন স্টিচ ফাইল নয়"
 
 #: src/studio/link.rs
 msgid "too many files with that name"
@@ -7820,8 +7850,8 @@ msgid "Couldn't open the shared design: {why}."
 msgstr "শেয়ার করা ডিজাইন খোলা যায়নি: {why}।"
 
 #: src/studio/link.rs
-msgid "Couldn't open the shared design: it isn't a {format} file ZigZag can read."
-msgstr "শেয়ার করা ডিজাইন খোলা যায়নি: এটি ZigZag পড়তে পারে এমন {format} ফাইল নয়।"
+msgid "Couldn't open the shared design: it isn't a {format} file BlazeStitch can read."
+msgstr "শেয়ার করা ডিজাইন খোলা যায়নি: এটি BlazeStitch পড়তে পারে এমন {format} ফাইল নয়।"
 
 #: src/studio/link.rs
 msgid "Couldn't save the shared design in {folder}: {error}"
@@ -7858,6 +7888,10 @@ msgstr "শেয়ার করা ডিজাইন"
 #: src/studio/machine.rs
 msgid "This build has no Bluetooth. Rebuild with --features gui,ble."
 msgstr "এই বিল্ডে ব্লুটুথ নেই। --features gui,ble দিয়ে আবার বিল্ড করুন।"
+
+#: src/studio/machine.rs
+msgid "Bluetooth log: {path}"
+msgstr "Bluetooth log: {path}"
 
 #: src/studio/machine.rs src/studio/wlan/connect/transfer.rs
 msgid "Not connected to the machine."
@@ -7897,6 +7931,11 @@ msgstr "কাজ শেষ করা"
 msgid "{doing} didn't work: {error}"
 msgstr "{doing} হয়নি: {error}"
 
+#: src/studio/machine.rs
+msgctxt "task"
+msgid "Reconnecting to the machine"
+msgstr "Reconnecting to the machine"
+
 #: src/studio/machine_export.rs
 msgid "{format} ({machine})…"
 msgstr "{format} ({machine})…"
@@ -7926,12 +7965,12 @@ msgid "triangle locks"
 msgstr "ত্রিভুজ লক"
 
 #: src/studio/machines.rs
-msgid "{source} Sewn from ZigZag."
-msgstr "{source} ZigZag থেকে সেলাই হয়েছে।"
+msgid "{source} Sewn from BlazeStitch."
+msgstr "{source} BlazeStitch থেকে সেলাই হয়েছে।"
 
 #: src/studio/machines.rs
-msgid "{source} Not yet sewn from ZigZag."
-msgstr "{source} ZigZag থেকে এখনো সেলাই হয়নি।"
+msgid "{source} Not yet sewn from BlazeStitch."
+msgstr "{source} BlazeStitch থেকে এখনো সেলাই হয়নি।"
 
 #: src/studio/machines.rs
 msgid "One of your machines."
@@ -8026,8 +8065,8 @@ msgid "The studio was started with --no-mcp. Start it without that to let agents
 msgstr "স্টুডিও --no-mcp দিয়ে চালু করা হয়েছে। এজেন্টকে ক্যানভাসে কাজ করতে দিতে সেটি ছাড়া চালু করুন।"
 
 #: src/studio/mcp_chip.rs
-msgid "Agents can still work headless, on a document no one sees: zigzag-studio --mcp-stdio."
-msgstr "এজেন্ট তবু পর্দার আড়ালে, কেউ দেখে না এমন ডকুমেন্টে কাজ করতে পারে: zigzag-studio --mcp-stdio।"
+msgid "Agents can still work headless, on a document no one sees: blazestitch-studio --mcp-stdio."
+msgstr "এজেন্ট তবু পর্দার আড়ালে, কেউ দেখে না এমন ডকুমেন্টে কাজ করতে পারে: blazestitch-studio --mcp-stdio।"
 
 #: src/studio/mcp_chip.rs src/studio/rehearse/live.rs src/studio/wlan.rs
 msgid "Address"
@@ -8106,8 +8145,8 @@ msgid "Services"
 msgstr "সার্ভিস"
 
 #: src/studio/native_menu.rs
-msgid "Hide ZigZag"
-msgstr "ZigZag লুকান"
+msgid "Hide BlazeStitch"
+msgstr "BlazeStitch লুকান"
 
 #: src/studio/native_menu.rs
 msgid "Hide Others"
@@ -9096,12 +9135,12 @@ msgid "Default: {name}"
 msgstr "ডিফল্ট: {name}"
 
 #: src/studio/settings.rs
-msgid "ZigZag opens on this machine"
-msgstr "ZigZag এই মেশিন নিয়ে খোলে"
+msgid "BlazeStitch opens on this machine"
+msgstr "BlazeStitch এই মেশিন নিয়ে খোলে"
 
 #: src/studio/settings.rs
-msgid "Make it the default: ZigZag opens on it"
-msgstr "ডিফল্ট করুন: ZigZag এটি নিয়ে খুলবে"
+msgid "Make it the default: BlazeStitch opens on it"
+msgstr "ডিফল্ট করুন: BlazeStitch এটি নিয়ে খুলবে"
 
 #: src/studio/settings.rs
 msgid "Set as Default"
@@ -9204,8 +9243,8 @@ msgid "Add Machine…"
 msgstr "মেশিন যোগ…"
 
 #: src/studio/settings.rs
-msgid "Add a machine: one ZigZag knows, or one of your own"
-msgstr "মেশিন যোগ করুন: ZigZag চেনে এমন একটি, বা নিজের একটি"
+msgid "Add a machine: one BlazeStitch knows, or one of your own"
+msgstr "মেশিন যোগ করুন: BlazeStitch চেনে এমন একটি, বা নিজের একটি"
 
 #: src/studio/settings.rs
 msgid "Custom Machine…"
@@ -9216,8 +9255,8 @@ msgid "One of your own, starting with this document's hoop"
 msgstr "আপনার নিজের একটি, এই ডকুমেন্টের হুপ দিয়ে শুরু"
 
 #: src/studio/settings.rs
-msgid "Add your machine with +: one ZigZag knows, or one of your own."
-msgstr "+ দিয়ে আপনার মেশিন যোগ করুন: ZigZag চেনে এমন একটি, বা নিজের একটি।"
+msgid "Add your machine with +: one BlazeStitch knows, or one of your own."
+msgstr "+ দিয়ে আপনার মেশিন যোগ করুন: BlazeStitch চেনে এমন একটি, বা নিজের একটি।"
 
 #: src/studio/settings.rs
 msgid "Custom machine"
@@ -9244,8 +9283,8 @@ msgid "By file"
 msgstr "ফাইল দিয়ে"
 
 #: src/studio/settings.rs
-msgid "How a design gets to this machine. One ZigZag connects to has Send in the toolbar and the File menu; the rest take an exported file."
-msgstr "ডিজাইন এই মেশিনে কীভাবে যায়। ZigZag যুক্ত হতে পারলে টুলবারে ও ফাইল মেনুতে পাঠানোর অপশন থাকে; বাকিগুলো এক্সপোর্ট করা ফাইল নেয়।"
+msgid "How a design gets to this machine. One BlazeStitch connects to has Send in the toolbar and the File menu; the rest take an exported file."
+msgstr "ডিজাইন এই মেশিনে কীভাবে যায়। BlazeStitch যুক্ত হতে পারলে টুলবারে ও ফাইল মেনুতে পাঠানোর অপশন থাকে; বাকিগুলো এক্সপোর্ট করা ফাইল নেয়।"
 
 #: src/studio/settings.rs
 msgid "Min stitch"
@@ -9260,8 +9299,8 @@ msgid "The Skitch uses its own lock stitches."
 msgstr "Skitch নিজস্ব লক স্টিচ ব্যবহার করে।"
 
 #: src/studio/settings.rs
-msgid "On export, ZigZag adds short stitches to secure the thread at the start of each run and before each cut. Connected objects can share a run. Choose None to omit these stitches."
-msgstr "এক্সপোর্ট করার সময় ZigZag প্রতিটি রানের শুরুতে এবং প্রতিবার সুতা কাটার আগে সুতা আটকাতে ছোট স্টিচ যোগ করে। সংযুক্ত অবজেক্টগুলো একই রানে সেলাই করা যেতে পারে। এই স্টিচগুলো বাদ দিতে “কোনোটি নয়” বেছে নিন।"
+msgid "On export, BlazeStitch adds short stitches to secure the thread at the start of each run and before each cut. Connected objects can share a run. Choose None to omit these stitches."
+msgstr "এক্সপোর্ট করার সময় BlazeStitch প্রতিটি রানের শুরুতে এবং প্রতিবার সুতা কাটার আগে সুতা আটকাতে ছোট স্টিচ যোগ করে। সংযুক্ত অবজেক্টগুলো একই রানে সেলাই করা যেতে পারে। এই স্টিচগুলো বাদ দিতে “কোনোটি নয়” বেছে নিন।"
 
 #: src/studio/settings.rs
 msgid "Tie-ins & tie-offs"
@@ -9332,12 +9371,12 @@ msgid "The language of the menus and panels"
 msgstr "মেনু ও প্যানেলের ভাষা"
 
 #: src/studio/settings.rs
-msgid "Translations are new: some panels are still in English. Agents, and the files ZigZag makes, use English."
-msgstr "অনুবাদ নতুন: কিছু প্যানেল এখনো ইংরেজিতে। এজেন্ট ও ZigZag-এর বানানো ফাইল ইংরেজি ব্যবহার করে।"
+msgid "Translations are new: some panels are still in English. Agents, and the files BlazeStitch makes, use English."
+msgstr "অনুবাদ নতুন: কিছু প্যানেল এখনো ইংরেজিতে। এজেন্ট ও BlazeStitch-এর বানানো ফাইল ইংরেজি ব্যবহার করে।"
 
 #: src/studio/settings.rs
-msgid "Translations are new: some panels are still in English. The files ZigZag makes use English."
-msgstr "অনুবাদ নতুন: কিছু প্যানেল এখনো ইংরেজিতে। ZigZag-এর বানানো ফাইল ইংরেজি ব্যবহার করে।"
+msgid "Translations are new: some panels are still in English. The files BlazeStitch makes use English."
+msgstr "অনুবাদ নতুন: কিছু প্যানেল এখনো ইংরেজিতে। BlazeStitch-এর বানানো ফাইল ইংরেজি ব্যবহার করে।"
 
 #: src/studio/settings.rs
 msgid "Measurements"
@@ -9470,32 +9509,32 @@ msgid "Automatic ({renderer})"
 msgstr "স্বয়ংক্রিয় ({renderer})"
 
 #: src/studio/settings.rs
-msgid "This build of ZigZag has OpenGL only."
-msgstr "ZigZag-এর এই বিল্ডে শুধু OpenGL আছে।"
+msgid "This build of BlazeStitch has OpenGL only."
+msgstr "BlazeStitch-এর এই বিল্ডে শুধু OpenGL আছে।"
 
 #: src/studio/settings.rs
-msgid "What draws ZigZag's window"
-msgstr "ZigZag-এর উইন্ডো যা দিয়ে আঁকা হয়"
+msgid "What draws BlazeStitch's window"
+msgstr "BlazeStitch-এর উইন্ডো যা দিয়ে আঁকা হয়"
 
 #: src/studio/settings.rs
-msgid "Drawn with {running} now; with {wanted} from the next time ZigZag opens."
-msgstr "এখন {running} দিয়ে আঁকা হচ্ছে; পরের বার ZigZag খুললে {wanted} দিয়ে।"
+msgid "Drawn with {running} now; with {wanted} from the next time BlazeStitch opens."
+msgstr "এখন {running} দিয়ে আঁকা হচ্ছে; পরের বার BlazeStitch খুললে {wanted} দিয়ে।"
 
 #: src/studio/settings.rs
-msgid "Drawn with {running}. A change takes effect the next time ZigZag opens; if it can't start, ZigZag opens with the other."
-msgstr "{running} দিয়ে আঁকা হচ্ছে। বদল করলে পরের বার ZigZag খুললে চালু হবে; সেটি চালু না হলে ZigZag অন্যটি দিয়ে খুলবে।"
+msgid "Drawn with {running}. A change takes effect the next time BlazeStitch opens; if it can't start, BlazeStitch opens with the other."
+msgstr "{running} দিয়ে আঁকা হচ্ছে। বদল করলে পরের বার BlazeStitch খুললে চালু হবে; সেটি চালু না হলে BlazeStitch অন্যটি দিয়ে খুলবে।"
 
 #: src/studio/settings.rs
 msgid "Updates"
 msgstr "আপডেট"
 
 #: src/studio/settings.rs
-msgid "Look for updates when ZigZag opens"
-msgstr "ZigZag খোলার সময় আপডেট খুঁজুন"
+msgid "Look for updates when BlazeStitch opens"
+msgstr "BlazeStitch খোলার সময় আপডেট খুঁজুন"
 
 #: src/studio/settings.rs
-msgid "Asks GitHub for ZigZag's latest release, when it opens and once a day. Nothing about you or your designs is sent."
-msgstr "খোলার সময় ও দিনে একবার GitHub-এ ZigZag-এর সর্বশেষ রিলিজ দেখে। আপনার বা আপনার ডিজাইনের কোনো তথ্য পাঠানো হয় না।"
+msgid "Asks GitHub for BlazeStitch's latest release, when it opens and once a day. Nothing about you or your designs is sent."
+msgstr "খোলার সময় ও দিনে একবার GitHub-এ BlazeStitch-এর সর্বশেষ রিলিজ দেখে। আপনার বা আপনার ডিজাইনের কোনো তথ্য পাঠানো হয় না।"
 
 #: src/studio/settings.rs
 msgid "Download updates so they're ready"
@@ -9566,16 +9605,16 @@ msgid "Forget every kept chat"
 msgstr "রাখা সব চ্যাট মুছে ফেলুন"
 
 #: src/studio/settings.rs
-msgid "Each design's chats with the agent, kept in ZigZag's settings folder (not in the file). A design's last chat comes back with it for a day; older ones are under the clock in the Agent panel."
-msgstr "প্রতিটি ডিজাইনের চ্যাট ZigZag-এর সেটিংস ফোল্ডারে রাখা হয় (ফাইলে নয়)। শেষ চ্যাট এক দিন পর্যন্ত ডিজাইনের সঙ্গে ফিরে আসে; পুরোনোগুলো এজেন্ট প্যানেলের ঘড়ির আইকনে থাকে।"
+msgid "Each design's chats with the agent, kept in BlazeStitch's settings folder (not in the file). A design's last chat comes back with it for a day; older ones are under the clock in the Agent panel."
+msgstr "প্রতিটি ডিজাইনের চ্যাট BlazeStitch-এর সেটিংস ফোল্ডারে রাখা হয় (ফাইলে নয়)। শেষ চ্যাট এক দিন পর্যন্ত ডিজাইনের সঙ্গে ফিরে আসে; পুরোনোগুলো এজেন্ট প্যানেলের ঘড়ির আইকনে থাকে।"
 
 #: src/studio/settings.rs
 msgid "Exports"
 msgstr "এক্সপোর্ট"
 
 #: src/studio/settings.rs
-msgid "Back to Documents/ZigZag"
-msgstr "Documents/ZigZag-এ ফেরান"
+msgid "Back to Documents/BlazeStitch"
+msgstr "Documents/BlazeStitch-এ ফেরান"
 
 #: src/studio/settings.rs
 msgid "Where agents put the files they save or export when you don't say where: the Agent panel's and those connected to the Agent Server."
@@ -9610,16 +9649,16 @@ msgid "Listening on port {port}"
 msgstr "পোর্ট {port}-এ চলছে"
 
 #: src/studio/settings.rs
-msgid "A change to the server takes effect the next time ZigZag opens."
-msgstr "সার্ভারের বদল পরের বার ZigZag খুললে চালু হবে।"
+msgid "A change to the server takes effect the next time BlazeStitch opens."
+msgstr "সার্ভারের বদল পরের বার BlazeStitch খুললে চালু হবে।"
 
 #: src/studio/settings.rs
 msgid "Allow remote agents"
 msgstr "রিমোট এজেন্টকে অনুমতি দিন"
 
 #: src/studio/settings.rs
-msgid "For Claude.ai, ChatGPT and agents running in the cloud, through zigzag.diy: add https://api.zigzag.diy/mcp as a connector there and allow it. They work on the design in front while ZigZag is open, and can't open or save files on this computer or send to your machine."
-msgstr "zigzag.diy হয়ে Claude.ai, ChatGPT ও ক্লাউডে চলা এজেন্টের জন্য: সেখানে কানেক্টর হিসেবে https://api.zigzag.diy/mcp যোগ করে অনুমতি দিন। ZigZag খোলা থাকলে তারা সামনের ডিজাইনে কাজ করে; এই কম্পিউটারে ফাইল খুলতে বা সেভ করতে, কিংবা মেশিনে পাঠাতে পারে না।"
+msgid "For Claude.ai, ChatGPT and agents running in the cloud, through zigzag.diy: add https://api.zigzag.diy/mcp as a connector there and allow it. They work on the design in front while BlazeStitch is open, and can't open or save files on this computer or send to your machine."
+msgstr "zigzag.diy হয়ে Claude.ai, ChatGPT ও ক্লাউডে চলা এজেন্টের জন্য: সেখানে কানেক্টর হিসেবে https://api.zigzag.diy/mcp যোগ করে অনুমতি দিন। BlazeStitch খোলা থাকলে তারা সামনের ডিজাইনে কাজ করে; এই কম্পিউটারে ফাইল খুলতে বা সেভ করতে, কিংবা মেশিনে পাঠাতে পারে না।"
 
 #: src/studio/settings.rs
 msgid "Log"
@@ -9634,8 +9673,8 @@ msgid "Keep a log of what agents do"
 msgstr "এজেন্ট কী করে, তার লগ রাখুন"
 
 #: src/studio/settings.rs
-msgid "Every tool call: when, which tool, what it was asked and what it answered. Kept on this computer, in ZigZag's settings folder."
-msgstr "প্রতিটি টুল কল: কখন, কোন টুল, কী চাওয়া হয়েছে ও কী উত্তর এসেছে। এই কম্পিউটারে ZigZag-এর সেটিংস ফোল্ডারে রাখা হয়।"
+msgid "Every tool call: when, which tool, what it was asked and what it answered. Kept on this computer, in BlazeStitch's settings folder."
+msgstr "প্রতিটি টুল কল: কখন, কোন টুল, কী চাওয়া হয়েছে ও কী উত্তর এসেছে। এই কম্পিউটারে BlazeStitch-এর সেটিংস ফোল্ডারে রাখা হয়।"
 
 #: src/studio/sew.rs
 msgctxt "step"
@@ -9739,8 +9778,8 @@ msgid "Threaded with the first color"
 msgstr "প্রথম রং পরানো"
 
 #: src/studio/sew.rs src/studio/wlan/connect/setup.rs
-msgid "Use ZigZag Connect"
-msgstr "ZigZag Connect ব্যবহার করুন"
+msgid "Use BlazeStitch Connect"
+msgstr "BlazeStitch Connect ব্যবহার করুন"
 
 #: src/studio/sew.rs
 msgid "Pair the Skitch with this computer"
@@ -9759,8 +9798,8 @@ msgid "Bluetooth Permission"
 msgstr "ব্লুটুথের অনুমতি"
 
 #: src/studio/sew.rs
-msgid "Check ZigZag is allowed to use Bluetooth"
-msgstr "ZigZag-এর ব্লুটুথ ব্যবহারের অনুমতি আছে কি না দেখুন"
+msgid "Check BlazeStitch is allowed to use Bluetooth"
+msgstr "BlazeStitch-এর ব্লুটুথ ব্যবহারের অনুমতি আছে কি না দেখুন"
 
 #: src/studio/sew.rs
 msgid "It won't show up in the Mac's Bluetooth settings: it pairs from here."
@@ -9815,6 +9854,22 @@ msgid "Too big for this machine: it sews up to {size}."
 msgstr "এই মেশিনের পক্ষে বেশি বড়: এটি {size} পর্যন্ত সেলাই করে।"
 
 #: src/studio/sew.rs
+msgid "Design Area"
+msgstr "Design Area"
+
+#: src/studio/sew.rs
+msgid "Whole Hoop"
+msgstr "Whole Hoop"
+
+#: src/studio/sew.rs
+msgid "Margin"
+msgstr "Margin"
+
+#: src/studio/sew.rs
+msgid "How far outside the design the trial run goes, 0 to 5 mm. It never goes past the frame"
+msgstr "How far outside the design the trial run goes, 0 to 5 mm. It never goes past the frame"
+
+#: src/studio/sew.rs
 msgid "Send the design"
 msgstr "ডিজাইন পাঠান"
 
@@ -9837,6 +9892,10 @@ msgstr "আগে আউটলাইন ঘুরে দেখুন"
 #: src/studio/sew.rs
 msgid "After sending, the needle goes around the design's outline without sewing, so you can check where it lands"
 msgstr "পাঠানোর পর সুই সেলাই না করে ডিজাইনের আউটলাইন ঘোরে, যাতে কোথায় পড়বে দেখা যায়"
+
+#: src/studio/sew.rs
+msgid "Trial area"
+msgstr "Trial area"
 
 #: src/studio/sew.rs src/studio/wlan.rs
 msgid "Send Design"
@@ -9861,6 +9920,10 @@ msgstr "সুই ফ্রেমের ম্যাগনেট, সেলা�
 #: src/studio/sew.rs
 msgid "Put on the first thread"
 msgstr "প্রথম সুতা পরান"
+
+#: src/studio/sew.rs
+msgid "Trial again with another area:"
+msgstr "Trial again with another area:"
 
 #: src/studio/sew.rs
 msgid "Press Start on the machine"
@@ -10045,8 +10108,8 @@ msgid "{description} (error {code})"
 msgstr "{description} (এরর কোড {code})"
 
 #: src/studio/share.rs
-msgid "This copy of ZigZag was built from source, so it doesn't connect to zigzag.diy. Sharing, signing in and Cloud Designs are in ZigZag's own releases."
-msgstr "ZigZag-এর এই কপি সোর্স থেকে বিল্ড করা, তাই zigzag.diy-এ যুক্ত হয় না। শেয়ার, সাইন ইন ও ক্লাউড ডিজাইন ZigZag-এর নিজস্ব রিলিজে আছে।"
+msgid "BlazeStitch runs no online service, so sharing, signing in and Cloud Designs aren't available."
+msgstr "BlazeStitch runs no online service, so sharing, signing in and Cloud Designs aren't available."
 
 #: src/studio/share.rs
 msgid "Taken down after reports: others can't see it"
@@ -10189,8 +10252,8 @@ msgid "What others can download"
 msgstr "অন্যরা কী ডাউনলোড করতে পারবেন"
 
 #: src/studio/share.rs
-msgid "Recommended. Others can open it in ZigZag and change it, as well as sew it."
-msgstr "প্রস্তাবিত। অন্যরা সেলাইয়ের পাশাপাশি ZigZag-এ খুলে বদলাতেও পারবেন।"
+msgid "Recommended. Others can open it in BlazeStitch and change it, as well as sew it."
+msgstr "প্রস্তাবিত। অন্যরা সেলাইয়ের পাশাপাশি BlazeStitch-এ খুলে বদলাতেও পারবেন।"
 
 #: src/studio/share.rs
 msgid "Others can sew it, not change it."
@@ -10661,8 +10724,8 @@ msgid "Make this object's stitches from its shape and settings again"
 msgstr "শেপ ও সেটিংস থেকে এই অবজেক্টের স্টিচ নতুন করে তৈরি করুন"
 
 #: src/studio/support.rs
-msgid "Your message is on its way to ZigZag's support."
-msgstr "আপনার মেসেজ ZigZag সাপোর্টে যাচ্ছে।"
+msgid "Your message is on its way to BlazeStitch's support."
+msgstr "আপনার মেসেজ BlazeStitch সাপোর্টে যাচ্ছে।"
 
 #: src/studio/support.rs
 msgid "Thanks for writing"
@@ -10681,8 +10744,8 @@ msgid "Contact Support"
 msgstr "সাপোর্টে যোগাযোগ"
 
 #: src/studio/support.rs
-msgid "A message to the people who make ZigZag. Which version you have, and on what, goes with it."
-msgstr "যাঁরা ZigZag বানান, তাঁদের কাছে মেসেজ। আপনার কোন সংস্করণ ও কোন সিস্টেম, তা সঙ্গে যায়।"
+msgid "A message to the people who make BlazeStitch. Which version you have, and on what, goes with it."
+msgstr "যাঁরা BlazeStitch বানান, তাঁদের কাছে মেসেজ। আপনার কোন সংস্করণ ও কোন সিস্টেম, তা সঙ্গে যায়।"
 
 #: src/studio/support.rs
 msgctxt "message"
@@ -10857,8 +10920,8 @@ msgid "Save All"
 msgstr "সব সেভ করুন"
 
 #: src/studio/tabs.rs
-msgid "If you don't, nothing is lost: they come back as they are the next time you open ZigZag. Their files stay as they were until you save."
-msgstr "সেভ না করলেও কিছু হারায় না: পরের বার ZigZag খুললে যেমন আছে তেমনই ফেরে। সেভ না করা পর্যন্ত মূল ফাইল আগের মতো থাকে।"
+msgid "If you don't, nothing is lost: they come back as they are the next time you open BlazeStitch. Their files stay as they were until you save."
+msgstr "সেভ না করলেও কিছু হারায় না: পরের বার BlazeStitch খুললে যেমন আছে তেমনই ফেরে। সেভ না করা পর্যন্ত মূল ফাইল আগের মতো থাকে।"
 
 #: src/studio/tabs.rs
 msgid "Don't Save"
@@ -10929,6 +10992,10 @@ msgstr "কাঁটা শেপের কতটা ভেতরে যায�
 #: src/studio/taskbar.rs
 msgid "Outline width"
 msgstr "আউটলাইনের চওড়া"
+
+#: src/studio/taskbar.rs
+msgid "{n} passes"
+msgstr "{n} passes"
 
 #: src/studio/taskbar.rs
 msgid "Remove outline"
@@ -11759,8 +11826,8 @@ msgid "GitHub's answer about the latest release couldn't be read."
 msgstr "সর্বশেষ রিলিজ নিয়ে GitHub-এর উত্তর পড়া যায়নি।"
 
 #: src/studio/update.rs
-msgid "The latest release on GitHub isn't one ZigZag can update to."
-msgstr "GitHub-এর সর্বশেষ রিলিজে ZigZag আপডেট করা যায় না।"
+msgid "The latest release on GitHub isn't one BlazeStitch can update to."
+msgstr "GitHub-এর সর্বশেষ রিলিজে BlazeStitch আপডেট করা যায় না।"
 
 #: src/studio/update.rs
 msgid "The update didn't pass its own check on this Mac, so it wasn't installed ({error}). Nothing was changed."
@@ -11775,12 +11842,12 @@ msgid "The update's signature isn't valid, so it wasn't installed ({error})."
 msgstr "আপডেটের সিগনেচার সঠিক নয়, তাই ইনস্টল হয়নি ({error})।"
 
 #: src/studio/update.rs
-msgid "The update isn't signed by ZigZag's developer, so it wasn't installed."
-msgstr "আপডেটটি ZigZag-এর ডেভেলপারের সই করা নয়, তাই ইনস্টল হয়নি।"
+msgid "The update isn't signed by BlazeStitch's developer, so it wasn't installed."
+msgstr "আপডেটটি BlazeStitch-এর ডেভেলপারের সই করা নয়, তাই ইনস্টল হয়নি।"
 
 #: src/studio/update.rs
-msgid "ZigZag couldn't tell where it's installed."
-msgstr "ZigZag কোথায় ইনস্টল করা, তা বোঝা যায়নি।"
+msgid "BlazeStitch couldn't tell where it's installed."
+msgstr "BlazeStitch কোথায় ইনস্টল করা, তা বোঝা যায়নি।"
 
 #: src/studio/update.rs
 msgid "The version before this one isn't kept on this Mac any more."
@@ -11791,36 +11858,36 @@ msgid "The version kept on this Mac couldn't be checked, so it wasn't put back."
 msgstr "এই Mac-এ রাখা সংস্করণ যাচাই করা যায়নি, তাই ফেরানো হয়নি।"
 
 #: src/studio/update.rs
-msgid "ZigZag couldn't move itself aside ({error}), so it can't replace itself."
-msgstr "ZigZag নিজেকে সরাতে পারেনি ({error}), তাই নিজেকে বদলাতে পারছে না।"
+msgid "BlazeStitch couldn't move itself aside ({error}), so it can't replace itself."
+msgstr "BlazeStitch নিজেকে সরাতে পারেনি ({error}), তাই নিজেকে বদলাতে পারছে না।"
 
 #: src/studio/update.rs
 msgid "Couldn't put the earlier version in place ({error}). Nothing was changed."
 msgstr "আগের সংস্করণ বসানো যায়নি ({error})। কিছু বদলায়নি।"
 
 #: src/studio/update.rs
-msgid "Couldn't put the earlier version in place ({error}), and this ZigZag is now at {old}. Move it back to {app}."
-msgstr "আগের সংস্করণ বসানো যায়নি ({error}), আর এই ZigZag এখন {old}-এ আছে। এটি আবার {app}-এ সরান।"
+msgid "Couldn't put the earlier version in place ({error}), and this BlazeStitch is now at {old}. Move it back to {app}."
+msgstr "আগের সংস্করণ বসানো যায়নি ({error}), আর এই BlazeStitch এখন {old}-এ আছে। এটি আবার {app}-এ সরান।"
 
 #: src/studio/update.rs
-msgid "This release doesn't have a download ZigZag can install by itself."
-msgstr "এই রিলিজে ZigZag নিজে ইনস্টল করতে পারে এমন ডাউনলোড নেই।"
+msgid "This release doesn't have a download BlazeStitch can install by itself."
+msgstr "এই রিলিজে BlazeStitch নিজে ইনস্টল করতে পারে এমন ডাউনলোড নেই।"
 
 #: src/studio/update.rs
-msgid "ZigZag is running from where it was downloaded, not from Applications, so it can't replace itself. Move it to Applications first, or download it from GitHub instead."
-msgstr "ZigZag Applications থেকে নয়, ডাউনলোডের জায়গা থেকে চলছে, তাই নিজেকে বদলাতে পারে না। আগে Applications-এ সরান, বা GitHub থেকে ডাউনলোড করুন।"
+msgid "BlazeStitch is running from where it was downloaded, not from Applications, so it can't replace itself. Move it to Applications first, or download it from GitHub instead."
+msgstr "BlazeStitch Applications থেকে নয়, ডাউনলোডের জায়গা থেকে চলছে, তাই নিজেকে বদলাতে পারে না। আগে Applications-এ সরান, বা GitHub থেকে ডাউনলোড করুন।"
 
 #: src/studio/update.rs
-msgid "This copy of ZigZag wasn't signed by its developer (it was built from source), so it can't check that an update is the real thing."
-msgstr "ZigZag-এর এই কপি ডেভেলপারের সই করা নয় (সোর্স থেকে বিল্ড করা), তাই আপডেট আসল কি না যাচাই করতে পারে না।"
+msgid "This copy of BlazeStitch wasn't signed by its developer (it was built from source), so it can't check that an update is the real thing."
+msgstr "BlazeStitch-এর এই কপি ডেভেলপারের সই করা নয় (সোর্স থেকে বিল্ড করা), তাই আপডেট আসল কি না যাচাই করতে পারে না।"
 
 #: src/studio/update.rs
-msgid "Files from an earlier update are still at {folder}. Keep them until ZigZag has been recovered."
-msgstr "আগের আপডেটের ফাইল এখনো {folder}-এ আছে। ZigZag ঠিক না হওয়া পর্যন্ত রেখে দিন।"
+msgid "Files from an earlier update are still at {folder}. Keep them until BlazeStitch has been recovered."
+msgstr "আগের আপডেটের ফাইল এখনো {folder}-এ আছে। BlazeStitch ঠিক না হওয়া পর্যন্ত রেখে দিন।"
 
 #: src/studio/update.rs
-msgid "ZigZag can't write to {folder} ({error}), so it can't replace itself."
-msgstr "ZigZag {folder}-এ লিখতে পারছে না ({error}), তাই নিজেকে বদলাতে পারে না।"
+msgid "BlazeStitch can't write to {folder} ({error}), so it can't replace itself."
+msgstr "BlazeStitch {folder}-এ লিখতে পারছে না ({error}), তাই নিজেকে বদলাতে পারে না।"
 
 #: src/studio/update.rs
 msgid "Couldn't start the download ({error})."
@@ -11851,8 +11918,8 @@ msgid "Couldn't open the download ({error})."
 msgstr "ডাউনলোড করা ফাইল খোলা যায়নি ({error})।"
 
 #: src/studio/update.rs
-msgid "The download isn't ZigZag {version}, so it wasn't installed."
-msgstr "ডাউনলোডটি ZigZag {version} নয়, তাই ইনস্টল হয়নি।"
+msgid "The download isn't BlazeStitch {version}, so it wasn't installed."
+msgstr "ডাউনলোডটি BlazeStitch {version} নয়, তাই ইনস্টল হয়নি।"
 
 #: src/studio/update.rs
 msgid "Couldn't copy the update into place ({error})."
@@ -11867,20 +11934,20 @@ msgid "Couldn't put the update in place ({error}). Nothing was changed."
 msgstr "আপডেট বসানো যায়নি ({error})। কিছু বদলায়নি।"
 
 #: src/studio/update.rs
-msgid "Couldn't put the update in place ({error}), and the old ZigZag is now at {old}. Move it back to {app}."
-msgstr "আপডেট বসানো যায়নি ({error}), আর পুরোনো ZigZag এখন {old}-এ আছে। এটি আবার {app}-এ সরান।"
+msgid "Couldn't put the update in place ({error}), and the old BlazeStitch is now at {old}. Move it back to {app}."
+msgstr "আপডেট বসানো যায়নি ({error}), আর পুরোনো BlazeStitch এখন {old}-এ আছে। এটি আবার {app}-এ সরান।"
 
 #: src/studio/update.rs
-msgid "The update is installed, but ZigZag couldn't reopen itself ({error}). Quit and open it again."
-msgstr "আপডেট ইনস্টল হয়েছে, কিন্তু ZigZag নিজেকে আবার খুলতে পারেনি ({error})। বন্ধ করে আবার খুলুন।"
+msgid "The update is installed, but BlazeStitch couldn't reopen itself ({error}). Quit and open it again."
+msgstr "আপডেট ইনস্টল হয়েছে, কিন্তু BlazeStitch নিজেকে আবার খুলতে পারেনি ({error})। বন্ধ করে আবার খুলুন।"
 
 #: src/studio/update.rs
-msgid "This copy of ZigZag was built from source, so it doesn't look for updates. Build it again from newer source, or download ZigZag's own release."
-msgstr "ZigZag-এর এই কপি সোর্স থেকে বিল্ড করা, তাই আপডেট খোঁজে না। নতুন সোর্স থেকে আবার বিল্ড করুন, বা ZigZag-এর নিজস্ব রিলিজ ডাউনলোড করুন।"
+msgid "This copy of BlazeStitch was built from source, so it doesn't look for updates. Build it again from newer source, or download BlazeStitch's own release."
+msgstr "BlazeStitch-এর এই কপি সোর্স থেকে বিল্ড করা, তাই আপডেট খোঁজে না। নতুন সোর্স থেকে আবার বিল্ড করুন, বা BlazeStitch-এর নিজস্ব রিলিজ ডাউনলোড করুন।"
 
 #: src/studio/update.rs
-msgid "ZigZag isn't running as an app here, so it can't replace itself."
-msgstr "ZigZag এখানে অ্যাপ হিসেবে চলছে না, তাই নিজেকে বদলাতে পারে না।"
+msgid "BlazeStitch isn't running as an app here, so it can't replace itself."
+msgstr "BlazeStitch এখানে অ্যাপ হিসেবে চলছে না, তাই নিজেকে বদলাতে পারে না।"
 
 #: src/studio/update.rs
 msgid "{got} of {total} MB"
@@ -11891,8 +11958,8 @@ msgid "Update to {version}"
 msgstr "{version}-এ আপডেট"
 
 #: src/studio/update.rs
-msgid "Downloads it and checks it's ZigZag's. Nothing changes until you relaunch."
-msgstr "ডাউনলোড করে যাচাই করে যে এটি ZigZag-এর। রিস্টার্ট না করা পর্যন্ত কিছু বদলায় না।"
+msgid "Downloads it and checks it's BlazeStitch's. Nothing changes until you relaunch."
+msgstr "ডাউনলোড করে যাচাই করে যে এটি BlazeStitch-এর। রিস্টার্ট না করা পর্যন্ত কিছু বদলায় না।"
 
 #: src/studio/update.rs
 msgid "Opens the release on GitHub in your browser"
@@ -11903,32 +11970,32 @@ msgid "Downloading {percent}%"
 msgstr "ডাউনলোড হচ্ছে {percent}%"
 
 #: src/studio/update.rs
-msgid "Downloading the update. ZigZag stays as it is until you relaunch."
-msgstr "আপডেট ডাউনলোড হচ্ছে। রিস্টার্ট না করা পর্যন্ত ZigZag যেমন আছে তেমনই থাকে।"
+msgid "Downloading the update. BlazeStitch stays as it is until you relaunch."
+msgstr "আপডেট ডাউনলোড হচ্ছে। রিস্টার্ট না করা পর্যন্ত BlazeStitch যেমন আছে তেমনই থাকে।"
 
 #: src/studio/update.rs src/studio/wlan.rs
 msgid "Checking…"
 msgstr "যাচাই হচ্ছে…"
 
 #: src/studio/update.rs
-msgid "Checking the update is ZigZag's and runs on this Mac"
-msgstr "আপডেটটি ZigZag-এর ও এই Mac-এ চলে কি না যাচাই হচ্ছে"
+msgid "Checking the update is BlazeStitch's and runs on this Mac"
+msgstr "আপডেটটি BlazeStitch-এর ও এই Mac-এ চলে কি না যাচাই হচ্ছে"
 
 #: src/studio/update.rs
 msgid "Relaunch to Update"
 msgstr "আপডেট করতে রিস্টার্ট"
 
 #: src/studio/update.rs
-msgid "Puts the update in place and reopens ZigZag. Your open documents come back."
-msgstr "আপডেট বসিয়ে ZigZag আবার খোলে। আপনার খোলা ডকুমেন্টগুলো ফিরে আসে।"
+msgid "Puts the update in place and reopens BlazeStitch. Your open documents come back."
+msgstr "আপডেট বসিয়ে BlazeStitch আবার খোলে। আপনার খোলা ডকুমেন্টগুলো ফিরে আসে।"
 
 #: src/studio/update.rs
 msgid "Quit to Finish Updating"
 msgstr "আপডেট শেষ করতে বেরোন"
 
 #: src/studio/update.rs
-msgid "The update is in place: quit ZigZag and open it again"
-msgstr "আপডেট বসানো হয়েছে: ZigZag বন্ধ করে আবার খুলুন"
+msgid "The update is in place: quit BlazeStitch and open it again"
+msgstr "আপডেট বসানো হয়েছে: BlazeStitch বন্ধ করে আবার খুলুন"
 
 #: src/studio/update.rs src/studio/wlan/connect/firmware.rs
 msgid "Update Failed"
@@ -11943,8 +12010,8 @@ msgid "Update menu"
 msgstr "আপডেট মেনু"
 
 #: src/studio/update.rs
-msgid "ZigZag {version} (you have {current}): what's new, and more"
-msgstr "ZigZag {version} (আপনার আছে {current}): নতুন কী, আর আরও কিছু"
+msgid "BlazeStitch {version} (you have {current}): what's new, and more"
+msgstr "BlazeStitch {version} (আপনার আছে {current}): নতুন কী, আর আরও কিছু"
 
 #: src/studio/update.rs
 msgid "What's New in {version}…"
@@ -11979,8 +12046,8 @@ msgid "See what's new in this version"
 msgstr "এই সংস্করণে নতুন কী দেখুন"
 
 #: src/studio/update.rs
-msgid "What's new in ZigZag {version}"
-msgstr "ZigZag {version}-এ নতুন কী"
+msgid "What's new in BlazeStitch {version}"
+msgstr "BlazeStitch {version}-এ নতুন কী"
 
 #: src/studio/update.rs
 msgid "This version's changes are in the release notes."
@@ -11991,8 +12058,8 @@ msgid "All Release Notes"
 msgstr "সব রিলিজ নোট"
 
 #: src/studio/update.rs
-msgid "Opens ZigZag's releases on GitHub in your browser"
-msgstr "ব্রাউজারে GitHub-এ ZigZag-এর রিলিজগুলো খোলে"
+msgid "Opens BlazeStitch's releases on GitHub in your browser"
+msgstr "ব্রাউজারে GitHub-এ BlazeStitch-এর রিলিজগুলো খোলে"
 
 #: src/studio/update.rs
 msgid "Puts the version you had before back in place of this one and opens it. Your open documents come back."
@@ -12003,36 +12070,36 @@ msgid "Looking for updates…"
 msgstr "আপডেট খোঁজা হচ্ছে…"
 
 #: src/studio/update.rs
-msgid "Asking GitHub for ZigZag's latest release."
-msgstr "GitHub-এ ZigZag-এর সর্বশেষ রিলিজ দেখা হচ্ছে।"
+msgid "Asking GitHub for BlazeStitch's latest release."
+msgstr "GitHub-এ BlazeStitch-এর সর্বশেষ রিলিজ দেখা হচ্ছে।"
 
 #: src/studio/update.rs
-msgid "ZigZag is up to date"
-msgstr "ZigZag আপ টু ডেট"
+msgid "BlazeStitch is up to date"
+msgstr "BlazeStitch আপ টু ডেট"
 
 #: src/studio/update.rs
 msgid "{version} is the newest version."
 msgstr "{version} সবচেয়ে নতুন সংস্করণ।"
 
 #: src/studio/update.rs
-msgid "Going back to ZigZag {version}…"
-msgstr "ZigZag {version}-এ ফেরা হচ্ছে…"
+msgid "Going back to BlazeStitch {version}…"
+msgstr "BlazeStitch {version}-এ ফেরা হচ্ছে…"
 
 #: src/studio/update.rs
-msgid "Checking it and putting it in place. ZigZag will reopen."
-msgstr "যাচাই করে বসানো হচ্ছে। ZigZag আবার খুলবে।"
+msgid "Checking it and putting it in place. BlazeStitch will reopen."
+msgstr "যাচাই করে বসানো হচ্ছে। BlazeStitch আবার খুলবে।"
 
 #: src/studio/update.rs
-msgid "ZigZag {version} didn't open"
-msgstr "ZigZag {version} খোলেনি"
+msgid "BlazeStitch {version} didn't open"
+msgstr "BlazeStitch {version} খোলেনি"
 
 #: src/studio/update.rs
-msgid "So ZigZag {version} was put back, and nothing of yours was changed. The update won't be offered again by itself; ZigZag › Check for Updates still has it."
-msgstr "তাই ZigZag {version} ফেরানো হয়েছে, আপনার কিছু বদলায়নি। আপডেটটি আর নিজে থেকে দেখানো হবে না; ZigZag › আপডেট দেখুন থেকে এখনো পাওয়া যাবে।"
+msgid "So BlazeStitch {version} was put back, and nothing of yours was changed. The update won't be offered again by itself; BlazeStitch › Check for Updates still has it."
+msgstr "তাই BlazeStitch {version} ফেরানো হয়েছে, আপনার কিছু বদলায়নি। আপডেটটি আর নিজে থেকে দেখানো হবে না; BlazeStitch › আপডেট দেখুন থেকে এখনো পাওয়া যাবে।"
 
 #: src/studio/update.rs
-msgid "ZigZag {version} is available"
-msgstr "ZigZag {version} পাওয়া যাচ্ছে"
+msgid "BlazeStitch {version} is available"
+msgstr "BlazeStitch {version} পাওয়া যাচ্ছে"
 
 #: src/studio/update.rs
 msgid "You have {version}."
@@ -12043,44 +12110,44 @@ msgid "Install and Relaunch"
 msgstr "ইনস্টল করে রিস্টার্ট"
 
 #: src/studio/update.rs
-msgid "Downloads it, checks it's signed by ZigZag's developer, puts it in place of this one and opens it. Your open documents come back."
-msgstr "ডাউনলোড করে, ZigZag-এর ডেভেলপারের সই আছে কি না যাচাই করে, এর জায়গায় বসিয়ে খোলে। আপনার খোলা ডকুমেন্টগুলো ফিরে আসে।"
+msgid "Downloads it, checks it's signed by BlazeStitch's developer, puts it in place of this one and opens it. Your open documents come back."
+msgstr "ডাউনলোড করে, BlazeStitch-এর ডেভেলপারের সই আছে কি না যাচাই করে, এর জায়গায় বসিয়ে খোলে। আপনার খোলা ডকুমেন্টগুলো ফিরে আসে।"
 
 #: src/studio/update.rs
 msgid "Later"
 msgstr "পরে"
 
 #: src/studio/update.rs
-msgid "ZigZag {version} is ready"
-msgstr "ZigZag {version} প্রস্তুত"
+msgid "BlazeStitch {version} is ready"
+msgstr "BlazeStitch {version} প্রস্তুত"
 
 #: src/studio/update.rs
 msgid "You have {version}. The update is downloaded and checked."
 msgstr "আপনার আছে {version}। আপডেট ডাউনলোড ও যাচাই করা হয়েছে।"
 
 #: src/studio/update.rs
-msgid "Downloading ZigZag {version}…"
-msgstr "ZigZag {version} ডাউনলোড হচ্ছে…"
+msgid "Downloading BlazeStitch {version}…"
+msgstr "BlazeStitch {version} ডাউনলোড হচ্ছে…"
 
 #: src/studio/update.rs
-msgid "Installing ZigZag {version}…"
-msgstr "ZigZag {version} ইনস্টল হচ্ছে…"
+msgid "Installing BlazeStitch {version}…"
+msgstr "BlazeStitch {version} ইনস্টল হচ্ছে…"
 
 #: src/studio/update.rs
-msgid "Reopening ZigZag…"
-msgstr "ZigZag আবার খুলছে…"
+msgid "Reopening BlazeStitch…"
+msgstr "BlazeStitch আবার খুলছে…"
 
 #: src/studio/update.rs
-msgid "ZigZag {version} is in place"
-msgstr "ZigZag {version} বসানো হয়েছে"
+msgid "BlazeStitch {version} is in place"
+msgstr "BlazeStitch {version} বসানো হয়েছে"
 
 #: src/studio/update.rs
-msgid "ZigZag couldn't reopen itself. Quit it and open it again to finish: your open documents come back."
-msgstr "ZigZag নিজেকে আবার খুলতে পারেনি। শেষ করতে বন্ধ করে আবার খুলুন: আপনার খোলা ডকুমেন্টগুলো ফিরে আসবে।"
+msgid "BlazeStitch couldn't reopen itself. Quit it and open it again to finish: your open documents come back."
+msgstr "BlazeStitch নিজেকে আবার খুলতে পারেনি। শেষ করতে বন্ধ করে আবার খুলুন: আপনার খোলা ডকুমেন্টগুলো ফিরে আসবে।"
 
 #: src/studio/update.rs
-msgid "ZigZag {version} wasn't installed"
-msgstr "ZigZag {version} ইনস্টল হয়নি"
+msgid "BlazeStitch {version} wasn't installed"
+msgstr "BlazeStitch {version} ইনস্টল হয়নি"
 
 #: src/studio/update.rs src/studio/wlan/connect/firmware.rs
 msgid "Couldn't look for updates"
@@ -12315,32 +12382,32 @@ msgid "No files on the stick."
 msgstr "স্টিকে কোনো ফাইল নেই।"
 
 #: src/studio/wlan/connect/setup.rs
-msgid "ZigZag account"
-msgstr "ZigZag অ্যাকাউন্ট"
+msgid "BlazeStitch account"
+msgstr "BlazeStitch অ্যাকাউন্ট"
 
 #: src/studio/wlan/connect/setup.rs
-msgid "Add ZigZag Connect"
-msgstr "ZigZag Connect যোগ করুন"
+msgid "Add BlazeStitch Connect"
+msgstr "BlazeStitch Connect যোগ করুন"
 
 #: src/studio/wlan/connect/setup.rs
-msgid "ZigZag Connect USB stick with a poppy on its screen"
-msgstr "স্ক্রিনে পপি ফুলসহ ZigZag Connect USB স্টিক"
+msgid "BlazeStitch Connect USB stick with a poppy on its screen"
+msgstr "স্ক্রিনে পপি ফুলসহ BlazeStitch Connect USB স্টিক"
 
 #: src/studio/wlan/connect/setup.rs
 msgid "Send designs over Wi-Fi"
 msgstr "ওয়াই-ফাই দিয়ে ডিজাইন পাঠান"
 
 #: src/studio/wlan/connect/setup.rs
-msgid "ZigZag Connect is a Wi-Fi USB stick that stays plugged into your embroidery machine. Designs you send from ZigZag appear in the machine’s USB menu."
-msgstr "ZigZag Connect একটি ওয়াই-ফাই USB স্টিক যা আপনার এমব্রয়ডারি মেশিনে লাগানো থাকে। ZigZag থেকে পাঠানো ডিজাইন মেশিনের USB মেনুতে দেখা যায়।"
+msgid "BlazeStitch Connect is a Wi-Fi USB stick that stays plugged into your embroidery machine. Designs you send from BlazeStitch appear in the machine’s USB menu."
+msgstr "BlazeStitch Connect একটি ওয়াই-ফাই USB স্টিক যা আপনার এমব্রয়ডারি মেশিনে লাগানো থাকে। BlazeStitch থেকে পাঠানো ডিজাইন মেশিনের USB মেনুতে দেখা যায়।"
 
 #: src/studio/wlan/connect/setup.rs
-msgid "Learn more about ZigZag Connect"
-msgstr "ZigZag Connect সম্পর্কে আরও জানুন"
+msgid "Learn more about BlazeStitch Connect"
+msgstr "BlazeStitch Connect সম্পর্কে আরও জানুন"
 
 #: src/studio/wlan/connect/setup.rs
-msgid "Set up ZigZag Connect"
-msgstr "ZigZag Connect সেট আপ করুন"
+msgid "Set up BlazeStitch Connect"
+msgstr "BlazeStitch Connect সেট আপ করুন"
 
 #: src/studio/wlan/connect/setup.rs
 msgid "Set up Wi-Fi"
@@ -12359,12 +12426,12 @@ msgid "Setup help"
 msgstr "সেটআপ সহায়তা"
 
 #: src/studio/wlan/connect/setup.rs
-msgid "Plug in the stick and join ZigZag-Setup on your phone. If setup doesn’t open, visit 192.168.4.1 on your phone."
-msgstr "স্টিক লাগান এবং ফোনে ZigZag-Setup নেটওয়ার্কে যুক্ত হন। সেটআপ না খুললে ফোনে 192.168.4.1 খুলুন।"
+msgid "Plug in the stick and join BlazeStitch-Setup on your phone. If setup doesn’t open, visit 192.168.4.1 on your phone."
+msgstr "স্টিক লাগান এবং ফোনে BlazeStitch-Setup নেটওয়ার্কে যুক্ত হন। সেটআপ না খুললে ফোনে 192.168.4.1 খুলুন।"
 
 #: src/studio/wlan/connect/setup.rs
-msgid "Already see “Add to ZigZag” on the stick? Continue to the next step."
-msgstr "স্টিকে “Add to ZigZag” দেখা যাচ্ছে? পরের ধাপে যান।"
+msgid "Already see “Add to BlazeStitch” on the stick? Continue to the next step."
+msgstr "স্টিকে “Add to BlazeStitch” দেখা যাচ্ছে? পরের ধাপে যান।"
 
 #: src/studio/wlan/connect/setup.rs
 msgid "Continue to sign in"
@@ -12415,8 +12482,8 @@ msgid "Enter the pairing code"
 msgstr "পেয়ারিং কোড লিখুন"
 
 #: src/studio/wlan/connect/setup.rs
-msgid "Use the code shown on your stick under “Add to ZigZag”."
-msgstr "স্টিকে “Add to ZigZag” এর নিচে দেখানো কোড ব্যবহার করুন।"
+msgid "Use the code shown on your stick under “Add to BlazeStitch”."
+msgstr "স্টিকে “Add to BlazeStitch” এর নিচে দেখানো কোড ব্যবহার করুন।"
 
 #: src/studio/wlan/connect/setup.rs
 msgid "Pair device"
@@ -12487,20 +12554,20 @@ msgid "Unconfirmed"
 msgstr "অনিশ্চিত"
 
 #: src/studio/wlan/connect.rs
-msgid "Unexpected response from ZigZag Connect."
-msgstr "ZigZag Connect থেকে অপ্রত্যাশিত উত্তর এসেছে।"
+msgid "Unexpected response from BlazeStitch Connect."
+msgstr "BlazeStitch Connect থেকে অপ্রত্যাশিত উত্তর এসেছে।"
 
 #: src/studio/wlan/connect.rs
-msgid "What is ZigZag Connect?"
-msgstr "ZigZag Connect কী?"
+msgid "What is BlazeStitch Connect?"
+msgstr "BlazeStitch Connect কী?"
 
 #: src/studio/wlan/connect.rs
 msgid "Pair a stick"
 msgstr "স্টিক পেয়ার করুন"
 
 #: src/studio/wlan/connect.rs
-msgid "Connect the stick to Wi-Fi. Enter the six characters shown under “Add to ZigZag”."
-msgstr "স্টিকটি ওয়াই-ফাইয়ে যুক্ত করুন। “Add to ZigZag” এর নিচে দেখানো ছয়টি অক্ষর বা সংখ্যা লিখুন।"
+msgid "Connect the stick to Wi-Fi. Enter the six characters shown under “Add to BlazeStitch”."
+msgstr "স্টিকটি ওয়াই-ফাইয়ে যুক্ত করুন। “Add to BlazeStitch” এর নিচে দেখানো ছয়টি অক্ষর বা সংখ্যা লিখুন।"
 
 #: src/studio/wlan/connect.rs
 msgid "Pair"
@@ -12547,8 +12614,8 @@ msgid "This machine's file isn't known: set it in Settings › Machines."
 msgstr "এই মেশিনের ফাইল জানা নেই: সেটিংস › মেশিন-এ ঠিক করুন।"
 
 #: src/studio/wlan.rs
-msgid "This document's machine isn't one ZigZag sends to over Wi-Fi or by USB (choose one in the Document panel, or set the file it reads in Settings › Machines)."
-msgstr "এই ডকুমেন্টের মেশিনে ZigZag Wi-Fi বা USB দিয়ে পাঠায় না (ডকুমেন্ট প্যানেলে একটি বাছুন, বা সেটিংস › মেশিন-এ এটি যে ফাইল পড়ে তা ঠিক করুন)।"
+msgid "This document's machine isn't one BlazeStitch sends to over Wi-Fi or by USB (choose one in the Document panel, or set the file it reads in Settings › Machines)."
+msgstr "এই ডকুমেন্টের মেশিনে BlazeStitch Wi-Fi বা USB দিয়ে পাঠায় না (ডকুমেন্ট প্যানেলে একটি বাছুন, বা সেটিংস › মেশিন-এ এটি যে ফাইল পড়ে তা ঠিক করুন)।"
 
 #: src/studio/wlan.rs
 msgid "Pick where to send it first."
@@ -12805,16 +12872,16 @@ msgid "Local Network"
 msgstr "Local Network"
 
 #: src/studio/wlan.rs
-msgid "Turn ZigZag on. Then come back here and Refresh."
-msgstr "ZigZag চালু করুন। তারপর এখানে ফিরে ‘রিফ্রেশ’ করুন।"
+msgid "Turn BlazeStitch on. Then come back here and Refresh."
+msgstr "BlazeStitch চালু করুন। তারপর এখানে ফিরে ‘রিফ্রেশ’ করুন।"
 
 #: src/studio/wlan.rs
 msgid "Privacy & Security  ›  Local Network"
 msgstr "Privacy & Security  ›  Local Network"
 
 #: src/studio/wlan.rs
-msgid "Local Network: ZigZag's switch turned on"
-msgstr "Local Network: ZigZag-এর সুইচ চালু"
+msgid "Local Network: BlazeStitch's switch turned on"
+msgstr "Local Network: BlazeStitch-এর সুইচ চালু"
 
 #: src/studio/wlan.rs
 msgid "Look again for a machine"

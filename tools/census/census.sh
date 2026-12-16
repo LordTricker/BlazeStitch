@@ -1,4 +1,5 @@
 #!/bin/bash
+# Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 # The letter census: every letter and digit of a set of fonts set as a
 # satin and planned, each counted clean or faulty (see
 # `letters_in_faces_of_your_own` in src/design.rs and summary.py here).
@@ -8,14 +9,14 @@
 # popular (the default) takes the fonts in fonts.txt here, popular faces
 # of every kind of type, in about half a minute. quick takes every 8th
 # font family installed, full all of them (much longer; for confirming).
-# VAR=VALUE settings go to the test: ZIGZAG_FONT_SIZE=11 sets letters
-# about 8 mm tall (21, about 15 mm, otherwise), ZIGZAG_OVERLAP=1 sews them
+# VAR=VALUE settings go to the test: BLAZESTITCH_FONT_SIZE=11 sets letters
+# about 8 mm tall (21, about 15 mm, otherwise), BLAZESTITCH_OVERLAP=1 sews them
 # with overlapping strokes. Results go to target/census/NAME/; compare runs
 # with `tools/census/summary.py target/census/A target/census/B`.
 #
 # For trying a change, try.sh runs the usual comparison in one go.
 #
-# Installed families are ZigZag's own font list (target/census/
+# Installed families are BlazeStitch's own font list (target/census/
 # families.txt, made the first time; delete it after installing fonts).
 # The work runs in small chunks, one process per core, each killed if it
 # goes over 2 GB (capped.sh). Run one census at a time.

@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Recolor Artwork's color math for threads: the design's threads in rows,
 //! one a thread, each with its new color; how a row's threads follow it (the
 //! Method); a Global Adjust over them all; and every new color as a real
@@ -12,7 +13,7 @@
 //! for spot-color tints (Preserve Tints, Scale Tints) are left out: a thread
 //! has no tints.
 //!
-//! The presets are ZigZag's own ([`Preset`]): Brother's Color Shuffling
+//! The presets are BlazeStitch's own ([`Preset`]): Brother's Color Shuffling
 //! deals schemes to choose from the way these fill the rows. A hue preset
 //! turns only the rows of the main hue family (the one with the most
 //! stitches), so blue petals can turn purple while yellow centres and green

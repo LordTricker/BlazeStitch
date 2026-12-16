@@ -1,4 +1,5 @@
-//! Machines: the ones ZigZag comes with and the ones you add (remembered
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
+//! Machines: the ones BlazeStitch comes with and the ones you add (remembered
 //! between launches), and the Document panel's Machine rows. Choosing one
 //! copies its settings into the document and makes it the machine new
 //! documents start with.
@@ -103,7 +104,7 @@ fn brand_row(ui: &mut egui::Ui, brand: &str, open: bool, strong: bool) -> bool {
 }
 
 
-/// A brand as it's shown: the two ZigZag names ([`YOURS`] and "Other")
+/// A brand as it's shown: the two BlazeStitch names ([`YOURS`] and "Other")
 /// in the language in use, a maker's name as it is. (`brand_of` is a key
 /// too, and agents see it: it stays English.)
 pub fn brand_shown(brand: &str) -> &str {
@@ -174,7 +175,7 @@ impl Studio {
         }
     }
 
-    /// Whether ZigZag has a direct machine link (see [`Studio::direct_link`]).
+    /// Whether BlazeStitch has a direct machine link (see [`Studio::direct_link`]).
     pub(crate) fn sends_direct(&self) -> bool {
         self.direct_link().is_some()
     }
@@ -329,9 +330,9 @@ impl Studio {
         use crate::theme::ShowValue as _;
         fm.row(tr("Machine"), |ui, lid| {
             let about = match self.machine() {
-                Some(p) if p.tested => tr!("{source} Sewn from ZigZag.", source = p.source),
+                Some(p) if p.tested => tr!("{source} Sewn from BlazeStitch.", source = p.source),
                 Some(p) if !p.source.is_empty() => {
-                    tr!("{source} Not yet sewn from ZigZag.", source = p.source)
+                    tr!("{source} Not yet sewn from BlazeStitch.", source = p.source)
                 }
                 Some(_) => tr("One of your machines.").to_string(),
                 None if here.is_some() => {
@@ -403,10 +404,10 @@ impl Studio {
     }
 
     /// The machines to choose from, as the Machine menu lists them: yours,
-    /// under My Machines (none: no heading), then ZigZag's by brand, each
+    /// under My Machines (none: no heading), then BlazeStitch's by brand, each
     /// opening its models under it, in the one list. (Choosing one makes
     /// it yours.) The one picked, if one; `on` is marked. With `sends`,
-    /// only those ZigZag connects to and sends a design straight to
+    /// only those BlazeStitch connects to and sends a design straight to
     /// (Bluetooth, Wi-Fi, a USB cable): the Send to Machine window's list,
     /// where one that only takes a file would be nothing to send to.
     pub(crate) fn machine_list(
@@ -438,11 +439,11 @@ impl Studio {
         self.brand_menus(ui, key, on, sends).or(picked)
     }
 
-    /// ZigZag's machines by brand, in one list: each brand a row with an
+    /// BlazeStitch's machines by brand, in one list: each brand a row with an
     /// arrow that opens its models under it (the brand of `on` starts
     /// open), in the Machine menu and Settings' + (`key` keeps which are
     /// open). The model picked, if one; `on` is marked. With `sends`, only
-    /// the models ZigZag sends straight to, and their brands.
+    /// the models BlazeStitch sends straight to, and their brands.
     pub(crate) fn brand_menus(
         &self,
         ui: &mut egui::Ui,
@@ -545,8 +546,8 @@ mod tests {
 
     #[test]
     fn one_of_yours_that_zigzag_now_comes_with_stays_among_yours() {
-        // (Made before ZigZag came with it: named as ZigZag's is, it has
-        // its id. ZigZag's takes its place, still among your machines.)
+        // (Made before BlazeStitch came with it: named as BlazeStitch's is, it has
+        // its id. BlazeStitch's takes its place, still among your machines.)
         let file = std::env::temp_dir()
             .join(format!("zigzag-machines-taken-{}.json", std::process::id()));
         let kept = serde_json::json!({
@@ -579,7 +580,7 @@ mod tests {
         assert_eq!(m.current.as_deref(), Some("brother-skitch"));
         let a = m.add("Shop Tajima", (300.0, 200.0));
         let b = m.add("Shop Tajima", (150.0, 150.0));
-        // (Nor can one of yours take the id of one of ZigZag's.)
+        // (Nor can one of yours take the id of one of BlazeStitch's.)
         let c = m.add("Melco Summit", (100.0, 100.0));
         assert_eq!(
             [a.as_str(), b.as_str(), c.as_str()],
@@ -665,7 +666,7 @@ mod tests {
         h.state_mut().ws.machines.current = Some("janome-550e".into());
         h.run_steps(3);
         assert!(!offered(&h));
-        // One of your own that's a Skitch too (a copy of ZigZag's keeps
+        // One of your own that's a Skitch too (a copy of BlazeStitch's keeps
         // how it's sent to), and one of your own that isn't.
         let copy = h.state_mut().ws.machines.duplicate("brother-skitch").unwrap();
         assert_eq!(h.state().ws.machines.find(&copy).unwrap().link, Some("skitch"));
@@ -740,7 +741,7 @@ mod tests {
     }
 
     /// A machine's name in Settings, clicked, is a field: Return keeps
-    /// the name typed (one of ZigZag's made yours, in its place), Escape
+    /// the name typed (one of BlazeStitch's made yours, in its place), Escape
     /// leaves it.
     #[test]
     fn a_machine_is_renamed_by_clicking_its_name() {
@@ -868,7 +869,7 @@ mod tests {
             );
         crate::theme::install_look(&h.ctx);
         h.run_steps(4);
-        // No machines of yours yet, here: no My Machines, just ZigZag's by
+        // No machines of yours yet, here: no My Machines, just BlazeStitch's by
         // brand, each a submenu of its models.
         h.get_by_label("Machine").click();
         h.run_steps(3);
@@ -944,7 +945,7 @@ mod tests {
         // Your machines are listed, each with how it's reached.
         assert!(h.query_all_by_label("Janome Memory Craft 550E").next().is_some());
         // Read only, until a part's pencil (shown with the pointer over
-        // it): then one of ZigZag's is made yours to change, under the
+        // it): then one of BlazeStitch's is made yours to change, under the
         // same name, in its place.
         assert!(h.query_by_label("Machine name").is_none());
         h.get_by_label("File format").hover();
@@ -961,7 +962,7 @@ mod tests {
         h.get_by_label("Done Editing Machine").click();
         h.run_steps(3);
         assert!(h.query_by_label("Machine name").is_none());
-        // + adds one: from ZigZag's, by brand (another of one you have is
+        // + adds one: from BlazeStitch's, by brand (another of one you have is
         // yours, numbered, and says what model it is), or one of your own,
         // which starts from the document's hoop, its name to be typed.
         h.get_by_label("Add Machine…").click();
@@ -998,7 +999,7 @@ mod tests {
         let hoop = h.state().ed.doc.settings.hoop;
         assert_ne!(new, copy);
         assert_eq!(h.state().ws.machines.find(&new).unwrap().hoops, [hoop]);
-        // The check on a machine's row makes it the default: ZigZag starts
+        // The check on a machine's row makes it the default: BlazeStitch starts
         // on it, and it's the one in use now (new documents too). Again,
         // and it isn't (Automatic); and once more. Done closes the window.
         h.get_by_label("Default: New Machine").click();

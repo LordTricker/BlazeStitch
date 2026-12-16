@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! A macOS-flavoured look for the studio: system font, light and dark
 //! palettes that follow the system appearance, accent blue, rounded controls,
 //! and a few helpers for Mac-style forms (right-aligned labels, grouped
@@ -41,40 +42,40 @@ pub struct Pal {
 
 pub const LIGHT: Pal = Pal {
     dark: false,
-    toolbar: Color32::from_rgb(246, 246, 246),
-    dock: Color32::from_rgb(242, 242, 242),
-    header: Color32::from_rgb(234, 234, 234),
-    desk: Color32::from_rgb(222, 222, 222),
-    separator: Color32::from_rgb(214, 214, 214),
+    toolbar: Color32::from_rgb(248, 245, 243),
+    dock: Color32::from_rgb(244, 241, 239),
+    header: Color32::from_rgb(236, 232, 229),
+    desk: Color32::from_rgb(224, 220, 217),
+    separator: Color32::from_rgb(216, 211, 208),
     text: Color32::from_rgb(29, 29, 31),
     secondary: Color32::from_rgb(110, 110, 115),
     tertiary: Color32::from_rgb(160, 160, 165),
-    accent: Color32::from_rgb(0, 122, 255),
+    accent: Color32::from_rgb(205, 70, 10),
     hover: Color32::from_rgba_premultiplied(0, 0, 0, 13),
     pressed: Color32::from_rgba_premultiplied(0, 0, 0, 26),
     control: Color32::WHITE,
     control_border: Color32::from_rgb(204, 204, 204),
-    warning: Color32::from_rgb(255, 149, 0),
+    warning: Color32::from_rgb(190, 135, 0),
     error: Color32::from_rgb(255, 59, 48),
     hud: Color32::from_rgba_premultiplied(30, 30, 30, 215),
 };
 
 pub const DARK: Pal = Pal {
     dark: true,
-    toolbar: Color32::from_rgb(44, 44, 46),
-    dock: Color32::from_rgb(36, 36, 38),
-    header: Color32::from_rgb(44, 44, 46),
-    desk: Color32::from_rgb(24, 24, 26),
-    separator: Color32::from_rgb(58, 58, 60),
+    toolbar: Color32::from_rgb(46, 42, 41),
+    dock: Color32::from_rgb(37, 33, 32),
+    header: Color32::from_rgb(46, 42, 41),
+    desk: Color32::from_rgb(25, 22, 21),
+    separator: Color32::from_rgb(62, 56, 54),
     text: Color32::from_rgb(235, 235, 240),
     secondary: Color32::from_rgb(152, 152, 157),
     tertiary: Color32::from_rgb(99, 99, 102),
-    accent: Color32::from_rgb(10, 132, 255),
+    accent: Color32::from_rgb(255, 128, 48),
     hover: Color32::from_rgba_premultiplied(16, 16, 16, 16),
     pressed: Color32::from_rgba_premultiplied(28, 28, 28, 28),
     control: Color32::from_rgb(64, 64, 68),
     control_border: Color32::from_rgb(78, 78, 82),
-    warning: Color32::from_rgb(255, 159, 10),
+    warning: Color32::from_rgb(250, 200, 40),
     error: Color32::from_rgb(255, 69, 58),
     hud: Color32::from_rgba_premultiplied(20, 20, 22, 225),
 };
@@ -278,9 +279,9 @@ pub fn heavy(size: f32) -> FontId {
 pub fn install(ctx: &egui::Context) {
     install_look(ctx);
     HAS_SEMIBOLD.store(true, std::sync::atomic::Ordering::Relaxed);
-    // Follow the system appearance; ZIGZAG_THEME=light|dark overrides it
+    // Follow the system appearance; BLAZESTITCH_THEME=light|dark overrides it
     // (THREADLINE_THEME still works, from before the rename).
-    let forced = std::env::var("ZIGZAG_THEME").or_else(|_| std::env::var("THREADLINE_THEME"));
+    let forced = std::env::var("BLAZESTITCH_THEME").or_else(|_| std::env::var("THREADLINE_THEME"));
     ctx.set_theme(match forced.as_deref() {
         Ok("light") => egui::ThemePreference::Light,
         Ok("dark") => egui::ThemePreference::Dark,

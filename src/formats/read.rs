@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Reading machine files (PES, PEC, DST, EXP, JEF, VP3, ZHS, and Coloreel's CSE:
 //! see [`super::cse`]) into stitch blocks, and turning them into an editable
 //! SVG of manual-stitch paths.
@@ -322,7 +323,7 @@ fn signed12(v: u16) -> i32 {
 
 /// Does the PEC stitch data at `i` start with the design box offset
 /// (`0x9000 | -left`, `0x9000 | -top`)? Brother's own files always have it.
-/// PES files ZigZag wrote before it was added go straight into the
+/// PES files BlazeStitch wrote before it was added go straight into the
 /// stitches, and their first record (a jump) has the same form, so check
 /// the geometry: with the offset, the stitches that follow reach exactly to
 /// the box's top-left corner.
@@ -721,7 +722,7 @@ fn read_exp_like(d: &[u8], jump_code: u8, colors: &[[u8; 3]]) -> (Vec<StitchBloc
             0x04 => bld.jump(x, y),
             other => {
                 bld.cut_short(format!(
-                    "It has a code ZigZag doesn't know (0x{other:02X}, {} bytes in): what follows it was left out.",
+                    "It has a code BlazeStitch doesn't know (0x{other:02X}, {} bytes in): what follows it was left out.",
                     i - 4
                 ));
                 break;
@@ -1317,7 +1318,7 @@ mod tests {
         }
     }
 
-    /// `pes` (a version 1 file, as ZigZag writes) with a version 6 header
+    /// `pes` (a version 1 file, as BlazeStitch writes) with a version 6 header
     /// listing `threads` (number, color, name, maker, line) in front of
     /// its PEC block.
     fn pes_v6(pes: &[u8], threads: &[(&str, [u8; 3], &str, &str, &str)]) -> Vec<u8> {
@@ -1638,13 +1639,13 @@ mod tests {
         assert!(read_stitch_file(b"#PES0001", "vp3").is_err());
     }
 
-    /// Real VP3 files (a folder named by ZIGZAG_VP3_DIR, not kept in the
+    /// Real VP3 files (a folder named by BLAZESTITCH_VP3_DIR, not kept in the
     /// repo): each reads to the stitch count and the box its own header
     /// gives. `cargo test real_vp3 -- --ignored --nocapture`.
     #[test]
     #[ignore]
     fn real_vp3_files_read_to_what_their_headers_say() {
-        let Some(dir) = std::env::var_os("ZIGZAG_VP3_DIR") else {
+        let Some(dir) = std::env::var_os("BLAZESTITCH_VP3_DIR") else {
             return;
         };
         let be = |d: &[u8], at: usize| {
@@ -1699,7 +1700,7 @@ mod tests {
             }
             seen += 1;
         }
-        assert!(seen > 0, "no VP3 files in ZIGZAG_VP3_DIR");
+        assert!(seen > 0, "no VP3 files in BLAZESTITCH_VP3_DIR");
     }
 
     #[test]

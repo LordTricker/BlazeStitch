@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Distort & Transform effects (`crate::distort`) kept live with the paths
 //! they distort, as rounded corners are (`paths.rs`): the element's path
 //! data is what the effect draws, and beside it the element keeps the
@@ -528,7 +529,7 @@ mod tests {
         (b.width(), b.height())
     }
 
-    const ZIG: Effect = Effect::ZigZag {
+    const ZIG: Effect = Effect::BlazeStitch {
         size: 10.0,
         relative: false,
         ridges: 3,
@@ -584,7 +585,7 @@ mod tests {
     fn another_effect_replaces_the_one_that_is_there() {
         let mut d = square();
         d.set_effect(&[0], &ZIG, Across::Each).unwrap();
-        let more = Effect::ZigZag {
+        let more = Effect::BlazeStitch {
             size: 10.0,
             relative: false,
             ridges: 5,
@@ -633,7 +634,7 @@ mod tests {
         assert_eq!(d.live_effect(0), Some(ZIG));
         // Twice the size: ridges twice as tall.
         d.transform(&[0], [2.0, 0.0, 0.0, 2.0, 0.0, 0.0]).unwrap();
-        let Some(Effect::ZigZag { size, ridges, .. }) = d.live_effect(0) else {
+        let Some(Effect::BlazeStitch { size, ridges, .. }) = d.live_effect(0) else {
             panic!("still a zig zag");
         };
         assert!((size - 20.0).abs() < 1e-3 && ridges == 3, "{size}");

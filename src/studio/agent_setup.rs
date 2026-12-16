@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Setting up the Agent panel's agent without a terminal: installing its
 //! command-line tool with the maker's own installer, and signing in to it,
 //! each from a button in the panel.
@@ -133,7 +134,7 @@ impl Drop for Job {
                 use std::os::windows::process::CommandExt;
                 const CREATE_NO_WINDOW: u32 = 0x0800_0000;
                 // (The whole tree: a .cmd's node and what it started. Here,
-                // not on a thread, so it's done before ZigZag quits.)
+                // not on a thread, so it's done before BlazeStitch quits.)
                 let pid = proc.id();
                 if pid != 0 {
                     let _ = Command::new("taskkill")
@@ -1341,19 +1342,19 @@ mod tests {
 /// The real thing, on this computer: each maker's installer into a home of
 /// its own, then the start of signing in. Downloads both programs, so it's
 /// run by hand:
-/// `ZIGZAG_REAL_INSTALL=1 cargo test --features gui --bin zigzag-studio real_install -- --ignored --nocapture`
+/// `BLAZESTITCH_REAL_INSTALL=1 cargo test --features gui --bin blazestitch-studio real_install -- --ignored --nocapture`
 #[cfg(all(test, unix))]
 mod real {
     use super::*;
 
     /// The real Antigravity, signed out (a home of its own), in a pseudo
     /// console as on Windows: it shows its sign-in page, whole. By hand:
-    /// `ZIGZAG_REAL_AGY=1 cargo test --features gui real_agy -- --ignored`.
+    /// `BLAZESTITCH_REAL_AGY=1 cargo test --features gui real_agy -- --ignored`.
     #[cfg(unix)]
     #[test]
     #[ignore]
     fn real_agy_in_a_pseudo_console() {
-        if std::env::var_os("ZIGZAG_REAL_AGY").is_none() {
+        if std::env::var_os("BLAZESTITCH_REAL_AGY").is_none() {
             return;
         }
         let home = std::env::temp_dir().join(format!("zigzag-real-agy-{}", std::process::id()));
@@ -1389,7 +1390,7 @@ mod real {
     #[test]
     #[ignore]
     fn real_install_and_sign_in() {
-        if std::env::var_os("ZIGZAG_REAL_INSTALL").is_none() {
+        if std::env::var_os("BLAZESTITCH_REAL_INSTALL").is_none() {
             return;
         }
         let home = std::env::temp_dir().join(format!("zigzag-real-install-{}", std::process::id()));
@@ -1418,7 +1419,7 @@ mod real {
             }
             assert_eq!(outcome, Outcome::Installed, "{kind:?}");
             let program =
-                crate::agent::locate_for_test(kind, None).expect("found where ZigZag looks");
+                crate::agent::locate_for_test(kind, None).expect("found where BlazeStitch looks");
             eprintln!("{kind:?} installed at {}", program.display());
             assert!(program.starts_with(&home), "{}", program.display());
             assert_eq!(

@@ -1,11 +1,11 @@
 [Desktop Entry]
 Type=Application
-Name=ZigZag
+Name=BlazeStitch
 Comment=Turn SVG artwork into machine embroidery
-Exec=zigzag-studio %U
-Icon=io.github.simpsoka.zigzag
+Exec=blazestitch-studio %U
+Icon=pl.blazecode.blazestitch
 Terminal=false
 Categories=Graphics;2DGraphics;VectorGraphics;
 Keywords=embroidery;svg;stitch;pes;dst;
-MimeType=image/svg+xml;x-scheme-handler/zigzag;
-StartupWMClass=zigzag-studio
+MimeType=image/svg+xml;x-scheme-handler/blazestitch;
+StartupWMClass=blazestitch-studio

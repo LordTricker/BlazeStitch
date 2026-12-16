@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! A picture to draw from: the shapes a lesson draws by hand, read off it.
 //!
 //! A teacher drawing something pictorial from coordinates alone draws it
@@ -1493,11 +1494,11 @@ mod tests {
 mod measure {
     use super::*;
 
-    /// (Looking only) ZIGZAG_REF_IMAGES: which parts cut which.
+    /// (Looking only) BLAZESTITCH_REF_IMAGES: which parts cut which.
     #[test]
     #[ignore]
     fn which_parts_cut_which() {
-        let Ok(list) = std::env::var("ZIGZAG_REF_IMAGES") else { return };
+        let Ok(list) = std::env::var("BLAZESTITCH_REF_IMAGES") else { return };
         for path in list.split(':') {
             let image = zigzag::trace::Image::decode(&std::fs::read(path).unwrap()).unwrap();
             let (shapes, _, _) = read(&image, Some(6), 16).unwrap();
@@ -1512,13 +1513,13 @@ mod measure {
         }
     }
 
-    /// (Measuring only) ZIGZAG_REF_IMAGES=a.png:b.png: each picture's shapes,
+    /// (Measuring only) BLAZESTITCH_REF_IMAGES=a.png:b.png: each picture's shapes,
     /// how far Curvature's curve strays from the edge with the old points
     /// and the new.
     #[test]
     #[ignore]
     fn old_and_new_points_stray() {
-        let Ok(list) = std::env::var("ZIGZAG_REF_IMAGES") else { return };
+        let Ok(list) = std::env::var("BLAZESTITCH_REF_IMAGES") else { return };
         for path in list.split(':') {
             let image = zigzag::trace::Image::decode(&std::fs::read(path).unwrap()).unwrap();
             let t = std::time::Instant::now();

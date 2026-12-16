@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Point-by-point path editing: read an object's outline as Bézier anchors
 //! (design units) and write edited anchors back into its SVG element, keeping
 //! its id, paint and transform. Circles, rects and other basic shapes become
@@ -1679,6 +1680,61 @@ impl Document {
         Ok(made)
     }
 
+    /// [`Document::add_outline`] with the stitch's own settings and a
+    /// distance from the shape: `passes` (1 to 9: how many times a running
+    /// stitch goes over its line, which is how bold it is) and, for an
+    /// `offset_mm` other than 0, an outline round a new shape that far outside
+    /// each one (inside, if negative; see [`Document::offset_path`]). That
+    /// new shape isn't sewn, so what's added is the outline alone: its own
+    /// object, not following the shape if it is reshaped. All or nothing.
+    pub fn add_outline_styled(
+        &mut self,
+        indices: &[usize],
+        kind: Kind,
+        width_mm: f64,
+        passes: u32,
+        offset_mm: f64,
+        color: Option<[u8; 3]>,
+    ) -> Result<Vec<usize>> {
+        if !offset_mm.is_finite() || offset_mm.abs() > 50.0 {
+            bail!("an outline can be up to 50 mm from its shape");
+        }
+        let mut next = self.clone();
+        let mut around: Vec<usize> = indices.to_vec();
+        if offset_mm.abs() >= 0.05 {
+            let uids: Vec<usize> = indices
+                .iter()
+                .filter_map(|&i| next.shapes.get(i))
+                .map(|s| s.uid)
+                .collect();
+            let mut rings = Vec::new();
+            for uid in uids {
+                let Some(i) = next.shapes.iter().position(|s| s.uid == uid) else {
+                    continue;
+                };
+                // (An outline can't be offset into one that's sewn twice.)
+                let made = next.offset_path(&[i], offset_mm * 10.0)?;
+                rings.extend(made);
+            }
+            for &n in &rings {
+                // The ring is only a line for the outline to go along.
+                next.shapes[n].params.kind = Some(Kind::Skip);
+            }
+            around = rings;
+        }
+        let made = next.add_outline(&around, kind, width_mm, color)?;
+        let passes = passes.clamp(1, 9);
+        for &o in &made {
+            if kind == Kind::Run {
+                next.shapes[o].params.repeats = Some(passes);
+            }
+        }
+        next.rev = super::next_rev();
+        next.plan_rev = next.rev;
+        *self = next;
+        Ok(made)
+    }
+
     /// [`Document::add_outline`], on a copy of the document to keep or drop.
     fn outline_shapes(
         &mut self,
@@ -2355,7 +2411,7 @@ mod tests {
 
     #[test]
     fn a_drawing_added_to_a_reopened_file_is_its_own() {
-        // What ZigZag adds is numbered, and the numbers start with each
+        // What BlazeStitch adds is numbered, and the numbers start with each
         // session: after the ones in the file, not over them.
         let square = |x: f64| {
             [
@@ -3189,6 +3245,60 @@ mod tests {
     }
 
     #[test]
+    fn a_styled_outline_has_its_passes_and_goes_round_a_line_outside_the_shape() {
+        let svg = r##"<svg xmlns="http://www.w3.org/2000/svg" width="60mm" height="60mm" viewBox="0 0 60 60">
+          <rect id="box" x="20" y="20" width="20" height="20" fill="#2F4858"/>
+        </svg>"##;
+        let extent = |d: &Document, i: usize| match &d.shapes[i].geometry {
+            Geometry::Fill { rings, .. } => bounds_of(rings),
+            Geometry::Stroke { lines, .. } => {
+                let lines: Vec<Polyline> = lines.iter().map(|(l, _)| l.clone()).collect();
+                bounds_of(&lines)
+            }
+        };
+        fn bounds_of(rings: &[Polyline]) -> (f64, f64) {
+            let xs = rings.iter().flatten().map(|p| p.x);
+            (
+                xs.clone().fold(f64::INFINITY, f64::min),
+                xs.fold(f64::NEG_INFINITY, f64::max),
+            )
+        }
+        // On the edge: the shape's own outline, bold as asked.
+        let mut d = Document::from_svg(svg, "t", None).unwrap();
+        let near = d.add_outline_styled(&[0], Kind::Run, 1.0, 3, 0.0, None).unwrap();
+        assert_eq!(d.shapes.len(), 2);
+        assert_eq!(d.shapes[near[0]].params.repeats, Some(3));
+        let (lo, hi) = extent(&d, near[0]);
+
+        // 3 mm outside: a new line (not sewn) with the outline along it,
+        // bigger than the one on the edge by 3 mm on each side.
+        let mut d = Document::from_svg(svg, "t", None).unwrap();
+        let far = d.add_outline_styled(&[0], Kind::Run, 1.0, 2, 3.0, None).unwrap();
+        assert_eq!(d.shapes.len(), 3, "the shape, the line round it, its outline");
+        assert_eq!(d.shapes[far[0]].params.repeats, Some(2));
+        let ring = d
+            .shapes
+            .iter()
+            .position(|s| s.params.kind == Some(Kind::Skip))
+            .expect("the line outside is not sewn");
+        assert_ne!(ring, far[0]);
+        let (flo, fhi) = extent(&d, far[0]);
+        assert!((flo - (lo - 30.0)).abs() < 3.0 && (fhi - (hi + 30.0)).abs() < 3.0, "{lo} {hi} {flo} {fhi}");
+        assert!(d.to_svg().is_ok());
+
+        // Satin keeps its width; passes are for a running stitch only.
+        let mut d = Document::from_svg(svg, "t", None).unwrap();
+        let sat = d.add_outline_styled(&[0], Kind::Satin, 2.0, 5, 1.0, None).unwrap();
+        assert_eq!(d.shapes[sat[0]].params.kind, Some(Kind::Satin));
+        assert_eq!(d.shapes[sat[0]].params.repeats, None);
+
+        // All or nothing, and a distance has a limit.
+        let mut d = Document::from_svg(svg, "t", None).unwrap();
+        assert!(d.add_outline_styled(&[0], Kind::Run, 1.0, 1, 80.0, None).is_err());
+        assert_eq!(d.shapes.len(), 1);
+    }
+
+    #[test]
     fn an_outline_is_as_wide_as_asked_whatever_the_shapes_scale_and_style() {
         // Scaled 3× by its group, with a stylesheet and a `style` that both
         // say there's no stroke.
@@ -3718,11 +3828,11 @@ mod tests {
     }
 
     /// The same of your own designs: every `.svg` in the folder
-    /// `ZIGZAG_DESIGNS` names (`cargo test -- --ignored designs_of_your_own`).
+    /// `BLAZESTITCH_DESIGNS` names (`cargo test -- --ignored designs_of_your_own`).
     #[test]
     #[ignore]
     fn designs_of_your_own_come_back_the_same_with_outlines_on_everything() {
-        let dir = std::env::var("ZIGZAG_DESIGNS").expect("ZIGZAG_DESIGNS: a folder of .svg files");
+        let dir = std::env::var("BLAZESTITCH_DESIGNS").expect("BLAZESTITCH_DESIGNS: a folder of .svg files");
         let mut seen = 0;
         for entry in std::fs::read_dir(&dir).unwrap() {
             let path = entry.unwrap().path();

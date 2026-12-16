@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! A receipt is tied to one upload. Only read requests are retried automatically.
 mod pack;
 use super::*;
@@ -687,7 +688,7 @@ impl Batch {
             .id_salt("connect-debug")
             .show(ui, |ui| {
                 let mut text = format!(
-                    "ZigZag {} · ZigZag Connect · {} {}\n",
+                    "BlazeStitch {} · BlazeStitch Connect · {} {}\n",
                     env!("CARGO_PKG_VERSION"),
                     tr("Firmware"),
                     self.firmware.as_deref().map(safe_code).unwrap_or("—")
@@ -912,7 +913,7 @@ fn history_row(ui: &mut egui::Ui, stick: &Stick, index: usize, job: &Value) {
                     .saturating_sub(created);
                 let fw = stick.firmware.as_deref().map(safe_code).unwrap_or("—");
                 let info = format!(
-                    "ZigZag Connect · {path} · {bytes} B\njob={id}\nstate={} code={reason} \
+                    "BlazeStitch Connect · {path} · {bytes} B\njob={id}\nstate={} code={reason} \
              created_ms={created} elapsed_ms={ms} current_firmware={fw}",
                     safe_code(state)
                 );

@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! zigzag.diy's lettering fonts: the catalogue (`GET /v1/fonts`) lists
 //! each family's files at addresses that never change, each with its
 //! SHA-256, and a download is kept only when it matches. The catalogue is
@@ -277,7 +278,7 @@ pub struct FontItem {
     pub embroidery: bool,
     /// Embrilliance BX stitch-based font (cached so the font menu avoids locking per row).
     pub bx: bool,
-    /// Added since ZigZag opened (Add Fonts): marked with a blue dot.
+    /// Added since BlazeStitch opened (Add Fonts): marked with a blue dot.
     pub new: bool,
 }
 
@@ -578,7 +579,7 @@ impl FontStore {
 }
 
 /// Of the lettering fonts `named`, those another device can't get: neither
-/// bundled with ZigZag nor in zigzag.diy's catalogue (fonts this computer
+/// bundled with BlazeStitch nor in zigzag.diy's catalogue (fonts this computer
 /// has of its own, which aren't ours to pass on). Nothing is said while the
 /// catalogue isn't known (offline, at first), rather than guess.
 pub fn only_here(named: &[String], bundled: &[String], catalogue: &[CatFont], known: bool) -> Vec<String> {

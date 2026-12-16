@@ -1,10 +1,10 @@
-# ZigZag beside other embroidery software
+# BlazeStitch beside other embroidery software
 
 ## Ink/Stitch
 
 Checked against [Ink/Stitch](https://inkstitch.org/)'s features and tool docs:
 
-| Ink/Stitch | ZigZag |
+| Ink/Stitch | BlazeStitch |
 |---|---|
 | Running, bean, manual stitch; satin column (two rails with rungs), E-stitch; tatami, contour, circular (spiral) fill | ✓ |
 | Open contour, meander, cross-stitch and tartan fills; S-stitch, zigzag and multicolor satin | ✓ |
@@ -20,7 +20,7 @@ Checked against [Ink/Stitch](https://inkstitch.org/)'s features and tool docs:
 
 Checked against Wilcom Hatch's core feature set:
 
-| Hatch | ZigZag |
+| Hatch | BlazeStitch |
 |---|---|
 | Tatami, satin, run/triple run, contour fill, blanket, appliqué, manual stitches | ✓ |
 | Auto underlay, pull compensation, auto spacing, satin auto-split, short stitches | ✓ |

@@ -8,7 +8,7 @@
       "default_hoop": "100x100",
       "format": "pen",
       "link": "skitch",
-      "source": "Sewn on a Skitch from ZigZag.",
+      "source": "Sewn on a Skitch from BlazeStitch.",
       "tested": true
     },
     {
@@ -19,7 +19,7 @@
       "default_hoop": "100x100",
       "format": "pes",
       "link": "brother-usb",
-      "source": "Brother's PE545 product page and its help page on the formats these machines read. On its USB cable it shows up as a drive (Brother's manuals); sending that way is untested from ZigZag.",
+      "source": "Brother's PE545 product page and its help page on the formats these machines read. On its USB cable it shows up as a drive (Brother's manuals); sending that way is untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -30,7 +30,7 @@
       "default_hoop": "130x180",
       "format": "pes",
       "link": "brother-wlan",
-      "source": "Brother's SE2000 and PE900 product pages and its help page on the formats these machines read. Both have Wireless LAN; how it takes designs is from open reverse-engineering of Brother's Design Database Transfer, tested by others on an SE700 and a BP1530L, not yet from ZigZag.",
+      "source": "Brother's SE2000 and PE900 product pages and its help page on the formats these machines read. Both have Wireless LAN; how it takes designs is from open reverse-engineering of Brother's Design Database Transfer, tested by others on an SE700 and a BP1530L, not yet from BlazeStitch.",
       "tested": false
     },
     {
@@ -41,7 +41,7 @@
       "default_hoop": "100x100",
       "format": "pes",
       "link": "brother-wlan",
-      "source": "Brother's SE700 product page. Its Wireless LAN takes designs as Brother's Design Database Transfer sends them: reverse-engineered by others and tested by them on an SE700, not yet from ZigZag.",
+      "source": "Brother's SE700 product page. Its Wireless LAN takes designs as Brother's Design Database Transfer sends them: reverse-engineered by others and tested by them on an SE700, not yet from BlazeStitch.",
       "tested": false
     },
     {
@@ -52,7 +52,7 @@
       "default_hoop": "272x408",
       "format": "pes",
       "link": "brother-wlan",
-      "source": "Brother's XP3 pages (US and Australia): hoops and the formats it reads. Wireless LAN, and a drive on its USB cable. Untested from ZigZag.",
+      "source": "Brother's XP3 pages (US and Australia): hoops and the formats it reads. Wireless LAN, and a drive on its USB cable. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -63,7 +63,7 @@
       "default_hoop": "240x360",
       "format": "pes",
       "link": "brother-wlan",
-      "source": "Brother's XE2 page: its hoops. Wireless LAN, and a drive on its USB cable. Untested from ZigZag.",
+      "source": "Brother's XE2 page: its hoops. Wireless LAN, and a drive on its USB cable. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -85,7 +85,7 @@
       "default_hoop": "160x260",
       "format": "pes",
       "link": "brother-wifi",
-      "source": "Brother NZ specification sheet, page 2, included frames and Design Database Transfer. Wi-Fi untested in ZigZag. https://www.brother.co.nz/hubfs/Downloads/Brochures/NV880E_Brochure.pdf",
+      "source": "Brother NZ specification sheet, page 2, included frames and Design Database Transfer. Wi-Fi untested in BlazeStitch. https://www.brother.co.nz/hubfs/Downloads/Brochures/NV880E_Brochure.pdf",
       "tested": false
     },
     {
@@ -96,7 +96,7 @@
       "default_hoop": "160x260",
       "format": "pes",
       "link": "brother-usb",
-      "source": "Brother's NQ1700E accessory sheet: 160 × 260 and 130 × 180 included, 100 × 100 optional. A drive on its USB cable. Untested from ZigZag.",
+      "source": "Brother's NQ1700E accessory sheet: 160 × 260 and 130 × 180 included, 100 × 100 optional. A drive on its USB cable. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -107,7 +107,7 @@
       "default_hoop": "200x300",
       "format": "pes",
       "link": "brother-usb",
-      "source": "Retailer listings of the V3 Limited Edition (Brother UK dealers): 200 × 300 and 200 × 200 hoops included, reads PES from a USB stick, no Wireless LAN. Untested from ZigZag.",
+      "source": "Retailer listings of the V3 Limited Edition (Brother UK dealers): 200 × 300 and 200 × 200 hoops included, reads PES from a USB stick, no Wireless LAN. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -119,7 +119,7 @@
       "format": "pes",
       "min_stitch_mm": 0.4,
       "link": "brother-usb",
-      "source": "Brother's PR680W manual and spec page: frames 300 wide × 200 deep, 180 × 130, 100 × 100 and 60 × 40 mm. PR manuals: the machine ships set to delete stitches of 0.3 mm or less. On its USB cable it shows up as a drive; sending that way is untested from ZigZag.",
+      "source": "Brother's PR680W manual and spec page: frames 300 wide × 200 deep, 180 × 130, 100 × 100 and 60 × 40 mm. PR manuals: the machine ships set to delete stitches of 0.3 mm or less. On its USB cable it shows up as a drive; sending that way is untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -130,7 +130,7 @@
       "default_hoop": "100x100",
       "format": "pes",
       "link": "brother-usb",
-      "source": "Brother's PE535 page (brother-usa.com): 4 × 4 field. Untested from ZigZag.",
+      "source": "Brother's PE535 page (brother-usa.com): 4 × 4 field. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -141,7 +141,7 @@
       "default_hoop": "100x100",
       "format": "pes",
       "link": "brother-usb",
-      "source": "Brother's SE630 page (brother-usa.com): 4 × 4 field, reads PES. Untested from ZigZag.",
+      "source": "Brother's SE630 page (brother-usa.com): 4 × 4 field, reads PES. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -152,7 +152,7 @@
       "default_hoop": "100x100",
       "format": "pes",
       "link": "brother-usb",
-      "source": "Brother's NS1850D page (brother-usa.com): 4 × 4 field. Untested from ZigZag.",
+      "source": "Brother's NS1850D page (brother-usa.com): 4 × 4 field. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -163,7 +163,7 @@
       "default_hoop": "130x180",
       "format": "pes",
       "link": "brother-usb",
-      "source": "Brother's PE800 page (brother-usa.com): the 5 × 7 hoop included. Untested from ZigZag.",
+      "source": "Brother's PE800 page (brother-usa.com): the 5 × 7 hoop included. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -174,7 +174,7 @@
       "default_hoop": "130x180",
       "format": "pes",
       "link": "brother-usb",
-      "source": "Brother's SE1900 page (brother-usa.com): 5 × 7 field. Untested from ZigZag.",
+      "source": "Brother's SE1900 page (brother-usa.com): 5 × 7 field. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -185,7 +185,7 @@
       "default_hoop": "160x260",
       "format": "pes",
       "link": "brother-wlan",
-      "source": "Brother's NQ3550W page (brother-usa.com): 6 × 10 field; the frames as the NQ1700E's. Untested from ZigZag.",
+      "source": "Brother's NQ3550W page (brother-usa.com): 6 × 10 field; the frames as the NQ1700E's. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -196,7 +196,7 @@
       "default_hoop": "160x260",
       "format": "pes",
       "link": "brother-wlan",
-      "source": "Brother's BP1530L operation manual: designs up to 26 × 16 cm in PES, PHC, PEN or DST, by Wireless LAN or a USB flash drive; frames of 26 × 16, 18 × 13, 10 × 10 and 2 × 6 cm, the smaller three sold separately with some models. Over Wireless LAN the machine reports a 160 × 260 mm field (firmware 1.73); a 150 × 250 mm design sent from ZigZag that way sewed out in the 26 × 16 frame.",
+      "source": "Brother's BP1530L operation manual: designs up to 26 × 16 cm in PES, PHC, PEN or DST, by Wireless LAN or a USB flash drive; frames of 26 × 16, 18 × 13, 10 × 10 and 2 × 6 cm, the smaller three sold separately with some models. Over Wireless LAN the machine reports a 160 × 260 mm field (firmware 1.73); a 150 × 250 mm design sent from BlazeStitch that way sewed out in the 26 × 16 frame.",
       "tested": true
     },
     {
@@ -207,7 +207,7 @@
       "default_hoop": "272x408",
       "format": "pes",
       "link": "brother-wlan",
-      "source": "Brother Australia's XP1 page: four frames (tall layout inferred). Untested from ZigZag.",
+      "source": "Brother Australia's XP1 page: four frames (tall layout inferred). Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -218,7 +218,7 @@
       "default_hoop": "272x408",
       "format": "pes",
       "link": "brother-wlan",
-      "source": "Brother's XP2 page (brother-usa.com): 10⅝ × 16, 10⅝ × 10⅝, 5 × 7, 4 × 4. Untested from ZigZag.",
+      "source": "Brother's XP2 page (brother-usa.com): 10⅝ × 16, 10⅝ × 10⅝, 5 × 7, 4 × 4. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -229,7 +229,7 @@
       "default_hoop": "240x360",
       "format": "pes",
       "link": "brother-wlan",
-      "source": "Brother Australia's and Canada's XJ1 pages: 240 (x) × 360 (Y). Untested from ZigZag.",
+      "source": "Brother Australia's and Canada's XJ1 pages: 240 (x) × 360 (Y). Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -240,7 +240,7 @@
       "default_hoop": "240x360",
       "format": "pes",
       "link": "brother-wlan",
-      "source": "Brother Australia's XJ2 page: 240 (x) × 360 (Y). Untested from ZigZag.",
+      "source": "Brother Australia's XJ2 page: 240 (x) × 360 (Y). Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -251,7 +251,7 @@
       "default_hoop": "240x360",
       "format": "pes",
       "link": "brother-wlan",
-      "source": "Brother Australia's XE1 page: two frames. Untested from ZigZag.",
+      "source": "Brother Australia's XE1 page: two frames. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -262,7 +262,7 @@
       "default_hoop": "240x360",
       "format": "pes",
       "link": "brother-wlan",
-      "source": "Brother Australia's XV8550D page: five frames (tall layout inferred). Untested from ZigZag.",
+      "source": "Brother Australia's XV8550D page: five frames (tall layout inferred). Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -273,7 +273,7 @@
       "default_hoop": "360x200",
       "format": "pes",
       "link": "brother-usb",
-      "source": "Brother's PR1055X sell sheet and South Africa page: 14 × 8 in, frames wide as the PR680W's. Untested from ZigZag.",
+      "source": "Brother's PR1055X sell sheet and South Africa page: 14 × 8 in, frames wide as the PR680W's. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -284,7 +284,7 @@
       "default_hoop": "200x200",
       "format": "pes",
       "link": "brother-usb",
-      "source": "Brother Australia's PRS100 page: single-needle, reads PES, PHC and DST (its small compact frames left out). Untested from ZigZag.",
+      "source": "Brother Australia's PRS100 page: single-needle, reads PES, PHC and DST (its small compact frames left out). Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -295,7 +295,7 @@
       "default_hoop": "300x200",
       "format": "pes",
       "link": "brother-usb",
-      "source": "Brother's PR1X brochure: 12 × 8 and 4 × 4 in (wide, as the PR frames). Untested from ZigZag.",
+      "source": "Brother's PR1X brochure: 12 × 8 and 4 × 4 in (wide, as the PR frames). Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -306,7 +306,7 @@
       "default_hoop": "160x260",
       "format": "pes",
       "link": "brother-wlan",
-      "source": "Baby Lock's Flare page: 6¼ × 10¼ and 5 × 7. Baby Lock's embroidery comparison chart (babylock.com): reads PES, PHC and DST; mm sizes are Brother's matching frames. Untested from ZigZag.",
+      "source": "Baby Lock's Flare page: 6¼ × 10¼ and 5 × 7. Baby Lock's embroidery comparison chart (babylock.com): reads PES, PHC and DST; mm sizes are Brother's matching frames. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -317,7 +317,7 @@
       "default_hoop": "160x260",
       "format": "pes",
       "link": "brother-wlan",
-      "source": "Baby Lock's embroidery comparison chart (babylock.com): reads PES, PHC and DST; mm sizes are Brother's matching frames. Untested from ZigZag.",
+      "source": "Baby Lock's embroidery comparison chart (babylock.com): reads PES, PHC and DST; mm sizes are Brother's matching frames. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -328,7 +328,7 @@
       "default_hoop": "100x100",
       "format": "pes",
       "link": "brother-wlan",
-      "source": "Baby Lock's embroidery comparison chart (babylock.com): reads PES, PHC and DST; mm sizes are Brother's matching frames. Untested from ZigZag.",
+      "source": "Baby Lock's embroidery comparison chart (babylock.com): reads PES, PHC and DST; mm sizes are Brother's matching frames. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -339,7 +339,7 @@
       "default_hoop": "130x180",
       "format": "pes",
       "link": "brother-usb",
-      "source": "Baby Lock's embroidery comparison chart (babylock.com): reads PES, PHC and DST; mm sizes are Brother's matching frames. Its 5 × 12 multi-position hoop left out. Untested from ZigZag.",
+      "source": "Baby Lock's embroidery comparison chart (babylock.com): reads PES, PHC and DST; mm sizes are Brother's matching frames. Its 5 × 12 multi-position hoop left out. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -350,7 +350,7 @@
       "default_hoop": "200x300",
       "format": "pes",
       "link": "brother-usb",
-      "source": "Baby Lock's embroidery comparison chart (babylock.com): reads PES, PHC and DST; mm sizes are Brother's matching frames. Tall layout inferred. Untested from ZigZag.",
+      "source": "Baby Lock's embroidery comparison chart (babylock.com): reads PES, PHC and DST; mm sizes are Brother's matching frames. Tall layout inferred. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -361,7 +361,7 @@
       "default_hoop": "240x360",
       "format": "pes",
       "link": "brother-wlan",
-      "source": "Baby Lock's embroidery comparison chart (babylock.com): reads PES, PHC and DST; mm sizes are Brother's matching frames. Untested from ZigZag.",
+      "source": "Baby Lock's embroidery comparison chart (babylock.com): reads PES, PHC and DST; mm sizes are Brother's matching frames. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -372,7 +372,7 @@
       "default_hoop": "240x360",
       "format": "pes",
       "link": "brother-wlan",
-      "source": "Baby Lock's embroidery comparison chart (babylock.com): reads PES, PHC and DST; mm sizes are Brother's matching frames. Untested from ZigZag.",
+      "source": "Baby Lock's embroidery comparison chart (babylock.com): reads PES, PHC and DST; mm sizes are Brother's matching frames. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -383,7 +383,7 @@
       "default_hoop": "272x408",
       "format": "pes",
       "link": "brother-wlan",
-      "source": "Baby Lock's Solaris Vision page (the two smaller frames from retailers). Baby Lock's embroidery comparison chart (babylock.com): reads PES, PHC and DST; mm sizes are Brother's matching frames. Untested from ZigZag.",
+      "source": "Baby Lock's Solaris Vision page (the two smaller frames from retailers). Baby Lock's embroidery comparison chart (babylock.com): reads PES, PHC and DST; mm sizes are Brother's matching frames. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -394,7 +394,7 @@
       "default_hoop": "300x200",
       "format": "pes",
       "link": "brother-wlan",
-      "source": "Baby Lock's embroidery comparison chart (babylock.com): reads PES, PHC and DST; mm sizes are Brother's matching frames. A PR680W twin: frames wide as Brother's PR. Untested from ZigZag.",
+      "source": "Baby Lock's embroidery comparison chart (babylock.com): reads PES, PHC and DST; mm sizes are Brother's matching frames. A PR680W twin: frames wide as Brother's PR. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -405,7 +405,7 @@
       "default_hoop": "360x200",
       "format": "pes",
       "link": "brother-wlan",
-      "source": "Baby Lock's embroidery comparison chart (babylock.com): reads PES, PHC and DST; mm sizes are Brother's matching frames. Frames wide as Brother's PR; a 14 × 14 is optional. Untested from ZigZag.",
+      "source": "Baby Lock's embroidery comparison chart (babylock.com): reads PES, PHC and DST; mm sizes are Brother's matching frames. Frames wide as Brother's PR; a 14 × 14 is optional. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -416,7 +416,7 @@
       "default_hoop": "360x200",
       "format": "pes",
       "link": "brother-usb",
-      "source": "Baby Lock's Valiant page: field 7⅞ × 14 in, four hoops (mm from a retailer). Baby Lock's embroidery comparison chart (babylock.com): reads PES, PHC and DST; mm sizes are Brother's matching frames. Untested from ZigZag.",
+      "source": "Baby Lock's Valiant page: field 7⅞ × 14 in, four hoops (mm from a retailer). Baby Lock's embroidery comparison chart (babylock.com): reads PES, PHC and DST; mm sizes are Brother's matching frames. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -427,7 +427,7 @@
       "default_hoop": "200x200",
       "format": "pes",
       "link": "brother-usb",
-      "source": "Baby Lock's Alliance page: a PRS100 twin. Baby Lock's embroidery comparison chart (babylock.com): reads PES, PHC and DST; mm sizes are Brother's matching frames. Untested from ZigZag.",
+      "source": "Baby Lock's Alliance page: a PRS100 twin. Baby Lock's embroidery comparison chart (babylock.com): reads PES, PHC and DST; mm sizes are Brother's matching frames. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -438,7 +438,7 @@
       "default_hoop": "300x200",
       "format": "pes",
       "link": "brother-usb",
-      "source": "Baby Lock's embroidery comparison chart (babylock.com): reads PES, PHC and DST; mm sizes are Brother's matching frames. 8 × 12 and 4 × 4 (wide, as the PR1X). Untested from ZigZag.",
+      "source": "Baby Lock's embroidery comparison chart (babylock.com): reads PES, PHC and DST; mm sizes are Brother's matching frames. 8 × 12 and 4 × 4 (wide, as the PR1X). Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -448,7 +448,7 @@
       "hoops": ["145x255", "100x130", "165x265", "150x400", "50x72"],
       "default_hoop": "145x255",
       "format": "exp",
-      "source": "Largest field 150 × 400 (Mega). BERNINA's accessory catalogue (Medium 100 × 130, Large Oval 145 × 255, Midi 165 × 265, Mega 150 × 400, Maxi 210 × 400, Jumbo 260 × 400) and its manuals and brochures; reads EXP, with its thread colors in an .inf beside it (written too). Long side front to back. Untested from ZigZag. B 540 and B 580 (Liberty Edition) from their 5 Series brochures; Small 50 × 72 from BERNINA's 2024/25 catalogue.",
+      "source": "Largest field 150 × 400 (Mega). BERNINA's accessory catalogue (Medium 100 × 130, Large Oval 145 × 255, Midi 165 × 265, Mega 150 × 400, Maxi 210 × 400, Jumbo 260 × 400) and its manuals and brochures; reads EXP, with its thread colors in an .inf beside it (written too). Long side front to back. Untested from BlazeStitch. B 540 and B 580 (Liberty Edition) from their 5 Series brochures; Small 50 × 72 from BERNINA's 2024/25 catalogue.",
       "tested": false
     },
     {
@@ -458,7 +458,7 @@
       "hoops": ["145x255", "100x130", "165x265", "150x400", "210x400", "50x72"],
       "default_hoop": "145x255",
       "format": "exp",
-      "source": "Largest field 210 × 400 (Maxi; the Jumbo is held to it). BERNINA's accessory catalogue (Medium 100 × 130, Large Oval 145 × 255, Midi 165 × 265, Mega 150 × 400, Maxi 210 × 400, Jumbo 260 × 400) and its manuals and brochures; reads EXP, with its thread colors in an .inf beside it (written too). Long side front to back. Untested from ZigZag. PRO models and the B 790 ULTRA (2026) from BERNINA's 7 Series pages and PRO brochure; Small 50 × 72 included (2024/25 catalogue).",
+      "source": "Largest field 210 × 400 (Maxi; the Jumbo is held to it). BERNINA's accessory catalogue (Medium 100 × 130, Large Oval 145 × 255, Midi 165 × 265, Mega 150 × 400, Maxi 210 × 400, Jumbo 260 × 400) and its manuals and brochures; reads EXP, with its thread colors in an .inf beside it (written too). Long side front to back. Untested from BlazeStitch. PRO models and the B 790 ULTRA (2026) from BERNINA's 7 Series pages and PRO brochure; Small 50 × 72 included (2024/25 catalogue).",
       "tested": false
     },
     {
@@ -468,7 +468,7 @@
       "hoops": ["145x255", "100x130", "165x265", "150x400", "210x400", "260x400", "50x72"],
       "default_hoop": "145x255",
       "format": "exp",
-      "source": "Largest field 260 × 400 (Jumbo). BERNINA's accessory catalogue (Medium 100 × 130, Large Oval 145 × 255, Midi 165 × 265, Mega 150 × 400, Maxi 210 × 400, Jumbo 260 × 400) and its manuals and brochures; reads EXP, with its thread colors in an .inf beside it (written too). Long side front to back. Untested from ZigZag. Small 50 × 72 included (2024/25 catalogue).",
+      "source": "Largest field 260 × 400 (Jumbo). BERNINA's accessory catalogue (Medium 100 × 130, Large Oval 145 × 255, Midi 165 × 265, Mega 150 × 400, Maxi 210 × 400, Jumbo 260 × 400) and its manuals and brochures; reads EXP, with its thread colors in an .inf beside it (written too). Long side front to back. Untested from BlazeStitch. Small 50 × 72 included (2024/25 catalogue).",
       "tested": false
     },
     {
@@ -478,7 +478,7 @@
       "hoops": ["305x410", "145x255", "100x130", "50x72", "260x400", "210x400", "150x400", "165x265"],
       "default_hoop": "305x410",
       "format": "exp",
-      "source": "BERNINA's B 990 brochure: Giant 305 × 410 (its field), Large Oval, Medium and Small included; Jumbo, Maxi, Mega, Midi sold for it. Long side front to back. Reads EXP (and DST, PES, JEF and others). Untested from ZigZag.",
+      "source": "BERNINA's B 990 brochure: Giant 305 × 410 (its field), Large Oval, Medium and Small included; Jumbo, Maxi, Mega, Midi sold for it. Long side front to back. Reads EXP (and DST, PES, JEF and others). Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -488,7 +488,7 @@
       "hoops": ["409x394", "150x150", "120x120", "90x90"],
       "default_hoop": "409x394",
       "format": "exp",
-      "source": "BERNINA's E 16 PRO page: largest field 16.1 × 15.5 in; round 90, 120 and 150 mm tubular hoops (their squares here; a design must fit the circle). Melco-built, reads EXP as Melco's. Add your own hoops in a machine of your own. Untested from ZigZag.",
+      "source": "BERNINA's E 16 PRO page: largest field 16.1 × 15.5 in; round 90, 120 and 150 mm tubular hoops (their squares here; a design must fit the circle). Melco-built, reads EXP as Melco's. Add your own hoops in a machine of your own. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -498,7 +498,7 @@
       "hoops": ["160x260", "120x180", "50x70"],
       "default_hoop": "160x260",
       "format": "exp",
-      "source": "bernette's b70 DECO page and range features sheet: reads EXP (and PES, DST, JEF, VP3). Untested from ZigZag.",
+      "source": "bernette's b70 DECO page and range features sheet: reads EXP (and PES, DST, JEF, VP3). Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -508,7 +508,7 @@
       "hoops": ["160x260", "120x180", "50x70"],
       "default_hoop": "160x260",
       "format": "exp",
-      "source": "bernette's range features sheet: the b70's embroidery unit. Untested from ZigZag. The Yaya Han and Harry Potter editions are the same machine (bernette.com).",
+      "source": "bernette's range features sheet: the b70's embroidery unit. Untested from BlazeStitch. The Yaya Han and Harry Potter editions are the same machine (bernette.com).",
       "tested": false
     },
     {
@@ -518,7 +518,7 @@
       "hoops": ["120x180"],
       "default_hoop": "120x180",
       "format": "exp",
-      "source": "bernette.com's bernette 59 page and manual: Medium 120 × 180 and a multi-position 120 × 300 hoop sewn 120 × 180 at a time; reads EXP, PES, DST, JEF, VP3 and others. Untested from ZigZag.",
+      "source": "bernette.com's bernette 59 page and manual: Medium 120 × 180 and a multi-position 120 × 300 hoop sewn 120 × 180 at a time; reads EXP, PES, DST, JEF, VP3 and others. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -538,7 +538,7 @@
       "hoops": ["200x280", "200x200", "140x200", "140x140", "184x184"],
       "default_hoop": "200x280",
       "format": "jef",
-      "source": "Janome's 500E manual and Janome Australia's page: RE28b and SQ20b included, RE20b, SQ14b and ASQ18b optional; reads JEF. Untested from ZigZag.",
+      "source": "Janome's 500E manual and Janome Australia's page: RE28b and SQ20b included, RE20b, SQ14b and ASQ18b optional; reads JEF. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -548,7 +548,7 @@
       "hoops": ["200x200", "140x200", "140x140", "184x184"],
       "default_hoop": "200x200",
       "format": "jef",
-      "source": "Janome Australia's 400E page: SQ20b included, the others optional; reads JEF. Untested from ZigZag.",
+      "source": "Janome Australia's 400E page: SQ20b included, the others optional; reads JEF. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -558,7 +558,7 @@
       "hoops": ["280x460", "280x280", "270x270", "140x200", "100x100"],
       "default_hoop": "280x460",
       "format": "jef",
-      "source": "Janome Australia's M17 page and brochure: RE46d, SQ28d, ASQ27d, RE20d, SQ10d; reads JEF. Untested from ZigZag.",
+      "source": "Janome Australia's M17 page and brochure: RE46d, SQ28d, ASQ27d, RE20d, SQ10d; reads JEF. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -568,7 +568,7 @@
       "hoops": ["170x200", "140x140"],
       "default_hoop": "170x200",
       "format": "jef",
-      "source": "Janome Australia's S9 page and brochure: RE20a and SQ14a; JEF as Janome's own format. Untested from ZigZag.",
+      "source": "Janome Australia's S9 page and brochure: RE20a and SQ14a; JEF as Janome's own format. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -578,7 +578,7 @@
       "hoops": ["240x200", "126x110", "50x50"],
       "default_hoop": "240x200",
       "format": "jef",
-      "source": "Janome Australia's MB-7 page: reads JEF and DST (width first inferred). Untested from ZigZag.",
+      "source": "Janome Australia's MB-7 page: reads JEF and DST (width first inferred). Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -588,7 +588,7 @@
       "hoops": ["170x200", "140x140"],
       "default_hoop": "170x200",
       "format": "jef",
-      "source": "Janome Australia's 9850 page: SQ14a, RE20a optional. Untested from ZigZag.",
+      "source": "Janome Australia's 9850 page: SQ14a, RE20a optional. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -598,7 +598,7 @@
       "hoops": ["230x300", "230x230", "140x140", "100x40"],
       "default_hoop": "230x300",
       "format": "jef",
-      "source": "Janome's MC14000 info sheet: GR, SQ23, SQ14, FA10; reads JEF. Untested from ZigZag.",
+      "source": "Janome's MC14000 info sheet: GR, SQ23, SQ14, FA10; reads JEF. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -608,7 +608,7 @@
       "hoops": ["230x300", "230x230", "220x220", "140x140", "100x40"],
       "default_hoop": "230x300",
       "format": "jef",
-      "source": "Janome's MC15000 brochure: its hoops; JEF as Janome's own format. Untested from ZigZag.",
+      "source": "Janome's MC15000 brochure: its hoops; JEF as Janome's own format. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -618,7 +618,7 @@
       "hoops": ["200x360", "200x200", "140x200", "140x140"],
       "default_hoop": "200x360",
       "format": "jef",
-      "source": "Elna's eXpressive 830L sell sheet: Janome's RE36b, SQ20b, RE20b, SQ14b hoops; JEF inferred from them. Untested from ZigZag.",
+      "source": "Elna's eXpressive 830L sell sheet: Janome's RE36b, SQ20b, RE20b, SQ14b hoops; JEF inferred from them. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -637,7 +637,7 @@
       "hoops": ["260x465", "200x360", "150x240", "120x120"],
       "default_hoop": "260x465",
       "format": "vp3",
-      "source": "The EPIC 3 product page and user manual: the hoops included; reads VP3. Untested from ZigZag.",
+      "source": "The EPIC 3 product page and user manual: the hoops included; reads VP3. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -647,7 +647,7 @@
       "hoops": ["260x360", "200x260", "120x120", "350x360"],
       "default_hoop": "260x360",
       "format": "vp3",
-      "source": "The Ruby 90 product page and manual: Imperial, Crown and Splendid hoops, Majestic optional; reads VP3. Untested from ZigZag.",
+      "source": "The Ruby 90 product page and manual: Imperial, Crown and Splendid hoops, Majestic optional; reads VP3. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -657,7 +657,7 @@
       "hoops": ["150x240"],
       "default_hoop": "150x240",
       "format": "vp3",
-      "source": "Husqvarna Viking's Topaz 25 features sheet: its field. Untested from ZigZag.",
+      "source": "Husqvarna Viking's Topaz 25 features sheet: its field. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -667,7 +667,7 @@
       "hoops": ["150x240"],
       "default_hoop": "150x240",
       "format": "vp3",
-      "source": "Husqvarna Viking's Topaz 40 brochure: designs up to 240 × 150 mm. Untested from ZigZag.",
+      "source": "Husqvarna Viking's Topaz 40 brochure: designs up to 240 × 150 mm. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -677,7 +677,7 @@
       "hoops": ["200x360", "120x120"],
       "default_hoop": "200x360",
       "format": "vp3",
-      "source": "The Topaz 50 page (singer.com): Royal and Splendid Square. Untested from ZigZag.",
+      "source": "The Topaz 50 page (singer.com): Royal and Splendid Square. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -687,7 +687,7 @@
       "hoops": ["200x360", "200x260", "120x120"],
       "default_hoop": "200x360",
       "format": "vp3",
-      "source": "Husqvarna Viking's Brilliance 80 features sheet: Royal, Crown, Splendid. Untested from ZigZag.",
+      "source": "Husqvarna Viking's Brilliance 80 features sheet: Royal, Crown, Splendid. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -697,7 +697,7 @@
       "hoops": ["200x360", "200x260", "120x120"],
       "default_hoop": "200x360",
       "format": "vp3",
-      "source": "The Sapphire 85 page (singer.com). Untested from ZigZag.",
+      "source": "The Sapphire 85 page (singer.com). Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -707,7 +707,7 @@
       "hoops": ["260x360", "350x360", "200x260", "120x120"],
       "default_hoop": "260x360",
       "format": "vp3",
-      "source": "PFAFF's creative icon 2 page (UK), manual and accessory catalogue: Supreme, Grand Dream, Elite and 120 × 120; reads VP3. Untested from ZigZag.",
+      "source": "PFAFF's creative icon 2 page (UK), manual and accessory catalogue: Supreme, Grand Dream, Elite and 120 × 120; reads VP3. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -717,7 +717,7 @@
       "hoops": ["260x465", "200x360", "150x240", "120x120"],
       "default_hoop": "260x465",
       "format": "vp3",
-      "source": "PFAFF's creative icon 3 features sheet (2026): creative Superior, Deluxe II, Master II and Square 120 II included. Long side front to back, as PFAFF's other hoops here. Untested from ZigZag.",
+      "source": "PFAFF's creative icon 3 features sheet (2026): creative Superior, Deluxe II, Master II and Square 120 II included. Long side front to back, as PFAFF's other hoops here. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -727,7 +727,7 @@
       "hoops": ["260x360", "200x260", "120x120"],
       "default_hoop": "260x360",
       "format": "vp3",
-      "source": "PFAFF's creative performance 950 sheet: creative Supreme, Elite and 120 Square included. Untested from ZigZag.",
+      "source": "PFAFF's creative performance 950 sheet: creative Supreme, Elite and 120 Square included. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -737,7 +737,7 @@
       "hoops": ["200x360"],
       "default_hoop": "200x360",
       "format": "vp3",
-      "source": "PFAFF's creative expression 750 one-pager: three hoops included, the largest the creative Deluxe 360 × 200 (the other two not confirmed: add them in a machine of your own). Untested from ZigZag.",
+      "source": "PFAFF's creative expression 750 one-pager: three hoops included, the largest the creative Deluxe 360 × 200 (the other two not confirmed: add them in a machine of your own). Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -747,7 +747,7 @@
       "hoops": ["200x360", "120x120"],
       "default_hoop": "200x360",
       "format": "vp3",
-      "source": "PFAFF UK's creative elevate 680 embroidery unit: creative Deluxe 360 × 200 and 120 Square. Untested from ZigZag.",
+      "source": "PFAFF UK's creative elevate 680 embroidery unit: creative Deluxe 360 × 200 and 120 Square. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -757,7 +757,7 @@
       "hoops": ["200x360", "150x240", "120x120"],
       "default_hoop": "200x360",
       "format": "vp3",
-      "source": "The creative sensation pro II manual: Deluxe, Master and 120 Square included (discontinued, still common). Untested from ZigZag.",
+      "source": "The creative sensation pro II manual: Deluxe, Master and 120 Square included (discontinued, still common). Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -767,7 +767,7 @@
       "hoops": ["200x360", "150x240", "120x120"],
       "default_hoop": "200x360",
       "format": "vp3",
-      "source": "PFAFF's creative 4.5 manual (large embroidery unit): Deluxe, Master, 120 Square. Untested from ZigZag.",
+      "source": "PFAFF's creative 4.5 manual (large embroidery unit): Deluxe, Master, 120 Square. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -777,7 +777,7 @@
       "hoops": ["260x360", "200x260", "120x120"],
       "default_hoop": "260x360",
       "format": "vp3",
-      "source": "PFAFF's creative icon accessory list: Supreme, Elite, 120 Square. Untested from ZigZag.",
+      "source": "PFAFF's creative icon accessory list: Supreme, Elite, 120 Square. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -787,7 +787,7 @@
       "hoops": ["200x260", "120x120"],
       "default_hoop": "200x260",
       "format": "vp3",
-      "source": "The creative 3.0 page (singer.com): Elite, 120 Square. Untested from ZigZag.",
+      "source": "The creative 3.0 page (singer.com): Elite, 120 Square. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -797,7 +797,7 @@
       "hoops": ["150x240"],
       "default_hoop": "150x240",
       "format": "vp3",
-      "source": "PFAFF's creative 1.5 brochure: the Master hoop. Untested from ZigZag. The creative ambition 640 comes with the same Master hoop (PFAFF UK).",
+      "source": "PFAFF's creative 1.5 brochure: the Master hoop. Untested from BlazeStitch. The creative ambition 640 comes with the same Master hoop (PFAFF UK).",
       "tested": false
     },
     {
@@ -807,7 +807,7 @@
       "hoops": ["100x170", "100x100"],
       "default_hoop": "100x170",
       "format": "vp3",
-      "source": "The creative expect 350 manual: 170 × 100 and 100 × 100 hoops; reads only VP3. Long side front to back, as PFAFF's other hoops here. Untested from ZigZag.",
+      "source": "The creative expect 350 manual: 170 × 100 and 100 × 100 hoops; reads only VP3. Long side front to back, as PFAFF's other hoops here. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -817,7 +817,7 @@
       "hoops": ["150x260", "100x100"],
       "default_hoop": "150x260",
       "format": "dst",
-      "source": "Singer's SE300 manual: its hoops, and it reads .xxx and .dst (ZigZag writes DST). Untested from ZigZag.",
+      "source": "Singer's SE300 manual: its hoops, and it reads .xxx and .dst (BlazeStitch writes DST). Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -827,7 +827,7 @@
       "hoops": ["100x170", "100x100"],
       "default_hoop": "100x170",
       "format": "vp3",
-      "source": "Singer's SE9180 pages: reads only VP3 from USB; 100 × 170 included, 100 × 100 in a bundle. Untested from ZigZag.",
+      "source": "Singer's SE9180 pages: reads only VP3 from USB; 100 × 170 included, 100 × 100 in a bundle. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -837,7 +837,7 @@
       "hoops": ["100x170"],
       "default_hoop": "100x170",
       "format": "vp3",
-      "source": "Singer India's SE9185 brochure: the SE9180's sibling (VP3 as the SE9180). Untested from ZigZag.",
+      "source": "Singer India's SE9185 brochure: the SE9180's sibling (VP3 as the SE9180). Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -896,7 +896,7 @@
       "hoops": ["110x170"],
       "default_hoop": "110x170",
       "format": "vp3",
-      "source": "W6's Stickmaschine 1000 page: Stickfläche 170 × 110 mm, one hoop; reads VP3, JEF, DST, EXP from USB. W6 doesn't say which way the field runs: long side front to back here, as home machines' hoops. Untested from ZigZag.",
+      "source": "W6's Stickmaschine 1000 page: Stickfläche 170 × 110 mm, one hoop; reads VP3, JEF, DST, EXP from USB. W6 doesn't say which way the field runs: long side front to back here, as home machines' hoops. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -906,7 +906,7 @@
       "hoops": ["130x200", "150x250", "100x100", "40x50"],
       "default_hoop": "130x200",
       "format": "dst",
-      "source": "W6's EU7 page and manual: Großer Stickrahmen 130 × 200 included; 150 × 250 (on the N 5000 and N 8000 Exklusive only), 100 × 100 and 4 × 5 cm sold for it; reads DST (and HLO), 50,000 stitches at most. Long side front to back, as W6's photos show. Untested from ZigZag.",
+      "source": "W6's EU7 page and manual: Großer Stickrahmen 130 × 200 included; 150 × 250 (on the N 5000 and N 8000 Exklusive only), 100 × 100 and 4 × 5 cm sold for it; reads DST (and HLO), 50,000 stitches at most. Long side front to back, as W6's photos show. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -916,7 +916,7 @@
       "hoops": ["130x200", "100x100", "40x50"],
       "default_hoop": "130x200",
       "format": "dst",
-      "source": "W6's EU7 page and manual: on these machines' shorter arm the 130 × 200 included hoop is the largest; 100 × 100 and 4 × 5 cm sold for it; reads DST (and HLO), 50,000 stitches at most. Untested from ZigZag.",
+      "source": "W6's EU7 page and manual: on these machines' shorter arm the 130 × 200 included hoop is the largest; 100 × 100 and 4 × 5 cm sold for it; reads DST (and HLO), 50,000 stitches at most. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -937,7 +937,7 @@
       "hoops": ["320x260"],
       "default_hoop": "320x260",
       "format": "exp",
-      "source": "Melco's Bravo page and machine comparison: 32 × 26 cm (direction not given; EXP as the Summit). Untested from ZigZag.",
+      "source": "Melco's Bravo page and machine comparison: 32 × 26 cm (direction not given; EXP as the Summit). Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -947,7 +947,7 @@
       "hoops": ["300x200", "100x100"],
       "default_hoop": "300x200",
       "format": "dst",
-      "source": "Tajima's SAI brochure: 300 wide × 200 deep; reads DST. Untested from ZigZag.",
+      "source": "Tajima's SAI brochure: 300 wide × 200 deep; reads DST. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -957,7 +957,7 @@
       "hoops": ["500x360"],
       "default_hoop": "500x360",
       "format": "dst",
-      "source": "Tajima's TMEZ-SC page: 500 wide × 360 deep. Untested from ZigZag.",
+      "source": "Tajima's TMEZ-SC page: 500 wide × 360 deep. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -967,7 +967,7 @@
       "hoops": ["300x200", "100x100"],
       "default_hoop": "300x200",
       "format": "dst",
-      "source": "JUKI Germany's QVP SAI page and brochure: Tajima's SAI under JUKI's name (JUKI's own announcement), 300 wide × 200 deep; Tajima's sheet: 300 × 200 and 100 × 100 tubular frames; reads DST. Untested from ZigZag.",
+      "source": "JUKI Germany's QVP SAI page and brochure: Tajima's SAI under JUKI's name (JUKI's own announcement), 300 wide × 200 deep; Tajima's sheet: 300 × 200 and 100 × 100 tubular frames; reads DST. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -977,7 +977,7 @@
       "hoops": ["500x360"],
       "default_hoop": "500x360",
       "format": "dst",
-      "source": "The ESP9000 manual: 500 (X) × 360 (Y) mm at most; reads Toyota (.10o), Tajima (DST) and ZSK files. The ESP9100NET brochure: the same field. Both discontinued (Aisin), still in use. Add your own hoops in a machine of your own. Untested from ZigZag.",
+      "source": "The ESP9000 manual: 500 (X) × 360 (Y) mm at most; reads Toyota (.10o), Tajima (DST) and ZSK files. The ESP9100NET brochure: the same field. Both discontinued (Aisin), still in use. Add your own hoops in a machine of your own. Untested from BlazeStitch.",
       "tested": false
     },
     {
@@ -987,7 +987,7 @@
       "hoops": ["310x210"],
       "default_hoop": "310x210",
       "format": "dst",
-      "source": "Ricoma's EM-1010 page: its field (width first inferred). Untested from ZigZag.",
+      "source": "Ricoma's EM-1010 page: its field (width first inferred). Untested from BlazeStitch.",
       "tested": false
     },
     {

@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Design checks: the size and width rules experienced digitizers apply,
 //! reported per object so the editor (and agents) can point at the problem.
 
@@ -1997,7 +1998,7 @@ fn machine_scan(design: &Design, opt: &PlanOptions, keep: Option<(&str, Option<u
         )
     });
     // Moves from one run to the next with no cut, further than a stitch
-    // can be: left as a loose thread across the design. (ZigZag's own plan
+    // can be: left as a loose thread across the design. (BlazeStitch's own plan
     // cuts anything over a millimetre; this is a file brought in, or one
     // whose cuts were taken out.)
     let mut jumps = Tally::new(SAID_JUMPS, keep);
@@ -2262,7 +2263,7 @@ fn object_issues(
     // nothing sewn later to cover it. (The planner keeps travel out of
     // sight; this is what it couldn't, measured from the stitches.)
     static TRAVEL_DEBUG: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    let travel_debug = *TRAVEL_DEBUG.get_or_init(|| std::env::var_os("ZIGZAG_TRAVEL_DEBUG").is_some());
+    let travel_debug = *TRAVEL_DEBUG.get_or_init(|| std::env::var_os("BLAZESTITCH_TRAVEL_DEBUG").is_some());
     // (Per object: the stitches it crosses, and where the most of them
     // are crossed at once.)
     let mut shows: Vec<(usize, usize, P, usize)> = Vec::new();
@@ -3644,10 +3645,10 @@ mod tests {
     }
 
     /// Your own designs' travel, judged by [`travel_seen`]: a line of
-    /// figures for each `.svg` in the folder `ZIGZAG_DESIGNS`, and the
-    /// whole. `ZIGZAG_CONNECT` sets the document's Connect and Blend
+    /// figures for each `.svg` in the folder `BLAZESTITCH_DESIGNS`, and the
+    /// whole. `BLAZESTITCH_CONNECT` sets the document's Connect and Blend
     /// first (`off`, or `connect=3,blend=12`; as saved without it), and
-    /// `ZIGZAG_TRAVEL_SHEETS` names a folder for a picture of each: its
+    /// `BLAZESTITCH_TRAVEL_SHEETS` names a folder for a picture of each: its
     /// stitches as thread, in the order sewn, with its travel drawn over
     /// them (hidden: green dashes; in sight on its own color: blue dots;
     /// in sight: yellow to red by how much it shows; cuts: red dashes),
@@ -3657,9 +3658,9 @@ mod tests {
     #[ignore]
     fn travel_in_designs_of_your_own() {
         use crate::document::Document;
-        let dir = std::env::var("ZIGZAG_DESIGNS").expect("ZIGZAG_DESIGNS: a folder of .svg files");
-        let connect = std::env::var("ZIGZAG_CONNECT").unwrap_or_default();
-        let sheets = std::env::var("ZIGZAG_TRAVEL_SHEETS").ok();
+        let dir = std::env::var("BLAZESTITCH_DESIGNS").expect("BLAZESTITCH_DESIGNS: a folder of .svg files");
+        let connect = std::env::var("BLAZESTITCH_CONNECT").unwrap_or_default();
+        let sheets = std::env::var("BLAZESTITCH_TRAVEL_SHEETS").ok();
         let mut paths: Vec<_> = std::fs::read_dir(&dir)
             .unwrap()
             .filter_map(|e| e.ok().map(|e| e.path()))
@@ -3687,7 +3688,7 @@ mod tests {
                     }
                     Some(("connect", v)) => doc.settings.connect_mm = v.parse().unwrap(),
                     Some(("blend", v)) => doc.settings.blend_mm = v.parse().unwrap(),
-                    _ => panic!("ZIGZAG_CONNECT: `{tok}` isn't off, connect=MM or blend=MM"),
+                    _ => panic!("BLAZESTITCH_CONNECT: `{tok}` isn't off, connect=MM or blend=MM"),
                 }
             }
             let d = doc.plan();
@@ -3714,7 +3715,7 @@ mod tests {
             for (t, v) in total.iter_mut().zip(row) {
                 *t += v;
             }
-            if std::env::var("ZIGZAG_TRAVEL_LIST").is_ok() {
+            if std::env::var("BLAZESTITCH_TRAVEL_LIST").is_ok() {
                 for t in all.iter().filter(|t| t.seen_mm >= TRAVEL_SEEN_MM) {
                     let s = &doc.shapes[t.shape];
                     eprintln!(

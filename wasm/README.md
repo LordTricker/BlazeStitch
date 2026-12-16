@@ -1,16 +1,16 @@
-# ZigZag's machine-file engine for JavaScript
+# BlazeStitch's machine-file engine for JavaScript
 
 Read, check, fix and convert embroidery machine files in a web page, a Web
-Worker, Node 18+, Deno or a Cloudflare Worker. It's the engine ZigZag
+Worker, Node 18+, Deno or a Cloudflare Worker. It's the engine BlazeStitch
 itself uses, compiled to WebAssembly: about 380 KB, or 127 KB brotli. Files
 never leave the machine it runs on.
 
 - **Reads and writes** PES, PEC, DST, EXP, JEF and VP3
 - **Reads** Zeng Hsing ZHS (HSING12)
-- **Checks** a file the way ZigZag's [file checker](https://zigzag.diy/tools/file-checker/)
+- **Checks** a file the way BlazeStitch's [file checker](https://zigzag.diy/tools/file-checker/)
   does, and makes the fixes that are safe to make in stitches alone
 
-It comes from [ZigZag](https://zigzag.diy), the open-source machine embroidery
+It comes from [BlazeStitch](https://zigzag.diy), the open-source machine embroidery
 editor for Mac, Windows and Linux, and is built from the same source with
 each release: [github.com/simpsoka/zigzag](https://github.com/simpsoka/zigzag)
 (this package is its `wasm/` folder). Questions and bugs go to that
@@ -20,8 +20,8 @@ repository's [issues](https://github.com/simpsoka/zigzag/issues).
 npm install zigzag-embroidery
 ```
 
-Each ZigZag release from 0.1.21 also has the same tarball attached, with
-ZigZag's version, on its
+Each BlazeStitch release from 0.1.21 also has the same tarball attached, with
+BlazeStitch's version, on its
 [release page](https://github.com/simpsoka/zigzag/releases).
 
 ```js
@@ -84,7 +84,7 @@ Worker to keep the page responsive.
 
 `remaining` lists what needs the original design, such as thread piled up
 or density, and `ready` says whether the fixed file is ready to sew. Files
-ZigZag itself exports come through with no fixes.
+BlazeStitch itself exports come through with no fixes.
 
 ## Errors
 
@@ -95,10 +95,10 @@ that engine stops working and every later call says so: `load()` a new one.
 ## The editor
 
 `zigzag-embroidery/editor` is a much larger engine (about 6 MB, 2.5 MB
-gzipped): a document you draw into, ZigZag's stitch planner, lettering, and
+gzipped): a document you draw into, BlazeStitch's stitch planner, lettering, and
 the machine-file writers, behind a wasm-bindgen API. Its document is held by
 the editor the desktop and iPad apps share, so `run_tool(name, json)` runs
-any of their commands (the tools ZigZag's agent uses: `combine_shapes`,
+any of their commands (the tools BlazeStitch's agent uses: `combine_shapes`,
 `align_objects`, `distort`, `simplify_design`, `fix_issues`…, objects by
 index), and `issue_fixes`, `fix_issue` and `auto_fix_issues` are Fix Issues. It's what the browser
 editor at [app.zigzag.diy](https://app.zigzag.diy) runs. Importing only the
@@ -114,7 +114,7 @@ s.run_tool("combine_shapes", JSON.stringify({ objects: [0, 1], op: "unite" }));
 const pes = s.export("pes");
 ```
 
-`zigzag-embroidery/editor/icons.json` has ZigZag's tool and stitch-type
+`zigzag-embroidery/editor/icons.json` has BlazeStitch's tool and stitch-type
 icons as SVG markup (name → the inside of a 24×24 SVG), to draw the same ones.
 
 ## Building
@@ -152,4 +152,4 @@ node test/corpus.mjs pkg dir out/wasm
 
 ## License
 
-Apache-2.0, as ZigZag.
+Apache-2.0, as BlazeStitch.

@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! The stitch renderer on OpenGL (glow, GLSL): see [`super`].
 
 use super::{FrameDraw, Store, bytes};
@@ -625,7 +626,7 @@ impl GlState {
         }
     }
 
-    /// The bench's timed copy of the frame's draws (`ZIGZAG_GPU_TIME=1`):
+    /// The bench's timed copy of the frame's draws (`BLAZESTITCH_GPU_TIME=1`):
     /// into a texture of the canvas's size with the GPU idle, waited for
     /// (`glFinish`), as the wgpu renderer's is.
     unsafe fn timed_copy(&mut self, draw: &FrameDraw) {

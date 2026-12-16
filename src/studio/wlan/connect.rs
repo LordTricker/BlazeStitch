@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Settings and guided setup share the signed-in account and Connect API.
 //! Only the explicit Send button can create a transfer.
 mod files;
@@ -14,7 +15,7 @@ use std::sync::mpsc;
 pub(super) use transfer::{Batch, Report, SendSession};
 use zigzag::cloud::{self, Api};
 
-pub(super) const NAME: &str = "ZigZag Connect";
+pub(super) const NAME: &str = "BlazeStitch Connect";
 const DEVICES: &str = "/v1/connect/devices";
 
 #[derive(Clone, Default)]
@@ -27,7 +28,7 @@ struct Stick {
 }
 
 fn bad_reply() -> String {
-    tr("Unexpected response from ZigZag Connect.").into()
+    tr("Unexpected response from BlazeStitch Connect.").into()
 }
 
 impl Stick {
@@ -311,14 +312,14 @@ impl Panel {
 
 fn settings_title(ui: &mut egui::Ui) {
     settings::group(ui, NAME, true);
-    setup::landing_link(ui, tr("What is ZigZag Connect?"));
+    setup::landing_link(ui, tr("What is BlazeStitch Connect?"));
     ui.add_space(12.);
 }
 
 fn pair_form(ui: &mut egui::Ui, input: &mut String, busy: bool) -> Option<String> {
     ui.strong(tr("Pair a stick"));
     ui.label(tr(
-        "Connect the stick to Wi-Fi. Enter the six characters shown under “Add to ZigZag”.",
+        "Connect the stick to Wi-Fi. Enter the six characters shown under “Add to BlazeStitch”.",
     ));
     settings::row(ui, tr("Code"), |ui, label| {
         ui.add_enabled(
@@ -729,9 +730,9 @@ mod tests {
         );
         assert!(sending.rect().contains(egui::pos2(
             sending.rect().center().x,
-            h.get_by_label("ZigZag Connect · Studio").rect().top(),
+            h.get_by_label("BlazeStitch Connect · Studio").rect().top(),
         )));
-        assert!(h.get_by_label("ZigZag Connect · Desk").rect().bottom() < sending.rect().top());
+        assert!(h.get_by_label("BlazeStitch Connect · Desk").rect().bottom() < sending.rect().top());
         assert!(!stop.requested());
         shared.lock().unwrap().checking_receipt = true;
         h.run_steps(3);
@@ -789,7 +790,7 @@ mod tests {
         h.state_mut()
             .open_settings(crate::settings::Section::Connect);
         h.run_steps(5);
-        let help = h.get_by_label("What is ZigZag Connect?").rect();
+        let help = h.get_by_label("What is BlazeStitch Connect?").rect();
         let title = h
             .get_all_by_label(NAME)
             .map(|n| n.rect())
@@ -826,7 +827,7 @@ mod tests {
             ..Default::default()
         });
         h.run_steps(5);
-        h.get_by_label("Set up ZigZag Connect").click();
+        h.get_by_label("Set up BlazeStitch Connect").click();
         h.run_steps(6);
         h.get_by_label("Continue to pairing").click();
         h.run_steps(6);
@@ -834,12 +835,12 @@ mod tests {
         assert!(h.state().wlan.connect.code.is_empty());
         h.get_by_label("Cancel").click();
         h.run_steps(6);
-        h.get_by_label("ZigZag Connect · Workshop");
+        h.get_by_label("BlazeStitch Connect · Workshop");
         assert!(h.query_by_label("Not found").is_none());
         h.state_mut().choose_machine(Some("brother-5x7"));
         h.run_steps(5);
-        assert!(h.query_by_label("ZigZag Connect · Workshop").is_none());
-        h.get_by_label("Use ZigZag Connect");
+        assert!(h.query_by_label("BlazeStitch Connect · Workshop").is_none());
+        h.get_by_label("Use BlazeStitch Connect");
         let saved = std::mem::take(&mut h.state_mut().wlan.connect.sticks);
         h.state_mut().wlan.connect.listed = true;
         h.state_mut().open_settings(Section::Connect);
@@ -848,7 +849,7 @@ mod tests {
         h.state_mut().wlan.connect.sticks = saved;
         h.run_steps(5);
         assert!(h.query_by_label("Pair").is_none());
-        let help = h.get_by_label("What is ZigZag Connect?").rect();
+        let help = h.get_by_label("What is BlazeStitch Connect?").rect();
         let refresh = h
             .get_all_by_label("Refresh")
             .map(|n| n.rect())
@@ -901,7 +902,7 @@ mod tests {
         };
         let mut stick = Stick {
             id: "unit".into(),
-            name: "ZigZag Connect 1ce8".into(),
+            name: "BlazeStitch Connect 1ce8".into(),
             firmware: None,
             online: false,
             ..Default::default()
@@ -1022,7 +1023,7 @@ mod tests {
                         let header = |name: &'static str| req.headers().iter()
                             .find(|h| h.field.equiv(name)).unwrap().value.as_str();
                         assert_eq!(header("Content-Type"), "application/gzip");
-                        let mut files: Value = serde_json::from_str(header("X-ZigZag-Files")).unwrap();
+                        let mut files: Value = serde_json::from_str(header("X-BlazeStitch-Files")).unwrap();
                         let mut compressed = Vec::new();
                         std::io::Read::read_to_end(req.as_reader(), &mut compressed).unwrap();
                         let mut decoded = Vec::new();
@@ -1286,7 +1287,7 @@ mod tests {
                             let h = req
                                 .headers()
                                 .iter()
-                                .find(|h| h.field.equiv("X-ZigZag-Files"))
+                                .find(|h| h.field.equiv("X-BlazeStitch-Files"))
                                 .unwrap()
                                 .value
                                 .as_str();

@@ -1,4 +1,5 @@
 #!/bin/bash
+# Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 # Build and publish a signed Mac release; --existing reuses the current DMG.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
@@ -15,13 +16,13 @@ esac
 command -v gh >/dev/null || { echo "Install the GitHub CLI: https://cli.github.com/" >&2; exit 1; }
 gh auth status >/dev/null
 
-repo=simpsoka/zigzag
+repo=LordTricker/BlazeStitch
 remote=$(git remote get-url origin)
 # (git@github-<name>: is an SSH host alias for github.com, for pushing
 # with another account's key.)
 case "$remote" in
-    git@github.com:simpsoka/zigzag.git|git@github.com:simpsoka/zigzag|https://github.com/simpsoka/zigzag.git|https://github.com/simpsoka/zigzag) ;;
-    git@github-*:simpsoka/zigzag.git|git@github-*:simpsoka/zigzag) ;;
+    git@github.com:LordTricker/BlazeStitch.git|git@github.com:LordTricker/BlazeStitch|https://github.com/LordTricker/BlazeStitch.git|https://github.com/LordTricker/BlazeStitch) ;;
+    git@github-*:LordTricker/BlazeStitch.git|git@github-*:LordTricker/BlazeStitch) ;;
     *) echo "origin must point to $repo." >&2; exit 1 ;;
 esac
 [[ $(git branch --show-current) == main ]] || { echo "Check out main first." >&2; exit 1; }
@@ -29,9 +30,9 @@ esac
 head=$(git rev-parse HEAD)
 remote_head=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
 [[ "$head" == "$remote_head" ]] || { echo "Push main to origin first." >&2; exit 1; }
-# ZigZag's own release: it talks to zigzag.diy and looks for updates among
-# ZigZag's releases (a build without this leaves both alone).
-export ZIGZAG_OFFICIAL_BUILD=1
+# BlazeStitch's own release: it talks to zigzag.diy and looks for updates among
+# BlazeStitch's releases (a build without this leaves both alone).
+export BLAZESTITCH_OFFICIAL_BUILD=1
 
 version=$(sed -n 's/^version = "\([^"]*\)"/\1/p' Cargo.toml | head -1)
 [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Expected a stable x.y.z version." >&2; exit 1; }
@@ -55,7 +56,7 @@ if [[ $existing == 0 ]]; then
     bash packaging/macos/make-app.sh --release
 fi
 [[ -z $(git status --porcelain) ]] || { echo "The build changed tracked files; commit and rebuild first." >&2; exit 1; }
-dmg="dist/ZigZag-$version.dmg"
+dmg="dist/BlazeStitch-$version.dmg"
 [[ -f "$dmg" ]] || { echo "Missing $dmg" >&2; exit 1; }
 hdiutil verify "$dmg"
 codesign --verify --strict "$dmg"
@@ -69,24 +70,24 @@ if [[ "${SKIP_TESTS:-}" != 1 ]]; then
     bash packaging/macos/test-update.sh
     [[ -z $(git status --porcelain) ]] || { echo "The tests changed tracked files; commit and rebuild first." >&2; exit 1; }
 fi
-cp "$dmg" dist/ZigZag.dmg
+cp "$dmg" dist/BlazeStitch.dmg
 (
     cd dist
-    shasum -a 256 "ZigZag-$version.dmg" ZigZag.dmg > SHA256SUMS.txt
+    shasum -a 256 "BlazeStitch-$version.dmg" BlazeStitch.dmg > SHA256SUMS.txt
 )
 
-git tag -a "$tag" -m "ZigZag $version" "$head"
+git tag -a "$tag" -m "BlazeStitch $version" "$head"
 git push origin "refs/tags/$tag"
 # Keep incomplete uploads out of the public latest-download link.
 gh release create "$tag" --repo "$repo" --verify-tag --draft \
-    --title "ZigZag $version" --notes-file "$notes" \
-    "$dmg" dist/ZigZag.dmg dist/SHA256SUMS.txt
+    --title "BlazeStitch $version" --notes-file "$notes" \
+    "$dmg" dist/BlazeStitch.dmg dist/SHA256SUMS.txt
 gh release edit "$tag" --repo "$repo" --draft=false --latest
-echo "Download: https://github.com/$repo/releases/latest/download/ZigZag.dmg"
-# (Copies of ZigZag from this release on find it themselves: ZigZag >
+echo "Download: https://github.com/$repo/releases/latest/download/BlazeStitch.dmg"
+# (Copies of BlazeStitch from this release on find it themselves: BlazeStitch >
 # Check for Updates reads the release just published. Nothing to do.)
 # The Homebrew cask, if there's a tap for it: never a reason to fail a
 # release that's already out.
 bash packaging/homebrew/update-cask.sh "$version" \
-    "$(awk -v f="ZigZag-$version.dmg" '$2 == f { print $1 }' dist/SHA256SUMS.txt)" \
+    "$(awk -v f="BlazeStitch-$version.dmg" '$2 == f { print $1 }' dist/SHA256SUMS.txt)" \
     || echo "The Homebrew cask wasn't updated: run packaging/homebrew/update-cask.sh by hand." >&2

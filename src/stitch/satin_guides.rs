@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Authorial satin controls. The outline stays artwork; only derived rails
 //! reach the existing satin generator. Directions can be drawn freely;
 //! divisions and legacy direction endpoints can reference Bézier segments.
@@ -63,7 +64,7 @@ pub struct SatinGuides {
     /// reset, including after saving and reopening the design.
     pub hide_joins: bool,
     /// The attribute as it was, when it couldn't be read (a newer
-    /// ZigZag's, say): written back as it is, never lost to a save.
+    /// BlazeStitch's, say): written back as it is, never lost to a save.
     pub unread: Option<String>,
     /// The attribute from before the element's live effect, which is for
     /// the outline the effect starts from: changing the effect or taking it
@@ -2376,8 +2377,8 @@ mod census {
     fn rough() -> Vec<(&'static str, Option<Effect>)> {
         vec![
             ("smooth", None),
-            ("zigzag 0.1mm", Some(Effect::ZigZag { size: 1.0, relative: false, ridges: 5, smooth: true })),
-            ("zigzag 0.3mm sharp", Some(Effect::ZigZag { size: 3.0, relative: false, ridges: 4, smooth: false })),
+            ("zigzag 0.1mm", Some(Effect::BlazeStitch { size: 1.0, relative: false, ridges: 5, smooth: true })),
+            ("zigzag 0.3mm sharp", Some(Effect::BlazeStitch { size: 3.0, relative: false, ridges: 4, smooth: false })),
             ("roughen 0.2mm", Some(Effect::Roughen { size: 2.0, relative: false, detail: 12.0, smooth: false, seed: 7 })),
             ("roughen 0.5mm smooth", Some(Effect::Roughen { size: 5.0, relative: false, detail: 6.0, smooth: true, seed: 3 })),
         ]

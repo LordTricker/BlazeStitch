@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Document tabs: several files open at once, one strip of tabs over the
 //! canvas, as in VectorCraft and Illustrator.
 //!
@@ -495,6 +496,7 @@ impl Studio {
         self.share.open = None;
         self.forget_zoom_back();
         self.layout.offset_dialog = None;
+        self.layout.outline_dialog = None;
         self.layout.cleanup_dialog = None;
         self.layout.swatch_dialog = None;
         self.layout.recolor_dialog = None;
@@ -1076,7 +1078,7 @@ impl Studio {
             .collect()
     }
 
-    /// Quit ZigZag (⌘Q, the menu): at once when every document is saved;
+    /// Quit BlazeStitch (⌘Q, the menu): at once when every document is saved;
     /// otherwise the question comes first (see [`Studio::quit_prompt`]).
     pub fn request_quit(&mut self) {
         self.finish_document_input();
@@ -1203,7 +1205,7 @@ impl Studio {
                 dialog::heading(ui, &heading);
                 dialog::body(
                     ui,
-                    tr("If you don't, nothing is lost: they come back as they are the next time you open ZigZag. Their files stay as they were until you save."),
+                    tr("If you don't, nothing is lost: they come back as they are the next time you open BlazeStitch. Their files stay as they were until you save."),
                 );
                 dialog::buttons(ui, |ui| {
                     if dialog::primary(ui, save, true).clicked() {

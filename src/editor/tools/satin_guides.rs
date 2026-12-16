@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Pointer gestures and authorial overlays for outline-based satin.
 use crate::editor::{
     Editor,
@@ -364,7 +365,7 @@ impl Workspace {
         true
     }
 
-    /// Satin `i` sewn as ZigZag would again: its directions and divisions
+    /// Satin `i` sewn as BlazeStitch would again: its directions and divisions
     /// taken off.
     pub fn reset_satin_guides(&mut self, ed: &mut Editor, i: usize) {
         let Some(mut g) = ed.doc.shapes[i].satin_guides.clone() else { return };

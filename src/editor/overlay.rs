@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! What a tool draws over the canvas (points, handles, guides, the path
 //! being drawn, labels), recorded rather than drawn: the window that
 //! shows the canvas draws it however it draws (the studio hands the shapes
@@ -179,7 +180,7 @@ impl Default for Look {
     fn default() -> Self {
         Look {
             desk: Color32::from_gray(232),
-            accent: Color32::from_rgb(10, 132, 255),
+            accent: Color32::from_rgb(255, 128, 48),
             error: Color32::from_rgb(255, 59, 48),
             secondary: Color32::from_gray(110),
             toolbar: Color32::from_gray(246),

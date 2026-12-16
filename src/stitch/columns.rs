@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Satin columns for filled shapes that one column can't sew: letters with
 //! a stem and a bowl, a bar across a stem, a counter (the hole in a P or an
 //! e), a stroke that curls round on itself.
@@ -2008,7 +2009,7 @@ fn stitched(r: &Rails) -> Polyline {
         pull: p.satin_pull(f) * 10.0,
         underlay: p.satin_underlay_for(f, w),
         underlay_inset: p.underlay_inset_mm() * 10.0,
-        underlay_spacing: satin::ZIGZAG_UNDERLAY_SPACING,
+        underlay_spacing: satin::BLAZESTITCH_UNDERLAY_SPACING,
         run_len: 25.0,
         short_stitches: p.short_stitches_on(),
         split: p.satin_split().map(|m| m * 10.0),

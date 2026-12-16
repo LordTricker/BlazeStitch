@@ -1,5 +1,6 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Capture mode, for the README's screenshots and videos: off unless the
-//! studio is started with `ZIGZAG_CAPTURE=<folder>`. Then
+//! studio is started with `BLAZESTITCH_CAPTURE=<folder>`. Then
 //!
 //! - ⌃⌥⌘S saves the window, at full (Retina) resolution, as a PNG;
 //! - ⌃⌥⌘R starts recording (the window, at half resolution, up to 30 frames a
@@ -7,11 +8,11 @@
 //!   time each one stayed on screen, which ffmpeg turns into a video
 //!   (`ffmpeg -f concat -i frames.txt …`).
 //!
-//! For pictures taken by a script, `ZIGZAG_CAPTURE_STILL=<seconds>` saves one
+//! For pictures taken by a script, `BLAZESTITCH_CAPTURE_STILL=<seconds>` saves one
 //! screenshot that long after launch and then quits, and
-//! `ZIGZAG_CAPTURE_SHOW=settings` (or `settings-connect`, `send-machine`, `send-connect`, `settings-general`, `settings-agent`, `cloud`, `wlan`, `wlan-sent`, `wlan-none`, `wlan-permission`, `wlan-several`, `wlan-connecting`, `usb`, `usb-sent`, `usb-none` in a development build,
-//! with `ZIGZAG_CAPTURE_MACHINE` for the machine,
-//! `issues`…) opens that window first. `ZIGZAG_CAPTURE_LESSON=<file.mp4>`
+//! `BLAZESTITCH_CAPTURE_SHOW=settings` (or `settings-connect`, `send-machine`, `send-connect`, `settings-general`, `settings-agent`, `cloud`, `wlan`, `wlan-sent`, `wlan-none`, `wlan-permission`, `wlan-several`, `wlan-connecting`, `usb`, `usb-sent`, `usb-none` in a development build,
+//! with `BLAZESTITCH_CAPTURE_MACHINE` for the machine,
+//! `issues`…) opens that window first. `BLAZESTITCH_CAPTURE_LESSON=<file.mp4>`
 //! saves the first lesson an agent gives (the `teach` tool), once it has
 //! played through, as a video there, as the lesson bar's Video… does.
 //!
@@ -60,16 +61,16 @@ pub struct Capture {
     stopping: Option<(Recording, Duration, Instant)>,
     stills: usize,
     takes: usize,
-    /// When to take a screenshot unasked (`ZIGZAG_CAPTURE_STILL`), and
+    /// When to take a screenshot unasked (`BLAZESTITCH_CAPTURE_STILL`), and
     /// whether to quit once it's on disk.
     auto_still: Option<Instant>,
     quit_when_written: bool,
 }
 
 impl Capture {
-    /// Capture mode, when `ZIGZAG_CAPTURE` names a folder.
+    /// Capture mode, when `BLAZESTITCH_CAPTURE` names a folder.
     pub fn from_env() -> Option<Self> {
-        let dir = PathBuf::from(std::env::var_os("ZIGZAG_CAPTURE")?);
+        let dir = PathBuf::from(std::env::var_os("BLAZESTITCH_CAPTURE")?);
         if let Err(e) = std::fs::create_dir_all(&dir) {
             eprintln!("capture: can't use {}: {e}", dir.display());
             return None;
@@ -117,7 +118,7 @@ impl Capture {
             pending,
             recording: None,
             stopping: None,
-            auto_still: std::env::var("ZIGZAG_CAPTURE_STILL")
+            auto_still: std::env::var("BLAZESTITCH_CAPTURE_STILL")
                 .ok()
                 .and_then(|v| v.parse::<f64>().ok())
                 .filter(|s| s.is_finite() && *s >= 0.0)

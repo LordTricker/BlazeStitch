@@ -1,4 +1,5 @@
-//! Translations: ZigZag's words in the language it's set to.
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
+//! Translations: BlazeStitch's words in the language it's set to.
 //!
 //! Done the gettext way, as Inkscape and Ink/Stitch do it. The English
 //! text is the key: `tr("Save As…")` is "Save As…" in English and
@@ -17,11 +18,11 @@
 //!   picked by the language's own rule (some have one form, some three).
 //!
 //! `po/zigzag.pot` lists every string to translate. A test makes sure it's
-//! current: run it with `ZIGZAG_UPDATE_PO=1` to write it again and add the
+//! current: run it with `BLAZESTITCH_UPDATE_PO=1` to write it again and add the
 //! new strings to each language's file (see `studio/language.rs`).
 //!
 //! What agents see (MCP tools, their descriptions and results), the command
-//! line and the files ZigZag writes stay in English. So do the messages of
+//! line and the files BlazeStitch writes stay in English. So do the messages of
 //! the design checks, which the window shows through `issue_text`.
 
 use std::cell::Cell;
@@ -39,7 +40,7 @@ pub struct Language {
     pub name: &'static str,
 }
 
-/// The languages ZigZag has been translated into (English is the
+/// The languages BlazeStitch has been translated into (English is the
 /// original, not one of these).
 pub const LANGUAGES: &[Language] = &[
     Language { code: "de", name: "Deutsch" },
@@ -80,7 +81,7 @@ const CATALOGS: &[(&str, &str)] = &[
 
 /// A made-up language for finding what isn't translated and what doesn't
 /// have room: every string is accented, a third longer and in brackets
-/// ("Save" is "[Šåvé ··]"). `ZIGZAG_LANG=qps`, or Settings in a debug
+/// ("Save" is "[Šåvé ··]"). `BLAZESTITCH_LANG=qps`, or Settings in a debug
 /// build. (`qps` is the code Windows uses for its pseudo-locales.)
 pub const PSEUDO: &str = "qps";
 
@@ -753,7 +754,7 @@ msgstr ""
     fn german_menus_are_german() {
         set_thread_language(Some("de"));
         assert_eq!(tr("Save As…"), "Speichern unter…");
-        assert_eq!(tr("Not a string ZigZag has"), "Not a string ZigZag has");
+        assert_eq!(tr("Not a string BlazeStitch has"), "Not a string BlazeStitch has");
         set_thread_language(None);
         assert_eq!(tr("Save As…"), "Save As…");
     }

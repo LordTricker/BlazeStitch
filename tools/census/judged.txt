@@ -2,7 +2,7 @@
 # measures against: each must find a fault where one is written here, and
 # none where the letter is clean. Only the clear cases; one per line:
 #   FAMILY<TAB>CHAR<TAB>MM<TAB>STYLE<TAB>VERDICT<TAB>WHERE
-# STYLE is the satin's id (satin: as ZigZag sews it, Auto; satin_mitred:
+# STYLE is the satin's id (satin: as BlazeStitch sews it, Auto; satin_mitred:
 # every corner mitred; satin_cut: Cut).
 # VERDICT: clean, or the fault: fan (stitches pivoting about a point),
 # outside (stitches well past the outline).

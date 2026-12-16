@@ -1,5 +1,6 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Chat history: each document's conversations with the agent in the Agent
-//! panel, kept on this computer (in ZigZag's settings folder, `chats/`),
+//! panel, kept on this computer (in BlazeStitch's settings folder, `chats/`),
 //! never in the design file. A design carries only a random id
 //! (`Settings::chats`) saying which chats are its.
 //!
@@ -255,7 +256,7 @@ impl Store {
         }
     }
 
-    /// The person's own: ZigZag's settings folder (nowhere in tests, which
+    /// The person's own: BlazeStitch's settings folder (nowhere in tests, which
     /// say where if they want one).
     pub fn usual() -> Store {
         Store::at(if cfg!(test) {

@@ -1,4 +1,4 @@
-// ZigZag's machine-file engine for JavaScript: read, check, fix and
+// BlazeStitch's machine-file engine for JavaScript: read, check, fix and
 // convert embroidery machine files. Runs in browsers, Web Workers,
 // Node 18+, Deno and Cloudflare Workers; nothing is uploaded anywhere.
 //
@@ -31,7 +31,7 @@ export async function load(source = new URL("./zigzag.wasm", import.meta.url)) {
       module = await WebAssembly.compile(await readFile(source));
     } else {
       const res = source instanceof Response ? source : await fetch(source);
-      if (!res.ok) throw new Error(`couldn't load ZigZag's engine: ${res.status} ${res.url}`);
+      if (!res.ok) throw new Error(`couldn't load BlazeStitch's engine: ${res.status} ${res.url}`);
       module = WebAssembly.compileStreaming && res.headers.get("content-type") === "application/wasm"
         ? await WebAssembly.compileStreaming(res)
         : await WebAssembly.compile(await res.arrayBuffer());
@@ -55,7 +55,7 @@ export class Engine {
     ({ reads: this.reads, writes: this.writes } = JSON.parse(td.decode(this.#out())));
   }
 
-  /** The engine's version (ZigZag's). */
+  /** The engine's version (BlazeStitch's). */
   get version() {
     this.#ok(this.#x.zz_version());
     return td.decode(this.#out());
@@ -97,7 +97,7 @@ export class Engine {
   #call(f, quiet = false) {
     if (this.#broken) {
       if (quiet) return;
-      throw new Error(`ZigZag's engine stopped earlier (${this.#broken}); load() a new one`);
+      throw new Error(`BlazeStitch's engine stopped earlier (${this.#broken}); load() a new one`);
     }
     try {
       return f();
@@ -105,7 +105,7 @@ export class Engine {
       if (e instanceof WebAssembly.RuntimeError) {
         this.#broken = e.message;
         if (quiet) return;
-        throw new Error(`ZigZag's engine stopped (${e.message}); load() a new one`);
+        throw new Error(`BlazeStitch's engine stopped (${e.message}); load() a new one`);
       }
       throw e;
     }

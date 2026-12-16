@@ -33,7 +33,7 @@ zigzag usb send logo.svg --eject         # in its machine's format, to the one m
 
 Export with *File → Export → Export As → SVG* (Styling: Presentation Attributes,
 Object IDs: Layer Names). Outline text, or it falls back to system fonts.
-Opening the ZigZag-saved SVG back in Illustrator keeps the settings in the
+Opening the BlazeStitch-saved SVG back in Illustrator keeps the settings in the
 layer names.
 
 Name layers or objects to set their stitching. Illustrator's `_x3D_`-style

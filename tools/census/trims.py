@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
+# Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 """Sort a census's trims by where the plan and the stitches part ways.
 
-    ZIGZAG_TRIMS=1 must be among the census's settings, e.g.
-    tools/census/census.sh trims-8 ZIGZAG_FONT_SIZE=11 ZIGZAG_TRIMS=1
+    BLAZESTITCH_TRIMS=1 must be among the census's settings, e.g.
+    tools/census/census.sh trims-8 BLAZESTITCH_FONT_SIZE=11 BLAZESTITCH_TRIMS=1
     tools/census/trims.py target/census/trims-8 [-v]
 
 Each letter's report (see `trim_report` in src/design.rs) says how many cuts

@@ -1,4 +1,5 @@
-"""The fonts that come with ZigZag (fonts/fonts.json), for the end of
+# Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
+"""The fonts that come with BlazeStitch (fonts/fonts.json), for the end of
 THIRD-PARTY-NOTICES.md: each license text once, with the fonts it covers
 and their copyright notices. (An OFL file's copyright lines are its own;
 the license after them is the same for every font, so it's given once.)"""
@@ -38,7 +39,7 @@ out = [
     "",
     "# Fonts",
     "",
-    "The lettering fonts that come with ZigZag (in its `fonts` folder), under",
+    "The lettering fonts that come with BlazeStitch (in its `fonts` folder), under",
     "the licenses below. Fonts downloaded later from zigzag.diy aren't part of",
     "the app; each comes under its own license, listed in the catalogue.",
     "",

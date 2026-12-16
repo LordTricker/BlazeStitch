@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 """The letters judged by eye (judged.txt here) beside what the census
 measured on them: whether its faults agree with the eye.
 
@@ -6,8 +7,8 @@ measured on them: whether its faults agree with the eye.
   tools/census/judge.py satin_mitred=target/census/try/try-15 satin_cut=DIR
 
 Each DIR a census of the popular fonts at the judged size, sewn in that
-style (try.sh's try-15 with ZIGZAG_MITRED=1 for satin_mitred, or with
-ZIGZAG_CUT=1 for satin_cut).
+style (try.sh's try-15 with BLAZESTITCH_MITRED=1 for satin_mitred, or with
+BLAZESTITCH_CUT=1 for satin_cut).
 """
 import glob, os, sys
 

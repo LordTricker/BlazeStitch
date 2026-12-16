@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! MyPatterns machine window. It shares the Skitch presentation, never its
 //! transport, unit assumptions, homing sequence or hardware commands.
 mod encode;

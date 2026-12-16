@@ -1,4 +1,5 @@
-//! zigzag: SVG → embroidery (the engine under ZigZag).
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
+//! zigzag: SVG → embroidery (the engine under BlazeStitch).
 //!
 //! Pipeline: [`svg`] import → [`design::plan`] (stitch generation + ordering)
 //! → [`formats`] writers (PES, DST, PEN, preview) → optional upload to a

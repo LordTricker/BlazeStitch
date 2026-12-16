@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! The MCP chip at the right of the status bar, next to the Skitch's: whether
 //! agents can reach the studio, and (on click) everything about it — the
 //! address, how to connect each kind of client, who has connected, the
@@ -116,14 +117,14 @@ pub fn ago(t: Instant) -> String {
     ago_secs(t.elapsed().as_secs())
 }
 
-/// The `zigzag-mcp` bridge beside this app (in the .app bundle, or the
+/// The `blazestitch-mcp` bridge beside this app (in the .app bundle, or the
 /// build folder), if there is one.
 fn bridge_path() -> Option<std::path::PathBuf> {
     let exe = std::env::current_exe().ok()?;
     let p = exe.with_file_name(if cfg!(windows) {
-        "zigzag-mcp.exe"
+        "blazestitch-mcp.exe"
     } else {
-        "zigzag-mcp"
+        "blazestitch-mcp"
     });
     p.exists().then_some(p)
 }
@@ -287,7 +288,7 @@ impl Studio {
             caption(
                 ui,
                 tr("Agents can still work headless, on a document no one sees: \
-                 zigzag-studio --mcp-stdio."),
+                 blazestitch-studio --mcp-stdio."),
             );
             return;
         };
@@ -315,12 +316,12 @@ impl Studio {
         ui.add_space(space::S);
         let bridge = bridge_path()
             .map(|p| p.display().to_string())
-            .unwrap_or_else(|| "/path/to/zigzag-mcp".into());
+            .unwrap_or_else(|| "/path/to/blazestitch-mcp".into());
         let mut entry = serde_json::json!({ "command": bridge });
         if port != crate::mcp::DEFAULT_PORT {
             entry["args"] = serde_json::json!(["--port", port.to_string()]);
         }
-        let desktop = serde_json::json!({ "mcpServers": { "zigzag": entry } }).to_string();
+        let desktop = serde_json::json!({ "mcpServers": { "blazestitch": entry } }).to_string();
         copy_block(ui, tr("Claude Desktop and other stdio clients"), &desktop);
 
         section_break(ui);
@@ -544,7 +545,7 @@ mod tests {
 
     #[test]
     fn a_prompt_says_why_the_server_is_off() {
-        // Another ZigZag holding the port isn't `--no-mcp`: the agent says which.
+        // Another BlazeStitch holding the port isn't `--no-mcp`: the agent says which.
         let mut s = Studio::with_file(None, None);
         s.mcp_ui.port = Some(7878);
         s.mcp_ui.start_error = Some("address in use".into());

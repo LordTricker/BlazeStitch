@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! The stitches drawn on any wgpu device (WGSL: Metal on the Mac and the
 //! iPad, Vulkan or DX12 elsewhere): the frames `editor::stitches` plans.
 //! The studio's OpenGL renderer (`gpu/opengl.rs`) draws the same, shader
@@ -615,7 +616,7 @@ impl StitchRenderer {
     }
 }
 
-/// GPU time of the stitches, for the bench (`ZIGZAG_GPU_TIME=1`): each
+/// GPU time of the stitches, for the bench (`BLAZESTITCH_GPU_TIME=1`): each
 /// frame's draws again, into a texture of the canvas's size, in a pass of
 /// their own, submitted alone with the GPU idle and waited for. The same
 /// as the OpenGL renderer's, so the two compare (Apple's GPUs time only

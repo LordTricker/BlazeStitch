@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Share pages at zigzag.diy/share/:id (the server's `storage.ts` › Share
 //! page): who can see one, its licence, whether others get the design
 //! itself, a proof for a customer, an order's status; the shares this
@@ -169,7 +170,7 @@ impl Settings {
 /// A design shared from this computer.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Record {
-    /// The design's id in ZigZag (`chats_id`), what it's remembered by.
+    /// The design's id in BlazeStitch (`chats_id`), what it's remembered by.
     pub design: String,
     /// Its file on the server.
     pub asset: String,
@@ -497,7 +498,7 @@ pub fn run(base: &str, cred: Cred, job: Job, send: &dyn Fn(Msg)) {
             tr("You've been signed out. Sign in again in Settings › Account to change your shares.")
                 .to_string()
         } else if e.code == "guest" {
-            tr("This computer's shares aren't known to zigzag.diy any more, so they can't be changed. Delete shares.json in ZigZag's settings folder to share as someone new.").to_string()
+            tr("This computer's shares aren't known to zigzag.diy any more, so they can't be changed. Delete shares.json in BlazeStitch's settings folder to share as someone new.").to_string()
         } else {
             e.say()
         };

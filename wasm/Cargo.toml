@@ -1,10 +1,11 @@
-# ZigZag's machine-file engine as WebAssembly, for web pages and other
+# Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
+# BlazeStitch's machine-file engine as WebAssembly, for web pages and other
 # JavaScript projects: read, check, fix and convert embroidery machine files
 # (PES, PEC, DST, EXP, JEF, VP3, ZHS, CSE in; PES, PEC, DST, EXP, JEF, VP3 out).
 # Built by build.sh into pkg/ as an npm package; see README.md.
 [package]
 name = "zigzag-wasm"
-# (Its version is ZigZag's: see build.rs.)
+# (Its version is BlazeStitch's: see build.rs.)
 version = "0.0.0"
 build = "build.rs"
 edition = "2024"

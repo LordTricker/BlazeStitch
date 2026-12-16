@@ -1,9 +1,10 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Lessons kept once they're over, for the person to open again from the
 //! card the Agent panel's chat has for each (see `Entry::Lesson`).
 //!
 //! A lesson the panel's agent gives gets a card in the chat as it starts.
 //! When it's over, its steps and the design as it was before its first step
-//! are kept: in memory, and in ZigZag's settings folder (`lessons/<id>/`,
+//! are kept: in memory, and in BlazeStitch's settings folder (`lessons/<id>/`,
 //! beside `chats/`, so the card still opens it after a restart). Writing
 //! is done on a thread of its own; only the most recent [`MOST`] are kept.
 //!
@@ -50,7 +51,7 @@ fn given(l: &Lesson) -> Value {
     })
 }
 
-/// Where lessons are kept: ZigZag's settings folder (nowhere in a
+/// Where lessons are kept: BlazeStitch's settings folder (nowhere in a
 /// rehearsal's copy, nor in tests, which say where if they want one).
 fn usual_dir() -> Option<PathBuf> {
     if cfg!(test) || rehearse::on() { None } else { crate::dock::config_file("lessons") }

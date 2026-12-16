@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Open, Place, Save As and Export panels.
 //!
 //! On macOS a blocking `NSSavePanel` / `NSOpenPanel` (`rfd::FileDialog`)
@@ -13,10 +14,10 @@
 //!
 //! On Linux the panel is the desktop's own file chooser: another program's
 //! window, asked for over D-Bus. Waiting for it on the UI thread (as
-//! `rfd::FileDialog` does, with no limit) left ZigZag's window unable to
+//! `rfd::FileDialog` does, with no limit) left BlazeStitch's window unable to
 //! draw or answer for as long as the chooser was open; and the chooser,
 //! told of no window it belonged to, went behind ours at a click on it,
-//! where nobody found it: ZigZag "froze". So there the chooser is waited
+//! where nobody found it: BlazeStitch "froze". So there the chooser is waited
 //! for off the UI thread too, it's given our window as its parent (the
 //! desktop keeps it in front of it), nothing in our window answers
 //! meanwhile but Esc, and Esc lets go of a chooser that never came.

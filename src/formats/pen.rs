@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Brother PP1 ("Skitch") PEN stitch stream: what the machine receives over
 //! Bluetooth.
 //!

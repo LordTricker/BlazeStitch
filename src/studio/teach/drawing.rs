@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! A complete picture lesson uses the tracer's points directly. The agent
 //! supplies the explanation and any finishing steps. The saved lesson is
 //! ordinary UI actions and does not need this in-memory plan to replay.
@@ -162,7 +163,7 @@ impl Studio {
         }
         let description = json!({
             "id":id, "parts":parts, "same_thread":combined, "too_small_to_fit":left_out,
-            "how":"For a complete picture pass reference_drawing to teach as {id, captions}. Don't wait for every caption, and don't draft it: the first call has the captions for importing the picture and for the first two or three parts, one short caption each. ZigZag first tries the whole picture out of sight, and once every part draws as it should, shows these while you write the next three to six, in order, for the next call. Each answer says which parts come next. Each part is drawn directly with the listed tool and checked. Same-thread cuts are already included. Put only additional finishing steps, such as Fade, in steps, with the last captions. Do not repeat the import, points or colors.",
+            "how":"For a complete picture pass reference_drawing to teach as {id, captions}. Don't wait for every caption, and don't draft it: the first call has the captions for importing the picture and for the first two or three parts, one short caption each. BlazeStitch first tries the whole picture out of sight, and once every part draws as it should, shows these while you write the next three to six, in order, for the next call. Each answer says which parts come next. Each part is drawn directly with the listed tool and checked. Same-thread cuts are already included. Put only additional finishing steps, such as Fade, in steps, with the last captions. Do not repeat the import, points or colors.",
             "captions_needed":parts.len()+1
         });
         self.teach.drawing = Some(Drawing {

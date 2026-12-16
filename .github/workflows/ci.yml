@@ -1,0 +1,28 @@
+name: CI
+
+# Quick checks on every push and pull request to this repository.
+# (Modified from the ZigZag project's workflows, Apache-2.0.)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    name: Check and test (Windows)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ci-windows
+          cache-on-failure: true
+      - name: Check the studio with Bluetooth
+        run: cargo check --locked --features gui,ble --bin blazestitch-studio
+      - name: Test the Skitch, protocol and PEN code
+        run: cargo test --locked -p zigzag-core --features ble --lib -- machine:: formats::pen

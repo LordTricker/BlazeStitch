@@ -1,9 +1,10 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! A lesson's video, made out of sight.
 //!
 //! A video of a lesson used to be made of the window itself: the lesson
 //! was played again there, laid out for the video, and each frame of the
 //! window taken as it went, which is a strange minute to sit through. Now
-//! a copy of ZigZag with no window makes it (as one rehearses an agent's
+//! a copy of BlazeStitch with no window makes it (as one rehearses an agent's
 //! lesson: see [`super::rehearse`]): it's handed the design as it was
 //! before the lesson's first step, the settings, the panels and the
 //! window's size; plays the lesson there; draws each frame on the GPU
@@ -18,7 +19,7 @@ use super::*;
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 
-/// `zigzag-studio --film <folder>`: make the video the folder describes.
+/// `blazestitch-studio --film <folder>`: make the video the folder describes.
 pub const FLAG: &str = "--film";
 
 const PROGRESS: &str = "progress.json";
@@ -39,7 +40,7 @@ enum End {
     Error(String),
 }
 
-/// A video being made out of sight: the copy of ZigZag making it, and how
+/// A video being made out of sight: the copy of BlazeStitch making it, and how
 /// far along it says it is.
 pub(crate) struct Making {
     child: std::process::Child,
@@ -66,7 +67,7 @@ impl Drop for Making {
     fn drop(&mut self) {
         let _ = self.child.kill();
         let _ = self.child.wait();
-        if std::env::var_os("ZIGZAG_REHEARSAL_KEEP").is_none() {
+        if std::env::var_os("BLAZESTITCH_REHEARSAL_KEEP").is_none() {
             let _ = std::fs::remove_dir_all(&self.dir);
         }
     }
@@ -279,14 +280,14 @@ impl Studio {
                 self.ws.status = failed(why.to_string());
             }
         } else {
-            let why = said["error"].as_str().unwrap_or("the copy of ZigZag making it stopped");
+            let why = said["error"].as_str().unwrap_or("the copy of BlazeStitch making it stopped");
             self.ws.status = failed(why.to_string());
         }
     }
 }
 
 /// The copy's whole run: `dir` is the folder it was started with. How it
-/// went is left there for the ZigZag that started it.
+/// went is left there for the BlazeStitch that started it.
 pub fn run(dir: &Path) -> i32 {
     rehearse::begin(dir);
     let said = match film_in(dir) {
@@ -309,7 +310,7 @@ fn put(dir: &Path, name: &str, v: &Value) -> bool {
 
 #[cfg(not(feature = "wgpu"))]
 fn film_in(_: &Path) -> Result<(), End> {
-    Err(End::Window("this ZigZag draws with OpenGL alone".into()))
+    Err(End::Window("this BlazeStitch draws with OpenGL alone".into()))
 }
 
 #[cfg(feature = "wgpu")]
@@ -466,7 +467,7 @@ fn progress(s: &Studio, steps: &[Step], took: &[f64]) -> (f64, usize, usize) {
     (done, (at + 1).min(n), n)
 }
 
-/// The copy's screen: frames of a ZigZag with no window, each a sixtieth
+/// The copy's screen: frames of a BlazeStitch with no window, each a sixtieth
 /// of a second on from the last by its own clock, and a picture of any of
 /// them, drawn on the GPU as the window is.
 #[cfg(feature = "wgpu")]
@@ -681,14 +682,14 @@ mod tests {
     /// made with no window, the lesson's bar says how far along it is,
     /// and the file is put where it was asked for. Needs the app built
     /// beside the tests, from the same source (`cargo build --features
-    /// gui --bin zigzag-studio`), so it's run by hand. `ZIGZAG_UNSEEN_TO`
+    /// gui --bin blazestitch-studio`), so it's run by hand. `BLAZESTITCH_UNSEEN_TO`
     /// keeps the video there to look at.
     #[test]
     #[ignore]
     fn a_lessons_video_is_made_out_of_sight_and_the_bar_says_how_far_along() {
         use egui_kittest::Harness;
         use egui_kittest::kittest::Queryable;
-        let app = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("target/debug/zigzag-studio");
+        let app = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("target/debug/blazestitch-studio");
         assert!(app.is_file(), "build the app first: {}", app.display());
         let path = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("examples/badge.svg");
         let mut h = Harness::builder()
@@ -707,7 +708,7 @@ mod tests {
         let r = h.state_mut().run_tool("teach", &lesson);
         assert!(!r.is_error, "{:?}", r.content);
         let design = h.state().ed.doc.clone();
-        let to = match std::env::var_os("ZIGZAG_UNSEEN_TO") {
+        let to = match std::env::var_os("BLAZESTITCH_UNSEEN_TO") {
             Some(p) => PathBuf::from(p),
             None => std::env::temp_dir().join(format!("zigzag-unseen-{}.mp4", std::process::id())),
         };
@@ -738,7 +739,7 @@ mod tests {
         // was, the design untouched.
         assert!(h.state().teach.is_open());
         assert_eq!(h.state().ed.doc.shapes.len(), design.shapes.len());
-        if std::env::var_os("ZIGZAG_UNSEEN_TO").is_none() {
+        if std::env::var_os("BLAZESTITCH_UNSEEN_TO").is_none() {
             let _ = std::fs::remove_file(&to);
         }
     }

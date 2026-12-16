@@ -18,11 +18,11 @@ claude mcp add --transport http zigzag http://127.0.0.1:7878/mcp
 
 **Claude Desktop / stdio clients** (`claude_desktop_config.json`):
 ```json
-{ "mcpServers": { "zigzag": { "command": "/path/to/zigzag-mcp" } } }
+{ "mcpServers": { "zigzag": { "command": "/path/to/blazestitch-mcp" } } }
 ```
-`zigzag-mcp` forwards to the running studio. Use `--port N` if you changed it.
+`blazestitch-mcp` forwards to the running studio. Use `--port N` if you changed it.
 With `"args": ["--headless"]` it works without the app open: the same tools on a
-document no one is watching (`zigzag-studio --mcp-stdio`), kept only when the
+document no one is watching (`blazestitch-studio --mcp-stdio`), kept only when the
 agent saves or exports it.
 
 Tools:

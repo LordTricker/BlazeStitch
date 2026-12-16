@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! More machine formats: Melco/Bernina EXP, Janome JEF and Husqvarna/Pfaff VP3.
 //! Byte layouts ported from pyembroidery (MIT License, Copyright (c) 2018 Tatarize).
 
@@ -48,7 +49,7 @@ pub(super) fn exp_from_stream(cmds: &[Cmd]) -> Vec<u8> {
 /// layout is pyembroidery's (`InfWriter`): a header of big-endian
 /// `1, 8`, the length of what follows and the number of threads, then
 /// for each a record of its length, index, RGB, needle (index + 1), and
-/// two NUL-terminated labels. ZigZag writes "Color N" and "Unknown".
+/// two NUL-terminated labels. BlazeStitch writes "Color N" and "Unknown".
 /// ArtLink writes a chart and a thread name.
 pub fn write_inf(d: &Design) -> Vec<u8> {
     let mut body = Vec::new();
@@ -80,7 +81,7 @@ pub(super) fn inf_records(f: &[u8]) -> Option<Vec<&[u8]>> {
     let (header, mut rest) = f.split_first_chunk::<16>()?;
     let field = |i| u32::from_be_bytes(header[i..i + 4].try_into().unwrap()) as usize;
     let count = field(12);
-    // ArtLink includes the four bytes of the length itself. ZigZag
+    // ArtLink includes the four bytes of the length itself. BlazeStitch
     // counts only the bytes that follow it.
     let length = field(8);
     if field(0) != 1 || field(4) != 8 || (length != f.len() - 12 && length != f.len() - 8)
@@ -104,7 +105,7 @@ pub(super) fn inf_records(f: &[u8]) -> Option<Vec<&[u8]>> {
 
 /// Whether an `.inf` is one [`write_inf`] wrote: every thread named
 /// "Color N" in the "Unknown" chart, which says nothing another design's
-/// file from ZigZag wouldn't. (Anything else has names someone gave it.)
+/// file from BlazeStitch wouldn't. (Anything else has names someone gave it.)
 pub fn is_own_inf(f: &[u8]) -> bool {
     inf_records(f).is_some_and(|records| {
         records.iter().enumerate().all(|(k, r)| {
@@ -440,7 +441,7 @@ mod tests {
         }
         assert_eq!(at, f.len());
         assert_eq!(seen, vec![([10, 20, 30], 1), ([200, 100, 0], 2)]);
-        // ZigZag's own is told from one with names someone gave it.
+        // BlazeStitch's own is told from one with names someone gave it.
         assert!(is_own_inf(&f));
         let named = String::from_utf8_lossy(&f).replace("Color 1", "Isacord").into_bytes();
         assert!(!is_own_inf(&named));

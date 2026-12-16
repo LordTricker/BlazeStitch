@@ -1,10 +1,11 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Distort & Transform effects: Free Distort, Pucker & Bloat, Roughen,
 //! Transform, Tweak, Twist and Zig Zag, as in Illustrator's Effect menu.
 //!
 //! Ported from VectorCraft (the ArtCraft team, MIT OR Apache-2.0):
 //! the effects from `crates/effects/src/distort.rs` and `util.rs`, and the
 //! mapping of a path through a function that isn't a straight-line one from
-//! `crates/doc/src/live/warp.rs`, onto ZigZag's own path types.
+//! `crates/doc/src/live/warp.rs`, onto BlazeStitch's own path types.
 //!
 //! What differs from VectorCraft's:
 //!
@@ -19,7 +20,7 @@
 //!   even points are what a row of stitches wants.
 //! - Transform's copies are more subpaths of the one path, so they sew as
 //!   one object; its options for patterns and stroke weights aren't here.
-//!   A positive angle turns clockwise, as ZigZag's Rotate does
+//!   A positive angle turns clockwise, as BlazeStitch's Rotate does
 //!   (VectorCraft's Transform effect turns counter-clockwise).
 
 use crate::bezier::{Anchor, BezPath, SubPath, cubic_at, split_cubic};
@@ -41,7 +42,7 @@ pub enum Kind {
     Transform,
     Tweak,
     Twist,
-    ZigZag,
+    BlazeStitch,
 }
 
 impl Kind {
@@ -53,7 +54,7 @@ impl Kind {
         Kind::Transform,
         Kind::Tweak,
         Kind::Twist,
-        Kind::ZigZag,
+        Kind::BlazeStitch,
     ];
 
     /// The name it's kept under in a document.
@@ -65,7 +66,7 @@ impl Kind {
             Kind::Transform => "transform",
             Kind::Tweak => "tweak",
             Kind::Twist => "twist",
-            Kind::ZigZag => "zig-zag",
+            Kind::BlazeStitch => "zig-zag",
         }
     }
 
@@ -98,7 +99,7 @@ impl Kind {
                 seed: 0,
             },
             Kind::Twist => Effect::Twist { angle: 0.0 },
-            Kind::ZigZag => Effect::ZigZag {
+            Kind::BlazeStitch => Effect::BlazeStitch {
                 size: 10.0,
                 relative: false,
                 ridges: 4,
@@ -282,7 +283,7 @@ pub enum Effect {
     },
     /// `ridges` points along each segment, pushed `size` to one side and
     /// the other in turn: percent of the bounds' mean side when `relative`.
-    ZigZag {
+    BlazeStitch {
         size: f64,
         relative: bool,
         ridges: usize,
@@ -303,7 +304,7 @@ impl Effect {
             Effect::Transform(_) => Kind::Transform,
             Effect::Tweak { .. } => Kind::Tweak,
             Effect::Twist { .. } => Kind::Twist,
-            Effect::ZigZag { .. } => Kind::ZigZag,
+            Effect::BlazeStitch { .. } => Kind::BlazeStitch,
         }
     }
 
@@ -334,7 +335,7 @@ impl Effect {
                 *h *= k;
                 *v *= k;
             }
-            Effect::ZigZag { size, relative, .. } if !*relative => *size *= k,
+            Effect::BlazeStitch { size, relative, .. } if !*relative => *size *= k,
             _ => {}
         }
         e
@@ -388,7 +389,7 @@ impl Effect {
                 ..
             } => (h == 0.0 && v == 0.0) || !(anchors || ins || outs),
             Effect::Twist { angle } => angle == 0.0,
-            Effect::ZigZag { size, ridges, .. } => size == 0.0 && ridges == 0,
+            Effect::BlazeStitch { size, ridges, .. } => size == 0.0 && ridges == 0,
         }
     }
 
@@ -420,7 +421,7 @@ impl Effect {
                 seed,
             } => tweak(path, b, h, v, relative, [anchors, ins, outs], seed),
             Effect::Twist { angle } => twist(path, b, angle, max),
-            Effect::ZigZag {
+            Effect::BlazeStitch {
                 size,
                 relative,
                 ridges,
@@ -485,7 +486,7 @@ impl Effect {
                 on(outs)
             ),
             Effect::Twist { angle } => format!("{name} angle={angle}"),
-            Effect::ZigZag {
+            Effect::BlazeStitch {
                 size,
                 relative,
                 ridges,
@@ -590,12 +591,12 @@ impl Effect {
             Effect::Twist { angle } => Effect::Twist {
                 angle: num("angle", angle, -3600.0..=3600.0),
             },
-            Effect::ZigZag {
+            Effect::BlazeStitch {
                 size,
                 relative,
                 ridges,
                 smooth: s,
-            } => Effect::ZigZag {
+            } => Effect::BlazeStitch {
                 size: num("size", size, -1e4..=1e4),
                 relative: flag("relative", relative),
                 ridges: whole("ridges", ridges as u64, MAX_RIDGES as u64) as usize,
@@ -1416,7 +1417,7 @@ mod tests {
                 seed: 9,
             },
             Effect::Twist { angle: -45.0 },
-            Effect::ZigZag {
+            Effect::BlazeStitch {
                 size: 7.5,
                 relative: true,
                 ridges: 9,
@@ -1435,7 +1436,7 @@ mod tests {
         assert_eq!(Effect::read("twist"), Some(Kind::Twist.default_effect()));
         assert_eq!(
             Effect::read("zig-zag size=nan ridges=many"),
-            Some(Kind::ZigZag.default_effect())
+            Some(Kind::BlazeStitch.default_effect())
         );
         // Settings past what the effect takes are brought within it.
         assert_eq!(
@@ -1471,7 +1472,7 @@ mod tests {
             assert_eq!(bezier::bounds(&out).width(), 100.0);
         }
         assert!(!Kind::Roughen.default_effect().is_identity());
-        assert!(!Kind::ZigZag.default_effect().is_identity());
+        assert!(!Kind::BlazeStitch.default_effect().is_identity());
     }
 
     #[test]
@@ -1535,7 +1536,7 @@ mod tests {
     #[test]
     fn zig_zag_puts_evenly_spaced_ridges_either_side_of_the_path() {
         let out = run(
-            Effect::ZigZag {
+            Effect::BlazeStitch {
                 size: 5.0,
                 relative: false,
                 ridges: 3,
@@ -1556,7 +1557,7 @@ mod tests {
         assert!(out[0].anchors.iter().all(|a| !a.has_handles()));
         // Smooth: a wave, each ridge's handles along the path, a third of the way to the next.
         let out = run(
-            Effect::ZigZag {
+            Effect::BlazeStitch {
                 size: 5.0,
                 relative: false,
                 ridges: 3,
@@ -1571,7 +1572,7 @@ mod tests {
         );
         assert!(a.is_smooth());
         // A closed path: `ridges + 1` points a segment.
-        let out = run(Kind::ZigZag.default_effect(), &square(100.0));
+        let out = run(Kind::BlazeStitch.default_effect(), &square(100.0));
         assert_eq!(out[0].anchors.len(), 20);
         assert!(out[0].closed);
     }
@@ -1580,7 +1581,7 @@ mod tests {
     fn zig_zag_relative_size_is_a_share_of_the_bounds() {
         let sq = square(200.0);
         let out = run(
-            Effect::ZigZag {
+            Effect::BlazeStitch {
                 size: 5.0,
                 relative: true,
                 ridges: 1,
@@ -1809,7 +1810,7 @@ mod tests {
         let count = |e: Effect, max| anchor_count(&e.apply(&sq, bezier::bounds(&sq), max));
         assert!(
             count(
-                Effect::ZigZag {
+                Effect::BlazeStitch {
                     size: 5.0,
                     relative: false,
                     ridges: 100,
@@ -1849,7 +1850,7 @@ mod tests {
         let sq = square(100.0);
         let big = bezier::transform(&sq, [3.0, 0.0, 0.0, 3.0, 0.0, 0.0]);
         for e in [
-            Effect::ZigZag {
+            Effect::BlazeStitch {
                 size: 5.0,
                 relative: false,
                 ridges: 3,

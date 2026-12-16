@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! macOS: the window's close, minimise and zoom buttons ("traffic lights"),
 //! moved down onto the toolbar's centre line.
 //!
@@ -77,7 +78,7 @@ pub(crate) mod imp {
         // SAFETY: NSObject has no subclassing requirements, and this class
         // has no instance variables and doesn't implement Drop.
         #[unsafe(super(NSObject))]
-        #[name = "ZigZagTrafficLights"]
+        #[name = "BlazeStitchTrafficLights"]
         struct Watcher;
 
         impl Watcher {
@@ -196,7 +197,7 @@ pub(crate) mod imp {
                 right = LEFT + step * i as f64 + at.size.w;
             }
             AFTER.store((right as f32 + GAP).to_bits(), Ordering::Relaxed);
-            if std::env::var_os("ZIGZAG_LIGHTS_DEBUG").is_some() {
+            if std::env::var_os("BLAZESTITCH_LIGHTS_DEBUG").is_some() {
                 report(window, &buttons, strip);
             }
         }

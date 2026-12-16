@@ -1,5 +1,6 @@
+# Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 """THIRD-PARTY-NOTICES.md from cargo-about's JSON (on stdin): each license
-text once per distinct text, with the libraries it covers. ZigZag itself is
+text once per distinct text, with the libraries it covers. BlazeStitch itself is
 left out (its license is LICENSE).
 
 Where cargo-about could only offer its generic template (a crate whose license
@@ -13,7 +14,7 @@ import sys
 LICENSE_FILES = ("LICENSE", "LICENCE", "COPYING", "COPYRIGHT")
 
 
-# The ZigZag workspace crates share the repository license.
+# The BlazeStitch workspace crates share the repository license.
 def third_party(crate):
     return crate["name"] != "zigzag" and not (
         crate["name"].startswith("zigzag-") and not crate.get("source")
@@ -68,8 +69,8 @@ for lic in data["licenses"]:
 out = [
     "# Third-party notices",
     "",
-    "ZigZag is built from the open-source libraries below. Their licenses ask for",
-    "these notices to go with every copy. (The code ZigZag ports from other",
+    "BlazeStitch is built from the open-source libraries below. Their licenses ask for",
+    "these notices to go with every copy. (The code BlazeStitch ports from other",
     "projects is credited in NOTICE.)",
     "",
     "Licenses used:",

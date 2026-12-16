@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Your designs on zigzag.diy (the server's `storage.ts`), to open on any
 //! computer or iPad signed in to it: the list, a design's content and
 //! picture, uploading one (saying which version it replaces, `If-Match`),
@@ -322,7 +323,7 @@ pub fn now_ms() -> u64 {
 
 // ── What's kept here of the list, to show at once ──────────────────────
 //
-// `cloud-cache/` in ZigZag's settings folder: the list as the server last
+// `cloud-cache/` in BlazeStitch's settings folder: the list as the server last
 // gave it (`list.json`, with whose it is), each design's picture made
 // small (`<id>_<version>.png`: the server's is the share page's, far
 // bigger than the window shows), and how the window was left

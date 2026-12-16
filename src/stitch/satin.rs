@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Satin columns between two rails.
 //!
 //! Every satin, however it was drawn, becomes a pair of rails sewn with zigzag
@@ -117,7 +118,7 @@ const SHORT_MOST: f64 = 0.5;
 /// says; never more than a quarter of the width.
 pub const UNDERLAY_INSET: f64 = 4.0;
 /// Zigzag underlay peak spacing, units.
-pub const ZIGZAG_UNDERLAY_SPACING: f64 = crate::params::defaults::ZIGZAG_SPACING_MM * 10.0;
+pub const BLAZESTITCH_UNDERLAY_SPACING: f64 = crate::params::defaults::BLAZESTITCH_SPACING_MM * 10.0;
 
 pub(crate) struct Arc<'a> {
     pts: &'a [P],
@@ -2513,7 +2514,7 @@ mod tests {
             pull: 0.0,
             underlay,
             underlay_inset: UNDERLAY_INSET,
-            underlay_spacing: ZIGZAG_UNDERLAY_SPACING,
+            underlay_spacing: BLAZESTITCH_UNDERLAY_SPACING,
             run_len: 25.0,
             short_stitches: true,
             split: None,
@@ -3767,7 +3768,7 @@ mod tests {
                             pull: 1.5,
                             underlay: ul,
                             underlay_inset: UNDERLAY_INSET,
-                            underlay_spacing: ZIGZAG_UNDERLAY_SPACING,
+                            underlay_spacing: BLAZESTITCH_UNDERLAY_SPACING,
                             run_len: 20.0,
                             short_stitches: true,
                             split,

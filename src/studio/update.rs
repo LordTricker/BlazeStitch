@@ -1,16 +1,17 @@
-//! Updates: ZigZag looks at its latest release on GitHub, says when
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
+//! Updates: BlazeStitch looks at its latest release on GitHub, says when
 //! there's a newer one, and (on a Mac) installs it and opens it again.
 //!
 //! Nothing about how a release is made changes: it reads the release as
 //! `packaging/macos/publish-release.sh` publishes it (the tag `vX.Y.Z`, the
-//! notes, `ZigZag-X.Y.Z.dmg` and `SHA256SUMS.txt`). There's no feed to
+//! notes, `BlazeStitch-X.Y.Z.dmg` and `SHA256SUMS.txt`). There's no feed to
 //! keep and no key to look after.
 //!
 //! What makes an update safe to install is the same thing that makes the
 //! app safe to open: Apple's code signature. The download has to match the
 //! release's checksum (that it arrived whole), and the app inside has to be
 //! signed, intact, by the same Developer ID team as the copy that's
-//! running (that it's ZigZag's). A copy that isn't signed that way (one
+//! running (that it's BlazeStitch's). A copy that isn't signed that way (one
 //! built from source) can't tell, so it says there's an update and where
 //! to get it, and leaves the installing to you.
 //!
@@ -20,13 +21,13 @@
 //! back. Then the old one waits for itself to quit and opens the new.
 //!
 //! A release can be genuine and still not work, so three more things
-//! stand between a bad one and a Mac with no ZigZag on it:
+//! stand between a bad one and a Mac with no BlazeStitch on it:
 //!
 //! * Before the two change places the new copy is run once, without a
 //!   window (`--self-check`), and has to say it's well; and it has to be
 //!   for this version of macOS.
 //! * The old app isn't thrown away. It's kept beside the new one
-//!   (`.ZigZag-previous`, see [`KEPT_DIR`]) for a fortnight, and Check for
+//!   (`.BlazeStitch-previous`, see [`KEPT_DIR`]) for a fortnight, and Check for
 //!   Updates offers to go back to it.
 //! * If the new app quits in its first two minutes without ever having
 //!   drawn its window, the old one is put back and opened, says so, and
@@ -48,10 +49,10 @@ use zigzag::{i18n::tr, tr};
 
 /// Where the latest release is described (GitHub's API), and where a
 /// person downloads it.
-const LATEST: &str = "https://api.github.com/repos/simpsoka/zigzag/releases/latest";
-pub const DOWNLOAD_PAGE: &str = "https://github.com/simpsoka/zigzag/releases/latest";
+const LATEST: &str = "https://api.github.com/repos/LordTricker/BlazeStitch/releases/latest";
+pub const DOWNLOAD_PAGE: &str = "https://github.com/LordTricker/BlazeStitch/releases/latest";
 /// Every release, with what was new in each.
-const RELEASES_PAGE: &str = "https://github.com/simpsoka/zigzag/releases";
+const RELEASES_PAGE: &str = "https://github.com/LordTricker/BlazeStitch/releases";
 
 pub type Version = [u32; 3];
 
@@ -117,9 +118,9 @@ pub fn release_from_json(v: &Value, os: &str) -> Option<Release> {
     let version = parse_version(v["tag_name"].as_str()?)?;
     let name = version_name(version);
     let (want, sums) = match os {
-        "macos" => (format!("ZigZag-{name}.dmg"), "SHA256SUMS.txt"),
+        "macos" => (format!("BlazeStitch-{name}.dmg"), "SHA256SUMS.txt"),
         "windows" => (
-            format!("ZigZag-{name}-x86_64-windows.zip"),
+            format!("BlazeStitch-{name}-x86_64-windows.zip"),
             "SHA256SUMS-windows.txt",
         ),
         _ => (String::new(), ""),
@@ -172,7 +173,7 @@ pub enum Status {
     },
     Installing(Release),
     /// It's downloaded and checked, beside this copy in `stage`: the two
-    /// change places when ZigZag is asked to relaunch.
+    /// change places when BlazeStitch is asked to relaunch.
     Ready {
         release: Release,
         stage: PathBuf,
@@ -181,7 +182,7 @@ pub enum Status {
     GoingBack(Version),
     /// The new app is in place: quit, and it opens.
     Relaunch,
-    /// The new app is in place, but what reopens ZigZag couldn't be
+    /// The new app is in place, but what reopens BlazeStitch couldn't be
     /// started: it's for the person to quit and open it again.
     Swapped(Version),
     /// The update to this version didn't open, and this copy was put back
@@ -240,7 +241,7 @@ fn curl() -> Command {
         .args(["--proto", "=https,http", "--proto-redir", "=https"])
         .args([
             "--user-agent",
-            concat!("ZigZag/", env!("CARGO_PKG_VERSION")),
+            concat!("BlazeStitch/", env!("CARGO_PKG_VERSION")),
         ]);
     c
 }
@@ -274,7 +275,7 @@ fn fetch(feed: &str) -> Result<Release, String> {
     let v: Value = serde_json::from_str(&text)
         .map_err(|_| tr("GitHub's answer about the latest release couldn't be read.").to_string())?;
     release_from_json(&v, std::env::consts::OS)
-        .ok_or_else(|| tr("The latest release on GitHub isn't one ZigZag can update to.").to_string())
+        .ok_or_else(|| tr("The latest release on GitHub isn't one BlazeStitch can update to.").to_string())
 }
 
 /// The `.app` this is running from.
@@ -308,14 +309,14 @@ fn plist(app: &Path, key: &str) -> Option<String> {
     .ok()
 }
 
-/// The argument a copy of ZigZag is run with to ask whether it runs.
+/// The argument a copy of BlazeStitch is run with to ask whether it runs.
 pub const SELF_CHECK: &str = "--self-check";
 /// What it prints when it does.
 const SELF_CHECK_OK: &str = "zigzag-self-check ok";
 
 /// `--self-check`: start, do a little real work (read a drawing and plan
 /// its stitches) and say so, without a window, the settings folder or a
-/// ZigZag that's already running coming into it. The exit code: 0 when
+/// BlazeStitch that's already running coming into it. The exit code: 0 when
 /// it's well.
 pub fn self_check() -> i32 {
     const DRAWING: &str = r##"<svg xmlns="http://www.w3.org/2000/svg" width="40mm" height="40mm" viewBox="0 0 40 40"><rect x="5" y="5" width="30" height="30" fill="#c0392b"/></svg>"##;
@@ -451,7 +452,7 @@ fn genuine(app: &Path, team: &Option<String>, unsigned: bool) -> Result<(), Stri
         (Some(ours), Some(theirs)) if *ours == theirs => Ok(()),
         (None, _) if unsigned => Ok(()),
         _ => Err(
-            tr("The update isn't signed by ZigZag's developer, so it wasn't installed.")
+            tr("The update isn't signed by BlazeStitch's developer, so it wasn't installed.")
                 .to_string(),
         ),
     }
@@ -475,7 +476,7 @@ fn developer_id_requirement(team: &str) -> Option<String> {
 /// needed), hidden. In it:
 ///
 /// * [`KEPT_APP`]: the old app. Not called `.app`, so nothing takes it
-///   for a second ZigZag to open files with.
+///   for a second BlazeStitch to open files with.
 /// * [`PENDING`]: the version just installed, until it has drawn its
 ///   window once (see [`Updater::settle`]).
 /// * [`PUT_BACK`]: a version that didn't open, when the old one was put
@@ -484,8 +485,8 @@ fn developer_id_requirement(team: &str) -> Option<String> {
 ///   was gone back from).
 /// * [`KEPT_AT`]: when the old app was kept, which is what its fortnight
 ///   is counted from.
-pub const KEPT_DIR: &str = ".ZigZag-previous";
-const KEPT_APP: &str = "ZigZag.kept";
+pub const KEPT_DIR: &str = ".BlazeStitch-previous";
+const KEPT_APP: &str = "BlazeStitch.kept";
 const PENDING: &str = "pending";
 const PUT_BACK: &str = "put-back";
 const SKIP: &str = "skip";
@@ -575,7 +576,7 @@ fn noted(app: &Path, note: &str) -> Option<Version> {
 /// and note this one as not to be offered unasked. Returns what's left of
 /// this copy, to be deleted once it has quit.
 pub fn go_back(app: &Path, unsigned: bool) -> Result<PathBuf, String> {
-    let keep = kept_dir(app).ok_or(tr("ZigZag couldn't tell where it's installed."))?;
+    let keep = kept_dir(app).ok_or(tr("BlazeStitch couldn't tell where it's installed."))?;
     let kept = keep.join(KEPT_APP);
     let gone = || by_hand(tr("The version before this one isn't kept on this Mac any more."));
     if !kept.is_dir() {
@@ -591,11 +592,11 @@ pub fn go_back(app: &Path, unsigned: bool) -> Result<PathBuf, String> {
             "The version kept on this Mac couldn't be checked, so it wasn't put back.",
         )));
     }
-    let left = keep.join("ZigZag.left");
+    let left = keep.join("BlazeStitch.left");
     let _ = std::fs::remove_dir_all(&left);
     std::fs::rename(app, &left).map_err(|e| {
         by_hand(&tr!(
-            "ZigZag couldn't move itself aside ({error}), so it can't replace itself.",
+            "BlazeStitch couldn't move itself aside ({error}), so it can't replace itself.",
             error = e
         ))
     })?;
@@ -604,7 +605,7 @@ pub fn go_back(app: &Path, unsigned: bool) -> Result<PathBuf, String> {
         return Err(match back {
             Ok(()) => tr!("Couldn't put the earlier version in place ({error}). Nothing was changed.", error = e),
             Err(_) => tr!(
-                "Couldn't put the earlier version in place ({error}), and this ZigZag is now at {old}. Move it back to {app}.",
+                "Couldn't put the earlier version in place ({error}), and this BlazeStitch is now at {old}. Move it back to {app}.",
                 error = e,
                 old = left.display(),
                 app = app.display()
@@ -636,7 +637,7 @@ impl Drop for Scratch {
         // If both installing the new app and restoring the old one failed,
         // this is the only copy left. Keep it at the recovery path reported
         // to the user, while still detaching the downloaded image above.
-        if !self.dir.join("ZigZag-old.app").exists() {
+        if !self.dir.join("BlazeStitch-old.app").exists() {
             let _ = std::fs::remove_dir_all(&self.dir);
         }
     }
@@ -686,18 +687,18 @@ fn ready_stages(app: &Path) -> Vec<(Version, PathBuf)> {
         .into_iter()
         .flatten()
         .filter_map(|e| e.ok())
-        .filter(|e| e.file_name().to_string_lossy().starts_with(".ZigZag-update-"))
+        .filter(|e| e.file_name().to_string_lossy().starts_with(".BlazeStitch-update-"))
         .filter_map(|e| {
             let dir = e.path();
             let version = parse_version(&std::fs::read_to_string(dir.join(READY)).ok()?)?;
-            (dir.join("ZigZag.app").is_dir() && !dir.join("ZigZag-old.app").exists())
+            (dir.join("BlazeStitch.app").is_dir() && !dir.join("BlazeStitch-old.app").exists())
                 .then_some((version, dir))
         })
         .collect()
 }
 
 /// The staging folders beside `app` left by a download that was cut short
-/// (ZigZag quit, or stopped, part-way): not ready, and not holding the old
+/// (BlazeStitch quit, or stopped, part-way): not ready, and not holding the old
 /// app after a change of places that went wrong, which is kept for the
 /// person to recover.
 fn unfinished_stages(app: &Path) -> Vec<PathBuf> {
@@ -708,10 +709,10 @@ fn unfinished_stages(app: &Path) -> Vec<PathBuf> {
         .into_iter()
         .flatten()
         .filter_map(|e| e.ok())
-        .filter(|e| e.file_name().to_string_lossy().starts_with(".ZigZag-update-"))
+        .filter(|e| e.file_name().to_string_lossy().starts_with(".BlazeStitch-update-"))
         .map(|e| e.path())
         .filter(|dir| {
-            dir.is_dir() && !dir.join(READY).exists() && !dir.join("ZigZag-old.app").exists()
+            dir.is_dir() && !dir.join(READY).exists() && !dir.join("BlazeStitch-old.app").exists()
         })
         .collect()
 }
@@ -737,7 +738,7 @@ pub(crate) const DOWNLOADED: u64 = u64::MAX;
 /// Download `release` and check it, as far as a copy of it beside `app`
 /// that's ready to change places with it (see [`swap_mac`]): `app` itself
 /// isn't touched. `unsigned`: take an update that isn't signed by a
-/// Developer ID team (only ever for a copy of ZigZag that isn't either: a
+/// Developer ID team (only ever for a copy of BlazeStitch that isn't either: a
 /// build from source, to try the updater). `got` hears how much has
 /// arrived, and [`DOWNLOADED`] once it's all there; `cancelled` is asked
 /// whether to give up.
@@ -753,24 +754,24 @@ pub fn prepare_mac(
     let name = version_name(release.version);
     let (Some(asset), Some(sums)) = (&release.asset, &release.sums) else {
         return Err(by_hand(tr(
-            "This release doesn't have a download ZigZag can install by itself.",
+            "This release doesn't have a download BlazeStitch can install by itself.",
         )));
     };
     let shown = app.to_string_lossy();
     if shown.contains("/AppTranslocation/") || shown.starts_with("/Volumes/") {
         return Err(tr(
-            "ZigZag is running from where it was downloaded, not from Applications, so it can't replace itself. Move it to Applications first, or download it from GitHub instead.",
+            "BlazeStitch is running from where it was downloaded, not from Applications, so it can't replace itself. Move it to Applications first, or download it from GitHub instead.",
         )
         .to_string());
     }
     let home = app
         .parent()
-        .ok_or(tr("ZigZag couldn't tell where it's installed."))?;
+        .ok_or(tr("BlazeStitch couldn't tell where it's installed."))?;
     // What this copy is signed by decides what an update must be.
     let team = team_of(app);
     if team.is_none() && !unsigned {
         return Err(by_hand(tr(
-            "This copy of ZigZag wasn't signed by its developer (it was built from source), so it can't check that an update is the real thing.",
+            "This copy of BlazeStitch wasn't signed by its developer (it was built from source), so it can't check that an update is the real thing.",
         )));
     }
     // Beside the app, so the two can change places in one step (and
@@ -779,7 +780,7 @@ pub fn prepare_mac(
     // (Its name is this run's alone: a process id comes round again, and
     // a folder left by a download that was cut short would be in the way.)
     let stage = home.join(format!(
-        ".ZigZag-update-{}-{}",
+        ".BlazeStitch-update-{}-{}",
         std::process::id(),
         std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
@@ -788,12 +789,12 @@ pub fn prepare_mac(
     std::fs::create_dir(&stage).map_err(|e| {
         if e.kind() == std::io::ErrorKind::AlreadyExists {
             return by_hand(&tr!(
-                "Files from an earlier update are still at {folder}. Keep them until ZigZag has been recovered.",
+                "Files from an earlier update are still at {folder}. Keep them until BlazeStitch has been recovered.",
                 folder = stage.display()
             ));
         }
         by_hand(&tr!(
-            "ZigZag can't write to {folder} ({error}), so it can't replace itself.",
+            "BlazeStitch can't write to {folder} ({error}), so it can't replace itself.",
             folder = home.display(),
             error = e
         ))
@@ -859,7 +860,7 @@ pub fn prepare_mac(
         return Err(CANCELLED.into());
     }
 
-    // 2. Open the disk image, and check the app in it is ZigZag's: signed,
+    // 2. Open the disk image, and check the app in it is BlazeStitch's: signed,
     // intact, by the team this copy is signed by, and the version said.
     let mount = stage.join("image");
     std::fs::create_dir(&mount).map_err(|e| tr!("Couldn't open the download ({error}).", error = e))?;
@@ -870,20 +871,20 @@ pub fn prepare_mac(
         .arg(&dmg))
     .map_err(|e| tr!("Couldn't open the download ({error}).", error = e))?;
     scratch.mounted = Some(mount.clone());
-    let fresh = mount.join("ZigZag.app");
+    let fresh = mount.join("BlazeStitch.app");
     genuine(&fresh, &team, unsigned)?;
     if plist(&fresh, "CFBundleShortVersionString").as_deref() != Some(name.as_str())
         || plist(&fresh, "CFBundleIdentifier") != plist(app, "CFBundleIdentifier")
     {
         return Err(tr!(
-            "The download isn't ZigZag {version}, so it wasn't installed.",
+            "The download isn't BlazeStitch {version}, so it wasn't installed.",
             version = name
         ));
     }
 
     // 3. A copy of it beside the app that's running, checked again (a
     // copy can go wrong too).
-    let new = stage.join("ZigZag.app");
+    let new = stage.join("BlazeStitch.app");
     run(Command::new("ditto").arg(&fresh).arg(&new))
         .map_err(|e| tr!("Couldn't copy the update into place ({error}).", error = e))?;
     genuine(&new, &team, unsigned)?;
@@ -914,11 +915,11 @@ pub fn prepare_mac(
 
 /// The app that [`prepare_mac`] left in `stage` and `app` change places.
 /// The new one is checked again first (it has been lying in a folder,
-/// perhaps since the last time ZigZag was open). The old app is kept
+/// perhaps since the last time BlazeStitch was open). The old app is kept
 /// beside the new one (see [`KEPT_DIR`]); `stage` is to be deleted once
 /// this copy has quit.
 pub fn swap_mac(stage: &Path, app: &Path, unsigned: bool) -> Result<(), String> {
-    let new = stage.join("ZigZag.app");
+    let new = stage.join("BlazeStitch.app");
     let name = std::fs::read_to_string(stage.join(READY))
         .ok()
         .filter(|_| new.is_dir())
@@ -927,7 +928,7 @@ pub fn swap_mac(stage: &Path, app: &Path, unsigned: bool) -> Result<(), String> 
     let team = team_of(app);
     if team.is_none() && !unsigned {
         return Err(by_hand(tr(
-            "This copy of ZigZag wasn't signed by its developer (it was built from source), so it can't check that an update is the real thing.",
+            "This copy of BlazeStitch wasn't signed by its developer (it was built from source), so it can't check that an update is the real thing.",
         )));
     }
     genuine(&new, &team, unsigned)?;
@@ -935,17 +936,17 @@ pub fn swap_mac(stage: &Path, app: &Path, unsigned: bool) -> Result<(), String> 
         || plist(&new, "CFBundleIdentifier") != plist(app, "CFBundleIdentifier")
     {
         return Err(tr!(
-            "The download isn't ZigZag {version}, so it wasn't installed.",
+            "The download isn't BlazeStitch {version}, so it wasn't installed.",
             version = name
         ));
     }
     // 4. The two change places. From here the old app is kept (in the
     // staging folder) until the new one is in: if that fails, it goes
     // back.
-    let old = stage.join("ZigZag-old.app");
+    let old = stage.join("BlazeStitch-old.app");
     std::fs::rename(app, &old).map_err(|e| {
         by_hand(&tr!(
-            "ZigZag couldn't move itself aside ({error}), so it can't replace itself.",
+            "BlazeStitch couldn't move itself aside ({error}), so it can't replace itself.",
             error = e
         ))
     })?;
@@ -954,7 +955,7 @@ pub fn swap_mac(stage: &Path, app: &Path, unsigned: bool) -> Result<(), String> 
         return Err(match back {
             Ok(()) => tr!("Couldn't put the update in place ({error}). Nothing was changed.", error = e),
             Err(_) => tr!(
-                "Couldn't put the update in place ({error}), and the old ZigZag is now at {old}. Move it back to {app}.",
+                "Couldn't put the update in place ({error}), and the old BlazeStitch is now at {old}. Move it back to {app}.",
                 error = e,
                 old = old.display(),
                 app = app.display()
@@ -999,14 +1000,14 @@ began=$(date +%s)
 "$4" -W "$2"
 [ -e "$5/pending" ] || exit 0
 [ $(( $(date +%s) - began )) -lt "$6" ] || exit 0
-[ -d "$5/ZigZag.kept" ] || exit 0
-mv "$2" "$5/ZigZag.failed" || exit 0
-if mv "$5/ZigZag.kept" "$2"; then
+[ -d "$5/BlazeStitch.kept" ] || exit 0
+mv "$2" "$5/BlazeStitch.failed" || exit 0
+if mv "$5/BlazeStitch.kept" "$2"; then
     mv "$5/pending" "$5/put-back"
-    rm -rf "$5/ZigZag.failed"
+    rm -rf "$5/BlazeStitch.failed"
     "$4" "$2"
 else
-    mv "$5/ZigZag.failed" "$2"
+    mv "$5/BlazeStitch.failed" "$2"
 fi"#;
     let keep = kept_dir(app).unwrap_or_default();
     let said = trace
@@ -1027,7 +1028,7 @@ fi"#;
         .spawn()
         .map(|_| ())
         .map_err(|e| {
-            tr!("The update is installed, but ZigZag couldn't reopen itself ({error}). Quit and open it again.", error = e)
+            tr!("The update is installed, but BlazeStitch couldn't reopen itself ({error}). Quit and open it again.", error = e)
         })
 }
 
@@ -1051,7 +1052,7 @@ pub struct Updater {
     /// This copy is another version than opened here last: said in the
     /// toolbar until it's read or sent away.
     pub updated: bool,
-    /// Help › What's New in ZigZag is showing.
+    /// Help › What's New in BlazeStitch is showing.
     pub whats_new: bool,
     /// The toolbar button's menu is to be open (the scripted screenshots).
     pub show_menu: bool,
@@ -1102,14 +1103,14 @@ fn open_page(url: &str) {
     }
 }
 
-/// Where to ask: GitHub, unless `ZIGZAG_UPDATE_FEED` names somewhere else
+/// Where to ask: GitHub, unless `BLAZESTITCH_UPDATE_FEED` names somewhere else
 /// (for trying the updater against a release that isn't out). A copy built
-/// from source asks nowhere: ZigZag's releases would replace it, a fork
-/// included, with ZigZag.
+/// from source asks nowhere: BlazeStitch's releases would replace it, a fork
+/// included, with BlazeStitch.
 fn feed() -> Option<String> {
-    std::env::var("ZIGZAG_UPDATE_FEED")
+    std::env::var("BLAZESTITCH_UPDATE_FEED")
         .ok()
-        .or_else(|| crate::about::ONLINE.then(|| LATEST.to_string()))
+        .or_else(|| crate::about::UPDATES.then(|| LATEST.to_string()))
 }
 
 impl Updater {
@@ -1175,7 +1176,7 @@ impl Updater {
             self.checked = Some(std::time::Instant::now());
             if asked {
                 self.open = true;
-                let why = tr("This copy of ZigZag was built from source, so it doesn't look for updates. Build it again from newer source, or download ZigZag's own release.").to_string();
+                let why = tr("This copy of BlazeStitch was built from source, so it doesn't look for updates. Build it again from newer source, or download BlazeStitch's own release.").to_string();
                 Self::set(&self.status, Status::Failed { release: None, why }, ctx);
             }
             return;
@@ -1232,7 +1233,7 @@ impl Updater {
                         Status::Available(r)
                     } else if r.version == had.version {
                         // (What's new in it, which one found ready as
-                        // ZigZag opened doesn't know.)
+                        // BlazeStitch opened doesn't know.)
                         Status::Ready { release: r, stage }
                     } else if r.version < had.version {
                         // The one that's ready isn't the latest any more:
@@ -1316,7 +1317,7 @@ impl Updater {
         self.open = false;
     }
 
-    /// The update that's ready and this copy change places, and ZigZag is
+    /// The update that's ready and this copy change places, and BlazeStitch is
     /// told to quit (the new one opens).
     pub fn relaunch(&mut self, ctx: &eframe::egui::Context) {
         let Status::Ready { release, stage } = self.status() else {
@@ -1346,13 +1347,13 @@ impl Updater {
     /// The app in `stage` in this copy's place, to be opened once this
     /// copy has quit. False when the two changed places but what opens
     /// the new one couldn't be started: the update is in, and it's for the
-    /// person to quit and open ZigZag again (it isn't a failed update, and
+    /// person to quit and open BlazeStitch again (it isn't a failed update, and
     /// nothing is left waiting to put the old one back).
     fn swap_and_relaunch(stage: &Path) -> Result<bool, String> {
         let app = running_app().ok_or_else(|| {
-            by_hand(tr("ZigZag isn't running as an app here, so it can't replace itself."))
+            by_hand(tr("BlazeStitch isn't running as an app here, so it can't replace itself."))
         })?;
-        let unsigned = std::env::var_os("ZIGZAG_UPDATE_UNSIGNED").is_some();
+        let unsigned = std::env::var_os("BLAZESTITCH_UPDATE_UNSIGNED").is_some();
         swap_mac(stage, &app, unsigned)?;
         Ok(relaunch_after_quit(std::process::id(), &app, stage, "open").is_ok())
     }
@@ -1379,9 +1380,9 @@ impl Updater {
             then_relaunch,
             Box::new(|release, got, cancelled| {
                 let app = running_app().ok_or_else(|| {
-                    by_hand(tr("ZigZag isn't running as an app here, so it can't replace itself."))
+                    by_hand(tr("BlazeStitch isn't running as an app here, so it can't replace itself."))
                 })?;
-                let unsigned = std::env::var_os("ZIGZAG_UPDATE_UNSIGNED").is_some();
+                let unsigned = std::env::var_os("BLAZESTITCH_UPDATE_UNSIGNED").is_some();
                 // (An update left ready by an earlier download isn't this
                 // one: it goes.)
                 for (_, old) in ready_stages(&app) {
@@ -1533,13 +1534,13 @@ impl Updater {
         self.frames >= 2
     }
 
-    /// An update downloaded and checked the last time ZigZag was open,
+    /// An update downloaded and checked the last time BlazeStitch was open,
     /// and still beside it: ready again, without the download. (One
     /// that's been overtaken, by this copy or by a newer one beside it,
     /// is cleared away.)
     fn find_ready(&mut self, app: &Path) {
         let ready = staged(app).filter(|(v, _)| Some(*v) != self.skip);
-        // (And what a download that was cut short left: ZigZag quit
+        // (And what a download that was cut short left: BlazeStitch quit
         // part-way through one, perhaps one it had begun by itself. None
         // is under way yet: this is before the first look for a release.)
         let stale: Vec<PathBuf> = ready_stages(app)
@@ -1629,10 +1630,10 @@ impl Updater {
         Self::set(&status, Status::GoingBack(to), &ctx);
         std::thread::spawn(move || {
             let failed = |why: String| Status::Failed { release: None, why };
-            let unsigned = std::env::var_os("ZIGZAG_UPDATE_UNSIGNED").is_some();
+            let unsigned = std::env::var_os("BLAZESTITCH_UPDATE_UNSIGNED").is_some();
             let to = match running_app() {
                 None => failed(by_hand(tr(
-                    "ZigZag isn't running as an app here, so it can't replace itself.",
+                    "BlazeStitch isn't running as an app here, so it can't replace itself.",
                 ))),
                 // (Back in place but not reopening by itself: said as that,
                 // not as a failure with the two already changed over.)
@@ -1658,7 +1659,7 @@ impl Updater {
     }
 
     /// Put a status in by hand (the scripted screenshots, and what the
-    /// updater finds as ZigZag opens).
+    /// updater finds as BlazeStitch opens).
     pub fn show(&mut self, status: Status) {
         self.supersede();
         if let Ok(mut s) = self.status.lock() {
@@ -1736,7 +1737,7 @@ pub fn read_notes(markdown: &str) -> Vec<Note> {
         if t.is_empty() {
             open = false;
         } else if let Some(h) = t.strip_prefix('#') {
-            // (`# ZigZag 0.1.4`: the title.)
+            // (`# BlazeStitch 0.1.4`: the title.)
             if h.starts_with('#') {
                 out.push(Note::Heading(plain(h.trim_start_matches('#').trim())));
             }
@@ -1774,7 +1775,7 @@ fn megabytes(got: u64, of: u64) -> String {
     }
 }
 
-/// How often it looks, with ZigZag left open.
+/// How often it looks, with BlazeStitch left open.
 const EVERY: std::time::Duration = std::time::Duration::from_secs(24 * 60 * 60);
 
 impl crate::app::Studio {
@@ -1793,7 +1794,7 @@ impl crate::app::Studio {
             self.updater.check(ctx, false);
         }
         // (And one that's found is downloaded and checked, to be ready
-        // when it's wanted: nothing changes places until ZigZag is asked
+        // when it's wanted: nothing changes places until BlazeStitch is asked
         // to relaunch.)
         if self.prefs.auto_download && !self.updater.open {
             self.updater.fetch_unasked(ctx);
@@ -1829,7 +1830,7 @@ impl crate::app::Studio {
                 p.accent,
                 Color32::WHITE,
                 if can_install && r.asset.is_some() {
-                    tr("Downloads it and checks it's ZigZag's. Nothing changes until you relaunch.")
+                    tr("Downloads it and checks it's BlazeStitch's. Nothing changes until you relaunch.")
                 } else {
                     tr("Opens the release on GitHub in your browser")
                 },
@@ -1849,7 +1850,7 @@ impl crate::app::Studio {
                     tr!("Downloading {percent}%", percent = (part * 100.0).round() as u32),
                     quiet_fill,
                     p.text,
-                    tr("Downloading the update. ZigZag stays as it is until you relaunch."),
+                    tr("Downloading the update. BlazeStitch stays as it is until you relaunch."),
                     false,
                     Some(part),
                 )
@@ -1860,7 +1861,7 @@ impl crate::app::Studio {
                 tr("Checking…").to_string(),
                 quiet_fill,
                 p.text,
-                tr("Checking the update is ZigZag's and runs on this Mac"),
+                tr("Checking the update is BlazeStitch's and runs on this Mac"),
                 false,
                 None,
             ),
@@ -1870,7 +1871,7 @@ impl crate::app::Studio {
                 tr("Relaunch to Update").to_string(),
                 p.accent,
                 Color32::WHITE,
-                tr("Puts the update in place and reopens ZigZag. Your open documents come back."),
+                tr("Puts the update in place and reopens BlazeStitch. Your open documents come back."),
                 true,
                 None,
             ),
@@ -1886,7 +1887,7 @@ impl crate::app::Studio {
                 tr("Quit to Finish Updating").to_string(),
                 p.accent,
                 Color32::WHITE,
-                tr("The update is in place: quit ZigZag and open it again"),
+                tr("The update is in place: quit BlazeStitch and open it again"),
                 true,
                 None,
             ),
@@ -1969,7 +1970,7 @@ impl crate::app::Studio {
         menu.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, tr("Update menu")));
         let main = main.on_hover_text(hint);
         let menu = menu.on_hover_text(tr!(
-            "ZigZag {version} (you have {current}): what's new, and more",
+            "BlazeStitch {version} (you have {current}): what's new, and more",
             version = name,
             current = env!("CARGO_PKG_VERSION")
         ));
@@ -2111,7 +2112,7 @@ impl crate::app::Studio {
         ui.add_space(crate::theme::space::XS);
     }
 
-    /// Help › What's New in ZigZag: this version's changes, from the
+    /// Help › What's New in BlazeStitch: this version's changes, from the
     /// changelog it was built with.
     fn whats_new_window(&mut self, ctx: &eframe::egui::Context) {
         use crate::dialog;
@@ -2123,7 +2124,7 @@ impl crate::app::Studio {
         let (mut close, mut all) = (false, false);
         let modal = dialog::show(ctx, egui::Id::unique("whats-new"), dialog::Place::Center, |ui| {
             ui.set_width(NOTES_W);
-            dialog::heading(ui, &tr!("What's new in ZigZag {version}", version = here));
+            dialog::heading(ui, &tr!("What's new in BlazeStitch {version}", version = here));
             let changes = changelog_for(here);
             if changes.is_empty() {
                 dialog::body(ui, tr("This version's changes are in the release notes."));
@@ -2133,7 +2134,7 @@ impl crate::app::Studio {
             dialog::buttons(ui, |ui| {
                 close = dialog::primary(ui, tr("OK"), true).clicked();
                 all = dialog::secondary(ui, tr("All Release Notes"))
-                    .on_hover_text(tr("Opens ZigZag's releases on GitHub in your browser"))
+                    .on_hover_text(tr("Opens BlazeStitch's releases on GitHub in your browser"))
                     .clicked();
             });
         });
@@ -2190,14 +2191,14 @@ impl crate::app::Studio {
                         dialog::heading(ui, tr("Looking for updates…"));
                         ui.horizontal(|ui| {
                             ui.spinner();
-                            dialog::body(ui, tr("Asking GitHub for ZigZag's latest release."));
+                            dialog::body(ui, tr("Asking GitHub for BlazeStitch's latest release."));
                         });
                         dialog::buttons(ui, |ui| {
                             close = dialog::secondary(ui, tr("Cancel")).clicked();
                         });
                     }
                     Status::UpToDate => {
-                        dialog::heading(ui, tr("ZigZag is up to date"));
+                        dialog::heading(ui, tr("BlazeStitch is up to date"));
                         dialog::body(ui, &tr!("{version} is the newest version.", version = here));
                         dialog::buttons(ui, |ui| {
                             close = dialog::primary(ui, tr("OK"), true).clicked();
@@ -2207,22 +2208,22 @@ impl crate::app::Studio {
                     Status::GoingBack(v) => {
                         dialog::heading(
                             ui,
-                            &tr!("Going back to ZigZag {version}…", version = version_name(*v)),
+                            &tr!("Going back to BlazeStitch {version}…", version = version_name(*v)),
                         );
                         ui.horizontal(|ui| {
                             ui.spinner();
-                            dialog::body(ui, tr("Checking it and putting it in place. ZigZag will reopen."));
+                            dialog::body(ui, tr("Checking it and putting it in place. BlazeStitch will reopen."));
                         });
                     }
                     Status::PutBack(v) => {
                         dialog::heading(
                             ui,
-                            &tr!("ZigZag {version} didn't open", version = version_name(*v)),
+                            &tr!("BlazeStitch {version} didn't open", version = version_name(*v)),
                         );
                         dialog::body(
                             ui,
                             &tr!(
-                                "So ZigZag {version} was put back, and nothing of yours was changed. The update won't be offered again by itself; ZigZag › Check for Updates still has it.",
+                                "So BlazeStitch {version} was put back, and nothing of yours was changed. The update won't be offered again by itself; BlazeStitch › Check for Updates still has it.",
                                 version = here
                             ),
                         );
@@ -2233,14 +2234,14 @@ impl crate::app::Studio {
                     Status::Available(r) => {
                         dialog::heading(
                             ui,
-                            &tr!("ZigZag {version} is available", version = version_name(r.version)),
+                            &tr!("BlazeStitch {version} is available", version = version_name(r.version)),
                         );
                         dialog::body(ui, &tr!("You have {version}.", version = here));
                         notes(ui, &r.notes);
                         dialog::buttons(ui, |ui| {
                             if can_install && r.asset.is_some() {
                                 install = dialog::primary(ui, tr("Install and Relaunch"), true)
-                                    .on_hover_text(tr("Downloads it, checks it's signed by ZigZag's developer, puts it in place of this one and opens it. Your open documents come back."))
+                                    .on_hover_text(tr("Downloads it, checks it's signed by BlazeStitch's developer, puts it in place of this one and opens it. Your open documents come back."))
                                     .clicked();
                             } else {
                                 download = dialog::primary(ui, tr("Download"), true)
@@ -2253,7 +2254,7 @@ impl crate::app::Studio {
                     Status::Ready { release: r, .. } => {
                         dialog::heading(
                             ui,
-                            &tr!("ZigZag {version} is ready", version = version_name(r.version)),
+                            &tr!("BlazeStitch {version} is ready", version = version_name(r.version)),
                         );
                         dialog::body(
                             ui,
@@ -2262,7 +2263,7 @@ impl crate::app::Studio {
                         notes(ui, &r.notes);
                         dialog::buttons(ui, |ui| {
                             install = dialog::primary(ui, tr("Relaunch to Update"), true)
-                                .on_hover_text(tr("Puts the update in place and reopens ZigZag. Your open documents come back."))
+                                .on_hover_text(tr("Puts the update in place and reopens BlazeStitch. Your open documents come back."))
                                 .clicked();
                             close = dialog::secondary(ui, tr("Later")).clicked();
                         });
@@ -2270,7 +2271,7 @@ impl crate::app::Studio {
                     Status::Downloading { release, got } => {
                         dialog::heading(
                             ui,
-                            &tr!("Downloading ZigZag {version}…", version = version_name(release.version)),
+                            &tr!("Downloading BlazeStitch {version}…", version = version_name(release.version)),
                         );
                         let of = release.asset.as_ref().map_or(0, |a| a.size);
                         ui.add(
@@ -2290,30 +2291,30 @@ impl crate::app::Studio {
                     Status::Installing(r) => {
                         dialog::heading(
                             ui,
-                            &tr!("Installing ZigZag {version}…", version = version_name(r.version)),
+                            &tr!("Installing BlazeStitch {version}…", version = version_name(r.version)),
                         );
                         ui.horizontal(|ui| {
                             ui.spinner();
                             dialog::body(
                                 ui,
-                                tr("Checking it and putting it in place. ZigZag will reopen."),
+                                tr("Checking it and putting it in place. BlazeStitch will reopen."),
                             );
                         });
                     }
                     Status::Relaunch => {
-                        dialog::heading(ui, tr("Reopening ZigZag…"));
+                        dialog::heading(ui, tr("Reopening BlazeStitch…"));
                     }
                     Status::Swapped(v) => {
                         dialog::heading(
                             ui,
-                            &tr!("ZigZag {version} is in place", version = version_name(*v)),
+                            &tr!("BlazeStitch {version} is in place", version = version_name(*v)),
                         );
                         dialog::body(
                             ui,
-                            tr("ZigZag couldn't reopen itself. Quit it and open it again to finish: your open documents come back."),
+                            tr("BlazeStitch couldn't reopen itself. Quit it and open it again to finish: your open documents come back."),
                         );
                         dialog::buttons(ui, |ui| {
-                            quit = dialog::primary(ui, tr("Quit ZigZag"), true).clicked();
+                            quit = dialog::primary(ui, tr("Quit BlazeStitch"), true).clicked();
                             close = dialog::secondary(ui, tr("Later")).clicked();
                         });
                     }
@@ -2323,7 +2324,7 @@ impl crate::app::Studio {
                     } => {
                         dialog::heading(
                             ui,
-                            &tr!("ZigZag {version} wasn't installed", version = version_name(r.version)),
+                            &tr!("BlazeStitch {version} wasn't installed", version = version_name(r.version)),
                         );
                         dialog::body(ui, why);
                         dialog::buttons(ui, |ui| {
@@ -2453,17 +2454,17 @@ mod tests {
     use super::*;
     use serde_json::json;
 
-    /// Only ZigZag's own releases talk to zigzag.diy or ask GitHub for
-    /// ZigZag's releases; a copy built from source asks nothing of either,
+    /// Only BlazeStitch's own releases talk to zigzag.diy or ask GitHub for
+    /// BlazeStitch's releases; a copy built from source asks nothing of either,
     /// and nor do tests, even of an official build.
     #[test]
     fn only_official_builds_have_a_server_and_an_update_feed() {
-        if std::env::var_os("ZIGZAG_SERVER").is_some()
-            || std::env::var_os("ZIGZAG_UPDATE_FEED").is_some()
+        if std::env::var_os("BLAZESTITCH_SERVER").is_some()
+            || std::env::var_os("BLAZESTITCH_UPDATE_FEED").is_some()
         {
             return;
         }
-        assert!(!crate::about::ONLINE);
+        assert!(!crate::about::ONLINE && !crate::about::UPDATES);
         assert_eq!(feed(), None);
         assert_eq!(crate::share::server(), None);
     }
@@ -2474,7 +2475,7 @@ mod tests {
             "zigzag-update-recovery-test-{}",
             std::process::id()
         ));
-        let old = dir.join("ZigZag-old.app");
+        let old = dir.join("BlazeStitch-old.app");
         std::fs::create_dir_all(old.join("Contents")).unwrap();
         let original = old.join("Contents/Info.plist");
         std::fs::write(&original, b"original app").unwrap();
@@ -2526,22 +2527,22 @@ mod tests {
             json!({
                 "name": name,
                 "size": 25_000_000,
-                "browser_download_url": format!("https://github.com/simpsoka/zigzag/releases/download/{tag}/{name}"),
+                "browser_download_url": format!("https://github.com/LordTricker/BlazeStitch/releases/download/{tag}/{name}"),
             })
         };
         json!({
             "tag_name": tag,
-            "name": format!("ZigZag {v}"),
+            "name": format!("BlazeStitch {v}"),
             "draft": false,
             "prerelease": false,
-            "html_url": format!("https://github.com/simpsoka/zigzag/releases/tag/{tag}"),
-            "body": "# ZigZag\n\nWhat's new.\n",
+            "html_url": format!("https://github.com/LordTricker/BlazeStitch/releases/tag/{tag}"),
+            "body": "# BlazeStitch\n\nWhat's new.\n",
             "assets": [
                 at("SHA256SUMS-windows.txt".into()),
                 at("SHA256SUMS.txt".into()),
-                at(format!("ZigZag-{v}-x86_64-windows.zip")),
-                at(format!("ZigZag-{v}.dmg")),
-                at("ZigZag.dmg".into()),
+                at(format!("BlazeStitch-{v}-x86_64-windows.zip")),
+                at(format!("BlazeStitch-{v}.dmg")),
+                at("BlazeStitch.dmg".into()),
             ],
         })
     }
@@ -2550,22 +2551,22 @@ mod tests {
     fn a_release_is_read_as_it_is_published() {
         let r = release_from_json(&github("v0.1.4"), "macos").unwrap();
         assert_eq!(r.version, [0, 1, 4]);
-        assert_eq!(r.notes, "# ZigZag\n\nWhat's new.");
+        assert_eq!(r.notes, "# BlazeStitch\n\nWhat's new.");
         assert_eq!(
             r.page,
-            "https://github.com/simpsoka/zigzag/releases/tag/v0.1.4"
+            "https://github.com/LordTricker/BlazeStitch/releases/tag/v0.1.4"
         );
         let a = r.asset.unwrap();
-        assert_eq!((a.name.as_str(), a.size), ("ZigZag-0.1.4.dmg", 25_000_000));
+        assert_eq!((a.name.as_str(), a.size), ("BlazeStitch-0.1.4.dmg", 25_000_000));
         assert_eq!(
             a.url,
-            "https://github.com/simpsoka/zigzag/releases/download/v0.1.4/ZigZag-0.1.4.dmg"
+            "https://github.com/LordTricker/BlazeStitch/releases/download/v0.1.4/BlazeStitch-0.1.4.dmg"
         );
         assert!(r.sums.unwrap().ends_with("/SHA256SUMS.txt"));
         // Windows has its own download and checksums; Linux has neither,
         // and is still told there's a release.
         let w = release_from_json(&github("v0.1.4"), "windows").unwrap();
-        assert_eq!(w.asset.unwrap().name, "ZigZag-0.1.4-x86_64-windows.zip");
+        assert_eq!(w.asset.unwrap().name, "BlazeStitch-0.1.4-x86_64-windows.zip");
         assert!(w.sums.unwrap().ends_with("/SHA256SUMS-windows.txt"));
         let l = release_from_json(&github("v0.1.4"), "linux").unwrap();
         assert_eq!((l.asset, l.sums), (None, None));
@@ -2597,30 +2598,30 @@ mod tests {
     fn a_checksum_is_found_by_the_files_name() {
         let a = "a".repeat(64);
         let b = "B".repeat(64);
-        let sums = format!("{a}  ZigZag-0.1.4.dmg\n{b}  ZigZag.dmg\n");
-        assert_eq!(sum_for(&sums, "ZigZag-0.1.4.dmg"), Some(a.clone()));
-        assert_eq!(sum_for(&sums, "ZigZag.dmg"), Some(b.to_lowercase()));
+        let sums = format!("{a}  BlazeStitch-0.1.4.dmg\n{b}  BlazeStitch.dmg\n");
+        assert_eq!(sum_for(&sums, "BlazeStitch-0.1.4.dmg"), Some(a.clone()));
+        assert_eq!(sum_for(&sums, "BlazeStitch.dmg"), Some(b.to_lowercase()));
         // (PowerShell's list for Windows, and the binary-mode star.)
         assert_eq!(
             sum_for(
-                &format!("{a}  ZigZag-0.1.4-x86_64-windows.zip\r\n"),
-                "ZigZag-0.1.4-x86_64-windows.zip"
+                &format!("{a}  BlazeStitch-0.1.4-x86_64-windows.zip\r\n"),
+                "BlazeStitch-0.1.4-x86_64-windows.zip"
             ),
             Some(a.clone())
         );
         assert_eq!(
-            sum_for(&format!("{a} *ZigZag.dmg"), "ZigZag.dmg"),
+            sum_for(&format!("{a} *BlazeStitch.dmg"), "BlazeStitch.dmg"),
             Some(a.clone())
         );
         // Not there, or not a checksum.
-        assert_eq!(sum_for(&sums, "ZigZag-0.1.5.dmg"), None);
-        assert_eq!(sum_for("abc  ZigZag.dmg", "ZigZag.dmg"), None);
-        assert_eq!(sum_for("", "ZigZag.dmg"), None);
+        assert_eq!(sum_for(&sums, "BlazeStitch-0.1.5.dmg"), None);
+        assert_eq!(sum_for("abc  BlazeStitch.dmg", "BlazeStitch.dmg"), None);
+        assert_eq!(sum_for("", "BlazeStitch.dmg"), None);
     }
 
     #[test]
     fn release_notes_are_read_as_headings_bullets_and_paragraphs() {
-        let md = "# ZigZag 0.1.4\n\nFaster, and **two** fixes.\nMore on that.\n\n## Machines\n\n- The `Document` panel has a Machine menu. Choose yours\n  and its hoops lead the Hoop menu.\n- Another.\n\nA closing line.\n";
+        let md = "# BlazeStitch 0.1.4\n\nFaster, and **two** fixes.\nMore on that.\n\n## Machines\n\n- The `Document` panel has a Machine menu. Choose yours\n  and its hoops lead the Hoop menu.\n- Another.\n\nA closing line.\n";
         assert_eq!(
             read_notes(md),
             [
@@ -2645,7 +2646,7 @@ mod tests {
         let dir = std::env::temp_dir().join(format!("zigzag-relaunch-test-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         let leftovers = dir.join("old");
-        std::fs::create_dir_all(leftovers.join("ZigZag-old.app")).unwrap();
+        std::fs::create_dir_all(leftovers.join("BlazeStitch-old.app")).unwrap();
         // "Opening" the new app here is touching a file where it would be.
         let app = dir.join("it's opened.txt");
         // Something standing in for this copy, still running.
@@ -2672,12 +2673,12 @@ mod tests {
         assert!(r.version >= [0, 1, 2]);
         assert!(
             r.page
-                .starts_with("https://github.com/simpsoka/zigzag/releases/")
+                .starts_with("https://github.com/LordTricker/BlazeStitch/releases/")
         );
         assert!(!r.notes.is_empty());
         if cfg!(target_os = "macos") {
             let a = r.asset.unwrap();
-            assert_eq!(a.name, format!("ZigZag-{}.dmg", version_name(r.version)));
+            assert_eq!(a.name, format!("BlazeStitch-{}.dmg", version_name(r.version)));
             assert!(a.size > 1_000_000 && a.url.starts_with("https://github.com/"));
             // (And its checksums are where they're looked for.)
             let sums = run(curl().args(["--max-time", "30"]).arg(r.sums.unwrap())).unwrap();
@@ -2687,13 +2688,13 @@ mod tests {
 
     /// The whole of an install, against a release made on this Mac (see
     /// `packaging/macos/test-update.sh`, which makes one and runs this):
-    /// `ZIGZAG_TEST_APP` is the app to update, `ZIGZAG_TEST_FEED` the
+    /// `BLAZESTITCH_TEST_APP` is the app to update, `BLAZESTITCH_TEST_FEED` the
     /// file describing the release.
     #[test]
     #[ignore = "needs a release made by packaging/macos/test-update.sh"]
     fn installs_a_release_made_here() {
-        let app = PathBuf::from(std::env::var("ZIGZAG_TEST_APP").unwrap());
-        let feed = std::env::var("ZIGZAG_TEST_FEED").unwrap();
+        let app = PathBuf::from(std::env::var("BLAZESTITCH_TEST_APP").unwrap());
+        let feed = std::env::var("BLAZESTITCH_TEST_FEED").unwrap();
         let release = fetch(&feed).unwrap();
         assert!(release.version > this_version());
         let name = version_name(release.version);
@@ -2716,13 +2717,13 @@ mod tests {
                 .unwrap()
                 .filter_map(|e| e.ok())
                 .map(|e| e.file_name().to_string_lossy().into_owned())
-                .filter(|n| n.starts_with(".ZigZag-update"))
+                .filter(|n| n.starts_with(".BlazeStitch-update"))
                 .count()
         };
         assert_eq!(beside(&app), 0);
 
         // A download that doesn't match the checksum: left alone.
-        if let Ok(bad) = std::env::var("ZIGZAG_TEST_BAD_FEED") {
+        if let Ok(bad) = std::env::var("BLAZESTITCH_TEST_BAD_FEED") {
             let tampered = fetch(&bad).unwrap();
             let why = install_mac(&tampered, &app, true, &|_| {}, &|| false).unwrap_err();
             assert!(
@@ -2745,10 +2746,10 @@ mod tests {
         )
         .unwrap();
         assert_eq!(version(&app), before);
-        assert_eq!(version(&leftovers.join("ZigZag.app")), name);
+        assert_eq!(version(&leftovers.join("BlazeStitch.app")), name);
         assert_eq!(most.get(), DOWNLOADED, "it says when all of it has arrived");
         assert!(kept_dir(&app).is_none_or(|k| !k.exists()), "nothing's kept yet");
-        // It's found again as ZigZag opens (it stays ready if ZigZag
+        // It's found again as BlazeStitch opens (it stays ready if BlazeStitch
         // quits before it's asked to relaunch), and an updater starting
         // up says so.
         assert_eq!(staged(&app), Some((release.version, leftovers.clone())));
@@ -2764,14 +2765,14 @@ mod tests {
         assert_eq!(version(&app), before);
         // One that's been meddled with since it was checked doesn't
         // either: it's checked again as it goes in.
-        let meddled = leftovers.join("ZigZag.app/Contents/Info.plist");
+        let meddled = leftovers.join("BlazeStitch.app/Contents/Info.plist");
         let whole = std::fs::read(&meddled).unwrap();
         run(Command::new("/usr/libexec/PlistBuddy")
             .args(["-c", "Set :CFBundleShortVersionString 98.0.0"])
             .arg(&meddled))
         .unwrap();
         let why = swap_mac(&leftovers, &app, true).unwrap_err();
-        assert!(why.contains("signature isn't valid") || why.contains("isn't ZigZag"), "{why}");
+        assert!(why.contains("signature isn't valid") || why.contains("isn't BlazeStitch"), "{why}");
         assert_eq!(version(&app), before);
         std::fs::write(&meddled, whole).unwrap();
         // Then the two change places, with the old one kept aside.
@@ -2786,14 +2787,14 @@ mod tests {
         // (Kept from now, whenever it was installed.)
         assert!(!kept_long_enough(&keep, std::time::SystemTime::now()));
         assert!(kept_long_enough(&keep, std::time::SystemTime::now() + KEEP_FOR));
-        assert!(!leftovers.join("ZigZag-old.app").exists());
+        assert!(!leftovers.join("BlazeStitch-old.app").exists());
         run(Command::new("codesign")
             .args(["--verify", "--deep", "--strict"])
             .arg(&app))
         .unwrap();
-        assert!(app.join("Contents/MacOS/zigzag-studio").exists());
+        assert!(app.join("Contents/MacOS/blazestitch-studio").exists());
         // (Nothing still mounted from it.)
-        assert!(!leftovers.join("image/ZigZag.app").exists());
+        assert!(!leftovers.join("image/BlazeStitch.app").exists());
         std::fs::remove_dir_all(&leftovers).unwrap();
         assert_eq!(beside(&app), 0);
 
@@ -2818,14 +2819,14 @@ mod tests {
 
     /// The put-back with real apps and the real `open` (see
     /// `packaging/macos/test-put-back.sh`, which makes them and runs
-    /// this): `ZIGZAG_TEST_APP` is an "update" that quits as it starts,
-    /// with a working ZigZag kept beside it; `ZIGZAG_TEST_OPENER` is `open`
+    /// this): `BLAZESTITCH_TEST_APP` is an "update" that quits as it starts,
+    /// with a working BlazeStitch kept beside it; `BLAZESTITCH_TEST_OPENER` is `open`
     /// with a scratch home folder.
     #[test]
     #[ignore = "needs the apps made by packaging/macos/test-put-back.sh"]
     fn puts_the_old_app_back_for_real() {
-        let app = PathBuf::from(std::env::var("ZIGZAG_TEST_APP").unwrap());
-        let opener = std::env::var("ZIGZAG_TEST_OPENER").unwrap();
+        let app = PathBuf::from(std::env::var("BLAZESTITCH_TEST_APP").unwrap());
+        let opener = std::env::var("BLAZESTITCH_TEST_OPENER").unwrap();
         let keep = kept_dir(&app).unwrap();
         let version = |app: &Path| plist(app, "CFBundleShortVersionString").unwrap();
         let (failing, kept) = (version(&app), version(&keep.join(KEPT_APP)));
@@ -2853,7 +2854,7 @@ mod tests {
         // (The one that failed is cleared away after the note is written:
         // an app is thousands of files, so not at the same instant.)
         assert!(
-            within(30, &|| !keep.join("ZigZag.failed").exists()),
+            within(30, &|| !keep.join("BlazeStitch.failed").exists()),
             "the one that failed is cleared away: {}",
             traced()
         );
@@ -2887,7 +2888,7 @@ mod tests {
             notes: "- A stitch in time ([#9](https://example.com/9)).".into(),
             page: String::new(),
             asset: Some(Asset {
-                name: "ZigZag-99.0.0.dmg".into(),
+                name: "BlazeStitch-99.0.0.dmg".into(),
                 url: String::new(),
                 size: 1000,
             }),
@@ -2926,7 +2927,7 @@ mod tests {
         h.get_by_label("What's New in 99.0.0…").click();
         h.run_steps(4);
         assert!(h.state().updater.open);
-        assert!(h.query_by_label("ZigZag 99.0.0 is ready").is_some());
+        assert!(h.query_by_label("BlazeStitch 99.0.0 is ready").is_some());
         assert!(h.query_by_label("A stitch in time (#9).").is_some());
         h.get_by_label("Later").click();
         h.run_steps(4);
@@ -2946,7 +2947,7 @@ mod tests {
             why: "The download didn't finish.".into(),
         });
         h.run_steps(3);
-        // In place, with nothing to reopen ZigZag: it says to quit.
+        // In place, with nothing to reopen BlazeStitch: it says to quit.
         h.state_mut().updater.show(Status::Swapped([99, 0, 0]));
         h.run_steps(3);
         assert!(h.query_by_label("Quit to Finish Updating").is_some());
@@ -2989,15 +2990,15 @@ mod tests {
         h.run_steps(3);
         h.get_by_label(&*note).click();
         h.run_steps(4);
-        assert!(h.query_by_label(&format!("What's new in ZigZag {here}")).is_some());
+        assert!(h.query_by_label(&format!("What's new in BlazeStitch {here}")).is_some());
         h.get_by_label("OK").click();
         h.run_steps(4);
         assert!(!h.state().updater.whats_new && !h.state().updater.updated);
         assert!(h.query_by_label(&note).is_none());
-        // The same window from Help › What's New in ZigZag.
+        // The same window from Help › What's New in BlazeStitch.
         h.state_mut().run_action(crate::commands::Action::WhatsNew);
         h.run_steps(4);
-        assert!(h.query_by_label(&format!("What's new in ZigZag {here}")).is_some());
+        assert!(h.query_by_label(&format!("What's new in BlazeStitch {here}")).is_some());
     }
 
     #[test]
@@ -3034,10 +3035,10 @@ mod tests {
     fn ready_scene(name: &str, version: &str) -> (PathBuf, PathBuf, PathBuf) {
         let dir = std::env::temp_dir().join(format!("zigzag-{name}-test-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
-        let app = dir.join("ZigZag.app");
-        let stage = dir.join(".ZigZag-update-1");
+        let app = dir.join("BlazeStitch.app");
+        let stage = dir.join(".BlazeStitch-update-1");
         std::fs::create_dir_all(&app).unwrap();
-        std::fs::create_dir_all(stage.join("ZigZag.app")).unwrap();
+        std::fs::create_dir_all(stage.join("BlazeStitch.app")).unwrap();
         std::fs::write(stage.join(READY), version).unwrap();
         (dir, app, stage)
     }
@@ -3047,11 +3048,11 @@ mod tests {
         let (dir, app, stage) = ready_scene("ready", "99.0.0");
         // (A download that never finished, and the old app after a change
         // of places that went wrong: neither is an update that's ready.)
-        let unfinished = dir.join(".ZigZag-update-2");
-        std::fs::create_dir_all(unfinished.join("ZigZag.app")).unwrap();
-        let rescued = dir.join(".ZigZag-update-3");
-        std::fs::create_dir_all(rescued.join("ZigZag.app")).unwrap();
-        std::fs::create_dir_all(rescued.join("ZigZag-old.app")).unwrap();
+        let unfinished = dir.join(".BlazeStitch-update-2");
+        std::fs::create_dir_all(unfinished.join("BlazeStitch.app")).unwrap();
+        let rescued = dir.join(".BlazeStitch-update-3");
+        std::fs::create_dir_all(rescued.join("BlazeStitch.app")).unwrap();
+        std::fs::create_dir_all(rescued.join("BlazeStitch-old.app")).unwrap();
         std::fs::write(rescued.join(READY), "99.5.0").unwrap();
         assert_eq!(staged(&app), Some(([99, 0, 0], stage.clone())));
         let mut u = Updater::default();
@@ -3095,7 +3096,7 @@ mod tests {
             notes: String::new(),
             page: String::new(),
             asset: Some(Asset {
-                name: "ZigZag-99.0.0.dmg".into(),
+                name: "BlazeStitch-99.0.0.dmg".into(),
                 url: "file:///nowhere".into(),
                 size: 1000,
             }),
@@ -3125,7 +3126,7 @@ mod tests {
     fn a_stage(name: &str) -> PathBuf {
         let dir = std::env::temp_dir().join(format!("zigzag-{name}-stage-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
-        std::fs::create_dir_all(dir.join("ZigZag.app")).unwrap();
+        std::fs::create_dir_all(dir.join("BlazeStitch.app")).unwrap();
         dir
     }
 
@@ -3292,7 +3293,7 @@ mod tests {
         note_failed(&app, [99, 0, 0], now);
         assert_eq!(failed_lately(&app, now + hour), Some([99, 0, 0]));
         assert_eq!(failed_lately(&app, now + hour * 25), None);
-        // ZigZag opening reads it: the version is on offer, not fetched.
+        // BlazeStitch opening reads it: the version is on offer, not fetched.
         let mut u = Updater::default();
         u.settle_at(&app);
         u.show(Status::Available(release_99()));
@@ -3315,7 +3316,7 @@ mod tests {
             notes: String::new(),
             page: String::new(),
             asset: Some(Asset {
-                name: "ZigZag-99.0.0.dmg".into(),
+                name: "BlazeStitch-99.0.0.dmg".into(),
                 url: "file:///nowhere".into(),
                 size: 1,
             }),
@@ -3336,7 +3337,7 @@ mod tests {
         // Asked for, the same failure is said.
         u.fetch(&ctx);
         assert!(wait_for(|| matches!(u.status(), Status::Failed { release: Some(_), .. })));
-        // One with no download ZigZag can install isn't begun unasked.
+        // One with no download BlazeStitch can install isn't begun unasked.
         let mut u = Updater::default();
         u.show(Status::Available(Release { asset: None, ..release }));
         assert!(u.to_fetch_unasked().is_none());
@@ -3385,7 +3386,7 @@ mod tests {
         use std::os::unix::fs::PermissionsExt;
         let dir = std::env::temp_dir().join(format!("zigzag-{name}-test-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
-        let app = dir.join("ZigZag.app");
+        let app = dir.join("BlazeStitch.app");
         let keep = dir.join(KEPT_DIR);
         std::fs::create_dir_all(&app).unwrap();
         std::fs::write(app.join("which"), "new").unwrap();
@@ -3443,7 +3444,7 @@ mod tests {
         );
         assert_eq!(std::fs::read_to_string(app.join("which")).unwrap(), "old");
         assert!(!keep.join(PENDING).exists() && !keep.join(KEPT_APP).exists());
-        assert!(!keep.join("ZigZag.failed").exists() && !leftovers.exists());
+        assert!(!keep.join("BlazeStitch.failed").exists() && !leftovers.exists());
         // The new one was opened and waited for, then the old one opened.
         let opened = std::fs::read_to_string(dir.join("opened")).unwrap();
         let opened: Vec<&str> = opened.lines().collect();
@@ -3473,7 +3474,7 @@ mod tests {
     fn an_update_that_opened_is_left_alone_when_its_quit() {
         // (While it was open it drew its window: the note is cleared, as
         // `settle` does.)
-        let (dir, app, opener) = kept_scene("opened", "rm \"$(dirname \"$2\")/.ZigZag-previous/pending\"");
+        let (dir, app, opener) = kept_scene("opened", "rm \"$(dirname \"$2\")/.BlazeStitch-previous/pending\"");
         let keep = dir.join(KEPT_DIR);
         let mut running = Command::new("true").spawn().unwrap();
         running.wait().unwrap();
@@ -3507,13 +3508,13 @@ mod tests {
         let no = |r: &Release, app: &Path, unsigned: bool| {
             install_mac(r, app, unsigned, &|_| {}, &|| false).unwrap_err()
         };
-        let why = no(&r, Path::new("/Applications/ZigZag.app"), false);
+        let why = no(&r, Path::new("/Applications/BlazeStitch.app"), false);
         assert!(why.contains("Download it from GitHub"), "{why}");
         // Running from the disk image, or from where Gatekeeper put it.
         r = release_from_json(&github("v9.9.9"), "macos").unwrap();
         for at in [
-            "/Volumes/ZigZag 0.1.3/ZigZag.app",
-            "/private/var/folders/x/AppTranslocation/ABC/d/ZigZag.app",
+            "/Volumes/BlazeStitch 0.1.3/BlazeStitch.app",
+            "/private/var/folders/x/AppTranslocation/ABC/d/BlazeStitch.app",
         ] {
             let why = no(&r, Path::new(at), false);
             assert!(why.contains("Move it to Applications"), "{why}");
@@ -3521,7 +3522,7 @@ mod tests {
         // A copy that isn't signed by its developer (as built from
         // source: this test's own folder stands in for one).
         let dir = std::env::temp_dir().join(format!("zigzag-update-test-{}", std::process::id()));
-        let app = dir.join("ZigZag.app");
+        let app = dir.join("BlazeStitch.app");
         std::fs::create_dir_all(&app).unwrap();
         let why = no(&r, &app, false);
         assert!(why.contains("wasn't signed by its developer"), "{why}");

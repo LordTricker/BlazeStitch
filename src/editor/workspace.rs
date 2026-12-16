@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Working on the canvas: the view, the tool in hand and what each tool
 //! is part way through, the status line, the cursor a tool asks for and
 //! the hint it gives. The document itself is the [`Editor`]'s: tools work
@@ -74,7 +75,7 @@ pub struct Workspace {
     /// and the order listed when the first was (see `apply_agent_pins`).
     pub agent_pins: Vec<usize>,
     pub agent_pin_listed: Option<(Vec<usize>, Vec<usize>)>,
-    /// Your machines and ZigZag's (the window loads them).
+    /// Your machines and BlazeStitch's (the window loads them).
     pub machines: super::machines::Machines,
     /// The tool in hand.
     pub tool: Tool,

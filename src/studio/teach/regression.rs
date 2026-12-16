@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 #[test]
 fn lesson_append_before_finished() {
     let mut h = harness();
@@ -505,7 +506,7 @@ fn a_busy_picture_and_a_long_lesson_have_an_end() {
 #[ignore = "runs the built app"]
 fn a_picture_is_tried_whole_before_any_of_it_is_shown() {
     use std::time::{Duration, Instant};
-    let app = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("target/debug/zigzag-studio");
+    let app = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("target/debug/blazestitch-studio");
     assert!(app.is_file(), "build the app first: {}", app.display());
     let svg = r##"<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800"><rect width="800" height="800" fill="white"/>
         <path d="M400 60 L740 400 L600 740 L200 740 L60 400 Z" fill="#6e3820"/><circle cx="300" cy="350" r="45" fill="#161619"/>

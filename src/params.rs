@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Per-shape stitch parameters, read from SVG element and group ids, and the
 //! fabric presets that supply their defaults.
 //!
@@ -480,7 +481,7 @@ pub struct Params {
     /// `None`, all three, with a stop after the first two.
     pub step: Option<AppliqueStep>,
     /// The cut, stop or join said of this object was set by an agent,
-    /// not by hand: the lists show it as they show what ZigZag decides
+    /// not by hand: the lists show it as they show what BlazeStitch decides
     /// (an agent's choices are automatic ones, made for the person).
     /// Cleared when any of them is set by hand. `set=agent` in an id.
     pub agent_set: Option<bool>,
@@ -661,7 +662,7 @@ pub mod defaults {
     /// How far inside the edge an underlay runs, mm (the satin's; a fill's
     /// rows too, its edge walk 0.5).
     pub const UNDERLAY_INSET_MM: f64 = 0.4;
-    pub const ZIGZAG_SPACING_MM: f64 = 3.0;
+    pub const BLAZESTITCH_SPACING_MM: f64 = 3.0;
     /// A satin stroke or border centered on its line, percent.
     pub const SATIN_POSITION_PCT: f64 = 50.0;
     pub const FILL_ANGLE: f64 = 0.0;

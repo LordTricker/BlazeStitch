@@ -1,3 +1,19 @@
+BlazeStitch
+Copyright 2026 Oskar Moszczyński (BlazeCode) and contributors
+Licensed under the Apache License, Version 2.0.
+
+BlazeStitch is an independent fork of ZigZag (https://github.com/simpsoka/zigzag),
+copyright the ZigZag authors and contributors, also licensed under the Apache
+License, Version 2.0. The full history of the original is kept in this
+repository. Files changed in this fork carry a notice saying so in their header
+where the file type allows a comment; every change is recorded in the Git
+history. BlazeStitch is not affiliated with or endorsed by the ZigZag project,
+whose name, icon and visual identity it does not use.
+
+The text below is the original project's NOTICE, kept as it was.
+
+----------------------------------------------------------------------------
+
 zigzag
 Licensed under the Apache License, Version 2.0.
 

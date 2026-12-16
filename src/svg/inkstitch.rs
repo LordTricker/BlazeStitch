@@ -1,9 +1,10 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Ink/Stitch's stitch settings on an SVG's lines: how a line is sewn
 //! (each node a needle point, a running stitch, a zigzag), its stitch
 //! length and its passes, as Ink/Stitch writes them in its own attributes.
 //!
-//! They sit under ZigZag's own settings: what an element's id says wins,
-//! since ZigZag writes its settings there when it saves (and leaves
+//! They sit under BlazeStitch's own settings: what an element's id says wins,
+//! since BlazeStitch writes its settings there when it saves (and leaves
 //! Ink/Stitch's attributes as they were).
 
 use crate::params::Params;
@@ -13,7 +14,7 @@ use std::collections::HashMap;
 const NS: &str = "http://inkstitch.org/namespace";
 
 /// Once a run setting has been cleared, the id contains the complete
-/// ZigZag run settings. Missing values now mean the fabric defaults.
+/// BlazeStitch run settings. Missing values now mean the fabric defaults.
 pub(crate) const RUN_DEFAULTS: &str = "data-zigzag-run-defaults";
 
 pub(crate) fn needs_run_defaults(n: roxmltree::Node, current: &Params) -> bool {
@@ -29,7 +30,7 @@ pub(crate) fn needs_run_defaults(n: roxmltree::Node, current: &Params) -> bool {
 }
 
 /// The settings Ink/Stitch gives each element's line, by element id: only
-/// elements it says something about that ZigZag reads.
+/// elements it says something about that BlazeStitch reads.
 pub(super) fn stroke_settings(doc: &roxmltree::Document) -> HashMap<String, Params> {
     doc.descendants()
         .filter(|n| n.is_element())
@@ -61,7 +62,7 @@ fn stroke_params<'a>(attr: impl Fn(&str) -> Option<&'a str>) -> Params {
     } else if !yes("satin_column") {
         match method {
             Some("running_stitch") => tokens.push("run".into()),
-            // A zigzag the width of the line: ZigZag's satin along it.
+            // A zigzag the width of the line: BlazeStitch's satin along it.
             Some("zigzag_stitch") => tokens.push("satin".into()),
             _ => {}
         }

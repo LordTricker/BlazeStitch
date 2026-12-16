@@ -1,6 +1,7 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! The agents' log: every tool call an agent makes, kept in a file so
 //! what it did (and what it was told when something failed) can be read
-//! afterwards. One line of JSON a call, in ZigZag's settings folder:
+//! afterwards. One line of JSON a call, in BlazeStitch's settings folder:
 //!
 //! ```text
 //! {"time":"2026-11-13T21:23:59Z","client":"codex-mcp-client","document":"gorilla",
@@ -33,7 +34,7 @@ pub struct AgentLog {
 }
 
 impl AgentLog {
-    /// The log in ZigZag's settings folder.
+    /// The log in BlazeStitch's settings folder.
     pub fn open() -> AgentLog {
         AgentLog {
             path: crate::dock::config_file("agent-log.jsonl"),

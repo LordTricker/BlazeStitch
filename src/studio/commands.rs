@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Every menu command in one place. The same list drives the macOS menu bar,
 //! the in-window menus on other systems, and keyboard shortcuts.
 
@@ -115,6 +116,8 @@ pub enum Action {
     /// Object › Path › Add Outline: a stroke along a filled shape's edge,
     /// an object of its own to sew.
     AddOutline,
+    /// Object › Path › Custom Outline…: choose how it is sewn, how bold, how far out.
+    AddOutlineWith,
     /// Object › Path › Remove Outline: a shape's outline, taken off.
     RemoveOutline,
     /// Object › Break into Columns: a satin shape as the columns it's sewn
@@ -179,7 +182,7 @@ pub enum Action {
     ToggleOrder,
     /// Draw the stitches on the GPU (off: egui's painter, as before; for
     /// comparing the two, or a GL driver that gets the shader wrong).
-    /// ZigZag › Settings… (in Edit where there's no app menu).
+    /// BlazeStitch › Settings… (in Edit where there's no app menu).
     Settings,
     /// Edit › Keyboard Shortcuts…
     KeyboardShortcuts,
@@ -190,26 +193,26 @@ pub enum Action {
     UnlockAll,
     Hide,
     ShowAll,
-    /// ZigZag › Check for Updates… (in Help where there's no app menu).
+    /// BlazeStitch › Check for Updates… (in Help where there's no app menu).
     CheckForUpdates,
     /// Help › Report an Issue…: a new issue on GitHub, in the browser.
     ReportIssue,
-    /// Help › Contact Support…: a message to ZigZag's people, by way of
+    /// Help › Contact Support…: a message to BlazeStitch's people, by way of
     /// zigzag.diy (see `support.rs`).
     ContactSupport,
     /// Help › Getting Started: the beginner's guide on zigzag.diy.
     GettingStarted,
-    /// Help › What's New in ZigZag: this version's changes.
+    /// Help › What's New in BlazeStitch: this version's changes.
     WhatsNew,
     /// Help › Tools Glossary: every tool and stitch type, on zigzag.diy.
     ToolsGlossary,
-    /// Help › ZigZag on GitHub: its page there, in the browser.
+    /// Help › BlazeStitch on GitHub: its page there, in the browser.
     GitHub,
     /// Help › Show Crash Logs: the folder they're kept in.
     CrashLogs,
-    /// About ZigZag (the app menu's on a Mac, Help's elsewhere).
+    /// About BlazeStitch (the app menu's on a Mac, Help's elsewhere).
     About,
-    /// Quit ZigZag (the app menu's on a Mac, File's elsewhere): asks
+    /// Quit BlazeStitch (the app menu's on a Mac, File's elsewhere): asks
     /// about unsaved changes first.
     Quit,
     ZoomIn,
@@ -367,7 +370,7 @@ pub fn menus() -> Vec<(&'static str, Vec<Entry>)> {
                 Item(Action::SendToMachine, "Send to Machine…", None),
             ]
             .into_iter()
-            // (On a Mac, Quit is in the ZigZag menu: see `native_menu`.)
+            // (On a Mac, Quit is in the BlazeStitch menu: see `native_menu`.)
             .chain(if cfg!(target_os = "macos") {
                 vec![]
             } else {
@@ -404,7 +407,7 @@ pub fn menus() -> Vec<(&'static str, Vec<Entry>)> {
                 Item(Action::KeyboardShortcuts, "Keyboard Shortcuts…", None),
             ]
             .into_iter()
-            // (On a Mac, Settings is in the ZigZag menu: see `native_menu`.)
+            // (On a Mac, Settings is in the BlazeStitch menu: see `native_menu`.)
             .chain(if cfg!(target_os = "macos") {
                 vec![]
             } else {
@@ -451,6 +454,7 @@ pub fn menus() -> Vec<(&'static str, Vec<Entry>)> {
                     vec![
                         Item(Action::OffsetPath, "Offset Path…", None),
                         Item(Action::AddOutline, "Add Outline", None),
+                        Item(Action::AddOutlineWith, "Custom Outline…", None),
                         Item(Action::RemoveOutline, "Remove Outline", None),
                         Item(Action::OutlineStroke, "Outline Stroke", None),
                         Item(Action::NarrowToSatin, "Narrow to Satin Width", None),
@@ -642,7 +646,7 @@ pub fn menus() -> Vec<(&'static str, Vec<Entry>)> {
         ),
         (
             "Help",
-            // (On a Mac, Check for Updates is in the ZigZag menu: see
+            // (On a Mac, Check for Updates is in the BlazeStitch menu: see
             // `native_menu`.)
             {
                 let mut help = if cfg!(target_os = "macos") {
@@ -651,16 +655,16 @@ pub fn menus() -> Vec<(&'static str, Vec<Entry>)> {
                     vec![UPDATES_ITEM, Sep]
                 };
                 help.extend([
-                    Item(Action::WhatsNew, "What's New in ZigZag", None),
+                    Item(Action::WhatsNew, "What's New in BlazeStitch", None),
                     Item(Action::GettingStarted, "Getting Started", None),
                     Item(Action::ToolsGlossary, "Tools Glossary", None),
                     Sep,
-                    Item(Action::GitHub, "ZigZag on GitHub", None),
+                    Item(Action::GitHub, "BlazeStitch on GitHub", None),
                     Item(Action::ReportIssue, "Report an Issue…", None),
                     Item(Action::ContactSupport, "Contact Support…", None),
                     Item(Action::CrashLogs, "Show Crash Logs", None),
                 ]);
-                // (On a Mac, About is in the ZigZag menu too.)
+                // (On a Mac, About is in the BlazeStitch menu too.)
                 if !cfg!(target_os = "macos") {
                     help.extend([Sep, ABOUT_ITEM]);
                 }
@@ -694,7 +698,7 @@ fn keep_only(entries: &mut Vec<Entry>, keep: impl Fn(Action) -> bool) {
 }
 
 /// Whether a command is one this kind of device has (see `platform`):
-/// the agent where agents can run, Check for Updates where ZigZag updates
+/// the agent where agents can run, Check for Updates where BlazeStitch updates
 /// itself, Quit and the crash logs where an app is quit.
 pub fn offered(a: Action) -> bool {
     match a {
@@ -706,11 +710,11 @@ pub fn offered(a: Action) -> bool {
 }
 
 /// Where Help › Report an Issue… goes: a new issue on GitHub, started with
-/// headings to write under and which ZigZag on what this is (the two
+/// headings to write under and which BlazeStitch on what this is (the two
 /// things every report gets asked for).
 pub fn issue_url() -> String {
     let body = format!(
-        "**What happened**\n\n\n**What you expected**\n\n\n**Steps, and the design if you can share it**\n\n\n---\nZigZag {} on {} ({})\n",
+        "**What happened**\n\n\n**What you expected**\n\n\n**Steps, and the design if you can share it**\n\n\n---\nBlazeStitch {} on {} ({})\n",
         env!("CARGO_PKG_VERSION"),
         match std::env::consts::OS {
             "macos" => "macOS",
@@ -720,7 +724,7 @@ pub fn issue_url() -> String {
         },
         std::env::consts::ARCH,
     );
-    let mut url = String::from("https://github.com/simpsoka/zigzag/issues/new?body=");
+    let mut url = String::from("https://github.com/LordTricker/BlazeStitch/issues/new?body=");
     for b in body.bytes() {
         match b {
             b'A'..=b'Z' | b'a'..=b'z' | b'0'..=b'9' | b'-' | b'_' | b'.' | b'~' => {
@@ -775,7 +779,7 @@ pub fn action_groups() -> Vec<(&'static str, Vec<(Action, &'static str, Option<S
     if cfg!(target_os = "macos") {
         let mut actions = Vec::new();
         walk(&[ABOUT_ITEM, UPDATES_ITEM, SETTINGS_ITEM, QUIT_ITEM], &mut actions);
-        groups.push(("ZigZag", actions));
+        groups.push(("BlazeStitch", actions));
     }
     groups
 }
@@ -787,8 +791,8 @@ pub fn all_actions() -> &'static [(Action, &'static str, Option<Sc>)] {
     ALL.get_or_init(|| action_groups().into_iter().flat_map(|(_, actions)| actions).collect())
 }
 
-/// About ZigZag: the app menu's on a Mac, the foot of Help elsewhere.
-pub const ABOUT_ITEM: Entry = Item(Action::About, "About ZigZag", None);
+/// About BlazeStitch: the app menu's on a Mac, the foot of Help elsewhere.
+pub const ABOUT_ITEM: Entry = Item(Action::About, "About BlazeStitch", None);
 
 /// Check for Updates…: the app menu's on a Mac, the head of Help elsewhere.
 pub const UPDATES_ITEM: Entry = Item(Action::CheckForUpdates, "Check for Updates…", None);
@@ -796,8 +800,8 @@ pub const UPDATES_ITEM: Entry = Item(Action::CheckForUpdates, "Check for Updates
 /// Settings…, ⌘, : the app menu's on a Mac, at the foot of Edit elsewhere.
 pub const SETTINGS_ITEM: Entry = Item(Action::Settings, "Settings…", cmd(Key::Comma));
 
-/// Quit ZigZag, ⌘Q: the app menu's on a Mac, at the foot of File elsewhere.
-pub const QUIT_ITEM: Entry = Item(Action::Quit, "Quit ZigZag", cmd(Key::Q));
+/// Quit BlazeStitch, ⌘Q: the app menu's on a Mac, at the foot of File elsewhere.
+pub const QUIT_ITEM: Entry = Item(Action::Quit, "Quit BlazeStitch", cmd(Key::Q));
 
 /// Locked, or hidden: the Layers list's two columns.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -1022,7 +1026,7 @@ impl Studio {
             Action::PrevStop => has_design && self.player != Some(0),
             Action::NextStop => has_design && self.player.is_some(),
             Action::Share | Action::SaveToCloud => !self.ed.doc.shapes.is_empty(),
-            // (Only for a machine ZigZag sends to.)
+            // (Only for a machine BlazeStitch sends to.)
             Action::SendToMachine => has_design && self.send_target().is_some(),
             Action::ExportForMachine => has_design && self.machine_format().is_some(),
             Action::FlipH
@@ -1040,6 +1044,7 @@ impl Studio {
             | Action::OutlineStroke
             | Action::NarrowToSatin
             | Action::AddOutline
+            | Action::AddOutlineWith
             | Action::BreakIntoColumns
             | Action::ReleaseCompound
             | Action::SimplifyPath
@@ -1150,7 +1155,7 @@ impl Studio {
             Action::PrevStop => has_design && self.player != Some(0),
             Action::NextStop => has_design && self.player.is_some(),
             Action::Share | Action::SaveToCloud => !self.ed.doc.shapes.is_empty(),
-            // (Only for a machine ZigZag sends to.)
+            // (Only for a machine BlazeStitch sends to.)
             Action::SendToMachine => has_design && self.send_target().is_some(),
             Action::ExportForMachine => has_design && self.machine_format().is_some(),
             Action::FlipH
@@ -1168,6 +1173,7 @@ impl Studio {
             | Action::OutlineStroke
             | Action::NarrowToSatin
             | Action::AddOutline
+            | Action::AddOutlineWith
             | Action::BreakIntoColumns
             | Action::ReleaseCompound
             | Action::SimplifyPath
@@ -1490,6 +1496,7 @@ impl Studio {
             Action::OutlineStroke => self.outline_stroke_selected(),
             Action::NarrowToSatin => self.narrow_to_satin_selected(),
             Action::AddOutline => self.add_outline_selected(),
+            Action::AddOutlineWith => self.layout.outline_dialog = Some(Default::default()),
             Action::BreakIntoColumns => self.break_into_columns_selected(),
             Action::BreakApartApplique => self.break_apart_applique_selected(Sewn::Apart),
             Action::SewAppliqueTogether => self.break_apart_applique_selected(Sewn::Together),
@@ -2123,13 +2130,13 @@ mod tests {
         );
         let url = issue_url();
         let (page, body) = url.split_once("?body=").unwrap();
-        assert_eq!(page, "https://github.com/simpsoka/zigzag/issues/new");
+        assert_eq!(page, "https://github.com/LordTricker/BlazeStitch/issues/new");
         // One word to the browser: nothing in it that ends or splits a URL.
         assert!(
             body.bytes()
                 .all(|b| b.is_ascii_alphanumeric() || b"-_.~%".contains(&b))
         );
-        assert!(body.contains(&format!("ZigZag%20{}%20on", env!("CARGO_PKG_VERSION"))));
+        assert!(body.contains(&format!("BlazeStitch%20{}%20on", env!("CARGO_PKG_VERSION"))));
         assert!(body.starts_with("%2A%2AWhat%20happened%2A%2A%0A"));
     }
 

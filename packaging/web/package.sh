@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
-# Build the web package (wasm/: ZigZag's machine-file engine as
+# Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
+# Build the web package (wasm/: BlazeStitch's machine-file engine as
 # WebAssembly, for JavaScript), test it, and pack it as an npm tarball.
 # Usage: bash packaging/web/package.sh <source checkout> <version> [<pre-release>]
 #
-# <version> is the source's (ZigZag's). With <pre-release> (x.y.z-name.n),
+# <version> is the source's (BlazeStitch's). With <pre-release> (x.y.z-name.n),
 # the tested package is given that version instead: a package tried out on
-# npm between ZigZag releases, built from source that has no release tag.
+# npm between BlazeStitch releases, built from source that has no release tag.
 #
 # Needs Rust with the wasm32-unknown-unknown target, wasm-bindgen-cli at the
 # version wasm/editor/Cargo.toml pins (for the editor), and Node 18+ with npm.

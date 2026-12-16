@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Embrilliance's BX fonts: keyboard fonts of letters already digitized,
 //! typed as lettering whose letters are those stitches (see [`lay_out`]).
 //!
@@ -600,7 +601,7 @@ struct Fonts {
     fonts: Vec<Arc<BxFont>>,
     /// Changes when one's added (what's cached for them is made again).
     generation: usize,
-    /// The ones with ZigZag (or in `ZIGZAG_FONT_DIR`) have been read.
+    /// The ones with BlazeStitch (or in `BLAZESTITCH_FONT_DIR`) have been read.
     bundled: bool,
 }
 
@@ -977,7 +978,7 @@ mod tests {
     /// from embrilliance.com): not kept in the repository. Tests that read
     /// them say so and pass where they aren't.
     pub(crate) fn samples() -> Option<std::path::PathBuf> {
-        let dir = std::path::PathBuf::from(std::env::var_os("ZIGZAG_BX_SAMPLES")?);
+        let dir = std::path::PathBuf::from(std::env::var_os("BLAZESTITCH_BX_SAMPLES")?);
         dir.is_dir().then_some(dir)
     }
 
@@ -985,7 +986,7 @@ mod tests {
     fn lettering_in_a_bx_font_sews_its_letters() {
         use crate::document::{Document, TextSpec};
         let Some(dir) = samples() else {
-            eprintln!("ZIGZAG_BX_SAMPLES not set: skipped");
+            eprintln!("BLAZESTITCH_BX_SAMPLES not set: skipped");
             return;
         };
         let font = add_font(&dir.join("Textured Font.bx")).unwrap();
@@ -1041,7 +1042,7 @@ mod tests {
     fn bx_lettering_follows_an_arc_and_its_kerning() {
         use crate::document::{Document, TextSpec};
         let Some(dir) = samples() else {
-            eprintln!("ZIGZAG_BX_SAMPLES not set: skipped");
+            eprintln!("BLAZESTITCH_BX_SAMPLES not set: skipped");
             return;
         };
         let font = add_font(&dir.join("BlockishFont.bx")).unwrap();
@@ -1074,7 +1075,7 @@ mod tests {
     #[test]
     fn a_letters_outline_is_where_it_is_stitched() {
         let Some(dir) = samples() else {
-            eprintln!("ZIGZAG_BX_SAMPLES not set: skipped");
+            eprintln!("BLAZESTITCH_BX_SAMPLES not set: skipped");
             return;
         };
         let area = |r: &[(f64, f64)]| {
@@ -1125,7 +1126,7 @@ mod tests {
     #[test]
     fn the_free_fonts_read_whole() {
         let Some(dir) = samples() else {
-            eprintln!("ZIGZAG_BX_SAMPLES not set: skipped");
+            eprintln!("BLAZESTITCH_BX_SAMPLES not set: skipped");
             return;
         };
         for (file, name, letters) in [

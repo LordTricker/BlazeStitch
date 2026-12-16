@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! A conversation with a Skitch over any link: Bluetooth (`skitch.rs`) or
 //! the simulated machine (`sim.rs`). Blocking calls, made from a worker
 //! thread; the command sequences follow Artspira's, as Respira's

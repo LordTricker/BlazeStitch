@@ -1,5 +1,6 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! File › Open Recent: the designs opened or saved lately, newest first,
-//! kept between launches (`recent.json` in ZigZag's settings folder; the
+//! kept between launches (`recent.json` in BlazeStitch's settings folder; the
 //! paths are this computer's, so the list isn't synced).
 
 use std::path::{Path, PathBuf};
@@ -55,7 +56,7 @@ impl Recent {
 
     /// `file` was opened or saved just now: it goes to the top.
     pub fn note(&mut self, file: &Path) {
-        // (As a whole path: the folder ZigZag was started in isn't the
+        // (As a whole path: the folder BlazeStitch was started in isn't the
         // next launch's.)
         let file = std::path::absolute(file).unwrap_or_else(|_| file.to_path_buf());
         if self.files.first() == Some(&file) {

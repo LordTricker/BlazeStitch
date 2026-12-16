@@ -1,6 +1,6 @@
 # Translations
 
-ZigZag's interface in other languages, done the gettext way: the English
+BlazeStitch's interface in other languages, done the gettext way: the English
 text is the key, and each language is a `.po` file here that any PO editor
 (Poedit, Weblate) or an agent can work on. They're compiled into the app.
 
@@ -32,7 +32,7 @@ trc("stitch", "Run")                                      // one English word, t
   to a colon, semicolon, full stop or bracket where the English has one:
   a narrow panel shows only that.
 - Not translated: what agents see (MCP tools, their descriptions and
-  results, prompts), the command line, files ZigZag writes, logs, ids,
+  results, prompts), the command line, files BlazeStitch writes, logs, ids,
   settings keys, names of products and brands.
 
 Where text has a fixed width (a label column, a tab), shorten it rather
@@ -42,13 +42,13 @@ hover. Buttons grow to fit; notes wrap.
 ## After changing text
 
 ```text
-ZIGZAG_UPDATE_PO=1 cargo test --features gui --bin zigzag-studio language::
+BLAZESTITCH_UPDATE_PO=1 cargo test --features gui --bin zigzag-studio language::
 ```
 
 writes `zigzag.pot` again, adds the new strings to each language (empty),
 and lowers `english-only.txt`. Then translate the empty ones: the tests
 fail until every language has every string. They also draw the panels in
-each language and in a made-up one a third longer (`ZIGZAG_LANG=qps`), and
+each language and in a made-up one a third longer (`BLAZESTITCH_LANG=qps`), and
 fail on text cut off or drawn over other text.
 
 ## German

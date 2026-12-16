@@ -1,18 +1,19 @@
-//! What a shop's pre-flight check makes of what ZigZag's tools sew with
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
+//! What a shop's pre-flight check makes of what BlazeStitch's tools sew with
 //! their defaults: objects drawn the way each tool draws them, at the
 //! sizes people draw them, planned with a new document's settings, written
 //! as a DST and read back, then measured as a stitch-file checker measures
 //! (short and long stitches, uncut jumps, needle holes per square
-//! millimetre, thread changes and trims) besides ZigZag's own checks.
+//! millimetre, thread changes and trims) besides BlazeStitch's own checks.
 //!
-//!     ZIGZAG_FONT_DIR=fonts cargo run --profile trial --example preflight_defaults [-- --all]
+//!     BLAZESTITCH_FONT_DIR=fonts cargo run --profile trial --example preflight_defaults [-- --all]
 //!
 //! (`PF_MIN=0.3` plans with that shortest stitch, mm, in place of the
 //! document's; `PF_DEBUG=NAME` lists the short stitches of the samples
 //! whose names start so.)
 //!
 //! One line a sample; a sample with nothing to say is "clean". `--all`
-//! lists ZigZag's info notes too.
+//! lists BlazeStitch's info notes too.
 
 use zigzag::checks::{self, Level};
 use zigzag::design::Design;
@@ -186,7 +187,7 @@ fn samples() -> Vec<Sample> {
     for size in [5.0, 8.0, 15.0, 30.0] {
         out.push(text(
             &format!("text {size}mm default"),
-            TextSpec { text: if size > 20.0 { "Hello" } else { "Hello ZigZag" }.into(), size_mm: size, ..TextSpec::default() },
+            TextSpec { text: if size > 20.0 { "Hello" } else { "Hello BlazeStitch" }.into(), size_mm: size, ..TextSpec::default() },
         ));
     }
     out.push(text(

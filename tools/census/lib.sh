@@ -1,3 +1,4 @@
+# Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 # Shared by census.sh and try.sh (sourced): building the census, setting
 # up a run, and running the chunks of any number of runs on one pool of
 # workers, one per core.
@@ -7,7 +8,7 @@ root=$repo/target/census
 
 # The library's test binary, built with the `trial` profile (as fast as
 # release, but an edit rebuilds in seconds), into $bin; and the installed
-# families (ZigZag's own font list, target/census/families.txt, made the
+# families (BlazeStitch's own font list, target/census/families.txt, made the
 # first time: delete it after installing fonts).
 build() {
   local log

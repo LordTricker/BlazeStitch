@@ -9,7 +9,7 @@ export class Engine {
   readonly reads: Format[];
   /** Formats it writes. */
   readonly writes: Format[];
-  /** ZigZag's version. */
+  /** BlazeStitch's version. */
   readonly version: string;
   /** Read a machine file; `ext` is its format ("pes", ".dst" or a file name). Throws if it can't. */
   read(bytes: Uint8Array | ArrayBuffer, ext: string): Design;

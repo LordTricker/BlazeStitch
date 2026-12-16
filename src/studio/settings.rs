@@ -1,4 +1,5 @@
-//! Settings (ZigZag › Settings…, ⌘,): what's set once for this computer and
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
+//! Settings (BlazeStitch › Settings…, ⌘,): what's set once for this computer and
 //! then left alone. Your machines and which one new documents start on;
 //! units, appearance and how stitches are drawn; which agent the Agent
 //! panel runs and the server other agents connect to. What changes from
@@ -55,7 +56,7 @@ impl Appearance {
 }
 
 /// What draws the window (Settings › General › Performance), read when
-/// ZigZag opens: eframe picks its renderer once, at launch.
+/// BlazeStitch opens: eframe picks its renderer once, at launch.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum RendererChoice {
     /// The one that's best on this computer ([`crate::automatic_renderer`]).
@@ -87,7 +88,7 @@ impl RendererChoice {
 }
 
 /// The settings that aren't kept anywhere else (`settings.json` in
-/// ZigZag's settings folder). Machines, units and the agent keep their own
+/// BlazeStitch's settings folder). Machines, units and the agent keep their own
 /// files, as before there was a Settings window.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Prefs {
@@ -119,7 +120,7 @@ pub struct Prefs {
     /// (see `ai`). Off, whatever the rest of the agent settings say.
     pub ai: bool,
     /// Run the server agents connect to (MCP), on this port. Read when the
-    /// app starts; `--mcp-port`, `--no-mcp` and `ZIGZAG_MCP_PORT` win.
+    /// app starts; `--mcp-port`, `--no-mcp` and `BLAZESTITCH_MCP_PORT` win.
     pub agent_server: bool,
     /// Let agents elsewhere (Claude.ai, cloud agents) work on the design
     /// in front, through zigzag.diy, while signed in (see `remote`). Off
@@ -137,7 +138,7 @@ pub struct Prefs {
     pub agent_prompts: bool,
     /// Teaching mode: the Agent panel's agent shows how a thing is done,
     /// in the window, instead of only doing it (see `teach`). For as long
-    /// as ZigZag is open: it isn't kept, and each start is with it off,
+    /// as BlazeStitch is open: it isn't kept, and each start is with it off,
     /// so that the agent does what it's asked unless told to teach.
     pub teaching: bool,
     /// How fast a lesson is played: 1 is a hand's pace (see `teach`).
@@ -152,18 +153,18 @@ pub struct Prefs {
     /// `history`).
     pub agent_history: bool,
     /// Where agents put the files they save or export when they're given
-    /// no folder (Settings › Agent › Exports): `None` for `Documents/ZigZag`
+    /// no folder (Settings › Agent › Exports): `None` for `Documents/BlazeStitch`
     /// (see `exports_folder`).
     pub exports_folder: Option<PathBuf>,
     /// The folder the last export went to (a USB stick, often): where
     /// Export's save panel opens next.
     pub export_folder: Option<PathBuf>,
-    /// Look for a newer ZigZag when it opens (and once a day).
+    /// Look for a newer BlazeStitch when it opens (and once a day).
     pub auto_update: bool,
     /// Download an update that's found, and check it, so it's ready to
     /// go in (with `auto_update`).
     pub auto_download: bool,
-    /// The version of ZigZag that last opened here: another one opening
+    /// The version of BlazeStitch that last opened here: another one opening
     /// says it's been updated (empty: none has said).
     pub seen_version: String,
     /// The font text was last set in: what new text starts in.
@@ -277,7 +278,7 @@ pub(crate) fn home_dir() -> Option<PathBuf> {
         .find(|h| h.is_absolute())
 }
 
-/// `Documents/ZigZag` in the home folder (the Documents folder the desktop
+/// `Documents/BlazeStitch` in the home folder (the Documents folder the desktop
 /// names, on Linux): where agents' files go until another folder is
 /// chosen. (In tests, a folder of the tests' own.)
 pub(crate) fn default_exports_folder() -> Option<PathBuf> {
@@ -285,7 +286,7 @@ pub(crate) fn default_exports_folder() -> Option<PathBuf> {
         return Some(std::env::temp_dir().join(format!("zigzag-test-exports-{}", std::process::id())));
     }
     let home = home_dir()?;
-    Some(documents_in(&home, std::env::var_os("XDG_CONFIG_HOME").map(PathBuf::from)).join("ZigZag"))
+    Some(documents_in(&home, std::env::var_os("XDG_CONFIG_HOME").map(PathBuf::from)).join("BlazeStitch"))
 }
 
 /// Parse a shell-style double-quoted (or unquoted) value from an XDG
@@ -351,7 +352,7 @@ fn documents_in(home: &std::path::Path, config: Option<PathBuf>) -> PathBuf {
 impl Prefs {
     /// Where agents put the files they save or export when they're given
     /// a file name and no folder: the one chosen in Settings, else
-    /// `Documents/ZigZag`.
+    /// `Documents/BlazeStitch`.
     pub fn exports_folder(&self) -> Option<PathBuf> {
         self.exports_folder.clone().or_else(default_exports_folder)
     }
@@ -656,7 +657,7 @@ impl Section {
     pub(crate) fn label(self) -> &'static str {
         match self {
             Section::Machines => tr("Machines"),
-            Section::Connect => "ZigZag Connect",
+            Section::Connect => "BlazeStitch Connect",
             Section::General => tr("General"),
             Section::Checks => tr("Checks"),
             Section::Agent => tr("Agent"),
@@ -783,9 +784,9 @@ fn machine_row(
         egui::WidgetInfo::selected(egui::Role::CheckBox, true, default, tr!("Default: {name}", name = name))
     });
     let check = check.on_hover_text(if default {
-        tr("ZigZag opens on this machine")
+        tr("BlazeStitch opens on this machine")
     } else {
-        tr("Make it the default: ZigZag opens on it")
+        tr("Make it the default: BlazeStitch opens on it")
     });
     let row_over = resp.hovered() || check.hovered();
     if on {
@@ -1064,7 +1065,7 @@ pub(crate) fn shown_folder(dir: &std::path::Path) -> String {
     }
 }
 
-/// A value that's shown, not changed (one of ZigZag's machines).
+/// A value that's shown, not changed (one of BlazeStitch's machines).
 impl Studio {
     /// Settings › Agent › Agents Elsewhere: the agents let in, what each
     /// may do and last did, with Revoke, and their latest calls.
@@ -1234,7 +1235,7 @@ impl Studio {
         self.apply_limits();
         self.ws.view_tools.gpu_stitches = self.prefs.gpu;
         // (An appearance forced from outside, for screenshots, stays.)
-        let forced = std::env::var_os("ZIGZAG_THEME").is_some()
+        let forced = std::env::var_os("BLAZESTITCH_THEME").is_some()
             || std::env::var_os("THREADLINE_THEME").is_some();
         if let Some(ctx) = self.egui_ctx.as_ref().filter(|_| !forced) {
             ctx.set_theme(self.prefs.appearance.theme());
@@ -1406,7 +1407,7 @@ impl Studio {
     }
 
     /// Machines: your machines, each with how it's reached; + adds one
-    /// (from ZigZag's catalogue, or one of your own), − takes one off. The
+    /// (from BlazeStitch's catalogue, or one of your own), − takes one off. The
     /// one chosen, under a rule, with everything about it.
     fn settings_machines(&mut self, ui: &mut egui::Ui) {
         let top = ui.cursor().top();
@@ -1445,7 +1446,7 @@ impl Studio {
                     })
                     .inner;
                 let plus = crate::theme::icon_control(ui, Icon::Plus, tr("Add Machine…"), false, ROW_H)
-                    .on_hover_text(tr("Add a machine: one ZigZag knows, or one of your own"));
+                    .on_hover_text(tr("Add a machine: one BlazeStitch knows, or one of your own"));
                 egui::Popup::menu(&plus)
                     // (Opening a brand doesn't close the list: choosing does.)
                     .close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside)
@@ -1476,7 +1477,7 @@ impl Studio {
         if yours.is_empty() {
             caption(
                 ui,
-                tr("Add your machine with +: one ZigZag knows, or one of your own."),
+                tr("Add your machine with +: one BlazeStitch knows, or one of your own."),
             );
         }
         self.update_connect(ui.ctx(), true);
@@ -1491,7 +1492,7 @@ impl Studio {
                 let default = self.ws.machines.default_machine().map(str::to_string);
                 for m in &yours {
                     let on = selected.as_deref() == Some(m.id.as_str());
-                    // Its name, then what it is (ZigZag's model: two of the
+                    // Its name, then what it is (BlazeStitch's model: two of the
                     // same are named apart). How it's reached is on its page.
                     let line = self
                         .ws.machines
@@ -1517,7 +1518,7 @@ impl Studio {
                 }
             });
         // Its name clicked: typed in place; kept, a name of yours (one of
-        // ZigZag's first made yours, as its pencil does).
+        // BlazeStitch's first made yours, as its pencil does).
         if let Some((id, name)) = rename {
             self.settings_ui.machine = Some(id.clone());
             self.settings_ui.renaming = Some((id, name));
@@ -1536,7 +1537,7 @@ impl Studio {
                 }
             }
         }
-        // The check on a row: that machine is the default (ZigZag opens on
+        // The check on a row: that machine is the default (BlazeStitch opens on
         // it, and it's the one in use from now, for new documents too);
         // on the default, back to Automatic. (Your only machine is the
         // default anyway.)
@@ -1571,7 +1572,7 @@ impl Studio {
             self.settings_ui.edit = None;
         }
         match adding {
-            // One of ZigZag's (another of one you have: yours, numbered).
+            // One of BlazeStitch's (another of one you have: yours, numbered).
             Some(Some(id)) => {
                 if let Some(id) = self.ws.machines.add_model(&id) {
                     self.settings_ui.machine = Some(id);
@@ -1646,7 +1647,7 @@ impl Studio {
                 value(ui, &format_name(p.format)).labelled_by(lid);
             }
         });
-        // How a design gets to it: by a file, or straight from ZigZag
+        // How a design gets to it: by a file, or straight from BlazeStitch
         // (which is what puts Send in the toolbar and the File menu).
         let link_name = |l: Option<&'static str>| {
             l.and_then(|l| profile::LINKS.iter().find(|k| k.0 == l))
@@ -1665,7 +1666,7 @@ impl Studio {
                     })
                     .response
                     .labelled_by(lid)
-                    .on_hover_text(tr("How a design gets to this machine. One ZigZag connects to has Send in the toolbar and the File menu; the rest take an exported file."));
+                    .on_hover_text(tr("How a design gets to this machine. One BlazeStitch connects to has Send in the toolbar and the File menu; the rest take an exported file."));
             } else {
                 value(ui, link_name(p.link)).labelled_by(lid);
             }
@@ -1691,7 +1692,7 @@ impl Studio {
         let ties_help = if p.format == Some("pen") {
             tr("The Skitch uses its own lock stitches.")
         } else {
-            tr("On export, ZigZag adds short stitches to secure the thread at the start of each run and before each cut. Connected objects can share a run. Choose None to omit these stitches.")
+            tr("On export, BlazeStitch adds short stitches to secure the thread at the start of each run and before each cut. Connected objects can share a run. Choose None to omit these stitches.")
         };
         row(ui, tr("Tie-ins & tie-offs"), |ui, lid| {
             let mut lock = p.lock.unwrap_or_default();
@@ -1832,7 +1833,7 @@ impl Studio {
         }
 
         // Machines sent to over Wi-Fi: those found or added, for one that
-        // ZigZag sends to that way.
+        // BlazeStitch sends to that way.
         if matches!(p.link, Some("brother-wlan" | "brother-wifi")) {
             group(ui, tr("Connections"), false);
             if std::mem::take(&mut self.settings_ui.to_connections) {
@@ -1850,7 +1851,7 @@ impl Studio {
         if mine && p != was {
             self.update_machine(p);
         }
-        // A pencil: change that part (one of ZigZag's machines first made
+        // A pencil: change that part (one of BlazeStitch's machines first made
         // yours to change, under the same name); Done: it's kept.
         if let Some(part) = toggle {
             let now = self.settings_ui.edit.as_ref().map(|(_, x)| *x);
@@ -1895,9 +1896,9 @@ impl Studio {
         note(
             ui,
             if self.ai() {
-                tr("Translations are new: some panels are still in English. Agents, and the files ZigZag makes, use English.")
+                tr("Translations are new: some panels are still in English. Agents, and the files BlazeStitch makes, use English.")
             } else {
-                tr("Translations are new: some panels are still in English. The files ZigZag makes use English.")
+                tr("Translations are new: some panels are still in English. The files BlazeStitch makes use English.")
             },
         );
 
@@ -2085,25 +2086,25 @@ impl Studio {
                                 |ui| ui.selectable_value(&mut prefs.renderer, r, label(r)),
                             )
                             .response
-                            .on_disabled_hover_text(tr("This build of ZigZag has OpenGL only."));
+                            .on_disabled_hover_text(tr("This build of BlazeStitch has OpenGL only."));
                         }
                     })
                     .response
                     .labelled_by(lid)
-                    .on_hover_text(tr("What draws ZigZag's window"));
+                    .on_hover_text(tr("What draws BlazeStitch's window"));
             });
             let wanted = crate::gpu::resolve(prefs.renderer);
             note(
                 ui,
                 &if wanted != running {
                     tr!(
-                        "Drawn with {running} now; with {wanted} from the next time ZigZag opens.",
+                        "Drawn with {running} now; with {wanted} from the next time BlazeStitch opens.",
                         running = crate::gpu::label(running),
                         wanted = crate::gpu::label(wanted)
                     )
                 } else {
                     tr!(
-                        "Drawn with {running}. A change takes effect the next time ZigZag opens; if it can't start, ZigZag opens with the other.",
+                        "Drawn with {running}. A change takes effect the next time BlazeStitch opens; if it can't start, BlazeStitch opens with the other.",
                         running = crate::gpu::label(running)
                     )
                 },
@@ -2114,8 +2115,8 @@ impl Studio {
             group(ui, tr("Updates"), false);
             let mut check = false;
             row(ui, tr("Automatic"), |ui, _| {
-                ui.checkbox(&mut prefs.auto_update, tr("Look for updates when ZigZag opens"))
-                    .on_hover_text(tr("Asks GitHub for ZigZag's latest release, when it opens and once a day. Nothing about you or your designs is sent."));
+                ui.checkbox(&mut prefs.auto_update, tr("Look for updates when BlazeStitch opens"))
+                    .on_hover_text(tr("Asks GitHub for BlazeStitch's latest release, when it opens and once a day. Nothing about you or your designs is sent."));
             });
             row(ui, "", |ui, _| {
                 ui.add_enabled(
@@ -2231,7 +2232,7 @@ impl Studio {
         });
         note(
             ui,
-            tr("Each design's chats with the agent, kept in ZigZag's settings folder (not in the file). A design's last chat comes back with it for a day; older ones are under the clock in the Agent panel."),
+            tr("Each design's chats with the agent, kept in BlazeStitch's settings folder (not in the file). A design's last chat comes back with it for a day; older ones are under the clock in the Agent panel."),
         );
         let exports = prefs.exports_folder();
         let mut choose = false;
@@ -2244,7 +2245,7 @@ impl Studio {
                 if prefs.exports_folder.is_some()
                     && ui
                         .button(tr("Default"))
-                        .on_hover_text(tr("Back to Documents/ZigZag"))
+                        .on_hover_text(tr("Back to Documents/BlazeStitch"))
                         .clicked()
                 {
                     prefs.exports_folder = None;
@@ -2308,7 +2309,7 @@ impl Studio {
         });
         note(
             ui,
-            tr("A change to the server takes effect the next time ZigZag opens."),
+            tr("A change to the server takes effect the next time BlazeStitch opens."),
         );
 
         group(ui, tr("Agents Elsewhere"), false);
@@ -2317,7 +2318,7 @@ impl Studio {
         });
         note(
             ui,
-            tr("For Claude.ai, ChatGPT and agents running in the cloud, through zigzag.diy: add https://api.zigzag.diy/mcp as a connector there and allow it. They work on the design in front while ZigZag is open, and can't open or save files on this computer or send to your machine."),
+            tr("For Claude.ai, ChatGPT and agents running in the cloud, through zigzag.diy: add https://api.zigzag.diy/mcp as a connector there and allow it. They work on the design in front while BlazeStitch is open, and can't open or save files on this computer or send to your machine."),
         );
         let said = self.remote_said(prefs.remote_agents);
         row(ui, tr("Status"), |ui, lid| {
@@ -2337,7 +2338,7 @@ impl Studio {
         });
         note(
             ui,
-            tr("Every tool call: when, which tool, what it was asked and what it answered. Kept on this computer, in ZigZag's settings folder."),
+            tr("Every tool call: when, which tool, what it was asked and what it answered. Kept on this computer, in BlazeStitch's settings folder."),
         );
         if show && let Some(file) = self.agent_log.file() {
             crate::agent_log::open_text(file);
@@ -2417,7 +2418,7 @@ mod tests {
         p.agent_port = 9000;
         p.agent_log = false;
         p.agent_prompts = false;
-        assert_eq!(p.exports_folder, None, "Documents/ZigZag until another is chosen");
+        assert_eq!(p.exports_folder, None, "Documents/BlazeStitch until another is chosen");
         assert_eq!(p.exports_folder(), default_exports_folder());
         let chosen = std::env::temp_dir().join("zigzag-chosen-exports");
         p.exports_folder = Some(chosen.clone());
@@ -2437,7 +2438,7 @@ mod tests {
         assert!(!p.fold_open("before-you-sew", true) && p.fold_open("machine-details", false));
         let back = Prefs::load_from(Some(file.clone()));
         assert_eq!(back, p);
-        // Teaching mode is for as long as ZigZag is open: not kept, and
+        // Teaching mode is for as long as BlazeStitch is open: not kept, and
         // not taken from a file an earlier version left it in.
         p.teaching = true;
         p.save();
@@ -2544,7 +2545,7 @@ mod tests {
         s.update_machine(p);
         assert_eq!(s.ed.doc.settings.hoop, (100.0, 200.0));
         s.ed.doc.shapes.clear();
-        // A document on another machine is left alone; and ZigZag's own
+        // A document on another machine is left alone; and BlazeStitch's own
         // machines aren't changed from here.
         s.choose_machine(Some("brother-5x7"));
         let mut p = s.ws.machines.find(&id).unwrap().clone();
@@ -2558,7 +2559,7 @@ mod tests {
             s.ws.machines.find("melco-summit").unwrap().min_stitch_mm,
             Some(0.4)
         );
-        // A copy of one of ZigZag's is yours to change.
+        // A copy of one of BlazeStitch's is yours to change.
         let copy = s.ws.machines.duplicate("melco-summit").unwrap();
         assert!(s.ws.machines.is_mine(&copy));
         let c = s.ws.machines.find(&copy).unwrap();

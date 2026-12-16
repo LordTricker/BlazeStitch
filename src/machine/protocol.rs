@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Brother PP1 ("Skitch") Bluetooth LE protocol: message framing and payloads.
 //!
 //! Learned from Respira's BrotherPP1Service
@@ -326,7 +327,7 @@ pub fn error_help(code: u8) -> Option<ErrorHelp> {
         ),
         _ => e(
             "Machine error",
-            "The machine reported a problem ZigZag doesn't know.",
+            "The machine reported a problem BlazeStitch doesn't know.",
             &[
                 "Check the machine's lights and the error code.",
                 "Turn the machine off and on again if it won't clear.",

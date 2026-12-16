@@ -1,4 +1,5 @@
-//! zigzag.diy, ZigZag's server: the client every feature that uses it
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
+//! zigzag.diy, BlazeStitch's server: the client every feature that uses it
 //! goes through (signing in, Cloud Designs, sharing, fonts, support),
 //! and the way its requests are carried, which is each app's own: the
 //! system's `curl` on Mac, Windows and Linux, which handles every proxy
@@ -19,7 +20,7 @@ use serde_json::{Value, json};
 use crate::i18n::tr;
 use crate::tr;
 
-/// ZigZag's server.
+/// BlazeStitch's server.
 pub const SERVER: &str = "https://api.zigzag.diy";
 
 /// A request, as a transport carries it.
@@ -136,7 +137,7 @@ impl Transport for Curl {
             ])
             .args([
                 "--user-agent",
-                concat!("ZigZag/", env!("CARGO_PKG_VERSION")),
+                concat!("BlazeStitch/", env!("CARGO_PKG_VERSION")),
             ])
             .args(["--write-out", "\n%{http_code}", "--config", "-"])
             .stdin(Stdio::piped())
@@ -543,7 +544,7 @@ impl UploadParts {
 
 /// What's uploaded: the design and what's made from it.
 pub struct Upload {
-    /// The design as ZigZag saves it.
+    /// The design as BlazeStitch saves it.
     pub svg: String,
     /// Its picture (PNG), when it has stitches.
     pub picture: Option<Vec<u8>>,

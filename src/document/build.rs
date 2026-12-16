@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Shapes made out of shapes, by hand on the canvas: the Knife (cut one
 //! along a line drawn across it), the Blob Brush (paint one, joining the
 //! fills in the same thread that the paint touches) and the Shape Builder
@@ -1765,11 +1766,11 @@ mod tests {
     }
 
     /// The same of your own designs: every `.svg` in the folder
-    /// `ZIGZAG_DESIGNS` names (`cargo test -- --ignored designs_of_your_own`).
+    /// `BLAZESTITCH_DESIGNS` names (`cargo test -- --ignored designs_of_your_own`).
     #[test]
     #[ignore]
     fn designs_of_your_own_are_cut_painted_and_built_and_come_back_the_same() {
-        let dir = std::env::var("ZIGZAG_DESIGNS").expect("ZIGZAG_DESIGNS: a folder of .svg files");
+        let dir = std::env::var("BLAZESTITCH_DESIGNS").expect("BLAZESTITCH_DESIGNS: a folder of .svg files");
         let mut seen = 0;
         for entry in std::fs::read_dir(&dir).unwrap() {
             let path = entry.unwrap().path();

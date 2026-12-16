@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! The connection to the Skitch, kept by a worker thread so the UI never
 //! waits on Bluetooth. The worker connects, runs what the Machine panel
 //! asks (send, trace, sew, move the needle), and between times asks the
@@ -330,7 +331,7 @@ pub fn has_progress(st: Status) -> bool {
 }
 
 /// Statuses in which the machine is partway through a job, its trial run
-/// included: it can go on without ZigZag following it.
+/// included: it can go on without BlazeStitch following it.
 pub fn mid_job(st: Status) -> bool {
     matches!(
         st,

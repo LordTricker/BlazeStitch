@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! API 4. One gzip member contains the designs in manifest order.
 //! USB names, guards and receipts always refer to the original design bytes.
 use super::*;
@@ -160,7 +161,7 @@ pub(super) fn upload(
             "PUT",
             &format!("{url}/batch"),
             Some(("application/gzip", bytes)),
-            &[("X-ZigZag-Files", header)],
+            &[("X-BlazeStitch-Files", header)],
         )
         .map_err(|e| {
             for r in reports.iter_mut() {

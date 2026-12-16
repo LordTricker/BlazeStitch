@@ -1,5 +1,6 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! File › Export › Export All Formats…: the design as every machine file
-//! ZigZag writes, in a folder or a `.zip` named after it, with a README
+//! BlazeStitch writes, in a folder or a `.zip` named after it, with a README
 //! saying which machines read which, the worksheet and a preview picture
 //! (see [`zigzag::formats::bundle`]). The menu's is encoded and written off
 //! the UI thread; the agent's `export` with `"all"` waits for it.

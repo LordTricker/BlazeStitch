@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Studio app state and panels.
 
 use crate::canvas::{self, DrawOptions};
@@ -90,11 +91,11 @@ pub struct Studio {
     pub(crate) shape_meshes: std::cell::RefCell<crate::shapes_view::ShapeMeshes>,
     /// The stitches drawn by the GPU (None: by the painter, as in tests).
     pub(crate) gpu: Option<std::cell::RefCell<crate::gpu::StitchGpu>>,
-    /// Comparing the renderers (`ZIGZAG_BENCH`, see `render_bench`).
+    /// Comparing the renderers (`BLAZESTITCH_BENCH`, see `render_bench`).
     pub(crate) render_bench: Option<crate::render_bench::RenderBench>,
     /// What draws the window, this launch (Settings › General › Renderer).
     pub(crate) renderer: crate::gpu::Renderer,
-    /// Screenshots and recordings for the README (`ZIGZAG_CAPTURE`).
+    /// Screenshots and recordings for the README (`BLAZESTITCH_CAPTURE`).
     pub(crate) capture: Option<crate::capture::Capture>,
     /// Last per-frame edit-detection snapshot, avoiding fresh `Snap` clones on idle frames.
     pub(crate) snap_memo: Option<Snap>,
@@ -189,7 +190,7 @@ pub struct Studio {
     pub(crate) tabs: crate::tabs::Tabs,
     /// The density map of the current plan (by plan number).
     pub(crate) density: std::cell::RefCell<Option<(u64, std::rc::Rc<crate::density::DensityMap>)>>,
-    /// Files that later launches of ZigZag hand to this window (see
+    /// Files that later launches of BlazeStitch hand to this window (see
     /// `instance.rs`).
     pub(crate) inbox: Option<crate::instance::Inbox>,
     /// Bring the window to the front again next frame (it may only just
@@ -219,7 +220,7 @@ impl Studio {
     ) -> Self {
         crate::theme::install(&cc.egui_ctx);
         // (A script taking pictures of a file shows just that file.)
-        let reopen = paths.is_empty() || std::env::var_os("ZIGZAG_CAPTURE").is_none();
+        let reopen = paths.is_empty() || std::env::var_os("BLAZESTITCH_CAPTURE").is_none();
         let mut s = Self::with_file(None, None);
         s.load_machines();
         // Kept from now on: what was open comes back, and a file asked for
@@ -235,7 +236,7 @@ impl Studio {
             i.on_arrival(move || ctx.request_repaint());
         }
         s.inbox = inbox;
-        // And so does a `zigzag://` link's download, when it's done.
+        // And so does a `blazestitch://` link's download, when it's done.
         let ctx = cc.egui_ctx.clone();
         crate::link::on_news(move || ctx.request_repaint());
         // So do files the Mac asks to open (from the Finder).
@@ -276,7 +277,7 @@ impl Studio {
         s.apply_agent_log();
         // (Not while a script is taking pictures.)
         // (Nor where updates come from elsewhere: see `platform`.)
-        s.updates_on = std::env::var_os("ZIGZAG_CAPTURE").is_none() && crate::platform::UPDATES;
+        s.updates_on = std::env::var_os("BLAZESTITCH_CAPTURE").is_none() && crate::platform::UPDATES;
         if s.updates_on {
             s.crash = crate::crash::dir().and_then(|d| crate::crash::unreported(&d));
         }
@@ -284,7 +285,7 @@ impl Studio {
         // (For screenshots taken by a script: see `capture`.)
         if s.capture.is_some() {
             use crate::settings::Section;
-            match std::env::var("ZIGZAG_CAPTURE_SHOW").as_deref() {
+            match std::env::var("BLAZESTITCH_CAPTURE_SHOW").as_deref() {
                 // The Stitch Lines view.
                 Ok("lines") => s.ws.view_tools.stitch_view = crate::canvas::StitchView::Lines,
                 // The Shapes view.
@@ -343,7 +344,7 @@ impl Studio {
                 Ok("issues") => s.open_issues = true,
                 // (A selection box, part way through being dragged out.)
                 Ok("marquee") => s.ws.marquee = Some((P::new(-220.0, -120.0), P::new(60.0, 90.0))),
-                // The windows about ZigZag itself.
+                // The windows about BlazeStitch itself.
                 Ok("about") => s.about = true,
                 // The floating Agent panel with its menu open.
                 Ok("agent-menu") => {
@@ -552,13 +553,13 @@ impl Studio {
                     before[2] = before[2].saturating_sub(1);
                     let release = crate::update::Release {
                         version: v,
-                        notes: std::env::var("ZIGZAG_CAPTURE_NOTES")
+                        notes: std::env::var("BLAZESTITCH_CAPTURE_NOTES")
                             .ok()
                             .and_then(|f| std::fs::read_to_string(f).ok())
                             .unwrap_or_default(),
                         page: crate::update::DOWNLOAD_PAGE.into(),
                         asset: Some(crate::update::Asset {
-                            name: "ZigZag.dmg".into(),
+                            name: "BlazeStitch.dmg".into(),
                             url: String::new(),
                             size: 25_000_000,
                         }),
@@ -681,7 +682,7 @@ impl Studio {
                 #[cfg(debug_assertions)]
                 Ok(w @ ("usb" | "usb-sent" | "usb-none")) => {
                     s.choose_machine(Some(
-                        &std::env::var("ZIGZAG_CAPTURE_MACHINE")
+                        &std::env::var("BLAZESTITCH_CAPTURE_MACHINE")
                             .unwrap_or_else(|_| "brother-4x4".into()),
                     ));
                     let drives = zigzag::machine::usb::SimDrives::new();
@@ -2350,7 +2351,7 @@ impl Studio {
             || self.tabs.asking
     }
 
-    /// Open what later launches of ZigZag handed over, and the files the
+    /// Open what later launches of BlazeStitch handed over, and the files the
     /// Mac asked to open (`open_documents`), each file in a tab, and bring
     /// the window to the front. False when they have to wait.
     pub(crate) fn take_handed_over(&mut self, ctx: &egui::Context) -> bool {
@@ -2390,8 +2391,8 @@ impl Studio {
         true
     }
 
-    /// What `zigzag://` links brought (see `link`): a downloaded design
-    /// opens in a tab, in front, like a file opened with ZigZag.
+    /// What `blazestitch://` links brought (see `link`): a downloaded design
+    /// opens in a tab, in front, like a file opened with BlazeStitch.
     pub(crate) fn take_links(&mut self, ctx: &egui::Context) {
         use crate::link::Event;
         let mut opened = false;
@@ -2726,6 +2727,7 @@ impl Studio {
         self.annotation_bar(&ctx);
         crate::profile::mark("typing_box");
         self.offset_window(&ctx);
+        self.outline_window(&ctx);
         self.corner_window(&ctx);
         self.simplify_window(&ctx);
         self.convert_window(&ctx);
@@ -2803,7 +2805,7 @@ impl Studio {
         } else {
             &self.ed.doc.name
         };
-        let title = format!("{}{} — ZigZag", if self.ed.modified { "• " } else { "" }, name);
+        let title = format!("{}{} — BlazeStitch", if self.ed.modified { "• " } else { "" }, name);
         if title != self.title {
             ctx.send_viewport_cmd(egui::ViewportCommand::Title(title.clone()));
             self.title = title;
@@ -2825,6 +2827,7 @@ impl Studio {
         // clears what's typed, then puts the palette's chooser back.)
         if ((self.picker.is_some() && !self.palettes.searching)
             || self.layout.offset_dialog.is_some()
+            || self.layout.outline_dialog.is_some()
             || self.previewing()
             || self.layout.cleanup_dialog.is_some()
             || self.ws.shapes.dialog.is_some()
@@ -2837,6 +2840,7 @@ impl Studio {
             }
             self.close_picker();
             self.layout.offset_dialog = None;
+            self.layout.outline_dialog = None;
             // Cancel any preview.
             self.cancel_previews();
             self.layout.cleanup_dialog = None;
@@ -3370,9 +3374,9 @@ impl Studio {
                 let d = zone.center() - rect.center();
                 self.ws.view.center = self.ws.view.center - P::new(d.x as f64, d.y as f64) * (10.0 / self.ws.view.scale as f64);
             }
-            // (Closer in, for a script's screenshots: ZIGZAG_CAPTURE_ZOOM.)
+            // (Closer in, for a script's screenshots: BLAZESTITCH_CAPTURE_ZOOM.)
             if self.capture.is_some()
-                && let Some(z) = std::env::var("ZIGZAG_CAPTURE_ZOOM")
+                && let Some(z) = std::env::var("BLAZESTITCH_CAPTURE_ZOOM")
                     .ok()
                     .and_then(|v| v.parse::<f32>().ok())
             {
@@ -3904,7 +3908,7 @@ impl Setting {
             Setting::FeatherPosition => p.fill_texture().position != q.fill_texture().position,
             Setting::Underlay => underlay(p) != underlay(q),
             Setting::UnderlaySpacing => {
-                let default = if kind == Kind::Satin { defaults::ZIGZAG_SPACING_MM } else { f.fill_underlay_spacing };
+                let default = if kind == Kind::Satin { defaults::BLAZESTITCH_SPACING_MM } else { f.fill_underlay_spacing };
                 p.underlay_spacing_mm(default) != q.underlay_spacing_mm(default)
             }
             Setting::UnderlayInset => p.underlay_inset_mm() != q.underlay_inset_mm(),
@@ -4267,7 +4271,7 @@ impl Studio {
         }
         let stuck = looked.and_then(|c| turn.checked(c));
         let notes: Vec<String> = stuck.into_iter().chain(turn.time_note(elapsed)).collect();
-        (!notes.is_empty()).then(|| format!("Note from ZigZag: {}", notes.join("\n")))
+        (!notes.is_empty()).then(|| format!("Note from BlazeStitch: {}", notes.join("\n")))
     }
 
     /// Run a call of the panel's agent in the document in front, and note

@@ -1,5 +1,95 @@
 # Changelog
 
+## 0.2.0 — 2026-12-16
+
+BlazeStitch is an independent fork of [ZigZag](https://github.com/simpsoka/zigzag) 0.1.24
+(Apache-2.0), developed by Oskar Moszczyński (BlazeCode). The original history,
+license, NOTICE and credits are kept. Everything below ZigZag's own history
+(further down) is the upstream project's, unchanged.
+
+**Hardware status.** Items marked *unverified* have been tested only against the
+simulated machine and unit tests. They need a test on a physical Brother Skitch (PP1);
+see [docs/hardware-status.md](docs/hardware-status.md).
+
+### Brother Skitch: trial run
+
+- **Fixed (unverified): the trial run no longer has to go around the whole 100 × 100 mm
+  field.** The machine's trial run (`MASK_TRACE`) follows an area that the machine decides.
+  BlazeStitch now tells it the design's real area in the layout it already sends
+  (`LAYOUT_SEND` corner fields). Whether the firmware uses those fields is exactly what
+  needs a hardware test; if it does not, a command to trace a given box must be found by
+  capturing Artspira, and none is guessed here.
+- **New: choose what the trial run goes around.** *Design Area* (default) or *Whole Hoop*
+  (the old behaviour, unchanged), in the send form and in the Skitch window's ••• menu.
+- **New: trial margin of 0 to 5 mm** (default 0), in 0.5 mm steps, held to that range
+  whatever is set.
+- **The area is real:** the box the needle reaches in the pattern (lock stitches and
+  feed moves included), placed as the design is laid out (as placed or centered; rotation
+  and size are already in the stitches), widened by the margin and never past the frame's
+  sewing field (±35 mm for the 70 mm frame, ±50 mm for the 100 mm frame).
+- The trial run does not sew, pierce or use thread: it is the machine's own function, and
+  BlazeStitch sends no jog or move command of its own.
+- Changing the area after the design is on the machine sends the design again with the new
+  area, using the usual upload.
+
+### Brother Skitch: Bluetooth
+
+Analysis of the *"waiting for the Skitch: no answer in time"* failures found these causes,
+all fixed in code and *unverified* on hardware:
+
+- Replies were read 50 ms after each command with no check that they were *that command's*
+  reply, so a slow machine could hand back the previous answer (a status read as progress).
+  Replies are now matched to their command and read again, a little later each time.
+- One silent command made the link "as good as gone" for good. A silent command is now
+  asked again (up to three times), with the link put right between tries.
+- A single failed status poll declared the connection lost. It now takes three failures in
+  a row and a failed reconnect.
+- A dropped upload chunk failed the whole upload. Chunks say where they go, so a failed one
+  is sent again.
+- The link reconnects to the same machine without scanning again.
+- Failures say which command failed and after how many tries, and everything the link does
+  is written to `skitch-bluetooth.log` in BlazeStitch's settings folder (kept under 256 KB).
+
+### Outlines: stitch type, boldness and distance
+
+- **New: Object › Path › Custom Outline…** opens a window to choose how the outline is sewn
+  (**Run**, **Satin** or **Blanket**), how bold it is (**Passes**, 1 to 9, for a running
+  stitch; **Width** for satin and blanket), and the **Distance** from the shape: 0 follows
+  the edge, a positive distance puts the outline that far outside the shape (negative:
+  inside). With a distance, the outline goes round a new line that is not sewn, so it is an
+  object of its own and does not follow the shape if that is reshaped. One undo step.
+  *Add Outline* (no dots) and the task bar's outline button work as before.
+- The outline row in the task bar offers up to **5 passes** of a running stitch (was single,
+  double and triple).
+
+### Skitch window: choosing the trial area
+
+- **Design Area / Whole Hoop** and the **Margin** can be clicked in the Trial card of the
+  Skitch window, before the trial run and after it (to trial again with another area), as
+  well as in the send form and the ••• menu. Unverified on hardware, like the trial area
+  itself.
+
+### Identity and independence
+
+- New name, icon (a flame outlined in running stitches), ember-orange accent and warm
+  neutrals. ZigZag's icon, wordmark, intro video and end-card clips are not used; the
+  promotional media was removed.
+- Own identifiers: `pl.blazecode.blazestitch` (bundle and Linux app id), `blazestitch://`
+  links, settings folder `BlazeStitch`, installer ID, `blazestitch`, `blazestitch-studio`
+  and `blazestitch-mcp` programs, and the MCP server name `blazestitch`. It installs next to
+  ZigZag without touching its registry keys or settings, and never moves ZigZag's settings.
+- Updates look at this repository's GitHub Releases, in release builds only.
+- No online services: the zigzag.diy sharing, accounts, Cloud Designs, font catalogue and
+  picture service are never contacted. Bug reports go to this repository.
+- Windows x64 release workflow (GitHub Actions): tests, a Release build with Bluetooth, an
+  installer and zip with checksums, published to GitHub Releases.
+- Internal crate names (`zigzag`, `zigzag-core`) and the file-format attributes inside SVG
+  files are unchanged so that designs made with ZigZag keep opening.
+
+---
+
+*The history below is the original ZigZag project's, kept as it was.*
+
 ## 0.1.24 — 2026-12-15
 
 A small update to 0.1.23. See [0.1.23](#0123--2026-12-15) for ZigZag

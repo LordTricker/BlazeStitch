@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! The real macOS menu bar, built from the shared command list
 //! (`commands::menus`). ⌘-shortcuts are menu key equivalents, so they show in
 //! the menus and work like any Mac app. While a text field has focus the Edit
@@ -287,8 +288,8 @@ mod imp {
                 machine: None,
             };
             let ms = studio.menu_state();
-            let app = Submenu::new("ZigZag", true);
-            // About ZigZag: ZigZag's own window (the system's About panel
+            let app = Submenu::new("BlazeStitch", true);
+            // About BlazeStitch: BlazeStitch's own window (the system's About panel
             // can't carry the links).
             me.fill(&app, &[crate::commands::ABOUT_ITEM], studio, &ms)?;
             // Check for Updates…, under About as Mac apps have it.
@@ -300,12 +301,12 @@ mod imp {
                 &PredefinedMenuItem::separator(),
                 &PredefinedMenuItem::services(Some(tr("Services"))),
                 &PredefinedMenuItem::separator(),
-                &PredefinedMenuItem::hide(Some(tr("Hide ZigZag"))),
+                &PredefinedMenuItem::hide(Some(tr("Hide BlazeStitch"))),
                 &PredefinedMenuItem::hide_others(Some(tr("Hide Others"))),
                 &PredefinedMenuItem::show_all(Some(tr("Show All"))),
                 &PredefinedMenuItem::separator(),
             ])?;
-            // Quit ZigZag: ZigZag's own, so that documents with unsaved
+            // Quit BlazeStitch: BlazeStitch's own, so that documents with unsaved
             // changes are asked about first (the system's ends the app
             // there and then).
             me.fill(&app, &[crate::commands::QUIT_ITEM], studio, &ms)?;

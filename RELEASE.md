@@ -1,7 +1,7 @@
 # Publishing a release
 
 Downloads live in [GitHub Releases](https://github.com/simpsoka/zigzag/releases).
-The README uses a stable `releases/latest/download/ZigZag.dmg` link for the
+The README uses a stable `releases/latest/download/BlazeStitch.dmg` link for the
 Mac download; every release includes that filename, a versioned DMG, and
 `SHA256SUMS.txt`. GitHub Actions attach the Windows installer and zip, the
 Linux tarball and the web package to the same release — one release page
@@ -57,7 +57,7 @@ To publish a DMG already built from the current commit:
 bash packaging/macos/publish-release.sh --existing
 ```
 
-Only use `--existing` when `dist/ZigZag-<version>.dmg` was built from the
+Only use `--existing` when `dist/BlazeStitch-<version>.dmg` was built from the
 current source. It verifies the image and Apple's notarization ticket, but
 cannot establish which source commit produced an existing binary.
 
@@ -70,11 +70,11 @@ deliberately refuses to overwrite either.
 
 Nothing extra is published for either.
 
-**In-app updates.** From 0.1.3, ZigZag reads the latest release through
+**In-app updates.** From 0.1.3, BlazeStitch reads the latest release through
 GitHub's API and offers it when its tag is a later version than the copy
 that's running. What it reads is what the script above publishes: the tag
 (`vX.Y.Z`), the release notes (shown in the update window), and on a Mac
-`ZigZag-X.Y.Z.dmg` with `SHA256SUMS.txt`. Keep those names. A draft or a
+`BlazeStitch-X.Y.Z.dmg` with `SHA256SUMS.txt`. Keep those names. A draft or a
 prerelease is never offered, so a release can be staged without anyone
 being told.
 
@@ -86,11 +86,11 @@ the script does; one that isn't would be refused by every signed copy.
 A release can be signed and still not work. From 0.1.15 a Mac also:
 
 - runs the new copy once before installing it, without a window
-  (`ZigZag.app/Contents/MacOS/zigzag-studio --self-check`), and installs it
+  (`BlazeStitch.app/Contents/MacOS/blazestitch-studio --self-check`), and installs it
   only if it starts, plans a stitch and says so, and is for a macOS no
   newer than the Mac's (`LSMinimumSystemVersion`);
 - keeps the version it replaced for a fortnight, beside the app in
-  `.ZigZag-previous`, and offers **Go Back to X.Y.Z** in ZigZag › Check
+  `.BlazeStitch-previous`, and offers **Go Back to X.Y.Z** in BlazeStitch › Check
   for Updates;
 - puts that version back by itself if the new one quits within two
   minutes of first opening without having drawn its window, says so, and
@@ -98,7 +98,7 @@ A release can be signed and still not work. From 0.1.15 a Mac also:
 
 These are done by the copy doing the updating, so they begin with updates
 *from* 0.1.15. Never remove `--self-check` from the studio: a copy that
-doesn't answer it is one no later ZigZag will install.
+doesn't answer it is one no later BlazeStitch will install.
 
 To try the whole install, and going back, without a release:
 
@@ -106,7 +106,7 @@ To try the whole install, and going back, without a release:
 bash packaging/macos/test-update.sh
 ```
 
-It makes a pretend installed ZigZag and a pretend release 99.0.0 in a
+It makes a pretend installed BlazeStitch and a pretend release 99.0.0 in a
 scratch folder and has the updater install one over the other. It touches
 nothing else.
 
@@ -116,7 +116,7 @@ And the put-back, with a real app that quits as it starts:
 bash packaging/macos/test-put-back.sh
 ```
 
-A ZigZag window opens for a few seconds (the old app, back in place and
+A BlazeStitch window opens for a few seconds (the old app, back in place and
 saying the update didn't open) and closes by itself, leaving its picture
 at `dist/put-back.png`. It runs with a scratch home folder.
 
@@ -130,15 +130,15 @@ When a release that's out turns out to be broken, in this order:
    gh release edit vX.Y.Z --repo simpsoka/zigzag --prerelease
    ```
 
-   ZigZag asks GitHub for the latest release and takes no prerelease, and
+   BlazeStitch asks GitHub for the latest release and takes no prerelease, and
    GitHub's "latest" is the newest release that's neither a draft nor a
    prerelease, so copies that haven't updated go back to being told
-   they're up to date, and the README's `releases/latest/download/ZigZag.dmg`
+   they're up to date, and the README's `releases/latest/download/BlazeStitch.dmg`
    link serves the release before. Check both:
 
    ```sh
    gh api repos/simpsoka/zigzag/releases/latest --jq .tag_name
-   cargo test --features gui --bin zigzag-studio -- --ignored --exact update::tests::reads_the_latest_release_on_github
+   cargo test --features gui --bin blazestitch-studio -- --ignored --exact update::tests::reads_the_latest_release_on_github
    ```
 
    The first should name the release before. Don't delete the release or
@@ -152,7 +152,7 @@ When a release that's out turns out to be broken, in this order:
    ```
 
 3. **Tell people who have it how to go back.** On a Mac that updated from
-   0.1.15 or later: ZigZag › Check for Updates › Go Back to X.Y.Z (kept
+   0.1.15 or later: BlazeStitch › Check for Updates › Go Back to X.Y.Z (kept
    for a fortnight). If it won't open at all it has usually gone back by
    itself. Otherwise: download the release before from its page
    (`https://github.com/simpsoka/zigzag/releases/tag/vX.Y.Z`) and drag it
@@ -174,8 +174,8 @@ When a release that's out turns out to be broken, in this order:
    ever moved to a lower version by an update, so people on the bad one
    stay there until this is out. The pulled release stays a prerelease.
 
-**Homebrew.** `brew install --cask simpsoka/zigzag/zigzag` installs from the
-public tap [simpsoka/homebrew-zigzag](https://github.com/simpsoka/homebrew-zigzag),
+**Homebrew.** `brew install --cask LordTricker/blazestitch/blazestitch` installs from the
+public tap [LordTricker/homebrew-blazestitch](https://github.com/LordTricker/homebrew-blazestitch),
 which is already created and initialized. The publish script points its
 cask at each release (`packaging/homebrew/update-cask.sh`). The one-time
 repository setup is recorded here for reference; it does not need to be
@@ -184,14 +184,14 @@ repeated:
 ```sh
 brew install gh
 gh auth login
-gh repo create simpsoka/homebrew-zigzag --public \
-    --description "Homebrew tap for ZigZag, the machine embroidery editor"
+gh repo create LordTricker/homebrew-blazestitch --public \
+    --description "Homebrew tap for BlazeStitch, the machine embroidery editor"
 ```
 
 and, to fill it in for a release that's already out:
 
 ```sh
-bash packaging/homebrew/update-cask.sh <version> <sha256 of ZigZag-<version>.dmg>
+bash packaging/homebrew/update-cask.sh <version> <sha256 of BlazeStitch-<version>.dmg>
 ```
 
 Use a **published** version and its checksum from that release's
@@ -203,19 +203,19 @@ Check the published cask without installing or replacing the app:
 
 ```sh
 brew tap simpsoka/zigzag
-brew info --cask simpsoka/zigzag/zigzag
-brew fetch --cask simpsoka/zigzag/zigzag
+brew info --cask LordTricker/blazestitch/blazestitch
+brew fetch --cask LordTricker/blazestitch/blazestitch
 ```
 
 If Homebrew refuses to load an untrusted cask, review
 `Casks/zigzag.rb` in the tap first. To allow that cask on this computer,
-run `brew trust --cask simpsoka/zigzag/zigzag`, then repeat the checks.
-This trusts only the ZigZag cask, not every package in the tap.
+run `brew trust --cask LordTricker/blazestitch/blazestitch`, then repeat the checks.
+This trusts only the BlazeStitch cask, not every package in the tap.
 
 Future runs of `publish-release.sh` update the tap after the new release
 is published. To upgrade an existing installation through Homebrew,
 including versions with the in-app updater, use
-`brew upgrade --cask --greedy simpsoka/zigzag/zigzag`.
+`brew upgrade --cask --greedy LordTricker/blazestitch/blazestitch`.
 
 ## Windows
 
@@ -226,20 +226,20 @@ run on a Windows machine locally.
 The workflow fires once the GitHub release is **published** (the Mac flow
 above flips the draft to published on its last step). On the
 `windows-latest` runner it builds
-`ZigZag-<version>-x86_64-windows-setup.exe` (the installer) and
-`ZigZag-<version>-x86_64-windows.zip`, and uploads them alongside the DMGs
+`BlazeStitch-<version>-x86_64-windows-setup.exe` (the installer) and
+`BlazeStitch-<version>-x86_64-windows.zip`, and uploads them alongside the DMGs
 on the same release — plus a `SHA256SUMS-windows.txt` file.
 
-Both hold `ZigZag.exe` (the studio), `zigzag-cli.exe`, `zigzag-mcp.exe`,
+Both hold `BlazeStitch.exe` (the studio), `blazestitch-cli.exe`, `blazestitch-mcp.exe`,
 `LICENSE`, `NOTICE`, `THIRD-PARTY-NOTICES.md`, and a short `README.txt`.
 The binaries statically link the MSVC runtime, so users don't need the
 Visual C++ redistributable.
 
 The installer is [Inno Setup](https://jrsoftware.org/isinfo.php), from
 `packaging/windows/installer.iss`. It installs for the current user without
-administrator rights (`%LOCALAPPDATA%\Programs\ZigZag`; `/ALLUSERS` on its
+administrator rights (`%LOCALAPPDATA%\Programs\BlazeStitch`; `/ALLUSERS` on its
 command line installs for everyone), adds the Start menu shortcut, the
-`zigzag://` link and ZigZag in *Open with* for SVG and stitch files, and
+`blazestitch://` link and BlazeStitch in *Open with* for SVG and stitch files, and
 offers a desktop shortcut and `zigzag-cli` on the PATH. Before anything is
 uploaded the workflow installs it on the runner, checks the files, the PATH
 and the link, and uninstalls it again, so a broken installer fails the run
@@ -280,7 +280,7 @@ One-time setup in the Azure portal:
    Certificate Profile Signer** role.
 
 A signed download names its publisher at once; SmartScreen can still warn
-until enough people have downloaded ZigZag for Windows to trust it, which
+until enough people have downloaded BlazeStitch for Windows to trust it, which
 carries over from one release to the next. The workflow fails if signing is
 on and any of the four files comes out without a valid signature.
 
@@ -294,7 +294,7 @@ packaging/windows/build-from-mac.sh --to ~/Shared   # also copy to the VM's shar
 ```
 
 It cross-compiles with `cargo-xwin` (`brew install llvm lld`,
-`cargo install --locked cargo-xwin`) into `dist/ZigZag-dev-<arch>-windows/`.
+`cargo install --locked cargo-xwin`) into `dist/BlazeStitch-dev-<arch>-windows/`.
 The first run downloads Microsoft's CRT and Windows SDK (about 1 GB) and
 asks you to accept their license. These builds lack the icon and version
 resources, which `build.rs` compiles in only on Windows. Check them at 100%,
@@ -337,7 +337,7 @@ with `gui,ble` from the published release tag. It runs on `ubuntu-24.04`
 inside an Ubuntu 22.04 container, keeping the glibc requirement at 2.35.
 The first supported architecture is x86-64 (`x86_64-unknown-linux-gnu`).
 
-The workflow uploads `ZigZag-<version>-x86_64-linux.tar.gz` and
+The workflow uploads `BlazeStitch-<version>-x86_64-linux.tar.gz` and
 `SHA256SUMS-linux.txt`. The archive includes all three executable files,
 licenses, dependency notices, and Linux installation instructions. Before
 uploading, it extracts the archive, checks shared libraries, tests CLI
@@ -360,10 +360,10 @@ without uploading to the release; the archive remains an Actions artifact.
 ## Web package
 
 `.github/workflows/web-release.yml` builds `wasm/` from the published
-release tag: ZigZag's machine-file engine (read, check, fix and convert
+release tag: BlazeStitch's machine-file engine (read, check, fix and convert
 PES, PEC, DST, EXP, JEF and VP3) as WebAssembly with a JavaScript wrapper,
 for other web projects. Nothing needs doing by hand: publishing the
-release starts it, and the package takes ZigZag's version.
+release starts it, and the package takes BlazeStitch's version.
 
 The workflow uploads `zigzag-embroidery-<version>.tgz`, an npm package, and
 `SHA256SUMS-web.txt`. Before uploading it runs the engine's tests, loads
@@ -403,7 +403,7 @@ can't be used again. Re-running the workflow for a release that's already
 on npm changes nothing there. A staged version you don't want is removed
 with `npm stage reject <stage-id>`.
 
-To try a package on npm between ZigZag releases, run the workflow by hand
+To try a package on npm between BlazeStitch releases, run the workflow by hand
 with a pre-release version and no tag:
 
 ```sh
@@ -458,7 +458,7 @@ For the Windows installer and zip:
 
 ```sh
 shasum -a 256 --ignore-missing -c SHA256SUMS-windows.txt   # on Mac or Linux
-certutil -hashfile ZigZag-<version>-x86_64-windows-setup.exe SHA256   # on Windows
+certutil -hashfile BlazeStitch-<version>-x86_64-windows-setup.exe SHA256   # on Windows
 ```
 
 For the Linux tarball, download its checksum file alongside it and run:

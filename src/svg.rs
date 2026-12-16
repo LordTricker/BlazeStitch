@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! SVG import: flattens an SVG (via usvg) into fill and stroke shapes in
 //! embroidery units (0.1 mm), carrying colors and stitch parameters.
 
@@ -50,7 +51,7 @@ pub struct Shape {
     pub params: Params,
     /// Stable identity within an editing session.
     pub uid: usize,
-    /// Ids of the groups this element sits in, outermost first (ZigZag's
+    /// Ids of the groups this element sits in, outermost first (BlazeStitch's
     /// own wrapper groups left out).
     pub groups: Vec<String>,
     /// The stroke of an element that's also filled: the outline of that
@@ -135,7 +136,7 @@ impl Shape {
     }
 }
 
-/// ZigZag's own wrapper groups (placed artwork, pastes, lettering, pen
+/// BlazeStitch's own wrapper groups (placed artwork, pastes, lettering, pen
 /// drawings) aren't groups the user made.
 pub fn is_wrapper_group(id: &str) -> bool {
     ["tl-added-", "tl-paste-", "tl-lettering-", "tl-drawing-"]
@@ -218,7 +219,7 @@ pub fn fontdb() -> std::sync::Arc<usvg::fontdb::Database> {
         // Loading system fonts is slow; do it once per process.
         let mut db = usvg::fontdb::Database::new();
         db.load_system_fonts();
-        // (And the ones that come with ZigZag, and the app's own named
+        // (And the ones that come with BlazeStitch, and the app's own named
         // before there was a database.)
         let bundled = bundled_font_dir().map(|d| font_files(&d)).unwrap_or_default();
         for f in bundled.into_iter().chain(std::mem::take(&mut *waiting_fonts())) {
@@ -229,13 +230,13 @@ pub fn fontdb() -> std::sync::Arc<usvg::fontdb::Database> {
     .clone()
 }
 
-/// The fonts that come with ZigZag: a `fonts` folder (with its list,
+/// The fonts that come with BlazeStitch: a `fonts` folder (with its list,
 /// `fonts.json`) in the Mac app's Resources, or beside the program
-/// elsewhere; in a debug build, the source tree's. `ZIGZAG_FONT_DIR` names
+/// elsewhere; in a debug build, the source tree's. `BLAZESTITCH_FONT_DIR` names
 /// another folder of font files instead (the letter census uses it to try
 /// fonts that aren't installed).
 pub fn bundled_font_dir() -> Option<std::path::PathBuf> {
-    if let Some(d) = std::env::var_os("ZIGZAG_FONT_DIR") {
+    if let Some(d) = std::env::var_os("BLAZESTITCH_FONT_DIR") {
         return Some(d.into());
     }
     let exe = std::env::current_exe().ok()?;
@@ -335,7 +336,7 @@ impl FontLike {
     }
 
     /// The fonts to fall back on, after the one named, as `font-family`
-    /// lists them: a script font that comes with ZigZag (so a script stays
+    /// lists them: a script font that comes with BlazeStitch (so a script stays
     /// a script everywhere), else the system's own of that kind.
     pub fn fallbacks(self) -> &'static str {
         match self {
@@ -641,7 +642,7 @@ fn fonts_cell() -> &'static std::sync::RwLock<Option<std::sync::Arc<usvg::fontdb
 }
 
 /// Make font files usable for lettering from now on: fonts downloaded from
-/// ZigZag's catalogue into the app's own folder, say. Designs parsed before
+/// BlazeStitch's catalogue into the app's own folder, say. Designs parsed before
 /// keep the fonts they were parsed with; anything parsed after sees these.
 /// Returns how many faces were added (a file can hold several).
 pub fn add_fonts(files: &[std::path::PathBuf]) -> usize {
@@ -1074,7 +1075,7 @@ fn import_path(path: &usvg::Path, inherited: &Inherit, out: &mut Vec<Shape>) {
         // the element: a line has a fill by SVG's default and nothing to
         // fill, and its settings are the line's, as they're saved.)
         // Ink/Stitch's settings for the line sit under the element's own
-        // (ZigZag writes its settings into the id when it saves).
+        // (BlazeStitch writes its settings into the id when it saves).
         let (own_base, own_stroke) = match ink {
             Some(ink) if filled => (
                 ctx.base.clone(),
@@ -1580,7 +1581,7 @@ mod tests {
 
     #[test]
     fn zigzags_own_settings_win_over_ink_stitchs() {
-        // Made a run in ZigZag, which wrote it into the id.
+        // Made a run in BlazeStitch, which wrote it into the id.
         let shapes = load(INKSTITCH.replace("ID", "object1_run").as_bytes()).unwrap();
         assert_eq!(shapes[0].params.kind, Some(Kind::Run));
         assert_eq!(shapes[0].params.len, None);
@@ -1636,11 +1637,11 @@ mod added_fonts_tests {
         let _ = std::fs::remove_dir_all(&dir);
     }
 
-    /// The fonts that come with ZigZag are there with nothing installed
+    /// The fonts that come with BlazeStitch are there with nothing installed
     /// (from the source tree's `fonts` in a debug build).
     #[test]
     fn the_bundled_fonts_are_there() {
-        if std::env::var_os("ZIGZAG_FONT_DIR").is_some() {
+        if std::env::var_os("BLAZESTITCH_FONT_DIR").is_some() {
             return;
         }
         let fams = crate::document::font_families();
@@ -1661,7 +1662,7 @@ mod added_fonts_tests {
     /// areas.
     #[test]
     fn single_line_lettering_is_lines() {
-        if std::env::var_os("ZIGZAG_FONT_DIR").is_some() {
+        if std::env::var_os("BLAZESTITCH_FONT_DIR").is_some() {
             return;
         }
         let s = text_in("Hershey Sans", "fill", "HAx");
@@ -1690,7 +1691,7 @@ mod added_fonts_tests {
     /// stop or the dot of an i, short as its stroke is, is sewn.
     #[test]
     fn a_missing_character_is_found_and_dots_are_sewn() {
-        if std::env::var_os("ZIGZAG_FONT_DIR").is_some() {
+        if std::env::var_os("BLAZESTITCH_FONT_DIR").is_some() {
             return;
         }
         assert_eq!(font_lacks("Hershey Sans", "H\u{2019}s H\u{2019}"), ['\u{2019}']);
@@ -1740,7 +1741,7 @@ mod added_fonts_tests {
     /// branch rather than cutting the thread.
     #[test]
     fn single_line_satin_lettering_is_a_narrow_column_along_each_stroke() {
-        if std::env::var_os("ZIGZAG_FONT_DIR").is_some() {
+        if std::env::var_os("BLAZESTITCH_FONT_DIR").is_some() {
             return;
         }
         for font in ["Hershey Sans", "EMS Readability", "Relief SingleLine"] {
@@ -1779,7 +1780,7 @@ mod added_fonts_tests {
 
     #[test]
     fn single_line_letters_sew_without_trims() {
-        if std::env::var_os("ZIGZAG_FONT_DIR").is_some() {
+        if std::env::var_os("BLAZESTITCH_FONT_DIR").is_some() {
             return;
         }
         for (font, letters) in [

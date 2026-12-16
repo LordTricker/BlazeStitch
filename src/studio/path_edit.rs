@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Point-by-point editing, Illustrator-style. The Direct Selection tool (A)
 //! drags anchors, handles and segments of the selected object; with the Pen
 //! tool, clicking a selected object's outline adds a point, clicking a point
@@ -1297,12 +1298,12 @@ mod tests {
     }
 
     /// The same of your own designs: every `.svg` in the folder
-    /// `ZIGZAG_DESIGNS` names
+    /// `BLAZESTITCH_DESIGNS` names
     /// (`cargo test --features gui -- --ignored corner_drags_hold_on_designs_of_your_own`).
     #[test]
     #[ignore]
     fn corner_drags_hold_on_designs_of_your_own() {
-        let dir = std::env::var("ZIGZAG_DESIGNS").expect("ZIGZAG_DESIGNS: a folder of .svg files");
+        let dir = std::env::var("BLAZESTITCH_DESIGNS").expect("BLAZESTITCH_DESIGNS: a folder of .svg files");
         let (mut seen, mut rounded) = (0, 0);
         for entry in std::fs::read_dir(&dir).unwrap() {
             let path = entry.unwrap().path();

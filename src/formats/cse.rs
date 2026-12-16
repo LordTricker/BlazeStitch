@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Reading Coloreel's CSE: the design file for a Coloreel unit, which colors
 //! a white thread as it's sewn. Follows "Coloreel File Format –
 //! Specification", revision 2.2.0 (Coloreel publishes it with its technical
@@ -104,7 +105,7 @@ fn unzip(d: &[u8], e: &Entry) -> Result<Vec<u8>> {
             .map_err(|_| cut()),
         0 => bail!("{} in the CSE file is too large to read", e.name),
         m => bail!(
-            "{} in the CSE file is packed in a way ZigZag doesn't read (zip method {m})",
+            "{} in the CSE file is packed in a way BlazeStitch doesn't read (zip method {m})",
             e.name
         ),
     }

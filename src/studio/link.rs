@@ -1,12 +1,13 @@
-//! `zigzag://` links: the "Open" button on a zigzag.diy share page.
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
+//! `blazestitch://` links: the "Open" button on a zigzag.diy share page.
 //!
-//! The page links to `zigzag://open?url=<file>&name=<design name>`, where
+//! The page links to `blazestitch://open?url=<file>&name=<design name>`, where
 //! `<file>` is an `https` address of the design (an SVG, or a PES when its
-//! designer keeps the SVG). ZigZag downloads it into a ZigZag folder under
+//! designer keeps the SVG). BlazeStitch downloads it into a BlazeStitch folder under
 //! Downloads and opens it as a new tab, as if the file had been opened.
 //!
 //! The link arrives three ways: as an Apple Event on macOS (`GURL`, the
-//! same whether ZigZag was running or not), and as a command-line argument
+//! same whether BlazeStitch was running or not), and as a command-line argument
 //! on Windows and Linux, which a later launch hands to the running window
 //! like a file (see `instance`). Each one is queued here and downloaded on
 //! a thread of its own; the window takes what's finished each frame.
@@ -15,8 +16,8 @@
 //! only `https` addresses are fetched (and `http://localhost` in debug
 //! builds), redirects must stay on `https`, at most [`MAX_BYTES`] are
 //! read, the file name the server gives is cut down to a plain name in the
-//! ZigZag folder (never a path, never over another file), and the file
-//! has to be a kind ZigZag opens and look like one inside.
+//! BlazeStitch folder (never a path, never over another file), and the file
+//! has to be a kind BlazeStitch opens and look like one inside.
 
 use std::io::Read;
 use std::path::{Path, PathBuf};
@@ -29,7 +30,7 @@ pub const MAX_BYTES: u64 = 25_000_000;
 /// A link longer than this isn't one the share page made.
 const LONGEST_LINK: usize = 8 * 1024;
 
-/// A parsed `zigzag://open` link.
+/// A parsed `blazestitch://open` link.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Link {
     /// The file to fetch: `https://…` (or `http://localhost…` in debug builds).
@@ -38,15 +39,18 @@ pub struct Link {
     pub name: Option<String>,
 }
 
+/// What a link starts with.
+const SCHEME: &str = "blazestitch://";
+
 /// Whether a command-line argument is a link rather than a file.
 pub fn is_link(arg: &str) -> bool {
-    arg.get(..7)
-        .is_some_and(|s| s.eq_ignore_ascii_case("zigzag:"))
+    arg.get(..SCHEME.len() - 2)
+        .is_some_and(|s| s.eq_ignore_ascii_case(&SCHEME[..SCHEME.len() - 2]))
 }
 
-/// Read a `zigzag://open?url=…&name=…` link.
+/// Read a `blazestitch://open?url=…&name=…` link.
 pub fn parse(link: &str) -> Result<Link, String> {
-    let bad = |why: &str| Err(tr!("That ZigZag link can't be opened: {why}.", why = why));
+    let bad = |why: &str| Err(tr!("That BlazeStitch link can't be opened: {why}.", why = why));
     if link.len() > LONGEST_LINK {
         return bad(tr("it's too long"));
     }
@@ -54,16 +58,16 @@ pub fn parse(link: &str) -> Result<Link, String> {
         return bad(tr("it has spaces or control characters in it"));
     }
     let Some(rest) = link
-        .get(..9)
-        .filter(|s| s.eq_ignore_ascii_case("zigzag://"))
-        .map(|_| &link[9..])
+        .get(..SCHEME.len())
+        .filter(|s| s.eq_ignore_ascii_case(SCHEME))
+        .map(|_| &link[SCHEME.len()..])
     else {
-        return bad(tr("it isn't a zigzag:// link"));
+        return bad(tr("it isn't a blazestitch:// link"));
     };
     let (action, query) = rest.split_once('?').unwrap_or((rest, ""));
     let query = query.split('#').next().unwrap_or("");
     if !action.trim_end_matches('/').eq_ignore_ascii_case("open") {
-        return bad(tr("ZigZag only knows zigzag://open"));
+        return bad(tr("BlazeStitch only knows blazestitch://open"));
     }
     let (mut url, mut name) = (None, None);
     for pair in query.split('&').filter(|p| !p.is_empty()) {
@@ -87,7 +91,7 @@ pub fn parse(link: &str) -> Result<Link, String> {
     Ok(Link { url, name })
 }
 
-/// An address ZigZag may fetch: `https` with a host and no password in it
+/// An address BlazeStitch may fetch: `https` with a host and no password in it
 /// (and `http://localhost` when `local` is let, for a server under test).
 fn check_url(url: &str, local: bool) -> Result<(), &'static str> {
     if url.chars().any(|c| c.is_control() || c.is_whitespace()) {
@@ -205,7 +209,7 @@ fn safe_stem(name: &str) -> String {
 }
 
 /// What kind of file `bytes` is, going by what's inside, given the
-/// extension it was named with: `svg`, or a machine format ZigZag reads.
+/// extension it was named with: `svg`, or a machine format BlazeStitch reads.
 fn kind_of(bytes: &[u8], named: &str) -> Result<&'static str, String> {
     let named = named.to_ascii_lowercase();
     let head = &bytes[..bytes.len().min(4096)];
@@ -230,17 +234,17 @@ fn kind_of(bytes: &[u8], named: &str) -> Result<&'static str, String> {
     if text.starts_with('<') && text.contains("<svg") {
         return Ok("svg");
     }
-    Err(tr("the file isn't an SVG or a stitch file ZigZag reads").into())
+    Err(tr("the file isn't an SVG or a stitch file BlazeStitch reads").into())
 }
 
-/// Where downloaded designs go: a ZigZag folder in Downloads, else in the
+/// Where downloaded designs go: a BlazeStitch folder in Downloads, else in the
 /// temporary folder.
 fn download_dir() -> PathBuf {
     let home =
         std::env::var_os(if cfg!(windows) { "USERPROFILE" } else { "HOME" }).map(PathBuf::from);
     match home.map(|h| h.join("Downloads")).filter(|d| d.is_dir()) {
-        Some(d) => d.join("ZigZag"),
-        None => std::env::temp_dir().join("ZigZag downloads"),
+        Some(d) => d.join("BlazeStitch"),
+        None => std::env::temp_dir().join("BlazeStitch downloads"),
     }
 }
 
@@ -294,7 +298,7 @@ pub fn download(link: &Link, dir: &Path) -> Result<PathBuf, String> {
     if !matches!(ext, "svg" | "pes") && zigzag::formats::read::read_stitch_file(&bytes, ext).is_err()
     {
         return Err(tr!(
-            "Couldn't open the shared design: it isn't a {format} file ZigZag can read.",
+            "Couldn't open the shared design: it isn't a {format} file BlazeStitch can read.",
             format = ext.to_ascii_uppercase()
         ));
     }
@@ -331,7 +335,7 @@ fn fetch(url: &str) -> Result<(Vec<u8>, Option<String>), String> {
         .args(["--max-filesize", &MAX_BYTES.to_string()])
         .args([
             "--user-agent",
-            concat!("ZigZag/", env!("CARGO_PKG_VERSION")),
+            concat!("BlazeStitch/", env!("CARGO_PKG_VERSION")),
         ])
         .arg("--dump-header")
         .arg(&headers)
@@ -479,7 +483,7 @@ static OPENING: Mutex<Vec<String>> = Mutex::new(Vec::new());
 /// No more than this many at once (a page can fire as many as it likes).
 const OPENING_AT_MOST: usize = 4;
 
-/// Open a `zigzag://` link: download its file in the background. (One
+/// Open a `blazestitch://` link: download its file in the background. (One
 /// already on its way isn't fetched twice.)
 pub fn open(link: &str) {
     let link = match parse(link) {
@@ -543,7 +547,7 @@ mod mac {
         // SAFETY: NSObject has no subclassing requirements, and this class
         // has no instance variables and doesn't implement Drop.
         #[unsafe(super(NSObject))]
-        #[name = "ZigZagLinkHandler"]
+        #[name = "BlazeStitchLinkHandler"]
         struct Handler;
 
         impl Handler {
@@ -585,9 +589,9 @@ mod mac {
     }
 }
 
-/// Windows and Linux have no Apple Events: the system starts ZigZag with
+/// Windows and Linux have no Apple Events: the system starts BlazeStitch with
 /// the link as its argument, once it's told to. The downloads are a zip
-/// and a tarball with no installer, so ZigZag tells it itself, for this
+/// and a tarball with no installer, so BlazeStitch tells it itself, for this
 /// user, each time a release build starts (then a moved copy is found
 /// again). macOS reads `CFBundleURLTypes` in the app's Info.plist instead.
 pub fn register_scheme() {
@@ -608,15 +612,15 @@ pub fn register_scheme() {
         });
 }
 
-/// `HKCU\Software\Classes\zigzag`: a URL protocol opened with this exe.
+/// `HKCU\Software\Classes\blazestitch`: a URL protocol opened with this exe.
 #[cfg(windows)]
 fn register_windows(exe: &Path) {
     use std::os::windows::process::CommandExt;
-    let key = r"HKCU\Software\Classes\zigzag";
+    let key = r"HKCU\Software\Classes\blazestitch";
     let command = format!("\"{}\" \"%1\"", exe.display());
     let icon = format!("\"{}\",0", exe.display());
     for args in [
-        vec!["add", key, "/ve", "/d", "URL:ZigZag", "/f"],
+        vec!["add", key, "/ve", "/d", "URL:BlazeStitch", "/f"],
         vec!["add", key, "/v", "URL Protocol", "/d", "", "/f"],
         vec![
             "add",
@@ -645,8 +649,8 @@ fn register_windows(exe: &Path) {
     }
 }
 
-/// A `.desktop` entry for `x-scheme-handler/zigzag`, in the user's
-/// applications folder, made the default for it; and ZigZag's icon in the
+/// A `.desktop` entry for `x-scheme-handler/blazestitch`, in the user's
+/// applications folder, made the default for it; and BlazeStitch's icon in the
 /// user's icon theme, which the entry names (menus, launchers, and on
 /// Wayland the window's, found by its app id).
 #[cfg(all(unix, not(target_os = "macos")))]
@@ -659,14 +663,14 @@ fn register_linux(exe: &Path) {
         return;
     };
     let icon_dir = data.join("icons/hicolor/256x256/apps");
-    let icon = icon_dir.join("zigzag-studio.png");
+    let icon = icon_dir.join("blazestitch-studio.png");
     let png: &[u8] = include_bytes!("AppIcon-256.png");
     if std::fs::read(&icon).ok().as_deref() != Some(png) && std::fs::create_dir_all(&icon_dir).is_ok() {
         let _ = std::fs::write(&icon, png);
     }
     let dir = data.join("applications");
     let entry = desktop_entry(exe);
-    let file = dir.join("zigzag-studio.desktop");
+    let file = dir.join("blazestitch-studio.desktop");
     if std::fs::read_to_string(&file).ok().as_deref() == Some(entry.as_str()) {
         return;
     }
@@ -683,8 +687,8 @@ fn register_linux(exe: &Path) {
     quiet(Command::new("update-desktop-database").arg(&dir));
     quiet(Command::new("xdg-mime").args([
         "default",
-        "zigzag-studio.desktop",
-        "x-scheme-handler/zigzag",
+        "blazestitch-studio.desktop",
+        "x-scheme-handler/blazestitch",
     ]));
 }
 
@@ -703,9 +707,9 @@ fn desktop_entry(exe: &Path) -> String {
     // Then the string rule (a backslash is written twice), and `%` for Exec.
     let quoted = quoted.replace('\\', "\\\\").replace('%', "%%");
     format!(
-        "[Desktop Entry]\nType=Application\nName=ZigZag\nComment=Embroidery design studio\n\
-         Exec={} %U\nIcon=zigzag-studio\nTerminal=false\nCategories=Graphics;VectorGraphics;\n\
-         MimeType=x-scheme-handler/zigzag;\nStartupWMClass=zigzag-studio\n",
+        "[Desktop Entry]\nType=Application\nName=BlazeStitch\nComment=Embroidery design studio\n\
+         Exec={} %U\nIcon=blazestitch-studio\nTerminal=false\nCategories=Graphics;VectorGraphics;\n\
+         MimeType=x-scheme-handler/blazestitch;\nStartupWMClass=blazestitch-studio\n",
         quoted
     )
 }
@@ -718,7 +722,7 @@ mod tests {
 
     fn link(url: &str) -> String {
         format!(
-            "zigzag://open?url={}&name=Bee%20badge",
+            "blazestitch://open?url={}&name=Bee%20badge",
             url.replace('%', "%25")
                 .replace(':', "%3A")
                 .replace('/', "%2F")
@@ -738,7 +742,7 @@ mod tests {
         assert_eq!(parse(&link(&signed)).unwrap().url, signed);
         // The name is optional, and so is the slash; the scheme's case isn't fixed.
         let l = parse(&format!(
-            "ZigZag://open/?url={}",
+            "BlazeStitch://open/?url={}",
             "https%3A%2F%2Fx.diy%2Fa.svg"
         ))
         .unwrap();
@@ -750,9 +754,9 @@ mod tests {
         for bad in [
             format!("https://zigzag.diy/open?url={DESIGN}"),
             format!("zigzag:open?url={DESIGN}"),
-            format!("zigzag://save?url={DESIGN}"),
-            format!("zigzag://open-it?url={DESIGN}"),
-            "zigzag://".to_string(),
+            format!("blazestitch://save?url={DESIGN}"),
+            format!("blazestitch://open-it?url={DESIGN}"),
+            "blazestitch://".to_string(),
         ] {
             assert!(parse(&bad).is_err(), "{bad}");
         }
@@ -787,14 +791,14 @@ mod tests {
     #[test]
     fn refuses_links_without_a_file() {
         for bad in [
-            "zigzag://open",
-            "zigzag://open?",
-            "zigzag://open?name=Bee",
-            "zigzag://open?url=&name=Bee",
-            "zigzag://open?url=https%3A%2F%2Fa.diy%2Fx&url=https%3A%2F%2Fb.diy%2Fy",
-            "zigzag://open?url=https%3A%2F%2Fa.diy%2Fx%2",
-            "zigzag://open?url=https%3A%2F%2Fa.diy%2F%FF",
-            "zigzag://open?url=https%3A%2F%2Fa.diy%2Fx%0A",
+            "blazestitch://open",
+            "blazestitch://open?",
+            "blazestitch://open?name=Bee",
+            "blazestitch://open?url=&name=Bee",
+            "blazestitch://open?url=https%3A%2F%2Fa.diy%2Fx&url=https%3A%2F%2Fb.diy%2Fy",
+            "blazestitch://open?url=https%3A%2F%2Fa.diy%2Fx%2",
+            "blazestitch://open?url=https%3A%2F%2Fa.diy%2F%FF",
+            "blazestitch://open?url=https%3A%2F%2Fa.diy%2Fx%0A",
         ] {
             assert!(parse(bad).is_err(), "{bad}");
         }
@@ -803,10 +807,10 @@ mod tests {
 
     #[test]
     fn tells_links_from_files() {
-        assert!(is_link("zigzag://open?url=x"));
-        assert!(is_link("ZIGZAG://open"));
-        assert!(!is_link("zigzag.svg"));
-        assert!(!is_link("/Users/me/zigzag:/a.svg"));
+        assert!(is_link("blazestitch://open?url=x"));
+        assert!(is_link("BLAZESTITCH://open"));
+        assert!(!is_link("blazestitch.svg"));
+        assert!(!is_link("/Users/me/blazestitch:/a.svg"));
     }
 
     #[test]
@@ -869,13 +873,13 @@ mod tests {
 
     #[test]
     fn desktop_entry_quotes_the_path() {
-        let e = desktop_entry(Path::new("/opt/Zig Zag $1/zigzag-studio"));
+        let e = desktop_entry(Path::new("/opt/Zig Zag $1/blazestitch-studio"));
         assert!(
-            e.contains("Exec=\"/opt/Zig Zag \\\\$1/zigzag-studio\" %U\n"),
+            e.contains("Exec=\"/opt/Zig Zag \\\\$1/blazestitch-studio\" %U\n"),
             "{e}"
         );
-        assert!(e.contains("MimeType=x-scheme-handler/zigzag;"));
-        assert!(e.contains("\nIcon=zigzag-studio\n"), "{e}");
+        assert!(e.contains("MimeType=x-scheme-handler/blazestitch;"));
+        assert!(e.contains("\nIcon=blazestitch-studio\n"), "{e}");
     }
 
     /// A server on this computer answering every request with `body`.

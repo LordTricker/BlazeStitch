@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! The language the studio is in (Settings › General › Language): the
 //! system's, unless another is picked. The translations themselves, and
 //! how strings are marked for them, are in `zigzag::i18n`.
@@ -8,7 +9,7 @@
 //! `src/`. When one changes, run
 //!
 //! ```text
-//! ZIGZAG_UPDATE_PO=1 cargo test --features gui --bin zigzag-studio language::
+//! BLAZESTITCH_UPDATE_PO=1 cargo test --features gui --bin blazestitch-studio language::
 //! ```
 //!
 //! to write the template again and add what's new to each language's file
@@ -48,7 +49,7 @@ pub fn system() -> Option<&'static str> {
 }
 
 /// The language picked in the Windows installer (its code, which the
-/// installer writes as `Software\ZigZag\Language`: for this user, or for
+/// installer writes as `Software\BlazeStitch\Language`: for this user, or for
 /// everyone when it installed for everyone). `None` elsewhere. Asked once
 /// a run (settings are read several times as the app starts).
 pub fn installer() -> Option<String> {
@@ -63,7 +64,7 @@ fn ask_installer() -> Option<String> {
         for root in ["HKCU", "HKLM"] {
             // (One that can't be asked: the other still is.)
             let Ok(out) = std::process::Command::new("reg")
-                .args(["query", &format!(r"{root}\Software\ZigZag"), "/v", "Language"])
+                .args(["query", &format!(r"{root}\Software\BlazeStitch"), "/v", "Language"])
                 .stdin(std::process::Stdio::null())
                 .stderr(std::process::Stdio::null())
                 // (No console window.)
@@ -93,9 +94,9 @@ fn reg_value(out: &str) -> Option<String> {
 }
 
 /// Use the language picked in Settings (`None`: the system's). The code
-/// of the one now in use. `ZIGZAG_LANG` wins, for screenshots.
+/// of the one now in use. `BLAZESTITCH_LANG` wins, for screenshots.
 pub fn apply(chosen: Option<&str>) -> &'static str {
-    let forced = std::env::var("ZIGZAG_LANG").ok().filter(|s| !s.is_empty());
+    let forced = std::env::var("BLAZESTITCH_LANG").ok().filter(|s| !s.is_empty());
     let code: Option<&str> = forced.as_deref().or(chosen).or_else(|| system());
     i18n::set_language(code);
     i18n::language()
@@ -294,7 +295,7 @@ mod tests {
         // details. Asking this computer would make the template depend on
         // its hardware, locale, sandbox permissions and selected machine.
         for name in [
-            "ZigZag", "System", "Chip", "Model", "Memory", "Cores",
+            "BlazeStitch", "System", "Chip", "Model", "Memory", "Cores",
             "Screen scale", "Stitches drawn by", "Machine", "Language",
         ] {
             add(None, name, None, "src/studio/support.rs");
@@ -516,7 +517,7 @@ mod tests {
         None
     }
 
-    const HEADER: &str = "# ZigZag's interface, for translators. Made by a test (see src/studio/language.rs):\n\
+    const HEADER: &str = "# BlazeStitch's interface, for translators. Made by a test (see src/studio/language.rs):\n\
                           # don't edit it, edit the code and run the test again.\n\
                           msgid \"\"\n\
                           msgstr \"\"\n\
@@ -586,7 +587,7 @@ mod tests {
             }
             None => {
                 out.push_str(&format!(
-                    "# ZigZag in {}.\nmsgid \"\"\nmsgstr \"\"\n\"Language: {code}\\n\"\n\"Content-Type: text/plain; charset=UTF-8\\n\"\n\"Plural-Forms: nplurals={}; plural={};\\n\"\n\n",
+                    "# BlazeStitch in {}.\nmsgid \"\"\nmsgstr \"\"\n\"Language: {code}\\n\"\n\"Content-Type: text/plain; charset=UTF-8\\n\"\n\"Plural-Forms: nplurals={}; plural={};\\n\"\n\n",
                     name(code),
                     i18n::plural_count(code),
                     i18n::plural_expr(code),
@@ -671,18 +672,18 @@ mod tests {
 
     /// `po/` is in step with the code: the template lists every string, and
     /// each language's file has exactly those (with or without a
-    /// translation yet). `ZIGZAG_UPDATE_PO=1` makes them so.
+    /// translation yet). `BLAZESTITCH_UPDATE_PO=1` makes them so.
     #[test]
     fn translation_files_are_current() {
         let t = template();
         let pot = pot_text(&t);
         let pot_path = root().join("po/zigzag.pot");
-        let update = std::env::var_os("ZIGZAG_UPDATE_PO").is_some();
+        let update = std::env::var_os("BLAZESTITCH_UPDATE_PO").is_some();
         if update {
             std::fs::write(&pot_path, &pot).unwrap();
         }
         let how =
-            "run `ZIGZAG_UPDATE_PO=1 cargo test --features gui --bin zigzag-studio language::`";
+            "run `BLAZESTITCH_UPDATE_PO=1 cargo test --features gui --bin blazestitch-studio language::`";
         assert!(
             std::fs::read_to_string(&pot_path).ok().as_deref() == Some(pot.as_str()),
             "po/zigzag.pot is out of date: {how}"
@@ -757,7 +758,7 @@ mod tests {
     }
 
     /// Every string marked for translation is translated into every
-    /// language ZigZag offers (all of a plural's forms): new text can't
+    /// language BlazeStitch offers (all of a plural's forms): new text can't
     /// arrive in English alone. A word that's the same in a language (a
     /// name, a file format) is "translated" as itself.
     #[test]
@@ -782,7 +783,7 @@ mod tests {
                 missing.is_empty(),
                 "po/{code}.po has no translation for {} string(s): {missing:#?}\n\
                  Translate them there (msgstr), after making the file current with \
-                 `ZIGZAG_UPDATE_PO=1 cargo test --features gui --bin zigzag-studio language::`.",
+                 `BLAZESTITCH_UPDATE_PO=1 cargo test --features gui --bin blazestitch-studio language::`.",
                 missing.len()
             );
         }
@@ -1019,7 +1020,7 @@ mod tests {
     /// there were translations is counted, file by file, in
     /// `po/english-only.txt`: a count can only go down (a new file starts
     /// at none), and when a file's text is marked, its count is lowered with
-    /// `ZIGZAG_UPDATE_PO=1` (which never raises one).
+    /// `BLAZESTITCH_UPDATE_PO=1` (which never raises one).
     #[test]
     fn new_interface_text_is_translatable() {
         let found = english_only();
@@ -1051,7 +1052,7 @@ mod tests {
             "{total} interface strings in {} files are still English only",
             found.len()
         );
-        if std::env::var_os("ZIGZAG_UPDATE_PO").is_some() && grown.is_empty() {
+        if std::env::var_os("BLAZESTITCH_UPDATE_PO").is_some() && grown.is_empty() {
             let mut text = String::from(
                 "# Interface text in each file that isn't marked for translation yet, from\n\
                  # before there were translations (see `new_interface_text_is_translatable`\n\
@@ -1077,12 +1078,12 @@ mod tests {
         assert!(
             lower.is_empty(),
             "Fewer English-only strings than po/english-only.txt allows (good): lower its counts with \
-             `ZIGZAG_UPDATE_PO=1 cargo test --features gui --bin zigzag-studio language::`. {lower:?}"
+             `BLAZESTITCH_UPDATE_PO=1 cargo test --features gui --bin blazestitch-studio language::`. {lower:?}"
         );
     }
 
     /// Each language's file says how it picks a plural form, as gettext
-    /// writes it (PO editors read it), and as ZigZag picks one.
+    /// writes it (PO editors read it), and as BlazeStitch picks one.
     #[test]
     fn each_language_file_names_its_plural_rule() {
         for l in LANGUAGES {
@@ -1097,7 +1098,7 @@ mod tests {
     }
 
     /// The Mac app says which languages it has, so that the system's own
-    /// dialogs (Open, Save) are in the one ZigZag is in.
+    /// dialogs (Open, Save) are in the one BlazeStitch is in.
     #[test]
     fn mac_app_lists_its_languages() {
         let plist = std::fs::read_to_string(root().join("packaging/macos/Info.plist")).unwrap();
@@ -1116,7 +1117,7 @@ mod tests {
     }
 
     /// The Windows installer offers every language there is, each named
-    /// by its code (which it hands the app), with ZigZag's own text in it.
+    /// by its code (which it hands the app), with BlazeStitch's own text in it.
     #[test]
     fn windows_installer_offers_every_language() {
         let iss = std::fs::read_to_string(root().join("packaging/windows/installer.iss")).unwrap();
@@ -1169,7 +1170,7 @@ mod tests {
 
     #[test]
     fn reads_the_installers_choice() {
-        let out = "\r\nHKEY_CURRENT_USER\\Software\\ZigZag\r\n    Language    REG_SZ    de\r\n\r\n";
+        let out = "\r\nHKEY_CURRENT_USER\\Software\\BlazeStitch\r\n    Language    REG_SZ    de\r\n\r\n";
         assert_eq!(reg_value(out).as_deref(), Some("de"));
         assert_eq!(reg_value("ERROR: The system was unable to find the specified registry key"), None);
 
@@ -1498,7 +1499,7 @@ mod fits {
         let found = check(Some(i18n::PSEUDO));
         assert!(
             found.is_empty(),
-            "Text that doesn't fit when it's a third longer (ZIGZAG_LANG=qps):\n{}",
+            "Text that doesn't fit when it's a third longer (BLAZESTITCH_LANG=qps):\n{}",
             found.join("\n")
         );
     }
@@ -1518,7 +1519,7 @@ mod fits {
         for (l, found) in found {
             assert!(
                 found.is_empty(),
-                "Text that doesn't fit in {} (ZIGZAG_LANG={}):\n{}",
+                "Text that doesn't fit in {} (BLAZESTITCH_LANG={}):\n{}",
                 l.name,
                 l.code,
                 found.join("\n")

@@ -1,6 +1,7 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Ruler strips and the canvas gestures they own. As in VectorCraft's
 //! tools/src/rulerguide.rs, preview while dragging, edit once on release.
-//! The pivot is part of a ZigZag guide and Shift turns it about that point.
+//! The pivot is part of a BlazeStitch guide and Shift turns it about that point.
 use crate::app::{Studio, Tool};
 use crate::canvas_input::CanvasInput;
 use eframe::egui::{self, Align2, CursorIcon, FontId, Pos2, Rect, Stroke, Vec2};

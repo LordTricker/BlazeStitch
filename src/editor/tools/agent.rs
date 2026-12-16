@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! What agents can do with the live document (MCP tools): the tools
 //! themselves, over the editor and the workspace, and how a call runs
 //! ([`run_tool`]: argument checks, planning when a tool reads the
@@ -893,7 +894,7 @@ impl Workspace {
                 let names: Vec<&str> = [
                     (underlay::CENTER, "center"),
                     (underlay::CONTOUR, "contour"),
-                    (underlay::ZIGZAG, "zigzag"),
+                    (underlay::ZIGZAG, "blazestitch"),
                 ]
                 .iter()
                 .filter(|(b, _)| ul & b != 0)
@@ -913,7 +914,7 @@ impl Workspace {
                 settings.insert("spacing_mm".into(), json!(p.satin_spacing(&f)));
                 settings.insert("pull_mm".into(), json!(p.satin_pull(&f)));
                 settings.insert("underlay_inset_mm".into(), json!(p.underlay_inset_mm()));
-                settings.insert("underlay_spacing_mm".into(), json!(p.underlay_spacing_mm(crate::params::defaults::ZIGZAG_SPACING_MM)));
+                settings.insert("underlay_spacing_mm".into(), json!(p.underlay_spacing_mm(crate::params::defaults::BLAZESTITCH_SPACING_MM)));
                 settings.insert("satin_position_pct".into(), json!(p.satin_position_pct()));
                 if let Some(brush) = p.satin_brush {
                     settings.insert("satin_brush".into(), json!(brush.name()));
@@ -3715,7 +3716,7 @@ impl Workspace {
             Some(_) => return Err("color must look like #rrggbb".into()),
         }
         // A cut, a stop or a join set by an agent: marked as its (the
-        // lists show it as they show ZigZag's own), and the object's
+        // lists show it as they show BlazeStitch's own), and the object's
         // block kept in the order it was listed, so what's sewn after it
         // is what the agent saw there (see `Studio::block_pin`). In a
         // batch: at its end, since its later steps name objects by where

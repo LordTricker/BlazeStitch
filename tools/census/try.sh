@@ -1,13 +1,14 @@
 #!/bin/bash
+# Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 # Try a change: the letter census of the popular fonts at 8 and 15 mm,
-# sewn as ZigZag sews them (sewn-8, sewn-15) and with the settings given
+# sewn as BlazeStitch sews them (sewn-8, sewn-15) and with the settings given
 # (try-8, try-15), each against the last try.
 #
-#   tools/census/try.sh [VAR=VALUE ...]   e.g. tools/census/try.sh ZIGZAG_CUT=1
+#   tools/census/try.sh [VAR=VALUE ...]   e.g. tools/census/try.sh BLAZESTITCH_CUT=1
 #
-# (ZIGZAG_AUTO=1: letters with cut=0, mitred where that sews cleanly;
-# ZIGZAG_MITRED=1: every corner mitred; letters are cut into columns with
-# their corners squared otherwise, the default; ZIGZAG_OVERLAP=1: strokes
+# (BLAZESTITCH_AUTO=1: letters with cut=0, mitred where that sews cleanly;
+# BLAZESTITCH_MITRED=1: every corner mitred; letters are cut into columns with
+# their corners squared otherwise, the default; BLAZESTITCH_OVERLAP=1: strokes
 # laid over each other.)
 #
 # One build, every run's chunks on one pool. sewn-* is kept from the last
@@ -35,12 +36,12 @@ for mm in 8 15; do
   done
   base=$root/base/$key-$mm
   if [ ! -s "$base/done" ]; then
-    rm -rf "$base"; prepare "$base" popular ZIGZAG_FONT_SIZE=$size
+    rm -rf "$base"; prepare "$base" popular BLAZESTITCH_FONT_SIZE=$size
   fi
   ln -s "$base" "$dir/sewn-$mm"
   names+=("$dir/sewn-$mm")
   if [ $# -gt 0 ]; then
-    prepare "$dir/try-$mm" popular ZIGZAG_FONT_SIZE=$size "$@"
+    prepare "$dir/try-$mm" popular BLAZESTITCH_FONT_SIZE=$size "$@"
     names+=("$dir/try-$mm")
   fi
 done

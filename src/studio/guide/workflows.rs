@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Multi-tool lessons. These examples are also played by the Studio tests.
 //! Use the real selection and palette when adapting the examples.
 use super::*;
@@ -8,7 +9,7 @@ pub(super) fn workflows() -> Vec<Value> {
         json!({
             "workflow":"Guided satin path, stitch direction and virtual divisions",
             "requires":"One visible filled outline set to Satin, in Column mode. Borders, strokes and live text do not accept these guides. Use the Fill Angle tool. Its top bar changes for a satin selection.",
-            "how":"In Virtual Divisions, drag an automatic purple join by its end or middle to adjust it. Double-click inside the satin or drag edge to edge to add a division. ZigZag uses existing stitches to suggest a direction on each side. Switch to Stitch Direction and adjust the yellow lines or add any missing ones. Select a magenta division to delete it. Clear All restores automatic satin.",
+            "how":"In Virtual Divisions, drag an automatic purple join by its end or middle to adjust it. Double-click inside the satin or drag edge to edge to add a division. BlazeStitch uses existing stitches to suggest a direction on each side. Switch to Stitch Direction and adjust the yellow lines or add any missing ones. Select a magenta division to delete it. Clear All restores automatic satin.",
             "example_for":"An empty design, with a narrow 4 × 10 mm band centered in the hoop. Adapt the points using get_path. The current guide counts follow the two button labels.",
             "steps":[
                 {"say":"Draw a narrow band.", "do":[{"tool":"Rectangle"},{"drag":{"from":{"mm":[-2,-5]},"to":{"mm":[2,5]}}}]},

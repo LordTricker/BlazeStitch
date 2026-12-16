@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Object › Break into Columns: a satin worked out from a shape's outline,
 //! made the objects it's sewn as, to see and change: each column a
 //! two-rail satin of its own (its rails and rungs), in the order and the
@@ -630,13 +631,13 @@ mod tests {
 mod corpus {
     use super::*;
 
-    /// Every `.svg` in the folder `ZIGZAG_BREAK` names, its satin shapes
+    /// Every `.svg` in the folder `BLAZESTITCH_BREAK` names, its satin shapes
     /// broken into columns: the trims before and after, and the result
     /// written beside it as `<name>-columns.svg`.
     #[test]
     #[ignore]
     fn designs_broken_into_columns() {
-        let Ok(dir) = std::env::var("ZIGZAG_BREAK") else {
+        let Ok(dir) = std::env::var("BLAZESTITCH_BREAK") else {
             return;
         };
         let mut paths: Vec<_> = std::fs::read_dir(&dir)

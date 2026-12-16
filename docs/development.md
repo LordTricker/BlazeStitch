@@ -2,10 +2,10 @@
 
 ## Build
 
-To try a change in the studio, quit ZigZag and run
+To try a change in the studio, quit BlazeStitch and run
 
 ```sh
-cargo run --profile trial --features gui --bin zigzag-studio
+cargo run --profile trial --features gui --bin blazestitch-studio
 ```
 
 The first `trial` build compiles its own dependencies, even if you've already
@@ -17,7 +17,7 @@ into 256 codegen units. This lets the compiler reuse most of the window
 code after a small edit. The stitch engine, editor, shared controls and
 dependencies keep release-level optimization. Studio and the core crate
 enable debug assertions so the app finds the checkout's fonts and leaves
-the installed app's `zigzag://` link registration alone.
+the installed app's `blazestitch://` link registration alone.
 
 Use `--release` for runtime benchmarks. It optimizes the whole app with
 thin LTO and one codegen unit.
@@ -25,7 +25,7 @@ thin LTO and one codegen unit.
 For the development profile with optimization level 1 and no debug symbols, run
 
 ```sh
-cargo run --config profile.dev.opt-level=1 --config profile.dev.debug=0 --features gui --bin zigzag-studio
+cargo run --config profile.dev.opt-level=1 --config profile.dev.debug=0 --features gui --bin blazestitch-studio
 ```
 
 To time a rebuild, add `--timings` just after `cargo run`. Cargo writes
@@ -48,8 +48,8 @@ is vendored for `ble`.
 
 A copy built from source doesn't connect to zigzag.diy (sharing, signing in,
 Cloud Designs, the font catalogue, support messages) or look for updates:
-only ZigZag's own releases, built with `ZIGZAG_OFFICIAL_BUILD=1`, do.
-`ZIGZAG_SERVER` points any build at a server of your own.
+only BlazeStitch's own releases, built with `BLAZESTITCH_OFFICIAL_BUILD=1`, do.
+`BLAZESTITCH_SERVER` points any build at a server of your own.
 
 ## Where things are
 
@@ -57,7 +57,7 @@ The workspace manifests in `crates/` point to the existing files in `src/`.
 The root package builds Studio, the CLI and the MCP bridge and re-exports
 the library as `zigzag`. The CLI and bridge entry points call their own
 packages. To build just the bridge without the embroidery engine, run
-`cargo build -p zigzag-mcp --example zigzag-mcp`.
+`cargo build -p blazestitch-mcp --example blazestitch-mcp`.
 
 The `matte` feature exposes `zigzag::matte` with ONNX inference on all
 desktop platforms. Studio on macOS uses Vision and needs only the model
@@ -70,7 +70,7 @@ catalog to read saved traces.
 | `zigzag-studio-ui` | Shared egui controls, icons, theme, units and canvas input |
 | `zigzag-matte` | Background removal models and optional ONNX inference |
 | `zigzag-cli` | The `zigzag` command |
-| `zigzag-mcp` | The standalone MCP bridge |
+| `blazestitch-mcp` | The standalone MCP bridge |
 
 ```
 zigzag/
@@ -90,7 +90,7 @@ zigzag/
   src/machine/profile.rs  machine profiles: hoops and file format, built in (profiles.json) or your own
   src/formats/            PES (+PEC), DST, EXP, JEF, VP3, Skitch PEN writers;
                           PES/PEC/DST/EXP/JEF/VP3/ZHS/CSE readers; preview; worksheet;
-                          ZigZag's stitch-plan file (plan.rs)
+                          BlazeStitch's stitch-plan file (plan.rs)
   src/machine/            Skitch Bluetooth protocol (+ btleplug client, `ble` feature),
                           Brother Wireless LAN send (wlan.rs, over the system's curl)
   src/studio/             editor (egui on OpenGL via glow) + MCP server (`gui` feature)
@@ -102,14 +102,14 @@ zigzag/
 Run the studio's tests with `cargo test --features gui` (plain `cargo test`
 skips them).
 
-- **Letter census:** `tools/census/census.sh NAME` sets every letter and digit of about 50 popular fonts of every kind of type (`tools/census/fonts.txt`) as a satin and counts how many come out clean on every measure (no filled parts, stitches off the letter, extra cuts, travel in sight, bare cloth, off-square stitches, seams or satin piled three deep), with trims and letters sewn in one piece. It takes about half a minute; `quick` sweeps every 8th installed family and `full` all of them. Each process is stopped past 2 GB. `ZIGZAG_FONT_SIZE=11` sets letters about 8 mm tall. `tools/census/summary.py` compares runs in `target/census/`. To try a change, `tools/census/try.sh [VAR=VALUE …]` runs the popular fonts at 8 and 15 mm as sewn and with the settings given, in one go, and shows each against the last try (results for code that hasn't changed are kept). `tools/census/letter.sh FAMILY CHAR [8|15] [VAR=VALUE …]` plans one letter and says where each trim is and why (`ZIGZAG_TRIMS=1` does that for any `zigzag convert`); `tools/census/trims.py` sorts a census's trims that way, for a census run with `ZIGZAG_TRIMS=1`. `tools/census/sheet.py OUT.png [8|15] FAMILY=CHARS …` draws letters' stitches in a few settings side by side over their outlines, to judge by eye; `tools/census/judged.txt` is a set judged that way and `tools/census/judge.py` checks the census's faults against it (the census counts stitches crowded into one place, the narrow end of a fan, and needle points outside the letter, but judges fans poorly). They use the same incremental `trial` profile as the studio development command.
+- **Letter census:** `tools/census/census.sh NAME` sets every letter and digit of about 50 popular fonts of every kind of type (`tools/census/fonts.txt`) as a satin and counts how many come out clean on every measure (no filled parts, stitches off the letter, extra cuts, travel in sight, bare cloth, off-square stitches, seams or satin piled three deep), with trims and letters sewn in one piece. It takes about half a minute; `quick` sweeps every 8th installed family and `full` all of them. Each process is stopped past 2 GB. `BLAZESTITCH_FONT_SIZE=11` sets letters about 8 mm tall. `tools/census/summary.py` compares runs in `target/census/`. To try a change, `tools/census/try.sh [VAR=VALUE …]` runs the popular fonts at 8 and 15 mm as sewn and with the settings given, in one go, and shows each against the last try (results for code that hasn't changed are kept). `tools/census/letter.sh FAMILY CHAR [8|15] [VAR=VALUE …]` plans one letter and says where each trim is and why (`BLAZESTITCH_TRIMS=1` does that for any `zigzag convert`); `tools/census/trims.py` sorts a census's trims that way, for a census run with `BLAZESTITCH_TRIMS=1`. `tools/census/sheet.py OUT.png [8|15] FAMILY=CHARS …` draws letters' stitches in a few settings side by side over their outlines, to judge by eye; `tools/census/judged.txt` is a set judged that way and `tools/census/judge.py` checks the census's faults against it (the census counts stitches crowded into one place, the narrow end of a fan, and needle points outside the letter, but judges fans poorly). They use the same incremental `trial` profile as the studio development command.
 
 - **App icons:** the embroidered icons live in `packaging/macos/AppIcon.png`
   (light) and `packaging/macos/AppIcon-dark.png` (dark). The Mac build
   regenerates both `.icns` files; `bash packaging/macos/make-icons.sh` does it
   separately. Finder and the unopened app use the light icon; while the studio
   runs, its Dock icon follows the app's theme.
-- **Screenshots and videos:** start the studio with `ZIGZAG_CAPTURE=<folder>`
+- **Screenshots and videos:** start the studio with `BLAZESTITCH_CAPTURE=<folder>`
   and ⌃⌥⌘S saves the window as a full-resolution PNG; ⌃⌥⌘R starts and stops
   recording it. `packaging/media/encode.sh <folder>/take-001 demo` turns a
   recording into `demo.mp4` and `demo.gif` (needs ffmpeg).
@@ -120,8 +120,8 @@ On a Mac with [Rust](https://rustup.rs) and the Xcode command line tools
 (`xcode-select --install`):
 
 ```sh
-packaging/macos/make-app.sh --install    # builds ZigZag.app and copies it to /Applications
-packaging/macos/make-app.sh --dmg        # also makes dist/ZigZag-<version>.dmg to share
+packaging/macos/make-app.sh --install    # builds BlazeStitch.app and copies it to /Applications
+packaging/macos/make-app.sh --dmg        # also makes dist/BlazeStitch-<version>.dmg to share
 packaging/macos/make-app.sh --universal  # one app for Apple Silicon and Intel Macs
 packaging/macos/make-app.sh --release    # the DMG to publish: universal, signed, notarized
 ```
@@ -138,9 +138,9 @@ xcrun notarytool store-credentials zigzag-notary --apple-id YOUR_APPLE_ID --team
 
 The app bundles the studio, the `zigzag` command-line tool and the MCP
 bridge. To use the command line from anywhere:
-`ln -s /Applications/ZigZag.app/Contents/MacOS/zigzag /usr/local/bin/zigzag`.
+`ln -s /Applications/BlazeStitch.app/Contents/MacOS/zigzag /usr/local/bin/zigzag`.
 For Claude Desktop, point the MCP config at
-`/Applications/ZigZag.app/Contents/MacOS/zigzag-mcp`.
+`/Applications/BlazeStitch.app/Contents/MacOS/blazestitch-mcp`.
 
 Without `--release` the app is signed ad hoc, not notarized. It opens normally on the Mac that
 built it. On another Mac, macOS blocks it the first time: open System

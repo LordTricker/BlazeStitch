@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Pictures for lessons, for teachers that can't make one themselves
 //! (Claude): `make_picture` asks zigzag.diy (`POST /v1/pictures`, FLUX on
 //! Workers AI) for a flat picture of a subject, as the account this
@@ -119,7 +120,7 @@ impl Studio {
     /// The account to make pictures as, or what to tell the agent.
     fn picture_account(&mut self) -> Result<(String, String), String> {
         let Some(base) = self.share.base.clone().or_else(crate::share::server) else {
-            return Err("This copy of ZigZag was built from source and doesn't connect to zigzag.diy, which makes the pictures. Draw the subject from simple shapes, without a picture.".into());
+            return Err("This copy of BlazeStitch was built from source and doesn't connect to zigzag.diy, which makes the pictures. Draw the subject from simple shapes, without a picture.".into());
         };
         match self.account.signed_in() {
             Some(a) => Ok((base, a.device)),

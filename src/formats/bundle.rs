@@ -1,4 +1,5 @@
-//! Export All Formats: one design as every machine file ZigZag writes, in a
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
+//! Export All Formats: one design as every machine file BlazeStitch writes, in a
 //! folder or a `.zip` named after it, with a README saying which machines
 //! read which file (what a seller of embroidery files puts in a listing).
 //! Optionally the production worksheet and a preview picture go in too.
@@ -246,7 +247,7 @@ fn readme_for(d: &Design, stem: &str, worksheet: bool, preview: bool, formats: &
     }
     s += "\nTo sew: copy the file to a USB stick (or the machine's own app or\n\
           cable), put it in the machine, and hoop the fabric with stabilizer.\n\n\
-          Made with ZigZag, free embroidery digitizing: https://zigzag.diy\n";
+          Made with BlazeStitch, free embroidery digitizing: https://zigzag.diy\n";
     s
 }
 
@@ -258,7 +259,7 @@ pub fn is_zip(path: &Path) -> bool {
 /// Write the bundle at `path`: a zip of `files` if it ends in `.zip`, else
 /// a folder holding them (made if it isn't there). The paths written, and
 /// those left as they were: an `.inf` already in the folder that isn't
-/// ZigZag's own (BERNINA's software's, with the real thread names) is kept,
+/// BlazeStitch's own (BERNINA's software's, with the real thread names) is kept,
 /// as a single EXP export keeps it.
 pub fn write(path: &Path, files: &[(String, Vec<u8>)]) -> Result<(Vec<PathBuf>, Vec<PathBuf>)> {
     if is_zip(path) {

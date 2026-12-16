@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 // Shared by the studio, CLI and MCP bridge.
 fn main() {
     let icon = std::path::Path::new("packaging/windows/AppIcon.ico");
@@ -5,7 +6,7 @@ fn main() {
     println!("cargo:rerun-if-changed={}", icon.display());
     println!("cargo:rerun-if-changed=Cargo.toml");
 
-    // On Windows every ZigZag .exe gets its icon and version metadata from a
+    // On Windows every BlazeStitch .exe gets its icon and version metadata from a
     // resource compiled in by winresource. Elsewhere this file is a no-op.
     #[cfg(windows)]
     {
@@ -18,10 +19,10 @@ fn main() {
         }
         let mut res = winresource::WindowsResource::new();
         res.set_icon(icon.to_str().unwrap());
-        res.set("ProductName", "ZigZag");
-        res.set("FileDescription", "ZigZag embroidery studio");
-        res.set("CompanyName", "ZigZag");
-        res.set("LegalCopyright", "Apache-2.0 licensed. See NOTICE.");
+        res.set("ProductName", "BlazeStitch");
+        res.set("FileDescription", "BlazeStitch embroidery studio");
+        res.set("CompanyName", "BlazeCode");
+        res.set("LegalCopyright", "Copyright BlazeCode and the BlazeStitch authors. Apache-2.0, see NOTICE.");
         res.set("ProductVersion", env!("CARGO_PKG_VERSION"));
         res.set("FileVersion", env!("CARGO_PKG_VERSION"));
         if let Err(e) = res.compile() {

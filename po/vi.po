@@ -1,4 +1,4 @@
-# ZigZag in Tiếng Việt (Vietnamese).
+# BlazeStitch in Tiếng Việt (Vietnamese).
 # First drafted by Claude, to be checked by someone whose language it is:
 # a translation that's been checked can lose this line.
 msgid ""
@@ -203,11 +203,11 @@ msgstr "Kiểu mũi"
 msgid "Fill"
 msgstr "Tatami"
 
-#: src/editor/tools/brush.rs src/editor/tools/pen.rs src/studio/commands.rs src/studio/dock.rs src/studio/trace_ui/controls.rs src/studio/widgets.rs
+#: src/editor/tools/brush.rs src/editor/tools/pen.rs src/studio/commands.rs src/studio/dock.rs src/studio/layout.rs src/studio/trace_ui/controls.rs src/studio/widgets.rs
 msgid "Satin"
 msgstr "Satin"
 
-#: src/editor/tools/brush.rs src/studio/commands.rs src/studio/lettering.rs src/studio/trace_ui/controls.rs src/studio/widgets.rs
+#: src/editor/tools/brush.rs src/studio/commands.rs src/studio/layout.rs src/studio/lettering.rs src/studio/trace_ui/controls.rs src/studio/widgets.rs
 msgid "Run"
 msgstr "Mũi chạy"
 
@@ -215,7 +215,7 @@ msgstr "Mũi chạy"
 msgid "Contour Fill"
 msgstr "Phủ theo viền"
 
-#: src/studio/commands.rs src/studio/widgets.rs
+#: src/studio/commands.rs src/studio/layout.rs src/studio/widgets.rs
 msgid "Blanket"
 msgstr "Viền chăn"
 
@@ -343,9 +343,13 @@ msgstr "Đường nét"
 msgid "Offset Path…"
 msgstr "Offset đường nét…"
 
-#: src/studio/commands.rs src/studio/dock.rs
+#: src/studio/commands.rs src/studio/dock.rs src/studio/layout.rs
 msgid "Add Outline"
 msgstr "Thêm viền"
+
+#: src/studio/commands.rs
+msgid "Custom Outline…"
+msgstr "Custom Outline…"
 
 #: src/studio/commands.rs src/studio/dock.rs
 msgid "Remove Outline"
@@ -735,7 +739,7 @@ msgstr "Trình tự"
 msgid "Issues"
 msgstr "Lỗi"
 
-#: src/studio/commands.rs src/studio/dock.rs src/studio/lettering.rs src/studio/trace_ui/controls.rs
+#: src/studio/commands.rs src/studio/dock.rs src/studio/layout.rs src/studio/lettering.rs src/studio/trace_ui/controls.rs
 msgid "Stitch"
 msgstr "Mũi"
 
@@ -764,8 +768,8 @@ msgid "Help"
 msgstr "Trợ giúp"
 
 #: src/studio/commands.rs
-msgid "What's New in ZigZag"
-msgstr "Có gì mới trong ZigZag"
+msgid "What's New in BlazeStitch"
+msgstr "Có gì mới trong BlazeStitch"
 
 #: src/studio/commands.rs
 msgid "Getting Started"
@@ -776,8 +780,8 @@ msgid "Tools Glossary"
 msgstr "Giải thích công cụ"
 
 #: src/studio/commands.rs
-msgid "ZigZag on GitHub"
-msgstr "ZigZag trên GitHub"
+msgid "BlazeStitch on GitHub"
+msgstr "BlazeStitch trên GitHub"
 
 #: src/studio/commands.rs
 msgid "Report an Issue…"
@@ -792,8 +796,8 @@ msgid "Show Crash Logs"
 msgstr "Hiện nhật ký sự cố"
 
 #: src/studio/commands.rs
-msgid "About ZigZag"
-msgstr "Giới thiệu ZigZag"
+msgid "About BlazeStitch"
+msgstr "Giới thiệu BlazeStitch"
 
 #: src/studio/commands.rs
 msgid "Check for Updates…"
@@ -804,8 +808,8 @@ msgid "Settings…"
 msgstr "Cài đặt…"
 
 #: src/studio/commands.rs src/studio/update.rs
-msgid "Quit ZigZag"
-msgstr "Thoát ZigZag"
+msgid "Quit BlazeStitch"
+msgstr "Thoát BlazeStitch"
 
 #: src/machine/profile.rs
 msgid "Bluetooth (Brother Skitch)"
@@ -904,8 +908,8 @@ msgid "Machine error"
 msgstr "Lỗi máy"
 
 #: src/machine/protocol.rs
-msgid "The machine reported a problem ZigZag doesn't know."
-msgstr "Máy báo một sự cố mà ZigZag không nhận ra."
+msgid "The machine reported a problem BlazeStitch doesn't know."
+msgstr "Máy báo một sự cố mà BlazeStitch không nhận ra."
 
 #: src/machine/protocol.rs
 msgid "Check the machine's lights and the error code."
@@ -2626,8 +2630,8 @@ msgid "Something else"
 msgstr "Việc khác"
 
 #: src/studio/support.rs
-msgid "ZigZag"
-msgstr "ZigZag"
+msgid "BlazeStitch"
+msgstr "BlazeStitch"
 
 #: src/studio/support.rs
 msgid "System"
@@ -2740,8 +2744,8 @@ msgid "You've been signed out. Sign in again in Settings › Account to change y
 msgstr "Bạn đã bị đăng xuất. Đăng nhập lại trong Cài đặt › Tài khoản để thay đổi các mục chia sẻ."
 
 #: src/cloud/share.rs
-msgid "This computer's shares aren't known to zigzag.diy any more, so they can't be changed. Delete shares.json in ZigZag's settings folder to share as someone new."
-msgstr "zigzag.diy không còn nhận ra các mục chia sẻ của máy tính này nên không đổi được. Xóa shares.json trong thư mục cài đặt của ZigZag để chia sẻ như người mới."
+msgid "This computer's shares aren't known to zigzag.diy any more, so they can't be changed. Delete shares.json in BlazeStitch's settings folder to share as someone new."
+msgstr "zigzag.diy không còn nhận ra các mục chia sẻ của máy tính này nên không đổi được. Xóa shares.json trong thư mục cài đặt của BlazeStitch để chia sẻ như người mới."
 
 #: src/cloud/share.rs
 msgid "zigzag.diy didn't make a file for it."
@@ -2948,7 +2952,7 @@ msgstr "Đã vẽ một nét mũi chạy."
 msgid "Brush style"
 msgstr "Kiểu cọ"
 
-#: src/editor/tools/brush.rs src/studio/dock.rs src/studio/lettering.rs src/studio/shapes.rs src/studio/trace_ui/controls.rs
+#: src/editor/tools/brush.rs src/studio/dock.rs src/studio/layout.rs src/studio/lettering.rs src/studio/shapes.rs src/studio/trace_ui/controls.rs
 msgid "Width"
 msgstr "Rộng"
 
@@ -3978,8 +3982,8 @@ msgid "{server} {tool} failed."
 msgstr "{server} {tool} bị lỗi."
 
 #: src/studio/agent.rs
-msgid "Codex cancelled the edit: it wanted approval for ZigZag's tools, which it can't ask for when run from here. Updating Codex (`npm i -g @openai/codex`) should fix it."
-msgstr "Codex đã hủy thay đổi: nó cần được cho phép dùng công cụ của ZigZag, nhưng không hỏi được khi chạy từ đây. Cập nhật Codex (`npm i -g @openai/codex`) sẽ khắc phục được."
+msgid "Codex cancelled the edit: it wanted approval for BlazeStitch's tools, which it can't ask for when run from here. Updating Codex (`npm i -g @openai/codex`) should fix it."
+msgstr "Codex đã hủy thay đổi: nó cần được cho phép dùng công cụ của BlazeStitch, nhưng không hỏi được khi chạy từ đây. Cập nhật Codex (`npm i -g @openai/codex`) sẽ khắc phục được."
 
 #: src/studio/agent.rs
 msgid "{tool} failed."
@@ -4225,8 +4229,8 @@ msgid "{agent} is working on {name}: it works on one document at a time. Send th
 msgstr "{agent} đang làm {name}: mỗi lúc chỉ làm được một tài liệu. Gửi tin này khi xong, hoặc gõ /stop để dừng."
 
 #: src/studio/agent.rs
-msgid "couldn't start on port {port} ({error}): another copy of ZigZag may be using it. Quit that one, or pick another port in Settings and reopen ZigZag"
-msgstr "không khởi động được trên cổng {port} ({error}): có thể một bản ZigZag khác đang dùng cổng này. Thoát bản đó, hoặc chọn cổng khác trong Cài đặt rồi mở lại ZigZag"
+msgid "couldn't start on port {port} ({error}): another copy of BlazeStitch may be using it. Quit that one, or pick another port in Settings and reopen BlazeStitch"
+msgstr "không khởi động được trên cổng {port} ({error}): có thể một bản BlazeStitch khác đang dùng cổng này. Thoát bản đó, hoặc chọn cổng khác trong Cài đặt rồi mở lại BlazeStitch"
 
 #: src/studio/agent.rs
 msgid "couldn't start ({error})"
@@ -4313,8 +4317,8 @@ msgid "It works on your design while you watch."
 msgstr "Trợ lý làm trên mẫu trong lúc bạn xem."
 
 #: src/studio/agent.rs
-msgid "The installer finished, but ZigZag can't find `{program}` yet. Quit ZigZag and open it again."
-msgstr "Đã cài xong, nhưng ZigZag chưa tìm thấy `{program}`. Thoát ZigZag rồi mở lại."
+msgid "The installer finished, but BlazeStitch can't find `{program}` yet. Quit BlazeStitch and open it again."
+msgstr "Đã cài xong, nhưng BlazeStitch chưa tìm thấy `{program}`. Thoát BlazeStitch rồi mở lại."
 
 #: src/studio/agent.rs
 msgid "Install from a terminal instead"
@@ -4766,8 +4770,8 @@ msgid "Looking in the folder…"
 msgstr "Đang xem thư mục…"
 
 #: src/studio/browse.rs
-msgid "No embroidery files here. ZigZag shows PES, PEC, DST, EXP, JEF, VP3, ZHS and CSE files, and the folders they may be in."
-msgstr "Không có file thêu ở đây. ZigZag hiện các file PES, PEC, DST, EXP, JEF, VP3, ZHS và CSE, cùng các thư mục có thể chứa chúng."
+msgid "No embroidery files here. BlazeStitch shows PES, PEC, DST, EXP, JEF, VP3, ZHS and CSE files, and the folders they may be in."
+msgstr "Không có file thêu ở đây. BlazeStitch hiện các file PES, PEC, DST, EXP, JEF, VP3, ZHS và CSE, cùng các thư mục có thể chứa chúng."
 
 #: src/studio/browse.rs src/studio/library.rs
 msgid "Modified"
@@ -5242,12 +5246,12 @@ msgid "There's no settings folder to keep crash logs in."
 msgstr "Không có thư mục cài đặt để lưu nhật ký sự cố."
 
 #: src/studio/crash.rs
-msgid "ZigZag stopped unexpectedly last time"
-msgstr "Lần trước ZigZag đã dừng đột ngột"
+msgid "BlazeStitch stopped unexpectedly last time"
+msgstr "Lần trước BlazeStitch đã dừng đột ngột"
 
 #: src/studio/crash.rs
 msgid "It kept a short log of what went wrong. Reporting it helps get the problem fixed: a GitHub issue opens with the gist of the log already in it, and the log file is shown so you can attach it. Nothing is sent unless you post it."
-msgstr "ZigZag đã giữ một nhật ký ngắn về sự cố. Báo lại sẽ giúp khắc phục: một mục GitHub sẽ mở ra với nội dung chính của nhật ký, và file nhật ký sẽ hiện ra để bạn đính kèm. Không có gì được gửi đi nếu bạn không đăng."
+msgstr "BlazeStitch đã giữ một nhật ký ngắn về sự cố. Báo lại sẽ giúp khắc phục: một mục GitHub sẽ mở ra với nội dung chính của nhật ký, và file nhật ký sẽ hiện ra để bạn đính kèm. Không có gì được gửi đi nếu bạn không đăng."
 
 #: src/studio/crash.rs
 msgid "Report on GitHub…"
@@ -5741,12 +5745,12 @@ msgid "The thread is sewn on to the next letter, uncut"
 msgstr "Thêu nối sang chữ sau, không cắt chỉ"
 
 #: src/studio/dock.rs
-msgid "ZigZag cuts the thread after this letter"
-msgstr "ZigZag cắt chỉ sau chữ này"
+msgid "BlazeStitch cuts the thread after this letter"
+msgstr "BlazeStitch cắt chỉ sau chữ này"
 
 #: src/studio/dock.rs
-msgid "ZigZag sews the thread on to the next letter"
-msgstr "ZigZag thêu nối sang chữ sau"
+msgid "BlazeStitch sews the thread on to the next letter"
+msgstr "BlazeStitch thêu nối sang chữ sau"
 
 #: src/studio/dock.rs
 msgid "After this letter"
@@ -5797,12 +5801,12 @@ msgid "The thread is cut after this object"
 msgstr "Cắt chỉ sau đối tượng này"
 
 #: src/studio/dock.rs
-msgid "ZigZag cuts the thread after this object"
-msgstr "ZigZag cắt chỉ sau đối tượng này"
+msgid "BlazeStitch cuts the thread after this object"
+msgstr "BlazeStitch cắt chỉ sau đối tượng này"
 
 #: src/studio/dock.rs
-msgid "ZigZag sews the thread on to the next object"
-msgstr "ZigZag thêu nối sang đối tượng sau"
+msgid "BlazeStitch sews the thread on to the next object"
+msgstr "BlazeStitch thêu nối sang đối tượng sau"
 
 #: src/studio/dock.rs
 msgid "The thread changes after this object"
@@ -5813,8 +5817,8 @@ msgid "The last object sewn"
 msgstr "Đối tượng thêu cuối cùng"
 
 #: src/studio/dock.rs
-msgid "After this object: left to ZigZag"
-msgstr "Sau đối tượng này: để ZigZag quyết định"
+msgid "After this object: left to BlazeStitch"
+msgstr "Sau đối tượng này: để BlazeStitch quyết định"
 
 #: src/studio/dock.rs
 msgid "After this object"
@@ -6310,7 +6314,7 @@ msgstr "Các sọc lặp lại đối xứng: a b c b a b c…"
 msgid "Row spacing within each stripe"
 msgstr "Khoảng cách hàng trong mỗi sọc"
 
-#: src/studio/dock.rs
+#: src/studio/dock.rs src/studio/layout.rs
 msgid "Passes"
 msgstr "Số lượt"
 
@@ -6349,7 +6353,7 @@ msgstr "Cắt chỉ trước"
 
 #: src/studio/dock.rs
 msgid "Cut before this object if a thread is running; turn off to let the planner decide"
-msgstr "Cắt chỉ trước đối tượng này nếu chỉ đang chạy; tắt để ZigZag tự quyết định"
+msgstr "Cắt chỉ trước đối tượng này nếu chỉ đang chạy; tắt để BlazeStitch tự quyết định"
 
 #: src/studio/dock.rs
 msgid "Set End Point"
@@ -6839,8 +6843,8 @@ msgid "That isn't a font file"
 msgstr "Đó không phải file phông chữ"
 
 #: src/studio/fonts.rs
-msgid "ZigZag can't read it as a font"
-msgstr "ZigZag không đọc được phông chữ này"
+msgid "BlazeStitch can't read it as a font"
+msgstr "BlazeStitch không đọc được phông chữ này"
 
 #: src/studio/fonts.rs
 msgid "Downloading the font {font}…"
@@ -6859,8 +6863,8 @@ msgid "{font} isn't on this computer"
 msgstr "Máy tính này không có {font}"
 
 #: src/studio/fonts.rs
-msgid "This design's lettering is set in {font}, which isn't installed here and isn't one ZigZag can download. It's shown, and would sew, in a stand-in font. Install {font} and open the design again to see it as it was made."
-msgstr "Chữ trong mẫu này dùng {font}, phông chưa cài ở đây và ZigZag không tải về được. Chữ đang hiện, và sẽ thêu, bằng phông thay thế. Cài {font} rồi mở lại mẫu để thấy đúng như lúc làm."
+msgid "This design's lettering is set in {font}, which isn't installed here and isn't one BlazeStitch can download. It's shown, and would sew, in a stand-in font. Install {font} and open the design again to see it as it was made."
+msgstr "Chữ trong mẫu này dùng {font}, phông chưa cài ở đây và BlazeStitch không tải về được. Chữ đang hiện, và sẽ thêu, bằng phông thay thế. Cài {font} rồi mở lại mẫu để thấy đúng như lúc làm."
 
 #: src/studio/fonts.rs
 msgid "BX fonts"
@@ -6895,8 +6899,8 @@ msgid "Couldn't download {font}"
 msgstr "Không tải được {font}"
 
 #: src/studio/fonts.rs
-msgid "This lettering is set in {font}, which ZigZag couldn't download ({why}). It's shown, and would sew, in a stand-in font until {font} is here."
-msgstr "Chữ này dùng {font}, phông mà ZigZag không tải được ({why}). Chữ đang hiện, và sẽ thêu, bằng phông thay thế cho đến khi có {font}."
+msgid "This lettering is set in {font}, which BlazeStitch couldn't download ({why}). It's shown, and would sew, in a stand-in font until {font} is here."
+msgstr "Chữ này dùng {font}, phông mà BlazeStitch không tải được ({why}). Chữ đang hiện, và sẽ thêu, bằng phông thay thế cho đến khi có {font}."
 
 #: src/studio/fonts.rs src/studio/sew.rs src/studio/trace_ui/models.rs src/studio/update.rs src/studio/wlan.rs src/studio/wlan/connect/firmware.rs
 msgid "Try Again"
@@ -7173,6 +7177,31 @@ msgstr[0] "Đã bo {n} góc."
 msgid "Made {n} corner sharp."
 msgid_plural "Made {n} corners sharp."
 msgstr[0] "Đã làm nhọn {n} góc."
+
+#: src/studio/layout.rs
+msgid "How many times the running stitch goes over its line: more is bolder"
+msgstr "How many times the running stitch goes over its line: more is bolder"
+
+#: src/studio/layout.rs
+msgid "Distance"
+msgstr "Distance"
+
+#: src/studio/layout.rs
+msgid "The outline follows the edge of each selected shape."
+msgstr "The outline follows the edge of each selected shape."
+
+#: src/studio/layout.rs
+msgid "The outline goes round a new line this far outside each shape (inside, if negative). That line isn't sewn."
+msgstr "The outline goes round a new line this far outside each shape (inside, if negative). That line isn't sewn."
+
+#: src/studio/layout.rs
+msgid "Select a filled shape to outline."
+msgstr "Select a filled shape to outline."
+
+#: src/studio/layout.rs
+msgid "Added {n} outline."
+msgid_plural "Added {n} outlines."
+msgstr[0] "Added {n} outline."
 
 #: src/studio/layout.rs
 msgid "Offset Path"
@@ -7530,8 +7559,8 @@ msgid "Sign in to keep designs in the cloud."
 msgstr "Đăng nhập để lưu mẫu trên đám mây."
 
 #: src/studio/library.rs
-msgid "Couldn't find ZigZag's folder to save it in."
-msgstr "Không tìm thấy thư mục của ZigZag để lưu."
+msgid "Couldn't find BlazeStitch's folder to save it in."
+msgstr "Không tìm thấy thư mục của BlazeStitch để lưu."
 
 #: src/studio/library.rs
 msgid "Saved here. Sign in to update it in the cloud too."
@@ -7662,8 +7691,8 @@ msgid "{file} is no longer in front: save it again there to choose."
 msgstr "{file} không còn ở phía trước: lưu lại ở đó để chọn."
 
 #: src/studio/link.rs
-msgid "That ZigZag link can't be opened: {why}."
-msgstr "Không mở được liên kết ZigZag đó: {why}."
+msgid "That BlazeStitch link can't be opened: {why}."
+msgstr "Không mở được liên kết BlazeStitch đó: {why}."
 
 #: src/studio/link.rs
 msgid "it's too long"
@@ -7674,12 +7703,12 @@ msgid "it has spaces or control characters in it"
 msgstr "liên kết có khoảng trắng hoặc ký tự điều khiển"
 
 #: src/studio/link.rs
-msgid "it isn't a zigzag:// link"
-msgstr "đó không phải liên kết zigzag://"
+msgid "it isn't a blazestitch:// link"
+msgstr "đó không phải liên kết blazestitch://"
 
 #: src/studio/link.rs
-msgid "ZigZag only knows zigzag://open"
-msgstr "ZigZag chỉ nhận zigzag://open"
+msgid "BlazeStitch only knows blazestitch://open"
+msgstr "BlazeStitch chỉ nhận blazestitch://open"
 
 #: src/studio/link.rs
 msgid "it isn't encoded properly"
@@ -7710,8 +7739,8 @@ msgid "the file's address has no host"
 msgstr "địa chỉ file không có tên máy chủ"
 
 #: src/studio/link.rs
-msgid "the file isn't an SVG or a stitch file ZigZag reads"
-msgstr "file không phải SVG hay file mũi mà ZigZag đọc được"
+msgid "the file isn't an SVG or a stitch file BlazeStitch reads"
+msgstr "file không phải SVG hay file mũi mà BlazeStitch đọc được"
 
 #: src/studio/link.rs
 msgid "too many files with that name"
@@ -7722,8 +7751,8 @@ msgid "Couldn't open the shared design: {why}."
 msgstr "Không mở được mẫu được chia sẻ: {why}."
 
 #: src/studio/link.rs
-msgid "Couldn't open the shared design: it isn't a {format} file ZigZag can read."
-msgstr "Không mở được mẫu được chia sẻ: không phải file {format} mà ZigZag đọc được."
+msgid "Couldn't open the shared design: it isn't a {format} file BlazeStitch can read."
+msgstr "Không mở được mẫu được chia sẻ: không phải file {format} mà BlazeStitch đọc được."
 
 #: src/studio/link.rs
 msgid "Couldn't save the shared design in {folder}: {error}"
@@ -7760,6 +7789,10 @@ msgstr "mẫu được chia sẻ"
 #: src/studio/machine.rs
 msgid "This build has no Bluetooth. Rebuild with --features gui,ble."
 msgstr "Bản dựng này không có Bluetooth. Dựng lại với --features gui,ble."
+
+#: src/studio/machine.rs
+msgid "Bluetooth log: {path}"
+msgstr "Bluetooth log: {path}"
 
 #: src/studio/machine.rs src/studio/wlan/connect/transfer.rs
 msgid "Not connected to the machine."
@@ -7799,6 +7832,11 @@ msgstr "Kết thúc công việc"
 msgid "{doing} didn't work: {error}"
 msgstr "{doing} không thành công: {error}"
 
+#: src/studio/machine.rs
+msgctxt "task"
+msgid "Reconnecting to the machine"
+msgstr "Reconnecting to the machine"
+
 #: src/studio/machine_export.rs
 msgid "{format} ({machine})…"
 msgstr "{format} ({machine})…"
@@ -7828,12 +7866,12 @@ msgid "triangle locks"
 msgstr "khóa chỉ tam giác"
 
 #: src/studio/machines.rs
-msgid "{source} Sewn from ZigZag."
-msgstr "{source} Đã thêu từ ZigZag."
+msgid "{source} Sewn from BlazeStitch."
+msgstr "{source} Đã thêu từ BlazeStitch."
 
 #: src/studio/machines.rs
-msgid "{source} Not yet sewn from ZigZag."
-msgstr "{source} Chưa thêu từ ZigZag."
+msgid "{source} Not yet sewn from BlazeStitch."
+msgstr "{source} Chưa thêu từ BlazeStitch."
 
 #: src/studio/machines.rs
 msgid "One of your machines."
@@ -7928,8 +7966,8 @@ msgid "The studio was started with --no-mcp. Start it without that to let agents
 msgstr "Studio được khởi động với --no-mcp. Khởi động lại không có tùy chọn đó để trợ lý làm được trên vùng vẽ."
 
 #: src/studio/mcp_chip.rs
-msgid "Agents can still work headless, on a document no one sees: zigzag-studio --mcp-stdio."
-msgstr "Trợ lý vẫn làm ngầm được, trên một tài liệu không hiện ra: zigzag-studio --mcp-stdio."
+msgid "Agents can still work headless, on a document no one sees: blazestitch-studio --mcp-stdio."
+msgstr "Trợ lý vẫn làm ngầm được, trên một tài liệu không hiện ra: blazestitch-studio --mcp-stdio."
 
 #: src/studio/mcp_chip.rs src/studio/rehearse/live.rs src/studio/wlan.rs
 msgid "Address"
@@ -8006,8 +8044,8 @@ msgid "Services"
 msgstr "Dịch vụ"
 
 #: src/studio/native_menu.rs
-msgid "Hide ZigZag"
-msgstr "Ẩn ZigZag"
+msgid "Hide BlazeStitch"
+msgstr "Ẩn BlazeStitch"
 
 #: src/studio/native_menu.rs
 msgid "Hide Others"
@@ -8976,12 +9014,12 @@ msgid "Default: {name}"
 msgstr "Mặc định: {name}"
 
 #: src/studio/settings.rs
-msgid "ZigZag opens on this machine"
-msgstr "ZigZag mở với máy này"
+msgid "BlazeStitch opens on this machine"
+msgstr "BlazeStitch mở với máy này"
 
 #: src/studio/settings.rs
-msgid "Make it the default: ZigZag opens on it"
-msgstr "Đặt làm mặc định: ZigZag sẽ mở với máy này"
+msgid "Make it the default: BlazeStitch opens on it"
+msgstr "Đặt làm mặc định: BlazeStitch sẽ mở với máy này"
 
 #: src/studio/settings.rs
 msgid "Set as Default"
@@ -9084,8 +9122,8 @@ msgid "Add Machine…"
 msgstr "Thêm máy…"
 
 #: src/studio/settings.rs
-msgid "Add a machine: one ZigZag knows, or one of your own"
-msgstr "Thêm máy: máy ZigZag đã biết, hoặc máy riêng của bạn"
+msgid "Add a machine: one BlazeStitch knows, or one of your own"
+msgstr "Thêm máy: máy BlazeStitch đã biết, hoặc máy riêng của bạn"
 
 #: src/studio/settings.rs
 msgid "Custom Machine…"
@@ -9096,8 +9134,8 @@ msgid "One of your own, starting with this document's hoop"
 msgstr "Máy riêng của bạn, bắt đầu với khung của tài liệu này"
 
 #: src/studio/settings.rs
-msgid "Add your machine with +: one ZigZag knows, or one of your own."
-msgstr "Thêm máy bằng nút +: máy ZigZag đã biết, hoặc máy riêng của bạn."
+msgid "Add your machine with +: one BlazeStitch knows, or one of your own."
+msgstr "Thêm máy bằng nút +: máy BlazeStitch đã biết, hoặc máy riêng của bạn."
 
 #: src/studio/settings.rs
 msgid "Custom machine"
@@ -9124,8 +9162,8 @@ msgid "By file"
 msgstr "Bằng file"
 
 #: src/studio/settings.rs
-msgid "How a design gets to this machine. One ZigZag connects to has Send in the toolbar and the File menu; the rest take an exported file."
-msgstr "Cách đưa mẫu đến máy này. Máy mà ZigZag kết nối được sẽ có nút Gửi trên thanh công cụ và trong menu File; các máy khác nhận file xuất ra."
+msgid "How a design gets to this machine. One BlazeStitch connects to has Send in the toolbar and the File menu; the rest take an exported file."
+msgstr "Cách đưa mẫu đến máy này. Máy mà BlazeStitch kết nối được sẽ có nút Gửi trên thanh công cụ và trong menu File; các máy khác nhận file xuất ra."
 
 #: src/studio/settings.rs
 msgid "Min stitch"
@@ -9140,8 +9178,8 @@ msgid "The Skitch uses its own lock stitches."
 msgstr "Skitch dùng mũi khóa riêng."
 
 #: src/studio/settings.rs
-msgid "On export, ZigZag adds short stitches to secure the thread at the start of each run and before each cut. Connected objects can share a run. Choose None to omit these stitches."
-msgstr "Khi xuất file, ZigZag thêm các mũi ngắn để giữ chỉ ở đầu mỗi đoạn thêu liên tục và trước mỗi lần cắt chỉ. Các đối tượng nối với nhau có thể được thêu liền một đoạn. Chọn “Không” để bỏ các mũi khóa này."
+msgid "On export, BlazeStitch adds short stitches to secure the thread at the start of each run and before each cut. Connected objects can share a run. Choose None to omit these stitches."
+msgstr "Khi xuất file, BlazeStitch thêm các mũi ngắn để giữ chỉ ở đầu mỗi đoạn thêu liên tục và trước mỗi lần cắt chỉ. Các đối tượng nối với nhau có thể được thêu liền một đoạn. Chọn “Không” để bỏ các mũi khóa này."
 
 #: src/studio/settings.rs
 msgid "Tie-ins & tie-offs"
@@ -9212,12 +9250,12 @@ msgid "The language of the menus and panels"
 msgstr "Ngôn ngữ của menu và bảng"
 
 #: src/studio/settings.rs
-msgid "Translations are new: some panels are still in English. Agents, and the files ZigZag makes, use English."
-msgstr "Bản dịch còn mới: một số bảng vẫn bằng tiếng Anh. Trợ lý, và các file ZigZag tạo ra, dùng tiếng Anh."
+msgid "Translations are new: some panels are still in English. Agents, and the files BlazeStitch makes, use English."
+msgstr "Bản dịch còn mới: một số bảng vẫn bằng tiếng Anh. Trợ lý, và các file BlazeStitch tạo ra, dùng tiếng Anh."
 
 #: src/studio/settings.rs
-msgid "Translations are new: some panels are still in English. The files ZigZag makes use English."
-msgstr "Bản dịch còn mới: một số bảng vẫn bằng tiếng Anh. Các file ZigZag tạo ra dùng tiếng Anh."
+msgid "Translations are new: some panels are still in English. The files BlazeStitch makes use English."
+msgstr "Bản dịch còn mới: một số bảng vẫn bằng tiếng Anh. Các file BlazeStitch tạo ra dùng tiếng Anh."
 
 #: src/studio/settings.rs
 msgid "Measurements"
@@ -9349,32 +9387,32 @@ msgid "Automatic ({renderer})"
 msgstr "Tự động ({renderer})"
 
 #: src/studio/settings.rs
-msgid "This build of ZigZag has OpenGL only."
-msgstr "Bản dựng ZigZag này chỉ có OpenGL."
+msgid "This build of BlazeStitch has OpenGL only."
+msgstr "Bản dựng BlazeStitch này chỉ có OpenGL."
 
 #: src/studio/settings.rs
-msgid "What draws ZigZag's window"
-msgstr "Dùng gì để vẽ cửa sổ ZigZag"
+msgid "What draws BlazeStitch's window"
+msgstr "Dùng gì để vẽ cửa sổ BlazeStitch"
 
 #: src/studio/settings.rs
-msgid "Drawn with {running} now; with {wanted} from the next time ZigZag opens."
-msgstr "Đang vẽ bằng {running}; sẽ dùng {wanted} từ lần mở ZigZag sau."
+msgid "Drawn with {running} now; with {wanted} from the next time BlazeStitch opens."
+msgstr "Đang vẽ bằng {running}; sẽ dùng {wanted} từ lần mở BlazeStitch sau."
 
 #: src/studio/settings.rs
-msgid "Drawn with {running}. A change takes effect the next time ZigZag opens; if it can't start, ZigZag opens with the other."
-msgstr "Đang vẽ bằng {running}. Thay đổi có hiệu lực từ lần mở ZigZag sau; nếu không chạy được, ZigZag sẽ mở bằng bộ vẽ kia."
+msgid "Drawn with {running}. A change takes effect the next time BlazeStitch opens; if it can't start, BlazeStitch opens with the other."
+msgstr "Đang vẽ bằng {running}. Thay đổi có hiệu lực từ lần mở BlazeStitch sau; nếu không chạy được, BlazeStitch sẽ mở bằng bộ vẽ kia."
 
 #: src/studio/settings.rs
 msgid "Updates"
 msgstr "Cập nhật"
 
 #: src/studio/settings.rs
-msgid "Look for updates when ZigZag opens"
-msgstr "Tìm bản cập nhật khi mở ZigZag"
+msgid "Look for updates when BlazeStitch opens"
+msgstr "Tìm bản cập nhật khi mở BlazeStitch"
 
 #: src/studio/settings.rs
-msgid "Asks GitHub for ZigZag's latest release, when it opens and once a day. Nothing about you or your designs is sent."
-msgstr "Hỏi GitHub về bản ZigZag mới nhất, khi mở và mỗi ngày một lần. Không gửi gì về bạn hay mẫu của bạn."
+msgid "Asks GitHub for BlazeStitch's latest release, when it opens and once a day. Nothing about you or your designs is sent."
+msgstr "Hỏi GitHub về bản BlazeStitch mới nhất, khi mở và mỗi ngày một lần. Không gửi gì về bạn hay mẫu của bạn."
 
 #: src/studio/settings.rs
 msgid "Download updates so they're ready"
@@ -9445,16 +9483,16 @@ msgid "Forget every kept chat"
 msgstr "Quên mọi cuộc trò chuyện đã lưu"
 
 #: src/studio/settings.rs
-msgid "Each design's chats with the agent, kept in ZigZag's settings folder (not in the file). A design's last chat comes back with it for a day; older ones are under the clock in the Agent panel."
-msgstr "Các cuộc trò chuyện với trợ lý của từng mẫu, lưu trong thư mục cài đặt của ZigZag (không nằm trong file). Cuộc gần nhất sẽ mở lại cùng mẫu trong vòng một ngày; các cuộc cũ hơn nằm ở nút đồng hồ trong bảng Trợ lý."
+msgid "Each design's chats with the agent, kept in BlazeStitch's settings folder (not in the file). A design's last chat comes back with it for a day; older ones are under the clock in the Agent panel."
+msgstr "Các cuộc trò chuyện với trợ lý của từng mẫu, lưu trong thư mục cài đặt của BlazeStitch (không nằm trong file). Cuộc gần nhất sẽ mở lại cùng mẫu trong vòng một ngày; các cuộc cũ hơn nằm ở nút đồng hồ trong bảng Trợ lý."
 
 #: src/studio/settings.rs
 msgid "Exports"
 msgstr "File xuất"
 
 #: src/studio/settings.rs
-msgid "Back to Documents/ZigZag"
-msgstr "Về Documents/ZigZag"
+msgid "Back to Documents/BlazeStitch"
+msgstr "Về Documents/BlazeStitch"
 
 #: src/studio/settings.rs
 msgid "Where agents put the files they save or export when you don't say where: the Agent panel's and those connected to the Agent Server."
@@ -9489,16 +9527,16 @@ msgid "Listening on port {port}"
 msgstr "Đang nghe ở cổng {port}"
 
 #: src/studio/settings.rs
-msgid "A change to the server takes effect the next time ZigZag opens."
-msgstr "Thay đổi về máy chủ có hiệu lực từ lần mở ZigZag sau."
+msgid "A change to the server takes effect the next time BlazeStitch opens."
+msgstr "Thay đổi về máy chủ có hiệu lực từ lần mở BlazeStitch sau."
 
 #: src/studio/settings.rs
 msgid "Allow remote agents"
 msgstr "Cho phép trợ lý từ xa"
 
 #: src/studio/settings.rs
-msgid "For Claude.ai, ChatGPT and agents running in the cloud, through zigzag.diy: add https://api.zigzag.diy/mcp as a connector there and allow it. They work on the design in front while ZigZag is open, and can't open or save files on this computer or send to your machine."
-msgstr "Dành cho Claude.ai, ChatGPT và các trợ lý chạy trên đám mây, qua zigzag.diy: thêm https://api.zigzag.diy/mcp làm connector ở đó rồi cho phép. Chúng làm trên mẫu đang ở trước khi ZigZag mở, và không mở hay lưu file trên máy tính này hoặc gửi đến máy của bạn được."
+msgid "For Claude.ai, ChatGPT and agents running in the cloud, through zigzag.diy: add https://api.zigzag.diy/mcp as a connector there and allow it. They work on the design in front while BlazeStitch is open, and can't open or save files on this computer or send to your machine."
+msgstr "Dành cho Claude.ai, ChatGPT và các trợ lý chạy trên đám mây, qua zigzag.diy: thêm https://api.zigzag.diy/mcp làm connector ở đó rồi cho phép. Chúng làm trên mẫu đang ở trước khi BlazeStitch mở, và không mở hay lưu file trên máy tính này hoặc gửi đến máy của bạn được."
 
 #: src/studio/settings.rs
 msgid "Log"
@@ -9513,8 +9551,8 @@ msgid "Keep a log of what agents do"
 msgstr "Ghi lại việc trợ lý làm"
 
 #: src/studio/settings.rs
-msgid "Every tool call: when, which tool, what it was asked and what it answered. Kept on this computer, in ZigZag's settings folder."
-msgstr "Mọi lệnh gọi công cụ: lúc nào, công cụ nào, được yêu cầu gì và trả lời gì. Lưu trên máy tính này, trong thư mục cài đặt của ZigZag."
+msgid "Every tool call: when, which tool, what it was asked and what it answered. Kept on this computer, in BlazeStitch's settings folder."
+msgstr "Mọi lệnh gọi công cụ: lúc nào, công cụ nào, được yêu cầu gì và trả lời gì. Lưu trên máy tính này, trong thư mục cài đặt của BlazeStitch."
 
 #: src/studio/sew.rs
 msgctxt "step"
@@ -9618,8 +9656,8 @@ msgid "Threaded with the first color"
 msgstr "Đã xỏ màu đầu tiên"
 
 #: src/studio/sew.rs src/studio/wlan/connect/setup.rs
-msgid "Use ZigZag Connect"
-msgstr "Dùng ZigZag Connect"
+msgid "Use BlazeStitch Connect"
+msgstr "Dùng BlazeStitch Connect"
 
 #: src/studio/sew.rs
 msgid "Pair the Skitch with this computer"
@@ -9638,8 +9676,8 @@ msgid "Bluetooth Permission"
 msgstr "Quyền Bluetooth"
 
 #: src/studio/sew.rs
-msgid "Check ZigZag is allowed to use Bluetooth"
-msgstr "Kiểm tra xem ZigZag có được phép dùng Bluetooth không"
+msgid "Check BlazeStitch is allowed to use Bluetooth"
+msgstr "Kiểm tra xem BlazeStitch có được phép dùng Bluetooth không"
 
 #: src/studio/sew.rs
 msgid "It won't show up in the Mac's Bluetooth settings: it pairs from here."
@@ -9694,6 +9732,22 @@ msgid "Too big for this machine: it sews up to {size}."
 msgstr "Quá lớn cho máy này: máy thêu tối đa {size}."
 
 #: src/studio/sew.rs
+msgid "Design Area"
+msgstr "Design Area"
+
+#: src/studio/sew.rs
+msgid "Whole Hoop"
+msgstr "Whole Hoop"
+
+#: src/studio/sew.rs
+msgid "Margin"
+msgstr "Margin"
+
+#: src/studio/sew.rs
+msgid "How far outside the design the trial run goes, 0 to 5 mm. It never goes past the frame"
+msgstr "How far outside the design the trial run goes, 0 to 5 mm. It never goes past the frame"
+
+#: src/studio/sew.rs
 msgid "Send the design"
 msgstr "Gửi mẫu"
 
@@ -9716,6 +9770,10 @@ msgstr "Dò viền trước"
 #: src/studio/sew.rs
 msgid "After sending, the needle goes around the design's outline without sewing, so you can check where it lands"
 msgstr "Sau khi gửi, kim đi quanh viền của mẫu mà không thêu, để bạn kiểm tra mẫu rơi vào đâu"
+
+#: src/studio/sew.rs
+msgid "Trial area"
+msgstr "Trial area"
 
 #: src/studio/sew.rs src/studio/wlan.rs
 msgid "Send Design"
@@ -9740,6 +9798,10 @@ msgstr "Kiểm tra kim không chạm nam châm của khung, đường may và v�
 #: src/studio/sew.rs
 msgid "Put on the first thread"
 msgstr "Lắp chỉ đầu tiên"
+
+#: src/studio/sew.rs
+msgid "Trial again with another area:"
+msgstr "Trial again with another area:"
 
 #: src/studio/sew.rs
 msgid "Press Start on the machine"
@@ -9923,8 +9985,8 @@ msgid "{description} (error {code})"
 msgstr "{description} (lỗi {code})"
 
 #: src/studio/share.rs
-msgid "This copy of ZigZag was built from source, so it doesn't connect to zigzag.diy. Sharing, signing in and Cloud Designs are in ZigZag's own releases."
-msgstr "Bản ZigZag này được dựng từ mã nguồn nên không kết nối với zigzag.diy. Chia sẻ, đăng nhập và Mẫu trên đám mây chỉ có trong các bản phát hành chính thức của ZigZag."
+msgid "BlazeStitch runs no online service, so sharing, signing in and Cloud Designs aren't available."
+msgstr "BlazeStitch runs no online service, so sharing, signing in and Cloud Designs aren't available."
 
 #: src/studio/share.rs
 msgid "Taken down after reports: others can't see it"
@@ -10067,8 +10129,8 @@ msgid "What others can download"
 msgstr "Người khác tải về được gì"
 
 #: src/studio/share.rs
-msgid "Recommended. Others can open it in ZigZag and change it, as well as sew it."
-msgstr "Khuyên dùng. Người khác mở được trong ZigZag để sửa, cũng như thêu."
+msgid "Recommended. Others can open it in BlazeStitch and change it, as well as sew it."
+msgstr "Khuyên dùng. Người khác mở được trong BlazeStitch để sửa, cũng như thêu."
 
 #: src/studio/share.rs
 msgid "Others can sew it, not change it."
@@ -10535,8 +10597,8 @@ msgid "Make this object's stitches from its shape and settings again"
 msgstr "Tạo lại mũi của đối tượng này từ hình và cài đặt"
 
 #: src/studio/support.rs
-msgid "Your message is on its way to ZigZag's support."
-msgstr "Tin nhắn của bạn đang được gửi đến bộ phận hỗ trợ của ZigZag."
+msgid "Your message is on its way to BlazeStitch's support."
+msgstr "Tin nhắn của bạn đang được gửi đến bộ phận hỗ trợ của BlazeStitch."
 
 #: src/studio/support.rs
 msgid "Thanks for writing"
@@ -10555,8 +10617,8 @@ msgid "Contact Support"
 msgstr "Liên hệ hỗ trợ"
 
 #: src/studio/support.rs
-msgid "A message to the people who make ZigZag. Which version you have, and on what, goes with it."
-msgstr "Tin nhắn gửi đến những người làm ra ZigZag, kèm thông tin phiên bản và máy tính bạn đang dùng."
+msgid "A message to the people who make BlazeStitch. Which version you have, and on what, goes with it."
+msgstr "Tin nhắn gửi đến những người làm ra BlazeStitch, kèm thông tin phiên bản và máy tính bạn đang dùng."
 
 #: src/studio/support.rs
 msgctxt "message"
@@ -10728,8 +10790,8 @@ msgid "Save All"
 msgstr "Lưu tất cả"
 
 #: src/studio/tabs.rs
-msgid "If you don't, nothing is lost: they come back as they are the next time you open ZigZag. Their files stay as they were until you save."
-msgstr "Nếu không lưu cũng không mất gì: lần sau mở ZigZag, các thay đổi vẫn còn nguyên. File vẫn như cũ cho đến khi bạn lưu."
+msgid "If you don't, nothing is lost: they come back as they are the next time you open BlazeStitch. Their files stay as they were until you save."
+msgstr "Nếu không lưu cũng không mất gì: lần sau mở BlazeStitch, các thay đổi vẫn còn nguyên. File vẫn như cũ cho đến khi bạn lưu."
 
 #: src/studio/tabs.rs
 msgid "Don't Save"
@@ -10800,6 +10862,10 @@ msgstr "Chân mũi ăn sâu vào hình bao nhiêu"
 #: src/studio/taskbar.rs
 msgid "Outline width"
 msgstr "Bề rộng viền"
+
+#: src/studio/taskbar.rs
+msgid "{n} passes"
+msgstr "{n} passes"
 
 #: src/studio/taskbar.rs
 msgid "Remove outline"
@@ -11622,8 +11688,8 @@ msgid "GitHub's answer about the latest release couldn't be read."
 msgstr "Không đọc được thông tin về bản mới nhất từ GitHub."
 
 #: src/studio/update.rs
-msgid "The latest release on GitHub isn't one ZigZag can update to."
-msgstr "ZigZag không cập nhật được lên bản mới nhất trên GitHub."
+msgid "The latest release on GitHub isn't one BlazeStitch can update to."
+msgstr "BlazeStitch không cập nhật được lên bản mới nhất trên GitHub."
 
 #: src/studio/update.rs
 msgid "The update didn't pass its own check on this Mac, so it wasn't installed ({error}). Nothing was changed."
@@ -11638,12 +11704,12 @@ msgid "The update's signature isn't valid, so it wasn't installed ({error})."
 msgstr "Chữ ký của bản cập nhật không hợp lệ nên chưa được cài ({error})."
 
 #: src/studio/update.rs
-msgid "The update isn't signed by ZigZag's developer, so it wasn't installed."
-msgstr "Bản cập nhật không do nhà phát triển ZigZag ký nên chưa được cài."
+msgid "The update isn't signed by BlazeStitch's developer, so it wasn't installed."
+msgstr "Bản cập nhật không do nhà phát triển BlazeStitch ký nên chưa được cài."
 
 #: src/studio/update.rs
-msgid "ZigZag couldn't tell where it's installed."
-msgstr "ZigZag không xác định được mình cài ở đâu."
+msgid "BlazeStitch couldn't tell where it's installed."
+msgstr "BlazeStitch không xác định được mình cài ở đâu."
 
 #: src/studio/update.rs
 msgid "The version before this one isn't kept on this Mac any more."
@@ -11654,36 +11720,36 @@ msgid "The version kept on this Mac couldn't be checked, so it wasn't put back."
 msgstr "Không kiểm tra được phiên bản lưu trên máy Mac này nên chưa đưa trở lại."
 
 #: src/studio/update.rs
-msgid "ZigZag couldn't move itself aside ({error}), so it can't replace itself."
-msgstr "ZigZag không tự dời đi được ({error}) nên không tự thay thế được."
+msgid "BlazeStitch couldn't move itself aside ({error}), so it can't replace itself."
+msgstr "BlazeStitch không tự dời đi được ({error}) nên không tự thay thế được."
 
 #: src/studio/update.rs
 msgid "Couldn't put the earlier version in place ({error}). Nothing was changed."
 msgstr "Không đưa được phiên bản trước vào chỗ ({error}). Không có gì thay đổi."
 
 #: src/studio/update.rs
-msgid "Couldn't put the earlier version in place ({error}), and this ZigZag is now at {old}. Move it back to {app}."
-msgstr "Không đưa được phiên bản trước vào chỗ ({error}), và bản ZigZag này đang ở {old}. Hãy chuyển về {app}."
+msgid "Couldn't put the earlier version in place ({error}), and this BlazeStitch is now at {old}. Move it back to {app}."
+msgstr "Không đưa được phiên bản trước vào chỗ ({error}), và bản BlazeStitch này đang ở {old}. Hãy chuyển về {app}."
 
 #: src/studio/update.rs
-msgid "This release doesn't have a download ZigZag can install by itself."
-msgstr "Bản này không có file tải về mà ZigZag tự cài được."
+msgid "This release doesn't have a download BlazeStitch can install by itself."
+msgstr "Bản này không có file tải về mà BlazeStitch tự cài được."
 
 #: src/studio/update.rs
-msgid "ZigZag is running from where it was downloaded, not from Applications, so it can't replace itself. Move it to Applications first, or download it from GitHub instead."
-msgstr "ZigZag đang chạy từ nơi tải về, không phải từ Applications, nên không tự thay thế được. Hãy chuyển vào Applications trước, hoặc tải về từ GitHub."
+msgid "BlazeStitch is running from where it was downloaded, not from Applications, so it can't replace itself. Move it to Applications first, or download it from GitHub instead."
+msgstr "BlazeStitch đang chạy từ nơi tải về, không phải từ Applications, nên không tự thay thế được. Hãy chuyển vào Applications trước, hoặc tải về từ GitHub."
 
 #: src/studio/update.rs
-msgid "This copy of ZigZag wasn't signed by its developer (it was built from source), so it can't check that an update is the real thing."
-msgstr "Bản ZigZag này không do nhà phát triển ký (được dựng từ mã nguồn) nên không kiểm tra được bản cập nhật có phải hàng thật không."
+msgid "This copy of BlazeStitch wasn't signed by its developer (it was built from source), so it can't check that an update is the real thing."
+msgstr "Bản BlazeStitch này không do nhà phát triển ký (được dựng từ mã nguồn) nên không kiểm tra được bản cập nhật có phải hàng thật không."
 
 #: src/studio/update.rs
-msgid "Files from an earlier update are still at {folder}. Keep them until ZigZag has been recovered."
-msgstr "Các file của lần cập nhật trước vẫn còn ở {folder}. Hãy giữ chúng cho đến khi khôi phục xong ZigZag."
+msgid "Files from an earlier update are still at {folder}. Keep them until BlazeStitch has been recovered."
+msgstr "Các file của lần cập nhật trước vẫn còn ở {folder}. Hãy giữ chúng cho đến khi khôi phục xong BlazeStitch."
 
 #: src/studio/update.rs
-msgid "ZigZag can't write to {folder} ({error}), so it can't replace itself."
-msgstr "ZigZag không ghi được vào {folder} ({error}) nên không tự thay thế được."
+msgid "BlazeStitch can't write to {folder} ({error}), so it can't replace itself."
+msgstr "BlazeStitch không ghi được vào {folder} ({error}) nên không tự thay thế được."
 
 #: src/studio/update.rs
 msgid "Couldn't start the download ({error})."
@@ -11714,8 +11780,8 @@ msgid "Couldn't open the download ({error})."
 msgstr "Không mở được file tải về ({error})."
 
 #: src/studio/update.rs
-msgid "The download isn't ZigZag {version}, so it wasn't installed."
-msgstr "File tải về không phải ZigZag {version} nên chưa được cài."
+msgid "The download isn't BlazeStitch {version}, so it wasn't installed."
+msgstr "File tải về không phải BlazeStitch {version} nên chưa được cài."
 
 #: src/studio/update.rs
 msgid "Couldn't copy the update into place ({error})."
@@ -11730,20 +11796,20 @@ msgid "Couldn't put the update in place ({error}). Nothing was changed."
 msgstr "Không đưa được bản cập nhật vào chỗ ({error}). Không có gì thay đổi."
 
 #: src/studio/update.rs
-msgid "Couldn't put the update in place ({error}), and the old ZigZag is now at {old}. Move it back to {app}."
-msgstr "Không đưa được bản cập nhật vào chỗ ({error}), và bản ZigZag cũ đang ở {old}. Hãy chuyển về {app}."
+msgid "Couldn't put the update in place ({error}), and the old BlazeStitch is now at {old}. Move it back to {app}."
+msgstr "Không đưa được bản cập nhật vào chỗ ({error}), và bản BlazeStitch cũ đang ở {old}. Hãy chuyển về {app}."
 
 #: src/studio/update.rs
-msgid "The update is installed, but ZigZag couldn't reopen itself ({error}). Quit and open it again."
-msgstr "Đã cài bản cập nhật, nhưng ZigZag không tự mở lại được ({error}). Hãy thoát rồi mở lại."
+msgid "The update is installed, but BlazeStitch couldn't reopen itself ({error}). Quit and open it again."
+msgstr "Đã cài bản cập nhật, nhưng BlazeStitch không tự mở lại được ({error}). Hãy thoát rồi mở lại."
 
 #: src/studio/update.rs
-msgid "This copy of ZigZag was built from source, so it doesn't look for updates. Build it again from newer source, or download ZigZag's own release."
-msgstr "Bản ZigZag này được dựng từ mã nguồn nên không tìm bản cập nhật. Hãy dựng lại từ mã nguồn mới hơn, hoặc tải bản phát hành chính thức của ZigZag."
+msgid "This copy of BlazeStitch was built from source, so it doesn't look for updates. Build it again from newer source, or download BlazeStitch's own release."
+msgstr "Bản BlazeStitch này được dựng từ mã nguồn nên không tìm bản cập nhật. Hãy dựng lại từ mã nguồn mới hơn, hoặc tải bản phát hành chính thức của BlazeStitch."
 
 #: src/studio/update.rs
-msgid "ZigZag isn't running as an app here, so it can't replace itself."
-msgstr "ZigZag ở đây không chạy như một ứng dụng nên không tự thay thế được."
+msgid "BlazeStitch isn't running as an app here, so it can't replace itself."
+msgstr "BlazeStitch ở đây không chạy như một ứng dụng nên không tự thay thế được."
 
 #: src/studio/update.rs
 msgid "{got} of {total} MB"
@@ -11754,8 +11820,8 @@ msgid "Update to {version}"
 msgstr "Cập nhật lên {version}"
 
 #: src/studio/update.rs
-msgid "Downloads it and checks it's ZigZag's. Nothing changes until you relaunch."
-msgstr "Tải về và kiểm tra đúng là của ZigZag. Chưa có gì thay đổi cho đến khi bạn mở lại."
+msgid "Downloads it and checks it's BlazeStitch's. Nothing changes until you relaunch."
+msgstr "Tải về và kiểm tra đúng là của BlazeStitch. Chưa có gì thay đổi cho đến khi bạn mở lại."
 
 #: src/studio/update.rs
 msgid "Opens the release on GitHub in your browser"
@@ -11766,32 +11832,32 @@ msgid "Downloading {percent}%"
 msgstr "Đang tải {percent}%"
 
 #: src/studio/update.rs
-msgid "Downloading the update. ZigZag stays as it is until you relaunch."
-msgstr "Đang tải bản cập nhật. ZigZag vẫn như cũ cho đến khi bạn mở lại."
+msgid "Downloading the update. BlazeStitch stays as it is until you relaunch."
+msgstr "Đang tải bản cập nhật. BlazeStitch vẫn như cũ cho đến khi bạn mở lại."
 
 #: src/studio/update.rs src/studio/wlan.rs
 msgid "Checking…"
 msgstr "Đang kiểm tra…"
 
 #: src/studio/update.rs
-msgid "Checking the update is ZigZag's and runs on this Mac"
-msgstr "Đang kiểm tra bản cập nhật đúng là của ZigZag và chạy được trên máy Mac này"
+msgid "Checking the update is BlazeStitch's and runs on this Mac"
+msgstr "Đang kiểm tra bản cập nhật đúng là của BlazeStitch và chạy được trên máy Mac này"
 
 #: src/studio/update.rs
 msgid "Relaunch to Update"
 msgstr "Mở lại để cập nhật"
 
 #: src/studio/update.rs
-msgid "Puts the update in place and reopens ZigZag. Your open documents come back."
-msgstr "Cài bản cập nhật rồi mở lại ZigZag. Các tài liệu đang mở sẽ trở lại."
+msgid "Puts the update in place and reopens BlazeStitch. Your open documents come back."
+msgstr "Cài bản cập nhật rồi mở lại BlazeStitch. Các tài liệu đang mở sẽ trở lại."
 
 #: src/studio/update.rs
 msgid "Quit to Finish Updating"
 msgstr "Thoát để cập nhật xong"
 
 #: src/studio/update.rs
-msgid "The update is in place: quit ZigZag and open it again"
-msgstr "Đã cài bản cập nhật: thoát ZigZag rồi mở lại"
+msgid "The update is in place: quit BlazeStitch and open it again"
+msgstr "Đã cài bản cập nhật: thoát BlazeStitch rồi mở lại"
 
 #: src/studio/update.rs src/studio/wlan/connect/firmware.rs
 msgid "Update Failed"
@@ -11806,8 +11872,8 @@ msgid "Update menu"
 msgstr "Menu cập nhật"
 
 #: src/studio/update.rs
-msgid "ZigZag {version} (you have {current}): what's new, and more"
-msgstr "ZigZag {version} (bạn đang dùng {current}): có gì mới, và các mục khác"
+msgid "BlazeStitch {version} (you have {current}): what's new, and more"
+msgstr "BlazeStitch {version} (bạn đang dùng {current}): có gì mới, và các mục khác"
 
 #: src/studio/update.rs
 msgid "What's New in {version}…"
@@ -11842,8 +11908,8 @@ msgid "See what's new in this version"
 msgstr "Xem có gì mới trong phiên bản này"
 
 #: src/studio/update.rs
-msgid "What's new in ZigZag {version}"
-msgstr "Có gì mới trong ZigZag {version}"
+msgid "What's new in BlazeStitch {version}"
+msgstr "Có gì mới trong BlazeStitch {version}"
 
 #: src/studio/update.rs
 msgid "This version's changes are in the release notes."
@@ -11854,8 +11920,8 @@ msgid "All Release Notes"
 msgstr "Mọi ghi chú phát hành"
 
 #: src/studio/update.rs
-msgid "Opens ZigZag's releases on GitHub in your browser"
-msgstr "Mở trang các bản phát hành ZigZag trên GitHub trong trình duyệt"
+msgid "Opens BlazeStitch's releases on GitHub in your browser"
+msgstr "Mở trang các bản phát hành BlazeStitch trên GitHub trong trình duyệt"
 
 #: src/studio/update.rs
 msgid "Puts the version you had before back in place of this one and opens it. Your open documents come back."
@@ -11866,36 +11932,36 @@ msgid "Looking for updates…"
 msgstr "Đang tìm bản cập nhật…"
 
 #: src/studio/update.rs
-msgid "Asking GitHub for ZigZag's latest release."
-msgstr "Đang hỏi GitHub về bản ZigZag mới nhất."
+msgid "Asking GitHub for BlazeStitch's latest release."
+msgstr "Đang hỏi GitHub về bản BlazeStitch mới nhất."
 
 #: src/studio/update.rs
-msgid "ZigZag is up to date"
-msgstr "ZigZag đã là bản mới nhất"
+msgid "BlazeStitch is up to date"
+msgstr "BlazeStitch đã là bản mới nhất"
 
 #: src/studio/update.rs
 msgid "{version} is the newest version."
 msgstr "{version} là phiên bản mới nhất."
 
 #: src/studio/update.rs
-msgid "Going back to ZigZag {version}…"
-msgstr "Đang quay về ZigZag {version}…"
+msgid "Going back to BlazeStitch {version}…"
+msgstr "Đang quay về BlazeStitch {version}…"
 
 #: src/studio/update.rs
-msgid "Checking it and putting it in place. ZigZag will reopen."
-msgstr "Đang kiểm tra và đưa vào chỗ. ZigZag sẽ mở lại."
+msgid "Checking it and putting it in place. BlazeStitch will reopen."
+msgstr "Đang kiểm tra và đưa vào chỗ. BlazeStitch sẽ mở lại."
 
 #: src/studio/update.rs
-msgid "ZigZag {version} didn't open"
-msgstr "ZigZag {version} không mở được"
+msgid "BlazeStitch {version} didn't open"
+msgstr "BlazeStitch {version} không mở được"
 
 #: src/studio/update.rs
-msgid "So ZigZag {version} was put back, and nothing of yours was changed. The update won't be offered again by itself; ZigZag › Check for Updates still has it."
-msgstr "Vì vậy ZigZag {version} đã được đưa trở lại, và không có gì của bạn bị thay đổi. Bản cập nhật sẽ không tự hiện ra nữa; vẫn có thể lấy ở ZigZag › Kiểm tra cập nhật."
+msgid "So BlazeStitch {version} was put back, and nothing of yours was changed. The update won't be offered again by itself; BlazeStitch › Check for Updates still has it."
+msgstr "Vì vậy BlazeStitch {version} đã được đưa trở lại, và không có gì của bạn bị thay đổi. Bản cập nhật sẽ không tự hiện ra nữa; vẫn có thể lấy ở BlazeStitch › Kiểm tra cập nhật."
 
 #: src/studio/update.rs
-msgid "ZigZag {version} is available"
-msgstr "Đã có ZigZag {version}"
+msgid "BlazeStitch {version} is available"
+msgstr "Đã có BlazeStitch {version}"
 
 #: src/studio/update.rs
 msgid "You have {version}."
@@ -11906,44 +11972,44 @@ msgid "Install and Relaunch"
 msgstr "Cài và mở lại"
 
 #: src/studio/update.rs
-msgid "Downloads it, checks it's signed by ZigZag's developer, puts it in place of this one and opens it. Your open documents come back."
-msgstr "Tải về, kiểm tra chữ ký của nhà phát triển ZigZag, thay cho bản này rồi mở. Các tài liệu đang mở sẽ trở lại."
+msgid "Downloads it, checks it's signed by BlazeStitch's developer, puts it in place of this one and opens it. Your open documents come back."
+msgstr "Tải về, kiểm tra chữ ký của nhà phát triển BlazeStitch, thay cho bản này rồi mở. Các tài liệu đang mở sẽ trở lại."
 
 #: src/studio/update.rs
 msgid "Later"
 msgstr "Để sau"
 
 #: src/studio/update.rs
-msgid "ZigZag {version} is ready"
-msgstr "ZigZag {version} đã sẵn sàng"
+msgid "BlazeStitch {version} is ready"
+msgstr "BlazeStitch {version} đã sẵn sàng"
 
 #: src/studio/update.rs
 msgid "You have {version}. The update is downloaded and checked."
 msgstr "Bạn đang dùng {version}. Bản cập nhật đã được tải và kiểm tra."
 
 #: src/studio/update.rs
-msgid "Downloading ZigZag {version}…"
-msgstr "Đang tải ZigZag {version}…"
+msgid "Downloading BlazeStitch {version}…"
+msgstr "Đang tải BlazeStitch {version}…"
 
 #: src/studio/update.rs
-msgid "Installing ZigZag {version}…"
-msgstr "Đang cài ZigZag {version}…"
+msgid "Installing BlazeStitch {version}…"
+msgstr "Đang cài BlazeStitch {version}…"
 
 #: src/studio/update.rs
-msgid "Reopening ZigZag…"
-msgstr "Đang mở lại ZigZag…"
+msgid "Reopening BlazeStitch…"
+msgstr "Đang mở lại BlazeStitch…"
 
 #: src/studio/update.rs
-msgid "ZigZag {version} is in place"
-msgstr "Đã cài ZigZag {version}"
+msgid "BlazeStitch {version} is in place"
+msgstr "Đã cài BlazeStitch {version}"
 
 #: src/studio/update.rs
-msgid "ZigZag couldn't reopen itself. Quit it and open it again to finish: your open documents come back."
-msgstr "ZigZag không tự mở lại được. Hãy thoát rồi mở lại để hoàn tất: các tài liệu đang mở sẽ trở lại."
+msgid "BlazeStitch couldn't reopen itself. Quit it and open it again to finish: your open documents come back."
+msgstr "BlazeStitch không tự mở lại được. Hãy thoát rồi mở lại để hoàn tất: các tài liệu đang mở sẽ trở lại."
 
 #: src/studio/update.rs
-msgid "ZigZag {version} wasn't installed"
-msgstr "Chưa cài được ZigZag {version}"
+msgid "BlazeStitch {version} wasn't installed"
+msgstr "Chưa cài được BlazeStitch {version}"
 
 #: src/studio/update.rs src/studio/wlan/connect/firmware.rs
 msgid "Couldn't look for updates"
@@ -12178,32 +12244,32 @@ msgid "No files on the stick."
 msgstr "Không có tệp trên USB."
 
 #: src/studio/wlan/connect/setup.rs
-msgid "ZigZag account"
-msgstr "Tài khoản ZigZag"
+msgid "BlazeStitch account"
+msgstr "Tài khoản BlazeStitch"
 
 #: src/studio/wlan/connect/setup.rs
-msgid "Add ZigZag Connect"
-msgstr "Thêm ZigZag Connect"
+msgid "Add BlazeStitch Connect"
+msgstr "Thêm BlazeStitch Connect"
 
 #: src/studio/wlan/connect/setup.rs
-msgid "ZigZag Connect USB stick with a poppy on its screen"
-msgstr "USB ZigZag Connect có hình hoa anh túc trên màn hình"
+msgid "BlazeStitch Connect USB stick with a poppy on its screen"
+msgstr "USB BlazeStitch Connect có hình hoa anh túc trên màn hình"
 
 #: src/studio/wlan/connect/setup.rs
 msgid "Send designs over Wi-Fi"
 msgstr "Gửi mẫu qua Wi-Fi"
 
 #: src/studio/wlan/connect/setup.rs
-msgid "ZigZag Connect is a Wi-Fi USB stick that stays plugged into your embroidery machine. Designs you send from ZigZag appear in the machine’s USB menu."
-msgstr "ZigZag Connect là USB Wi-Fi cắm thường trực vào máy thêu. Mẫu gửi từ ZigZag sẽ hiện trong menu USB của máy."
+msgid "BlazeStitch Connect is a Wi-Fi USB stick that stays plugged into your embroidery machine. Designs you send from BlazeStitch appear in the machine’s USB menu."
+msgstr "BlazeStitch Connect là USB Wi-Fi cắm thường trực vào máy thêu. Mẫu gửi từ BlazeStitch sẽ hiện trong menu USB của máy."
 
 #: src/studio/wlan/connect/setup.rs
-msgid "Learn more about ZigZag Connect"
-msgstr "Tìm hiểu thêm về ZigZag Connect"
+msgid "Learn more about BlazeStitch Connect"
+msgstr "Tìm hiểu thêm về BlazeStitch Connect"
 
 #: src/studio/wlan/connect/setup.rs
-msgid "Set up ZigZag Connect"
-msgstr "Thiết lập ZigZag Connect"
+msgid "Set up BlazeStitch Connect"
+msgstr "Thiết lập BlazeStitch Connect"
 
 #: src/studio/wlan/connect/setup.rs
 msgid "Set up Wi-Fi"
@@ -12222,12 +12288,12 @@ msgid "Setup help"
 msgstr "Trợ giúp thiết lập"
 
 #: src/studio/wlan/connect/setup.rs
-msgid "Plug in the stick and join ZigZag-Setup on your phone. If setup doesn’t open, visit 192.168.4.1 on your phone."
-msgstr "Cắm USB và kết nối điện thoại với ZigZag-Setup. Nếu trang thiết lập không mở, hãy truy cập 192.168.4.1 trên điện thoại."
+msgid "Plug in the stick and join BlazeStitch-Setup on your phone. If setup doesn’t open, visit 192.168.4.1 on your phone."
+msgstr "Cắm USB và kết nối điện thoại với BlazeStitch-Setup. Nếu trang thiết lập không mở, hãy truy cập 192.168.4.1 trên điện thoại."
 
 #: src/studio/wlan/connect/setup.rs
-msgid "Already see “Add to ZigZag” on the stick? Continue to the next step."
-msgstr "USB đã hiện “Add to ZigZag”? Hãy sang bước tiếp theo."
+msgid "Already see “Add to BlazeStitch” on the stick? Continue to the next step."
+msgstr "USB đã hiện “Add to BlazeStitch”? Hãy sang bước tiếp theo."
 
 #: src/studio/wlan/connect/setup.rs
 msgid "Continue to sign in"
@@ -12278,8 +12344,8 @@ msgid "Enter the pairing code"
 msgstr "Nhập mã ghép nối"
 
 #: src/studio/wlan/connect/setup.rs
-msgid "Use the code shown on your stick under “Add to ZigZag”."
-msgstr "Dùng mã trên USB bên dưới “Add to ZigZag”."
+msgid "Use the code shown on your stick under “Add to BlazeStitch”."
+msgstr "Dùng mã trên USB bên dưới “Add to BlazeStitch”."
 
 #: src/studio/wlan/connect/setup.rs
 msgid "Pair device"
@@ -12350,20 +12416,20 @@ msgid "Unconfirmed"
 msgstr "Chưa xác nhận"
 
 #: src/studio/wlan/connect.rs
-msgid "Unexpected response from ZigZag Connect."
-msgstr "Phản hồi không mong đợi từ ZigZag Connect."
+msgid "Unexpected response from BlazeStitch Connect."
+msgstr "Phản hồi không mong đợi từ BlazeStitch Connect."
 
 #: src/studio/wlan/connect.rs
-msgid "What is ZigZag Connect?"
-msgstr "ZigZag Connect là gì?"
+msgid "What is BlazeStitch Connect?"
+msgstr "BlazeStitch Connect là gì?"
 
 #: src/studio/wlan/connect.rs
 msgid "Pair a stick"
 msgstr "Ghép nối USB"
 
 #: src/studio/wlan/connect.rs
-msgid "Connect the stick to Wi-Fi. Enter the six characters shown under “Add to ZigZag”."
-msgstr "Kết nối USB với Wi-Fi. Nhập sáu ký tự hiển thị dưới “Add to ZigZag”."
+msgid "Connect the stick to Wi-Fi. Enter the six characters shown under “Add to BlazeStitch”."
+msgstr "Kết nối USB với Wi-Fi. Nhập sáu ký tự hiển thị dưới “Add to BlazeStitch”."
 
 #: src/studio/wlan/connect.rs
 msgid "Pair"
@@ -12410,8 +12476,8 @@ msgid "This machine's file isn't known: set it in Settings › Machines."
 msgstr "Chưa biết loại file của máy này: đặt trong Cài đặt › Máy."
 
 #: src/studio/wlan.rs
-msgid "This document's machine isn't one ZigZag sends to over Wi-Fi or by USB (choose one in the Document panel, or set the file it reads in Settings › Machines)."
-msgstr "Máy của tài liệu này không phải loại ZigZag gửi qua Wi-Fi hoặc USB được (chọn máy khác trong bảng Tài liệu, hoặc đặt loại file máy đọc trong Cài đặt › Máy)."
+msgid "This document's machine isn't one BlazeStitch sends to over Wi-Fi or by USB (choose one in the Document panel, or set the file it reads in Settings › Machines)."
+msgstr "Máy của tài liệu này không phải loại BlazeStitch gửi qua Wi-Fi hoặc USB được (chọn máy khác trong bảng Tài liệu, hoặc đặt loại file máy đọc trong Cài đặt › Máy)."
 
 #: src/studio/wlan.rs
 msgid "Pick where to send it first."
@@ -12667,16 +12733,16 @@ msgid "Local Network"
 msgstr "Mạng cục bộ"
 
 #: src/studio/wlan.rs
-msgid "Turn ZigZag on. Then come back here and Refresh."
-msgstr "Bật ZigZag lên. Sau đó quay lại đây và nhấp Làm mới."
+msgid "Turn BlazeStitch on. Then come back here and Refresh."
+msgstr "Bật BlazeStitch lên. Sau đó quay lại đây và nhấp Làm mới."
 
 #: src/studio/wlan.rs
 msgid "Privacy & Security  ›  Local Network"
 msgstr "Quyền riêng tư & Bảo mật  ›  Mạng cục bộ"
 
 #: src/studio/wlan.rs
-msgid "Local Network: ZigZag's switch turned on"
-msgstr "Mạng cục bộ: công tắc của ZigZag đã bật"
+msgid "Local Network: BlazeStitch's switch turned on"
+msgstr "Mạng cục bộ: công tắc của BlazeStitch đã bật"
 
 #: src/studio/wlan.rs
 msgid "Look again for a machine"

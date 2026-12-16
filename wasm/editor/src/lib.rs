@@ -1,4 +1,5 @@
-//! ZigZag's editor for the web: the engine's document, planner and
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
+//! BlazeStitch's editor for the web: the engine's document, planner and
 //! writers behind a small API the page calls. Lengths cross the boundary in millimetres
 //! (+y down, the hoop's center at 0, 0); the engine's own unit is 0.1 mm.
 //!
@@ -312,7 +313,7 @@ impl Studio {
             Document::from_svg(&t.svg, &stem, None)
         } else {
             let xml = std::str::from_utf8(bytes)
-                .map_err(|_| JsError::new("ZigZag opens SVG, images to trace, and PES, PEC, DST, EXP, JEF, VP3 and ZHS machine files"))?;
+                .map_err(|_| JsError::new("BlazeStitch opens SVG, images to trace, and PES, PEC, DST, EXP, JEF, VP3 and ZHS machine files"))?;
             let doc = Document::from_svg(xml, &stem, None).map_err(err)?;
             // An SVG that's only a picture (a PNG or JPEG wrapped in one):
             // there's nothing to sew in it, so the picture is traced.

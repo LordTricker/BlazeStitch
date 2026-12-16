@@ -1,10 +1,11 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! MCP server (Streamable HTTP transport, JSON responses) hosted by the studio.
 //!
 //! Listens on 127.0.0.1 only. Each `tools/call` is handed to the UI thread
 //! through a channel and answered when the studio has applied it, so agents
 //! edit the same live document (with undo) that the person sees.
 //!
-//! `zigzag-studio --mcp-stdio` serves the same tools over stdio with no
+//! `blazestitch-studio --mcp-stdio` serves the same tools over stdio with no
 //! window (headless), for agents working while the app is closed.
 
 use serde_json::{Value, json};
@@ -508,7 +509,7 @@ pub fn handle_rpc(
             json!({
                 "protocolVersion": version,
                 "capabilities": { "tools": { "listChanged": false } },
-                "serverInfo": { "name": "zigzag", "version": env!("CARGO_PKG_VERSION") },
+                "serverInfo": { "name": "blazestitch", "version": env!("CARGO_PKG_VERSION") },
                 "instructions": instructions,
             })
         }

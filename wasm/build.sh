@@ -1,4 +1,5 @@
 #!/bin/sh
+# Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 # Build the npm package into pkg/: zigzag.wasm, the JavaScript wrapper and
 # its types. Needs Rust's wasm32-unknown-unknown target
 # (`rustup target add wasm32-unknown-unknown`). If binaryen's wasm-opt is
@@ -62,7 +63,7 @@ if [ "${EDITOR:-1}" != 0 ]; then
     egz=$(gzip -9c "$ewasm" | wc -c | tr -d ' ')
     echo "built pkg/editor/: zigzag_editor_bg.wasm $((esize / 1024)) KB, $((egz / 1024)) KB gzipped"
 fi
-# The package's version is ZigZag's.
+# The package's version is BlazeStitch's.
 version="$(sed -n 's/^version = "\(.*\)"/\1/p' ../Cargo.toml | head -1)"
 if [ "${EDITOR:-1}" = 0 ]; then
     node -e '

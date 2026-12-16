@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! BERNINA thread charts beside EXP machine files.
 
 use super::{FileThread, StitchBlock};
@@ -39,7 +40,7 @@ pub(super) fn apply(path: &Path, blocks: &mut [StitchBlock]) {
     if records.len() != blocks.len() {
         return;
     }
-    // ZigZag numbers records from zero, ArtLink from one. Both list them
+    // BlazeStitch numbers records from zero, ArtLink from one. Both list them
     // in sewing order. The needle field is not an index into this list.
     for (block, record) in blocks.iter_mut().zip(records) {
         block.color.copy_from_slice(&record[4..7]);
@@ -52,7 +53,7 @@ pub(super) fn apply(path: &Path, blocks: &mut [StitchBlock]) {
         let mut fields = record[9..].split(|&c| c == 0);
         let brand = String::from_utf8_lossy(fields.next().unwrap());
         let name = String::from_utf8_lossy(fields.next().unwrap());
-        // ZigZag's synthetic "Color N / Unknown" gives no thread name.
+        // BlazeStitch's synthetic "Color N / Unknown" gives no thread name.
         if name != "Unknown" {
             block.thread = FileThread::new(&brand, "", "", &name);
         }

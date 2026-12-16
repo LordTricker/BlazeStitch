@@ -1,4 +1,4 @@
-# ZigZag in Español (Spanish).
+# BlazeStitch in Español (Spanish).
 # First drafted by Claude, to be checked by someone whose language it is:
 # a translation that's been checked can lose this line.
 msgid ""
@@ -203,11 +203,11 @@ msgstr "Tipo de puntada"
 msgid "Fill"
 msgstr "Relleno"
 
-#: src/editor/tools/brush.rs src/editor/tools/pen.rs src/studio/commands.rs src/studio/dock.rs src/studio/trace_ui/controls.rs src/studio/widgets.rs
+#: src/editor/tools/brush.rs src/editor/tools/pen.rs src/studio/commands.rs src/studio/dock.rs src/studio/layout.rs src/studio/trace_ui/controls.rs src/studio/widgets.rs
 msgid "Satin"
 msgstr "Satén"
 
-#: src/editor/tools/brush.rs src/studio/commands.rs src/studio/lettering.rs src/studio/trace_ui/controls.rs src/studio/widgets.rs
+#: src/editor/tools/brush.rs src/studio/commands.rs src/studio/layout.rs src/studio/lettering.rs src/studio/trace_ui/controls.rs src/studio/widgets.rs
 msgid "Run"
 msgstr "Puntada recta"
 
@@ -215,7 +215,7 @@ msgstr "Puntada recta"
 msgid "Contour Fill"
 msgstr "Relleno de contorno"
 
-#: src/studio/commands.rs src/studio/widgets.rs
+#: src/studio/commands.rs src/studio/layout.rs src/studio/widgets.rs
 msgid "Blanket"
 msgstr "Festón"
 
@@ -343,9 +343,13 @@ msgstr "Trazado"
 msgid "Offset Path…"
 msgstr "Desplazar trazado…"
 
-#: src/studio/commands.rs src/studio/dock.rs
+#: src/studio/commands.rs src/studio/dock.rs src/studio/layout.rs
 msgid "Add Outline"
 msgstr "Añadir contorno"
+
+#: src/studio/commands.rs
+msgid "Custom Outline…"
+msgstr "Custom Outline…"
 
 #: src/studio/commands.rs src/studio/dock.rs
 msgid "Remove Outline"
@@ -735,7 +739,7 @@ msgstr "Secuencia"
 msgid "Issues"
 msgstr "Problemas"
 
-#: src/studio/commands.rs src/studio/dock.rs src/studio/lettering.rs src/studio/trace_ui/controls.rs
+#: src/studio/commands.rs src/studio/dock.rs src/studio/layout.rs src/studio/lettering.rs src/studio/trace_ui/controls.rs
 msgid "Stitch"
 msgstr "Puntada"
 
@@ -764,8 +768,8 @@ msgid "Help"
 msgstr "Ayuda"
 
 #: src/studio/commands.rs
-msgid "What's New in ZigZag"
-msgstr "Novedades de ZigZag"
+msgid "What's New in BlazeStitch"
+msgstr "Novedades de BlazeStitch"
 
 #: src/studio/commands.rs
 msgid "Getting Started"
@@ -776,8 +780,8 @@ msgid "Tools Glossary"
 msgstr "Glosario de herramientas"
 
 #: src/studio/commands.rs
-msgid "ZigZag on GitHub"
-msgstr "ZigZag en GitHub"
+msgid "BlazeStitch on GitHub"
+msgstr "BlazeStitch en GitHub"
 
 #: src/studio/commands.rs
 msgid "Report an Issue…"
@@ -792,8 +796,8 @@ msgid "Show Crash Logs"
 msgstr "Mostrar registros de fallos"
 
 #: src/studio/commands.rs
-msgid "About ZigZag"
-msgstr "Acerca de ZigZag"
+msgid "About BlazeStitch"
+msgstr "Acerca de BlazeStitch"
 
 #: src/studio/commands.rs
 msgid "Check for Updates…"
@@ -804,8 +808,8 @@ msgid "Settings…"
 msgstr "Ajustes…"
 
 #: src/studio/commands.rs src/studio/update.rs
-msgid "Quit ZigZag"
-msgstr "Salir de ZigZag"
+msgid "Quit BlazeStitch"
+msgstr "Salir de BlazeStitch"
 
 #: src/machine/profile.rs
 msgid "Bluetooth (Brother Skitch)"
@@ -904,8 +908,8 @@ msgid "Machine error"
 msgstr "Error de la máquina"
 
 #: src/machine/protocol.rs
-msgid "The machine reported a problem ZigZag doesn't know."
-msgstr "La máquina ha informado de un problema que ZigZag no conoce."
+msgid "The machine reported a problem BlazeStitch doesn't know."
+msgstr "La máquina ha informado de un problema que BlazeStitch no conoce."
 
 #: src/machine/protocol.rs
 msgid "Check the machine's lights and the error code."
@@ -2637,8 +2641,8 @@ msgid "Something else"
 msgstr "Otra cosa"
 
 #: src/studio/support.rs
-msgid "ZigZag"
-msgstr "ZigZag"
+msgid "BlazeStitch"
+msgstr "BlazeStitch"
 
 #: src/studio/support.rs
 msgid "System"
@@ -2753,8 +2757,8 @@ msgid "You've been signed out. Sign in again in Settings › Account to change y
 msgstr "Se ha cerrado tu sesión. Vuelve a iniciar sesión en Ajustes › Cuenta para cambiar lo que compartes."
 
 #: src/cloud/share.rs
-msgid "This computer's shares aren't known to zigzag.diy any more, so they can't be changed. Delete shares.json in ZigZag's settings folder to share as someone new."
-msgstr "zigzag.diy ya no conoce lo que se compartió desde este ordenador, así que no se puede cambiar. Elimina shares.json de la carpeta de ajustes de ZigZag para compartir como alguien nuevo."
+msgid "This computer's shares aren't known to zigzag.diy any more, so they can't be changed. Delete shares.json in BlazeStitch's settings folder to share as someone new."
+msgstr "zigzag.diy ya no conoce lo que se compartió desde este ordenador, así que no se puede cambiar. Elimina shares.json de la carpeta de ajustes de BlazeStitch para compartir como alguien nuevo."
 
 #: src/cloud/share.rs
 msgid "zigzag.diy didn't make a file for it."
@@ -2966,7 +2970,7 @@ msgstr "Línea de puntada recta dibujada."
 msgid "Brush style"
 msgstr "Estilo de pincel"
 
-#: src/editor/tools/brush.rs src/studio/dock.rs src/studio/lettering.rs src/studio/shapes.rs src/studio/trace_ui/controls.rs
+#: src/editor/tools/brush.rs src/studio/dock.rs src/studio/layout.rs src/studio/lettering.rs src/studio/shapes.rs src/studio/trace_ui/controls.rs
 msgid "Width"
 msgstr "Anchura"
 
@@ -4028,8 +4032,8 @@ msgid "{server} {tool} failed."
 msgstr "Ha fallado {tool} de {server}."
 
 #: src/studio/agent.rs
-msgid "Codex cancelled the edit: it wanted approval for ZigZag's tools, which it can't ask for when run from here. Updating Codex (`npm i -g @openai/codex`) should fix it."
-msgstr "Codex canceló la edición: quería aprobación para las herramientas de ZigZag, y no puede pedirla cuando se ejecuta desde aquí. Actualizar Codex (`npm i -g @openai/codex`) debería solucionarlo."
+msgid "Codex cancelled the edit: it wanted approval for BlazeStitch's tools, which it can't ask for when run from here. Updating Codex (`npm i -g @openai/codex`) should fix it."
+msgstr "Codex canceló la edición: quería aprobación para las herramientas de BlazeStitch, y no puede pedirla cuando se ejecuta desde aquí. Actualizar Codex (`npm i -g @openai/codex`) debería solucionarlo."
 
 #: src/studio/agent.rs
 msgid "{tool} failed."
@@ -4277,8 +4281,8 @@ msgid "{agent} is working on {name}: it works on one document at a time. Send th
 msgstr "{agent} está trabajando en {name}: trabaja en un documento cada vez. Envía esto cuando termine, o escribe /stop para detenerlo."
 
 #: src/studio/agent.rs
-msgid "couldn't start on port {port} ({error}): another copy of ZigZag may be using it. Quit that one, or pick another port in Settings and reopen ZigZag"
-msgstr "no se pudo iniciar en el puerto {port} ({error}): puede que otra copia de ZigZag lo esté usando. Cierra esa, o elige otro puerto en Ajustes y vuelve a abrir ZigZag"
+msgid "couldn't start on port {port} ({error}): another copy of BlazeStitch may be using it. Quit that one, or pick another port in Settings and reopen BlazeStitch"
+msgstr "no se pudo iniciar en el puerto {port} ({error}): puede que otra copia de BlazeStitch lo esté usando. Cierra esa, o elige otro puerto en Ajustes y vuelve a abrir BlazeStitch"
 
 #: src/studio/agent.rs
 msgid "couldn't start ({error})"
@@ -4365,8 +4369,8 @@ msgid "It works on your design while you watch."
 msgstr "Trabaja en tu diseño mientras miras."
 
 #: src/studio/agent.rs
-msgid "The installer finished, but ZigZag can't find `{program}` yet. Quit ZigZag and open it again."
-msgstr "El instalador terminó, pero ZigZag aún no encuentra `{program}`. Sal de ZigZag y vuelve a abrirlo."
+msgid "The installer finished, but BlazeStitch can't find `{program}` yet. Quit BlazeStitch and open it again."
+msgstr "El instalador terminó, pero BlazeStitch aún no encuentra `{program}`. Sal de BlazeStitch y vuelve a abrirlo."
 
 #: src/studio/agent.rs
 msgid "Install from a terminal instead"
@@ -4827,8 +4831,8 @@ msgid "Looking in the folder…"
 msgstr "Mirando en la carpeta…"
 
 #: src/studio/browse.rs
-msgid "No embroidery files here. ZigZag shows PES, PEC, DST, EXP, JEF, VP3, ZHS and CSE files, and the folders they may be in."
-msgstr "No hay archivos de bordado aquí. ZigZag muestra archivos PES, PEC, DST, EXP, JEF, VP3, ZHS y CSE, y las carpetas donde pueden estar."
+msgid "No embroidery files here. BlazeStitch shows PES, PEC, DST, EXP, JEF, VP3, ZHS and CSE files, and the folders they may be in."
+msgstr "No hay archivos de bordado aquí. BlazeStitch muestra archivos PES, PEC, DST, EXP, JEF, VP3, ZHS y CSE, y las carpetas donde pueden estar."
 
 #: src/studio/browse.rs src/studio/library.rs
 msgid "Modified"
@@ -5310,8 +5314,8 @@ msgid "There's no settings folder to keep crash logs in."
 msgstr "No hay carpeta de ajustes donde guardar los registros de fallos."
 
 #: src/studio/crash.rs
-msgid "ZigZag stopped unexpectedly last time"
-msgstr "ZigZag se cerró inesperadamente la última vez"
+msgid "BlazeStitch stopped unexpectedly last time"
+msgstr "BlazeStitch se cerró inesperadamente la última vez"
 
 #: src/studio/crash.rs
 msgid "It kept a short log of what went wrong. Reporting it helps get the problem fixed: a GitHub issue opens with the gist of the log already in it, and the log file is shown so you can attach it. Nothing is sent unless you post it."
@@ -5815,12 +5819,12 @@ msgid "The thread is sewn on to the next letter, uncut"
 msgstr "El hilo se borda hasta la letra siguiente, sin cortar"
 
 #: src/studio/dock.rs
-msgid "ZigZag cuts the thread after this letter"
-msgstr "ZigZag corta el hilo después de esta letra"
+msgid "BlazeStitch cuts the thread after this letter"
+msgstr "BlazeStitch corta el hilo después de esta letra"
 
 #: src/studio/dock.rs
-msgid "ZigZag sews the thread on to the next letter"
-msgstr "ZigZag borda el hilo hasta la letra siguiente"
+msgid "BlazeStitch sews the thread on to the next letter"
+msgstr "BlazeStitch borda el hilo hasta la letra siguiente"
 
 #: src/studio/dock.rs
 msgid "After this letter"
@@ -5871,12 +5875,12 @@ msgid "The thread is cut after this object"
 msgstr "El hilo se corta después de este objeto"
 
 #: src/studio/dock.rs
-msgid "ZigZag cuts the thread after this object"
-msgstr "ZigZag corta el hilo después de este objeto"
+msgid "BlazeStitch cuts the thread after this object"
+msgstr "BlazeStitch corta el hilo después de este objeto"
 
 #: src/studio/dock.rs
-msgid "ZigZag sews the thread on to the next object"
-msgstr "ZigZag borda el hilo hasta el siguiente objeto"
+msgid "BlazeStitch sews the thread on to the next object"
+msgstr "BlazeStitch borda el hilo hasta el siguiente objeto"
 
 #: src/studio/dock.rs
 msgid "The thread changes after this object"
@@ -5887,8 +5891,8 @@ msgid "The last object sewn"
 msgstr "El último objeto bordado"
 
 #: src/studio/dock.rs
-msgid "After this object: left to ZigZag"
-msgstr "Después de este objeto: lo decide ZigZag"
+msgid "After this object: left to BlazeStitch"
+msgstr "Después de este objeto: lo decide BlazeStitch"
 
 #: src/studio/dock.rs
 msgid "After this object"
@@ -6390,7 +6394,7 @@ msgstr "Las franjas se repiten en espejo: a b c b a b c…"
 msgid "Row spacing within each stripe"
 msgstr "Espaciado entre filas dentro de cada franja"
 
-#: src/studio/dock.rs
+#: src/studio/dock.rs src/studio/layout.rs
 msgid "Passes"
 msgstr "Pasadas"
 
@@ -6923,8 +6927,8 @@ msgid "That isn't a font file"
 msgstr "No es un archivo de fuente"
 
 #: src/studio/fonts.rs
-msgid "ZigZag can't read it as a font"
-msgstr "ZigZag no puede leerlo como fuente"
+msgid "BlazeStitch can't read it as a font"
+msgstr "BlazeStitch no puede leerlo como fuente"
 
 #: src/studio/fonts.rs
 msgid "Downloading the font {font}…"
@@ -6943,8 +6947,8 @@ msgid "{font} isn't on this computer"
 msgstr "{font} no está en este ordenador"
 
 #: src/studio/fonts.rs
-msgid "This design's lettering is set in {font}, which isn't installed here and isn't one ZigZag can download. It's shown, and would sew, in a stand-in font. Install {font} and open the design again to see it as it was made."
-msgstr "Las letras de este diseño usan {font}, que no está instalada aquí y que ZigZag no puede descargar. Se muestran, y se bordarían, con una fuente sustituta. Instala {font} y vuelve a abrir el diseño para verlo como se hizo."
+msgid "This design's lettering is set in {font}, which isn't installed here and isn't one BlazeStitch can download. It's shown, and would sew, in a stand-in font. Install {font} and open the design again to see it as it was made."
+msgstr "Las letras de este diseño usan {font}, que no está instalada aquí y que BlazeStitch no puede descargar. Se muestran, y se bordarían, con una fuente sustituta. Instala {font} y vuelve a abrir el diseño para verlo como se hizo."
 
 #: src/studio/fonts.rs
 msgid "BX fonts"
@@ -6979,8 +6983,8 @@ msgid "Couldn't download {font}"
 msgstr "No se pudo descargar {font}"
 
 #: src/studio/fonts.rs
-msgid "This lettering is set in {font}, which ZigZag couldn't download ({why}). It's shown, and would sew, in a stand-in font until {font} is here."
-msgstr "Estas letras usan {font}, que ZigZag no ha podido descargar ({why}). Se muestran, y se bordarían, con una fuente sustituta hasta que {font} esté disponible."
+msgid "This lettering is set in {font}, which BlazeStitch couldn't download ({why}). It's shown, and would sew, in a stand-in font until {font} is here."
+msgstr "Estas letras usan {font}, que BlazeStitch no ha podido descargar ({why}). Se muestran, y se bordarían, con una fuente sustituta hasta que {font} esté disponible."
 
 #: src/studio/fonts.rs src/studio/sew.rs src/studio/trace_ui/models.rs src/studio/update.rs src/studio/wlan.rs src/studio/wlan/connect/firmware.rs
 msgid "Try Again"
@@ -7269,6 +7273,32 @@ msgid "Made {n} corner sharp."
 msgid_plural "Made {n} corners sharp."
 msgstr[0] "{n} esquina convertida en vértice."
 msgstr[1] "{n} esquinas convertidas en vértice."
+
+#: src/studio/layout.rs
+msgid "How many times the running stitch goes over its line: more is bolder"
+msgstr "How many times the running stitch goes over its line: more is bolder"
+
+#: src/studio/layout.rs
+msgid "Distance"
+msgstr "Distance"
+
+#: src/studio/layout.rs
+msgid "The outline follows the edge of each selected shape."
+msgstr "The outline follows the edge of each selected shape."
+
+#: src/studio/layout.rs
+msgid "The outline goes round a new line this far outside each shape (inside, if negative). That line isn't sewn."
+msgstr "The outline goes round a new line this far outside each shape (inside, if negative). That line isn't sewn."
+
+#: src/studio/layout.rs
+msgid "Select a filled shape to outline."
+msgstr "Select a filled shape to outline."
+
+#: src/studio/layout.rs
+msgid "Added {n} outline."
+msgid_plural "Added {n} outlines."
+msgstr[0] "Added {n} outline."
+msgstr[1] "Added {n} outlines."
 
 #: src/studio/layout.rs
 msgid "Offset Path"
@@ -7628,8 +7658,8 @@ msgid "Sign in to keep designs in the cloud."
 msgstr "Inicia sesión para guardar diseños en la nube."
 
 #: src/studio/library.rs
-msgid "Couldn't find ZigZag's folder to save it in."
-msgstr "No se encontró la carpeta de ZigZag para guardarlo."
+msgid "Couldn't find BlazeStitch's folder to save it in."
+msgstr "No se encontró la carpeta de BlazeStitch para guardarlo."
 
 #: src/studio/library.rs
 msgid "Saved here. Sign in to update it in the cloud too."
@@ -7760,8 +7790,8 @@ msgid "{file} is no longer in front: save it again there to choose."
 msgstr "{file} ya no está delante: guárdalo de nuevo allí para elegir."
 
 #: src/studio/link.rs
-msgid "That ZigZag link can't be opened: {why}."
-msgstr "No se puede abrir ese enlace de ZigZag: {why}."
+msgid "That BlazeStitch link can't be opened: {why}."
+msgstr "No se puede abrir ese enlace de BlazeStitch: {why}."
 
 #: src/studio/link.rs
 msgid "it's too long"
@@ -7772,12 +7802,12 @@ msgid "it has spaces or control characters in it"
 msgstr "contiene espacios o caracteres de control"
 
 #: src/studio/link.rs
-msgid "it isn't a zigzag:// link"
-msgstr "no es un enlace zigzag://"
+msgid "it isn't a blazestitch:// link"
+msgstr "no es un enlace blazestitch://"
 
 #: src/studio/link.rs
-msgid "ZigZag only knows zigzag://open"
-msgstr "ZigZag solo conoce zigzag://open"
+msgid "BlazeStitch only knows blazestitch://open"
+msgstr "BlazeStitch solo conoce blazestitch://open"
 
 #: src/studio/link.rs
 msgid "it isn't encoded properly"
@@ -7808,8 +7838,8 @@ msgid "the file's address has no host"
 msgstr "la dirección del archivo no tiene host"
 
 #: src/studio/link.rs
-msgid "the file isn't an SVG or a stitch file ZigZag reads"
-msgstr "el archivo no es un SVG ni un archivo de puntadas que ZigZag lea"
+msgid "the file isn't an SVG or a stitch file BlazeStitch reads"
+msgstr "el archivo no es un SVG ni un archivo de puntadas que BlazeStitch lea"
 
 #: src/studio/link.rs
 msgid "too many files with that name"
@@ -7820,8 +7850,8 @@ msgid "Couldn't open the shared design: {why}."
 msgstr "No se pudo abrir el diseño compartido: {why}."
 
 #: src/studio/link.rs
-msgid "Couldn't open the shared design: it isn't a {format} file ZigZag can read."
-msgstr "No se pudo abrir el diseño compartido: no es un archivo {format} que ZigZag pueda leer."
+msgid "Couldn't open the shared design: it isn't a {format} file BlazeStitch can read."
+msgstr "No se pudo abrir el diseño compartido: no es un archivo {format} que BlazeStitch pueda leer."
 
 #: src/studio/link.rs
 msgid "Couldn't save the shared design in {folder}: {error}"
@@ -7858,6 +7888,10 @@ msgstr "el diseño compartido"
 #: src/studio/machine.rs
 msgid "This build has no Bluetooth. Rebuild with --features gui,ble."
 msgstr "Esta compilación no tiene Bluetooth. Vuelve a compilar con --features gui,ble."
+
+#: src/studio/machine.rs
+msgid "Bluetooth log: {path}"
+msgstr "Bluetooth log: {path}"
 
 #: src/studio/machine.rs src/studio/wlan/connect/transfer.rs
 msgid "Not connected to the machine."
@@ -7897,6 +7931,11 @@ msgstr "Terminando el trabajo"
 msgid "{doing} didn't work: {error}"
 msgstr "{doing} no ha funcionado: {error}"
 
+#: src/studio/machine.rs
+msgctxt "task"
+msgid "Reconnecting to the machine"
+msgstr "Reconnecting to the machine"
+
 #: src/studio/machine_export.rs
 msgid "{format} ({machine})…"
 msgstr "{format} ({machine})…"
@@ -7926,12 +7965,12 @@ msgid "triangle locks"
 msgstr "remates en triángulo"
 
 #: src/studio/machines.rs
-msgid "{source} Sewn from ZigZag."
-msgstr "{source} Bordada desde ZigZag."
+msgid "{source} Sewn from BlazeStitch."
+msgstr "{source} Bordada desde BlazeStitch."
 
 #: src/studio/machines.rs
-msgid "{source} Not yet sewn from ZigZag."
-msgstr "{source} Aún no bordada desde ZigZag."
+msgid "{source} Not yet sewn from BlazeStitch."
+msgstr "{source} Aún no bordada desde BlazeStitch."
 
 #: src/studio/machines.rs
 msgid "One of your machines."
@@ -8026,8 +8065,8 @@ msgid "The studio was started with --no-mcp. Start it without that to let agents
 msgstr "El estudio se inició con --no-mcp. Inícialo sin esa opción para que los agentes puedan trabajar en el lienzo."
 
 #: src/studio/mcp_chip.rs
-msgid "Agents can still work headless, on a document no one sees: zigzag-studio --mcp-stdio."
-msgstr "Los agentes pueden seguir trabajando sin interfaz, en un documento que nadie ve: zigzag-studio --mcp-stdio."
+msgid "Agents can still work headless, on a document no one sees: blazestitch-studio --mcp-stdio."
+msgstr "Los agentes pueden seguir trabajando sin interfaz, en un documento que nadie ve: blazestitch-studio --mcp-stdio."
 
 #: src/studio/mcp_chip.rs src/studio/rehearse/live.rs src/studio/wlan.rs
 msgid "Address"
@@ -8106,8 +8145,8 @@ msgid "Services"
 msgstr "Servicios"
 
 #: src/studio/native_menu.rs
-msgid "Hide ZigZag"
-msgstr "Ocultar ZigZag"
+msgid "Hide BlazeStitch"
+msgstr "Ocultar BlazeStitch"
 
 #: src/studio/native_menu.rs
 msgid "Hide Others"
@@ -9096,12 +9135,12 @@ msgid "Default: {name}"
 msgstr "Predeterminada: {name}"
 
 #: src/studio/settings.rs
-msgid "ZigZag opens on this machine"
-msgstr "ZigZag se abre con esta máquina"
+msgid "BlazeStitch opens on this machine"
+msgstr "BlazeStitch se abre con esta máquina"
 
 #: src/studio/settings.rs
-msgid "Make it the default: ZigZag opens on it"
-msgstr "Hacerla predeterminada: ZigZag se abrirá con ella"
+msgid "Make it the default: BlazeStitch opens on it"
+msgstr "Hacerla predeterminada: BlazeStitch se abrirá con ella"
 
 #: src/studio/settings.rs
 msgid "Set as Default"
@@ -9204,8 +9243,8 @@ msgid "Add Machine…"
 msgstr "Añadir máquina…"
 
 #: src/studio/settings.rs
-msgid "Add a machine: one ZigZag knows, or one of your own"
-msgstr "Añade una máquina: una que ZigZag conozca, o una propia"
+msgid "Add a machine: one BlazeStitch knows, or one of your own"
+msgstr "Añade una máquina: una que BlazeStitch conozca, o una propia"
 
 #: src/studio/settings.rs
 msgid "Custom Machine…"
@@ -9216,8 +9255,8 @@ msgid "One of your own, starting with this document's hoop"
 msgstr "Una propia, empezando por el bastidor de este documento"
 
 #: src/studio/settings.rs
-msgid "Add your machine with +: one ZigZag knows, or one of your own."
-msgstr "Añade tu máquina con +: una que ZigZag conozca, o una propia."
+msgid "Add your machine with +: one BlazeStitch knows, or one of your own."
+msgstr "Añade tu máquina con +: una que BlazeStitch conozca, o una propia."
 
 #: src/studio/settings.rs
 msgid "Custom machine"
@@ -9244,8 +9283,8 @@ msgid "By file"
 msgstr "Por archivo"
 
 #: src/studio/settings.rs
-msgid "How a design gets to this machine. One ZigZag connects to has Send in the toolbar and the File menu; the rest take an exported file."
-msgstr "Cómo llega un diseño a esta máquina. Las que ZigZag puede conectar tienen Enviar en la barra de herramientas y en el menú Archivo; las demás usan un archivo exportado."
+msgid "How a design gets to this machine. One BlazeStitch connects to has Send in the toolbar and the File menu; the rest take an exported file."
+msgstr "Cómo llega un diseño a esta máquina. Las que BlazeStitch puede conectar tienen Enviar en la barra de herramientas y en el menú Archivo; las demás usan un archivo exportado."
 
 #: src/studio/settings.rs
 msgid "Min stitch"
@@ -9260,8 +9299,8 @@ msgid "The Skitch uses its own lock stitches."
 msgstr "La Skitch usa sus propias puntadas de remate."
 
 #: src/studio/settings.rs
-msgid "On export, ZigZag adds short stitches to secure the thread at the start of each run and before each cut. Connected objects can share a run. Choose None to omit these stitches."
-msgstr "Al exportar, ZigZag añade puntadas cortas para sujetar el hilo al inicio de cada recorrido y antes de cada corte. Varios objetos conectados pueden compartir un recorrido. Elige «Ninguno» para omitir los remates."
+msgid "On export, BlazeStitch adds short stitches to secure the thread at the start of each run and before each cut. Connected objects can share a run. Choose None to omit these stitches."
+msgstr "Al exportar, BlazeStitch añade puntadas cortas para sujetar el hilo al inicio de cada recorrido y antes de cada corte. Varios objetos conectados pueden compartir un recorrido. Elige «Ninguno» para omitir los remates."
 
 #: src/studio/settings.rs
 msgid "Tie-ins & tie-offs"
@@ -9332,12 +9371,12 @@ msgid "The language of the menus and panels"
 msgstr "El idioma de los menús y paneles"
 
 #: src/studio/settings.rs
-msgid "Translations are new: some panels are still in English. Agents, and the files ZigZag makes, use English."
-msgstr "Las traducciones son nuevas: algunos paneles siguen en inglés. Los agentes y los archivos que crea ZigZag usan el inglés."
+msgid "Translations are new: some panels are still in English. Agents, and the files BlazeStitch makes, use English."
+msgstr "Las traducciones son nuevas: algunos paneles siguen en inglés. Los agentes y los archivos que crea BlazeStitch usan el inglés."
 
 #: src/studio/settings.rs
-msgid "Translations are new: some panels are still in English. The files ZigZag makes use English."
-msgstr "Las traducciones son nuevas: algunos paneles siguen en inglés. Los archivos que crea ZigZag usan el inglés."
+msgid "Translations are new: some panels are still in English. The files BlazeStitch makes use English."
+msgstr "Las traducciones son nuevas: algunos paneles siguen en inglés. Los archivos que crea BlazeStitch usan el inglés."
 
 #: src/studio/settings.rs
 msgid "Measurements"
@@ -9470,32 +9509,32 @@ msgid "Automatic ({renderer})"
 msgstr "Automático ({renderer})"
 
 #: src/studio/settings.rs
-msgid "This build of ZigZag has OpenGL only."
-msgstr "Esta compilación de ZigZag solo tiene OpenGL."
+msgid "This build of BlazeStitch has OpenGL only."
+msgstr "Esta compilación de BlazeStitch solo tiene OpenGL."
 
 #: src/studio/settings.rs
-msgid "What draws ZigZag's window"
-msgstr "Lo que dibuja la ventana de ZigZag"
+msgid "What draws BlazeStitch's window"
+msgstr "Lo que dibuja la ventana de BlazeStitch"
 
 #: src/studio/settings.rs
-msgid "Drawn with {running} now; with {wanted} from the next time ZigZag opens."
-msgstr "Dibujado ahora con {running}; con {wanted} a partir de la próxima vez que se abra ZigZag."
+msgid "Drawn with {running} now; with {wanted} from the next time BlazeStitch opens."
+msgstr "Dibujado ahora con {running}; con {wanted} a partir de la próxima vez que se abra BlazeStitch."
 
 #: src/studio/settings.rs
-msgid "Drawn with {running}. A change takes effect the next time ZigZag opens; if it can't start, ZigZag opens with the other."
-msgstr "Dibujado con {running}. Un cambio se aplica la próxima vez que se abra ZigZag; si no puede iniciarse, ZigZag se abre con el otro."
+msgid "Drawn with {running}. A change takes effect the next time BlazeStitch opens; if it can't start, BlazeStitch opens with the other."
+msgstr "Dibujado con {running}. Un cambio se aplica la próxima vez que se abra BlazeStitch; si no puede iniciarse, BlazeStitch se abre con el otro."
 
 #: src/studio/settings.rs
 msgid "Updates"
 msgstr "Actualizaciones"
 
 #: src/studio/settings.rs
-msgid "Look for updates when ZigZag opens"
-msgstr "Buscar actualizaciones al abrir ZigZag"
+msgid "Look for updates when BlazeStitch opens"
+msgstr "Buscar actualizaciones al abrir BlazeStitch"
 
 #: src/studio/settings.rs
-msgid "Asks GitHub for ZigZag's latest release, when it opens and once a day. Nothing about you or your designs is sent."
-msgstr "Consulta a GitHub la última versión de ZigZag al abrirse y una vez al día. No se envía nada sobre ti ni sobre tus diseños."
+msgid "Asks GitHub for BlazeStitch's latest release, when it opens and once a day. Nothing about you or your designs is sent."
+msgstr "Consulta a GitHub la última versión de BlazeStitch al abrirse y una vez al día. No se envía nada sobre ti ni sobre tus diseños."
 
 #: src/studio/settings.rs
 msgid "Download updates so they're ready"
@@ -9566,16 +9605,16 @@ msgid "Forget every kept chat"
 msgstr "Olvidar todos los chats guardados"
 
 #: src/studio/settings.rs
-msgid "Each design's chats with the agent, kept in ZigZag's settings folder (not in the file). A design's last chat comes back with it for a day; older ones are under the clock in the Agent panel."
-msgstr "Los chats de cada diseño con el agente, guardados en la carpeta de ajustes de ZigZag (no en el archivo). El último chat de un diseño vuelve con él durante un día; los anteriores están bajo el reloj del panel Agente."
+msgid "Each design's chats with the agent, kept in BlazeStitch's settings folder (not in the file). A design's last chat comes back with it for a day; older ones are under the clock in the Agent panel."
+msgstr "Los chats de cada diseño con el agente, guardados en la carpeta de ajustes de BlazeStitch (no en el archivo). El último chat de un diseño vuelve con él durante un día; los anteriores están bajo el reloj del panel Agente."
 
 #: src/studio/settings.rs
 msgid "Exports"
 msgstr "Exportaciones"
 
 #: src/studio/settings.rs
-msgid "Back to Documents/ZigZag"
-msgstr "Volver a Documentos/ZigZag"
+msgid "Back to Documents/BlazeStitch"
+msgstr "Volver a Documentos/BlazeStitch"
 
 #: src/studio/settings.rs
 msgid "Where agents put the files they save or export when you don't say where: the Agent panel's and those connected to the Agent Server."
@@ -9610,16 +9649,16 @@ msgid "Listening on port {port}"
 msgstr "Escuchando en el puerto {port}"
 
 #: src/studio/settings.rs
-msgid "A change to the server takes effect the next time ZigZag opens."
-msgstr "Un cambio en el servidor se aplica la próxima vez que se abra ZigZag."
+msgid "A change to the server takes effect the next time BlazeStitch opens."
+msgstr "Un cambio en el servidor se aplica la próxima vez que se abra BlazeStitch."
 
 #: src/studio/settings.rs
 msgid "Allow remote agents"
 msgstr "Permitir agentes remotos"
 
 #: src/studio/settings.rs
-msgid "For Claude.ai, ChatGPT and agents running in the cloud, through zigzag.diy: add https://api.zigzag.diy/mcp as a connector there and allow it. They work on the design in front while ZigZag is open, and can't open or save files on this computer or send to your machine."
-msgstr "Para Claude.ai, ChatGPT y agentes en la nube, a través de zigzag.diy: añade allí https://api.zigzag.diy/mcp como conector y permítelo. Trabajan en el diseño en primer plano mientras ZigZag está abierto, y no pueden abrir ni guardar archivos en este ordenador ni enviar a tu máquina."
+msgid "For Claude.ai, ChatGPT and agents running in the cloud, through zigzag.diy: add https://api.zigzag.diy/mcp as a connector there and allow it. They work on the design in front while BlazeStitch is open, and can't open or save files on this computer or send to your machine."
+msgstr "Para Claude.ai, ChatGPT y agentes en la nube, a través de zigzag.diy: añade allí https://api.zigzag.diy/mcp como conector y permítelo. Trabajan en el diseño en primer plano mientras BlazeStitch está abierto, y no pueden abrir ni guardar archivos en este ordenador ni enviar a tu máquina."
 
 #: src/studio/settings.rs
 msgid "Log"
@@ -9634,8 +9673,8 @@ msgid "Keep a log of what agents do"
 msgstr "Registrar lo que hacen los agentes"
 
 #: src/studio/settings.rs
-msgid "Every tool call: when, which tool, what it was asked and what it answered. Kept on this computer, in ZigZag's settings folder."
-msgstr "Cada llamada a herramienta: cuándo, qué herramienta, qué se le pidió y qué respondió. Se guarda en este ordenador, en la carpeta de ajustes de ZigZag."
+msgid "Every tool call: when, which tool, what it was asked and what it answered. Kept on this computer, in BlazeStitch's settings folder."
+msgstr "Cada llamada a herramienta: cuándo, qué herramienta, qué se le pidió y qué respondió. Se guarda en este ordenador, en la carpeta de ajustes de BlazeStitch."
 
 #: src/studio/sew.rs
 msgctxt "step"
@@ -9739,8 +9778,8 @@ msgid "Threaded with the first color"
 msgstr "Enhebrada con el primer color"
 
 #: src/studio/sew.rs src/studio/wlan/connect/setup.rs
-msgid "Use ZigZag Connect"
-msgstr "Usar ZigZag Connect"
+msgid "Use BlazeStitch Connect"
+msgstr "Usar BlazeStitch Connect"
 
 #: src/studio/sew.rs
 msgid "Pair the Skitch with this computer"
@@ -9759,8 +9798,8 @@ msgid "Bluetooth Permission"
 msgstr "Permiso de Bluetooth"
 
 #: src/studio/sew.rs
-msgid "Check ZigZag is allowed to use Bluetooth"
-msgstr "Comprueba que ZigZag puede usar Bluetooth"
+msgid "Check BlazeStitch is allowed to use Bluetooth"
+msgstr "Comprueba que BlazeStitch puede usar Bluetooth"
 
 #: src/studio/sew.rs
 msgid "It won't show up in the Mac's Bluetooth settings: it pairs from here."
@@ -9815,6 +9854,22 @@ msgid "Too big for this machine: it sews up to {size}."
 msgstr "Demasiado grande para esta máquina: borda hasta {size}."
 
 #: src/studio/sew.rs
+msgid "Design Area"
+msgstr "Design Area"
+
+#: src/studio/sew.rs
+msgid "Whole Hoop"
+msgstr "Whole Hoop"
+
+#: src/studio/sew.rs
+msgid "Margin"
+msgstr "Margin"
+
+#: src/studio/sew.rs
+msgid "How far outside the design the trial run goes, 0 to 5 mm. It never goes past the frame"
+msgstr "How far outside the design the trial run goes, 0 to 5 mm. It never goes past the frame"
+
+#: src/studio/sew.rs
 msgid "Send the design"
 msgstr "Envía el diseño"
 
@@ -9837,6 +9892,10 @@ msgstr "Recorrer primero el contorno"
 #: src/studio/sew.rs
 msgid "After sending, the needle goes around the design's outline without sewing, so you can check where it lands"
 msgstr "Después de enviar, la aguja recorre el contorno del diseño sin bordar, para que compruebes dónde cae"
+
+#: src/studio/sew.rs
+msgid "Trial area"
+msgstr "Trial area"
 
 #: src/studio/sew.rs src/studio/wlan.rs
 msgid "Send Design"
@@ -9861,6 +9920,10 @@ msgstr "Comprueba que la aguja no toque los imanes del bastidor, las costuras ni
 #: src/studio/sew.rs
 msgid "Put on the first thread"
 msgstr "Pon el primer hilo"
+
+#: src/studio/sew.rs
+msgid "Trial again with another area:"
+msgstr "Trial again with another area:"
 
 #: src/studio/sew.rs
 msgid "Press Start on the machine"
@@ -10045,8 +10108,8 @@ msgid "{description} (error {code})"
 msgstr "{description} (error {code})"
 
 #: src/studio/share.rs
-msgid "This copy of ZigZag was built from source, so it doesn't connect to zigzag.diy. Sharing, signing in and Cloud Designs are in ZigZag's own releases."
-msgstr "Esta copia de ZigZag se compiló desde el código fuente, así que no se conecta a zigzag.diy. Compartir, iniciar sesión y Diseños en la nube están en las versiones oficiales de ZigZag."
+msgid "BlazeStitch runs no online service, so sharing, signing in and Cloud Designs aren't available."
+msgstr "BlazeStitch runs no online service, so sharing, signing in and Cloud Designs aren't available."
 
 #: src/studio/share.rs
 msgid "Taken down after reports: others can't see it"
@@ -10189,8 +10252,8 @@ msgid "What others can download"
 msgstr "Qué pueden descargar otros"
 
 #: src/studio/share.rs
-msgid "Recommended. Others can open it in ZigZag and change it, as well as sew it."
-msgstr "Recomendado. Otros pueden abrirlo en ZigZag y cambiarlo, además de bordarlo."
+msgid "Recommended. Others can open it in BlazeStitch and change it, as well as sew it."
+msgstr "Recomendado. Otros pueden abrirlo en BlazeStitch y cambiarlo, además de bordarlo."
 
 #: src/studio/share.rs
 msgid "Others can sew it, not change it."
@@ -10661,8 +10724,8 @@ msgid "Make this object's stitches from its shape and settings again"
 msgstr "Volver a generar las puntadas de este objeto a partir de su forma y sus ajustes"
 
 #: src/studio/support.rs
-msgid "Your message is on its way to ZigZag's support."
-msgstr "Tu mensaje va de camino al soporte de ZigZag."
+msgid "Your message is on its way to BlazeStitch's support."
+msgstr "Tu mensaje va de camino al soporte de BlazeStitch."
 
 #: src/studio/support.rs
 msgid "Thanks for writing"
@@ -10681,8 +10744,8 @@ msgid "Contact Support"
 msgstr "Contactar con soporte"
 
 #: src/studio/support.rs
-msgid "A message to the people who make ZigZag. Which version you have, and on what, goes with it."
-msgstr "Un mensaje para quienes hacen ZigZag. Se adjunta qué versión tienes y en qué equipo."
+msgid "A message to the people who make BlazeStitch. Which version you have, and on what, goes with it."
+msgstr "Un mensaje para quienes hacen BlazeStitch. Se adjunta qué versión tienes y en qué equipo."
 
 #: src/studio/support.rs
 msgctxt "message"
@@ -10857,8 +10920,8 @@ msgid "Save All"
 msgstr "Guardar todo"
 
 #: src/studio/tabs.rs
-msgid "If you don't, nothing is lost: they come back as they are the next time you open ZigZag. Their files stay as they were until you save."
-msgstr "Si no lo haces, no se pierde nada: vuelven tal como están la próxima vez que abras ZigZag. Sus archivos se quedan como estaban hasta que guardes."
+msgid "If you don't, nothing is lost: they come back as they are the next time you open BlazeStitch. Their files stay as they were until you save."
+msgstr "Si no lo haces, no se pierde nada: vuelven tal como están la próxima vez que abras BlazeStitch. Sus archivos se quedan como estaban hasta que guardes."
 
 #: src/studio/tabs.rs
 msgid "Don't Save"
@@ -10929,6 +10992,10 @@ msgstr "Hasta dónde llegan las púas dentro de la forma"
 #: src/studio/taskbar.rs
 msgid "Outline width"
 msgstr "Anchura del contorno"
+
+#: src/studio/taskbar.rs
+msgid "{n} passes"
+msgstr "{n} passes"
 
 #: src/studio/taskbar.rs
 msgid "Remove outline"
@@ -11759,8 +11826,8 @@ msgid "GitHub's answer about the latest release couldn't be read."
 msgstr "No se pudo leer la respuesta de GitHub sobre la última versión."
 
 #: src/studio/update.rs
-msgid "The latest release on GitHub isn't one ZigZag can update to."
-msgstr "La última versión en GitHub no es una a la que ZigZag pueda actualizarse."
+msgid "The latest release on GitHub isn't one BlazeStitch can update to."
+msgstr "La última versión en GitHub no es una a la que BlazeStitch pueda actualizarse."
 
 #: src/studio/update.rs
 msgid "The update didn't pass its own check on this Mac, so it wasn't installed ({error}). Nothing was changed."
@@ -11775,12 +11842,12 @@ msgid "The update's signature isn't valid, so it wasn't installed ({error})."
 msgstr "La firma de la actualización no es válida, así que no se ha instalado ({error})."
 
 #: src/studio/update.rs
-msgid "The update isn't signed by ZigZag's developer, so it wasn't installed."
-msgstr "La actualización no está firmada por el desarrollador de ZigZag, así que no se ha instalado."
+msgid "The update isn't signed by BlazeStitch's developer, so it wasn't installed."
+msgstr "La actualización no está firmada por el desarrollador de BlazeStitch, así que no se ha instalado."
 
 #: src/studio/update.rs
-msgid "ZigZag couldn't tell where it's installed."
-msgstr "ZigZag no sabe dónde está instalado."
+msgid "BlazeStitch couldn't tell where it's installed."
+msgstr "BlazeStitch no sabe dónde está instalado."
 
 #: src/studio/update.rs
 msgid "The version before this one isn't kept on this Mac any more."
@@ -11791,36 +11858,36 @@ msgid "The version kept on this Mac couldn't be checked, so it wasn't put back."
 msgstr "La versión conservada en este Mac no se pudo comprobar, así que no se ha restaurado."
 
 #: src/studio/update.rs
-msgid "ZigZag couldn't move itself aside ({error}), so it can't replace itself."
-msgstr "ZigZag no pudo apartarse ({error}), así que no puede reemplazarse."
+msgid "BlazeStitch couldn't move itself aside ({error}), so it can't replace itself."
+msgstr "BlazeStitch no pudo apartarse ({error}), así que no puede reemplazarse."
 
 #: src/studio/update.rs
 msgid "Couldn't put the earlier version in place ({error}). Nothing was changed."
 msgstr "No se pudo poner la versión anterior en su sitio ({error}). No se ha cambiado nada."
 
 #: src/studio/update.rs
-msgid "Couldn't put the earlier version in place ({error}), and this ZigZag is now at {old}. Move it back to {app}."
-msgstr "No se pudo poner la versión anterior en su sitio ({error}), y este ZigZag está ahora en {old}. Devuélvelo a {app}."
+msgid "Couldn't put the earlier version in place ({error}), and this BlazeStitch is now at {old}. Move it back to {app}."
+msgstr "No se pudo poner la versión anterior en su sitio ({error}), y este BlazeStitch está ahora en {old}. Devuélvelo a {app}."
 
 #: src/studio/update.rs
-msgid "This release doesn't have a download ZigZag can install by itself."
-msgstr "Esta versión no tiene una descarga que ZigZag pueda instalar por sí mismo."
+msgid "This release doesn't have a download BlazeStitch can install by itself."
+msgstr "Esta versión no tiene una descarga que BlazeStitch pueda instalar por sí mismo."
 
 #: src/studio/update.rs
-msgid "ZigZag is running from where it was downloaded, not from Applications, so it can't replace itself. Move it to Applications first, or download it from GitHub instead."
-msgstr "ZigZag se está ejecutando desde donde se descargó, no desde Aplicaciones, así que no puede reemplazarse. Muévelo antes a Aplicaciones, o descárgalo desde GitHub."
+msgid "BlazeStitch is running from where it was downloaded, not from Applications, so it can't replace itself. Move it to Applications first, or download it from GitHub instead."
+msgstr "BlazeStitch se está ejecutando desde donde se descargó, no desde Aplicaciones, así que no puede reemplazarse. Muévelo antes a Aplicaciones, o descárgalo desde GitHub."
 
 #: src/studio/update.rs
-msgid "This copy of ZigZag wasn't signed by its developer (it was built from source), so it can't check that an update is the real thing."
-msgstr "Esta copia de ZigZag no la firmó su desarrollador (se compiló desde el código fuente), así que no puede comprobar que una actualización sea auténtica."
+msgid "This copy of BlazeStitch wasn't signed by its developer (it was built from source), so it can't check that an update is the real thing."
+msgstr "Esta copia de BlazeStitch no la firmó su desarrollador (se compiló desde el código fuente), así que no puede comprobar que una actualización sea auténtica."
 
 #: src/studio/update.rs
-msgid "Files from an earlier update are still at {folder}. Keep them until ZigZag has been recovered."
-msgstr "Los archivos de una actualización anterior siguen en {folder}. Consérvalos hasta que ZigZag se haya recuperado."
+msgid "Files from an earlier update are still at {folder}. Keep them until BlazeStitch has been recovered."
+msgstr "Los archivos de una actualización anterior siguen en {folder}. Consérvalos hasta que BlazeStitch se haya recuperado."
 
 #: src/studio/update.rs
-msgid "ZigZag can't write to {folder} ({error}), so it can't replace itself."
-msgstr "ZigZag no puede escribir en {folder} ({error}), así que no puede reemplazarse."
+msgid "BlazeStitch can't write to {folder} ({error}), so it can't replace itself."
+msgstr "BlazeStitch no puede escribir en {folder} ({error}), así que no puede reemplazarse."
 
 #: src/studio/update.rs
 msgid "Couldn't start the download ({error})."
@@ -11851,8 +11918,8 @@ msgid "Couldn't open the download ({error})."
 msgstr "No se pudo abrir la descarga ({error})."
 
 #: src/studio/update.rs
-msgid "The download isn't ZigZag {version}, so it wasn't installed."
-msgstr "La descarga no es ZigZag {version}, así que no se ha instalado."
+msgid "The download isn't BlazeStitch {version}, so it wasn't installed."
+msgstr "La descarga no es BlazeStitch {version}, así que no se ha instalado."
 
 #: src/studio/update.rs
 msgid "Couldn't copy the update into place ({error})."
@@ -11867,20 +11934,20 @@ msgid "Couldn't put the update in place ({error}). Nothing was changed."
 msgstr "No se pudo poner la actualización en su sitio ({error}). No se ha cambiado nada."
 
 #: src/studio/update.rs
-msgid "Couldn't put the update in place ({error}), and the old ZigZag is now at {old}. Move it back to {app}."
-msgstr "No se pudo poner la actualización en su sitio ({error}), y el ZigZag anterior está ahora en {old}. Devuélvelo a {app}."
+msgid "Couldn't put the update in place ({error}), and the old BlazeStitch is now at {old}. Move it back to {app}."
+msgstr "No se pudo poner la actualización en su sitio ({error}), y el BlazeStitch anterior está ahora en {old}. Devuélvelo a {app}."
 
 #: src/studio/update.rs
-msgid "The update is installed, but ZigZag couldn't reopen itself ({error}). Quit and open it again."
-msgstr "La actualización está instalada, pero ZigZag no pudo volver a abrirse ({error}). Sal y vuelve a abrirlo."
+msgid "The update is installed, but BlazeStitch couldn't reopen itself ({error}). Quit and open it again."
+msgstr "La actualización está instalada, pero BlazeStitch no pudo volver a abrirse ({error}). Sal y vuelve a abrirlo."
 
 #: src/studio/update.rs
-msgid "This copy of ZigZag was built from source, so it doesn't look for updates. Build it again from newer source, or download ZigZag's own release."
-msgstr "Esta copia de ZigZag se compiló desde el código fuente, así que no busca actualizaciones. Vuelve a compilarla con código más reciente o descarga la versión oficial de ZigZag."
+msgid "This copy of BlazeStitch was built from source, so it doesn't look for updates. Build it again from newer source, or download BlazeStitch's own release."
+msgstr "Esta copia de BlazeStitch se compiló desde el código fuente, así que no busca actualizaciones. Vuelve a compilarla con código más reciente o descarga la versión oficial de BlazeStitch."
 
 #: src/studio/update.rs
-msgid "ZigZag isn't running as an app here, so it can't replace itself."
-msgstr "Aquí ZigZag no se está ejecutando como app, así que no puede reemplazarse."
+msgid "BlazeStitch isn't running as an app here, so it can't replace itself."
+msgstr "Aquí BlazeStitch no se está ejecutando como app, así que no puede reemplazarse."
 
 #: src/studio/update.rs
 msgid "{got} of {total} MB"
@@ -11891,8 +11958,8 @@ msgid "Update to {version}"
 msgstr "Actualizar a {version}"
 
 #: src/studio/update.rs
-msgid "Downloads it and checks it's ZigZag's. Nothing changes until you relaunch."
-msgstr "La descarga y comprueba que es de ZigZag. Nada cambia hasta que reabras."
+msgid "Downloads it and checks it's BlazeStitch's. Nothing changes until you relaunch."
+msgstr "La descarga y comprueba que es de BlazeStitch. Nada cambia hasta que reabras."
 
 #: src/studio/update.rs
 msgid "Opens the release on GitHub in your browser"
@@ -11903,32 +11970,32 @@ msgid "Downloading {percent}%"
 msgstr "Descargando {percent} %"
 
 #: src/studio/update.rs
-msgid "Downloading the update. ZigZag stays as it is until you relaunch."
-msgstr "Descargando la actualización. ZigZag sigue como está hasta que reabras."
+msgid "Downloading the update. BlazeStitch stays as it is until you relaunch."
+msgstr "Descargando la actualización. BlazeStitch sigue como está hasta que reabras."
 
 #: src/studio/update.rs src/studio/wlan.rs
 msgid "Checking…"
 msgstr "Comprobando…"
 
 #: src/studio/update.rs
-msgid "Checking the update is ZigZag's and runs on this Mac"
-msgstr "Comprueba que la actualización es de ZigZag y funciona en este Mac"
+msgid "Checking the update is BlazeStitch's and runs on this Mac"
+msgstr "Comprueba que la actualización es de BlazeStitch y funciona en este Mac"
 
 #: src/studio/update.rs
 msgid "Relaunch to Update"
 msgstr "Reabrir para actualizar"
 
 #: src/studio/update.rs
-msgid "Puts the update in place and reopens ZigZag. Your open documents come back."
-msgstr "Pone la actualización en su lugar y reabre ZigZag. Tus documentos abiertos vuelven."
+msgid "Puts the update in place and reopens BlazeStitch. Your open documents come back."
+msgstr "Pone la actualización en su lugar y reabre BlazeStitch. Tus documentos abiertos vuelven."
 
 #: src/studio/update.rs
 msgid "Quit to Finish Updating"
 msgstr "Salir para terminar de actualizar"
 
 #: src/studio/update.rs
-msgid "The update is in place: quit ZigZag and open it again"
-msgstr "La actualización está en su lugar: sal de ZigZag y vuelve a abrirlo"
+msgid "The update is in place: quit BlazeStitch and open it again"
+msgstr "La actualización está en su lugar: sal de BlazeStitch y vuelve a abrirlo"
 
 #: src/studio/update.rs src/studio/wlan/connect/firmware.rs
 msgid "Update Failed"
@@ -11943,8 +12010,8 @@ msgid "Update menu"
 msgstr "Menú de actualización"
 
 #: src/studio/update.rs
-msgid "ZigZag {version} (you have {current}): what's new, and more"
-msgstr "ZigZag {version} (tienes {current}): novedades y más"
+msgid "BlazeStitch {version} (you have {current}): what's new, and more"
+msgstr "BlazeStitch {version} (tienes {current}): novedades y más"
 
 #: src/studio/update.rs
 msgid "What's New in {version}…"
@@ -11979,8 +12046,8 @@ msgid "See what's new in this version"
 msgstr "Ver las novedades de esta versión"
 
 #: src/studio/update.rs
-msgid "What's new in ZigZag {version}"
-msgstr "Novedades de ZigZag {version}"
+msgid "What's new in BlazeStitch {version}"
+msgstr "Novedades de BlazeStitch {version}"
 
 #: src/studio/update.rs
 msgid "This version's changes are in the release notes."
@@ -11991,8 +12058,8 @@ msgid "All Release Notes"
 msgstr "Todas las notas de versión"
 
 #: src/studio/update.rs
-msgid "Opens ZigZag's releases on GitHub in your browser"
-msgstr "Abre las versiones de ZigZag en GitHub en tu navegador"
+msgid "Opens BlazeStitch's releases on GitHub in your browser"
+msgstr "Abre las versiones de BlazeStitch en GitHub en tu navegador"
 
 #: src/studio/update.rs
 msgid "Puts the version you had before back in place of this one and opens it. Your open documents come back."
@@ -12003,36 +12070,36 @@ msgid "Looking for updates…"
 msgstr "Buscando actualizaciones…"
 
 #: src/studio/update.rs
-msgid "Asking GitHub for ZigZag's latest release."
-msgstr "Consultando a GitHub la última versión de ZigZag."
+msgid "Asking GitHub for BlazeStitch's latest release."
+msgstr "Consultando a GitHub la última versión de BlazeStitch."
 
 #: src/studio/update.rs
-msgid "ZigZag is up to date"
-msgstr "ZigZag está actualizado"
+msgid "BlazeStitch is up to date"
+msgstr "BlazeStitch está actualizado"
 
 #: src/studio/update.rs
 msgid "{version} is the newest version."
 msgstr "{version} es la versión más reciente."
 
 #: src/studio/update.rs
-msgid "Going back to ZigZag {version}…"
-msgstr "Volviendo a ZigZag {version}…"
+msgid "Going back to BlazeStitch {version}…"
+msgstr "Volviendo a BlazeStitch {version}…"
 
 #: src/studio/update.rs
-msgid "Checking it and putting it in place. ZigZag will reopen."
-msgstr "Comprobándolo y poniéndolo en su sitio. ZigZag se volverá a abrir."
+msgid "Checking it and putting it in place. BlazeStitch will reopen."
+msgstr "Comprobándolo y poniéndolo en su sitio. BlazeStitch se volverá a abrir."
 
 #: src/studio/update.rs
-msgid "ZigZag {version} didn't open"
-msgstr "ZigZag {version} no se abrió"
+msgid "BlazeStitch {version} didn't open"
+msgstr "BlazeStitch {version} no se abrió"
 
 #: src/studio/update.rs
-msgid "So ZigZag {version} was put back, and nothing of yours was changed. The update won't be offered again by itself; ZigZag › Check for Updates still has it."
-msgstr "Así que se ha restaurado ZigZag {version}, y no se ha cambiado nada tuyo. La actualización no se volverá a ofrecer por sí sola; sigue en ZigZag › Buscar actualizaciones."
+msgid "So BlazeStitch {version} was put back, and nothing of yours was changed. The update won't be offered again by itself; BlazeStitch › Check for Updates still has it."
+msgstr "Así que se ha restaurado BlazeStitch {version}, y no se ha cambiado nada tuyo. La actualización no se volverá a ofrecer por sí sola; sigue en BlazeStitch › Buscar actualizaciones."
 
 #: src/studio/update.rs
-msgid "ZigZag {version} is available"
-msgstr "ZigZag {version} está disponible"
+msgid "BlazeStitch {version} is available"
+msgstr "BlazeStitch {version} está disponible"
 
 #: src/studio/update.rs
 msgid "You have {version}."
@@ -12043,44 +12110,44 @@ msgid "Install and Relaunch"
 msgstr "Instalar y reabrir"
 
 #: src/studio/update.rs
-msgid "Downloads it, checks it's signed by ZigZag's developer, puts it in place of this one and opens it. Your open documents come back."
-msgstr "Lo descarga, comprueba que lo firma el desarrollador de ZigZag, lo pone en lugar de este y lo abre. Tus documentos abiertos vuelven."
+msgid "Downloads it, checks it's signed by BlazeStitch's developer, puts it in place of this one and opens it. Your open documents come back."
+msgstr "Lo descarga, comprueba que lo firma el desarrollador de BlazeStitch, lo pone en lugar de este y lo abre. Tus documentos abiertos vuelven."
 
 #: src/studio/update.rs
 msgid "Later"
 msgstr "Más tarde"
 
 #: src/studio/update.rs
-msgid "ZigZag {version} is ready"
-msgstr "ZigZag {version} está listo"
+msgid "BlazeStitch {version} is ready"
+msgstr "BlazeStitch {version} está listo"
 
 #: src/studio/update.rs
 msgid "You have {version}. The update is downloaded and checked."
 msgstr "Tienes {version}. La actualización está descargada y comprobada."
 
 #: src/studio/update.rs
-msgid "Downloading ZigZag {version}…"
-msgstr "Descargando ZigZag {version}…"
+msgid "Downloading BlazeStitch {version}…"
+msgstr "Descargando BlazeStitch {version}…"
 
 #: src/studio/update.rs
-msgid "Installing ZigZag {version}…"
-msgstr "Instalando ZigZag {version}…"
+msgid "Installing BlazeStitch {version}…"
+msgstr "Instalando BlazeStitch {version}…"
 
 #: src/studio/update.rs
-msgid "Reopening ZigZag…"
-msgstr "Volviendo a abrir ZigZag…"
+msgid "Reopening BlazeStitch…"
+msgstr "Volviendo a abrir BlazeStitch…"
 
 #: src/studio/update.rs
-msgid "ZigZag {version} is in place"
-msgstr "ZigZag {version} está en su lugar"
+msgid "BlazeStitch {version} is in place"
+msgstr "BlazeStitch {version} está en su lugar"
 
 #: src/studio/update.rs
-msgid "ZigZag couldn't reopen itself. Quit it and open it again to finish: your open documents come back."
-msgstr "ZigZag no pudo reabrirse solo. Sal y vuelve a abrirlo para terminar: tus documentos abiertos vuelven."
+msgid "BlazeStitch couldn't reopen itself. Quit it and open it again to finish: your open documents come back."
+msgstr "BlazeStitch no pudo reabrirse solo. Sal y vuelve a abrirlo para terminar: tus documentos abiertos vuelven."
 
 #: src/studio/update.rs
-msgid "ZigZag {version} wasn't installed"
-msgstr "ZigZag {version} no se ha instalado"
+msgid "BlazeStitch {version} wasn't installed"
+msgstr "BlazeStitch {version} no se ha instalado"
 
 #: src/studio/update.rs src/studio/wlan/connect/firmware.rs
 msgid "Couldn't look for updates"
@@ -12315,32 +12382,32 @@ msgid "No files on the stick."
 msgstr "No hay archivos en la memoria USB."
 
 #: src/studio/wlan/connect/setup.rs
-msgid "ZigZag account"
-msgstr "Cuenta de ZigZag"
+msgid "BlazeStitch account"
+msgstr "Cuenta de BlazeStitch"
 
 #: src/studio/wlan/connect/setup.rs
-msgid "Add ZigZag Connect"
-msgstr "Añadir ZigZag Connect"
+msgid "Add BlazeStitch Connect"
+msgstr "Añadir BlazeStitch Connect"
 
 #: src/studio/wlan/connect/setup.rs
-msgid "ZigZag Connect USB stick with a poppy on its screen"
-msgstr "Memoria USB ZigZag Connect con una amapola en pantalla"
+msgid "BlazeStitch Connect USB stick with a poppy on its screen"
+msgstr "Memoria USB BlazeStitch Connect con una amapola en pantalla"
 
 #: src/studio/wlan/connect/setup.rs
 msgid "Send designs over Wi-Fi"
 msgstr "Enviar diseños por Wi-Fi"
 
 #: src/studio/wlan/connect/setup.rs
-msgid "ZigZag Connect is a Wi-Fi USB stick that stays plugged into your embroidery machine. Designs you send from ZigZag appear in the machine’s USB menu."
-msgstr "ZigZag Connect es una memoria USB con Wi-Fi que se deja conectada a la bordadora. Los diseños enviados desde ZigZag aparecen en el menú USB de la máquina."
+msgid "BlazeStitch Connect is a Wi-Fi USB stick that stays plugged into your embroidery machine. Designs you send from BlazeStitch appear in the machine’s USB menu."
+msgstr "BlazeStitch Connect es una memoria USB con Wi-Fi que se deja conectada a la bordadora. Los diseños enviados desde BlazeStitch aparecen en el menú USB de la máquina."
 
 #: src/studio/wlan/connect/setup.rs
-msgid "Learn more about ZigZag Connect"
-msgstr "Más información sobre ZigZag Connect"
+msgid "Learn more about BlazeStitch Connect"
+msgstr "Más información sobre BlazeStitch Connect"
 
 #: src/studio/wlan/connect/setup.rs
-msgid "Set up ZigZag Connect"
-msgstr "Configurar ZigZag Connect"
+msgid "Set up BlazeStitch Connect"
+msgstr "Configurar BlazeStitch Connect"
 
 #: src/studio/wlan/connect/setup.rs
 msgid "Set up Wi-Fi"
@@ -12359,12 +12426,12 @@ msgid "Setup help"
 msgstr "Ayuda de configuración"
 
 #: src/studio/wlan/connect/setup.rs
-msgid "Plug in the stick and join ZigZag-Setup on your phone. If setup doesn’t open, visit 192.168.4.1 on your phone."
-msgstr "Conecta la memoria y únete a ZigZag-Setup en el móvil. Si no se abre la configuración, visita 192.168.4.1 en el móvil."
+msgid "Plug in the stick and join BlazeStitch-Setup on your phone. If setup doesn’t open, visit 192.168.4.1 on your phone."
+msgstr "Conecta la memoria y únete a BlazeStitch-Setup en el móvil. Si no se abre la configuración, visita 192.168.4.1 en el móvil."
 
 #: src/studio/wlan/connect/setup.rs
-msgid "Already see “Add to ZigZag” on the stick? Continue to the next step."
-msgstr "¿Ya ves «Add to ZigZag» en la memoria? Continúa con el siguiente paso."
+msgid "Already see “Add to BlazeStitch” on the stick? Continue to the next step."
+msgstr "¿Ya ves «Add to BlazeStitch» en la memoria? Continúa con el siguiente paso."
 
 #: src/studio/wlan/connect/setup.rs
 msgid "Continue to sign in"
@@ -12415,8 +12482,8 @@ msgid "Enter the pairing code"
 msgstr "Introduce el código de vinculación"
 
 #: src/studio/wlan/connect/setup.rs
-msgid "Use the code shown on your stick under “Add to ZigZag”."
-msgstr "Usa el código que aparece en la memoria bajo «Add to ZigZag»."
+msgid "Use the code shown on your stick under “Add to BlazeStitch”."
+msgstr "Usa el código que aparece en la memoria bajo «Add to BlazeStitch»."
 
 #: src/studio/wlan/connect/setup.rs
 msgid "Pair device"
@@ -12487,20 +12554,20 @@ msgid "Unconfirmed"
 msgstr "Sin confirmar"
 
 #: src/studio/wlan/connect.rs
-msgid "Unexpected response from ZigZag Connect."
-msgstr "Respuesta inesperada de ZigZag Connect."
+msgid "Unexpected response from BlazeStitch Connect."
+msgstr "Respuesta inesperada de BlazeStitch Connect."
 
 #: src/studio/wlan/connect.rs
-msgid "What is ZigZag Connect?"
-msgstr "¿Qué es ZigZag Connect?"
+msgid "What is BlazeStitch Connect?"
+msgstr "¿Qué es BlazeStitch Connect?"
 
 #: src/studio/wlan/connect.rs
 msgid "Pair a stick"
 msgstr "Vincular una memoria USB"
 
 #: src/studio/wlan/connect.rs
-msgid "Connect the stick to Wi-Fi. Enter the six characters shown under “Add to ZigZag”."
-msgstr "Conecta la memoria USB a la red Wi-Fi. Introduce los seis caracteres que aparecen bajo «Add to ZigZag»."
+msgid "Connect the stick to Wi-Fi. Enter the six characters shown under “Add to BlazeStitch”."
+msgstr "Conecta la memoria USB a la red Wi-Fi. Introduce los seis caracteres que aparecen bajo «Add to BlazeStitch»."
 
 #: src/studio/wlan/connect.rs
 msgid "Pair"
@@ -12547,8 +12614,8 @@ msgid "This machine's file isn't known: set it in Settings › Machines."
 msgstr "No se conoce el archivo de esta máquina: defínelo en Ajustes › Máquinas."
 
 #: src/studio/wlan.rs
-msgid "This document's machine isn't one ZigZag sends to over Wi-Fi or by USB (choose one in the Document panel, or set the file it reads in Settings › Machines)."
-msgstr "La máquina de este documento no es una a la que ZigZag envíe por Wi-Fi o USB (elige una en el panel Documento, o define el archivo que lee en Ajustes › Máquinas)."
+msgid "This document's machine isn't one BlazeStitch sends to over Wi-Fi or by USB (choose one in the Document panel, or set the file it reads in Settings › Machines)."
+msgstr "La máquina de este documento no es una a la que BlazeStitch envíe por Wi-Fi o USB (elige una en el panel Documento, o define el archivo que lee en Ajustes › Máquinas)."
 
 #: src/studio/wlan.rs
 msgid "Pick where to send it first."
@@ -12805,16 +12872,16 @@ msgid "Local Network"
 msgstr "Red local"
 
 #: src/studio/wlan.rs
-msgid "Turn ZigZag on. Then come back here and Refresh."
-msgstr "Activa ZigZag. Luego vuelve aquí y pulsa Actualizar."
+msgid "Turn BlazeStitch on. Then come back here and Refresh."
+msgstr "Activa BlazeStitch. Luego vuelve aquí y pulsa Actualizar."
 
 #: src/studio/wlan.rs
 msgid "Privacy & Security  ›  Local Network"
 msgstr "Privacidad y seguridad  ›  Red local"
 
 #: src/studio/wlan.rs
-msgid "Local Network: ZigZag's switch turned on"
-msgstr "Red local: el interruptor de ZigZag activado"
+msgid "Local Network: BlazeStitch's switch turned on"
+msgstr "Red local: el interruptor de BlazeStitch activado"
 
 #: src/studio/wlan.rs
 msgid "Look again for a machine"

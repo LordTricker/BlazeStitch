@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
+# Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 """A single-line SVG font (Hershey, the EMS fonts, Relief SingleLine) as a
-TrueType font ZigZag can letter with.
+TrueType font BlazeStitch can letter with.
 
     tools/fonts/single_line.py IN.svg OUT.ttf ["Family Name"]
 
 A font's outlines have to be closed, and a single-line font's strokes are
 open lines. So each stroke is written out and back along itself: `a b c`
-becomes the contour `a b c b`. ZigZag reads a contour that retraces itself
+becomes the contour `a b c b`. BlazeStitch reads a contour that retraces itself
 as the line it traces (`retraced` in src/svg.rs) and sews it as a run;
 other apps draw such a font as hairlines, or nothing where they fill it.
 
@@ -117,7 +118,7 @@ def main():
     fb.setupNameTable({
         "familyName": family,
         "styleName": "Regular",
-        # (fontdb, which ZigZag finds fonts with, skips a font without one.)
+        # (fontdb, which BlazeStitch finds fonts with, skips a font without one.)
         "psName": re.sub(r"[^A-Za-z0-9-]", "", family) + "-Regular",
         "copyright": notice[:900],
         "description": "Single-line font: each stroke is drawn out and back along itself.",

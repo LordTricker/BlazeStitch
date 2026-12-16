@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 # Build the Windows executables on a Mac, for trying the UI in a Windows VM.
 #
 #   packaging/windows/build-from-mac.sh [--x64] [--debug] [--to DIR]
@@ -7,7 +8,7 @@
 # Windows 11 ARM VM (Parallels or UTM) on Apple Silicon. --x64 builds the
 # same target as the release instead, which Windows on ARM runs emulated.
 # The result is staged like the release zip in
-# dist/ZigZag-dev-<arch>-windows/, and with --to (or ZIGZAG_WINDOWS_DIR)
+# dist/BlazeStitch-dev-<arch>-windows/, and with --to (or BLAZESTITCH_WINDOWS_DIR)
 # also copied to a folder the VM can see, such as a Parallels or UTM
 # shared folder.
 #
@@ -27,7 +28,7 @@ cd "$(dirname "$0")/../.."
 
 arch=aarch64
 profile=release
-dest="${ZIGZAG_WINDOWS_DIR:-}"
+dest="${BLAZESTITCH_WINDOWS_DIR:-}"
 accept_license=0
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -78,19 +79,19 @@ profile_flag=()
 RUSTFLAGS="${RUSTFLAGS:-} -C target-feature=+crt-static -C link-arg=/ignore:4099" \
   cargo xwin build --locked ${profile_flag[@]+"${profile_flag[@]}"} \
   --features gui,ble --target "$target" \
-  --bin zigzag-studio --bin zigzag --bin zigzag-mcp
+  --bin blazestitch-studio --bin zigzag --bin blazestitch-mcp
 
 bin="target/$target/$profile"
-stage="dist/ZigZag-dev-$arch-windows"
+stage="dist/BlazeStitch-dev-$arch-windows"
 rm -rf "$stage"
 mkdir -p "$stage"
 # Same names as the release zip: Windows filenames ignore case, so the CLI
 # needs a name distinct from the studio's.
-cp "$bin/zigzag-studio.exe" "$stage/ZigZag.exe"
-cp "$bin/zigzag.exe" "$stage/zigzag-cli.exe"
-cp "$bin/zigzag-mcp.exe" "$stage/"
+cp "$bin/blazestitch-studio.exe" "$stage/BlazeStitch.exe"
+cp "$bin/zigzag.exe" "$stage/blazestitch-cli.exe"
+cp "$bin/blazestitch-mcp.exe" "$stage/"
 cp packaging/windows/README.txt "$stage/"
-# The lettering fonts that come with ZigZag, beside the programs.
+# The lettering fonts that come with BlazeStitch, beside the programs.
 mkdir -p "$stage/fonts"
 cp fonts/fonts.json fonts/*.ttf "$stage/fonts/"
 echo "Built $stage"

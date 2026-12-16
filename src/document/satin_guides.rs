@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Edits of an outline-based satin stay in the SVG and normal undo history.
 use super::Document;
 use crate::params::Kind;
@@ -454,7 +455,7 @@ mod tests {
     /// one of them turns the stitches there.
     #[test]
     fn a_letters_directions_turn_the_stitches_they_cross_whatever_its_shape() {
-        let sweep = std::env::var("ZIGZAG_LETTERS").is_ok();
+        let sweep = std::env::var("BLAZESTITCH_LETTERS").is_ok();
         let (fonts, text): (&[&str], &str) = if sweep {
             (&["Fredoka", "Oswald", "Graduate", "Righteous", "Bebas Neue", "Dancing Script", "Satisfy", "Staatliches", "Georgia", "Helvetica"],
              "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789&?")
@@ -776,7 +777,7 @@ mod tests {
     fn a_live_effect_keeps_divisions_where_they_are() {
         use crate::distort::Effect;
         use crate::document::Across;
-        let ridges = |n| Effect::ZigZag { size: 0.3, relative: false, ridges: n, smooth: true };
+        let ridges = |n| Effect::BlazeStitch { size: 0.3, relative: false, ridges: n, smooth: true };
         let mut d = divided();
         let was = division(&d);
         let text = d.shapes[0].satin_guides.as_ref().unwrap().text();

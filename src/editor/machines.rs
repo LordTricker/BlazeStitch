@@ -1,4 +1,5 @@
-//! Machines: the ones ZigZag comes with and the ones you add, kept in a
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
+//! Machines: the ones BlazeStitch comes with and the ones you add, kept in a
 //! file between launches. Which machine a document is set up for picks
 //! its hoop, file format, shortest stitch and lock stitches.
 
@@ -10,9 +11,9 @@ use super::workspace::Workspace;
 use crate::i18n::tr;
 use std::path::PathBuf;
 
-/// Your machines kept in `v`, and the ids of those ZigZag now comes with.
+/// Your machines kept in `v`, and the ids of those BlazeStitch now comes with.
 /// One of yours can't take a built-in machine's id, but one made before
-/// ZigZag came with it has it (named as ZigZag's is): ZigZag's takes its
+/// BlazeStitch came with it has it (named as BlazeStitch's is): BlazeStitch's takes its
 /// place, still among your machines.
 fn mine_and_taken(v: &serde_json::Value) -> (Vec<Profile>, Vec<String>) {
     let (taken, mine): (Vec<Profile>, Vec<Profile>) = profile::parse_list(v)
@@ -26,15 +27,15 @@ pub const YOURS: &str = "Your machines";
 
 #[derive(Clone, Debug, Default)]
 pub struct Machines {
-    /// Machines you've made, or changed from one of ZigZag's: yours.
+    /// Machines you've made, or changed from one of BlazeStitch's: yours.
     pub mine: Vec<Profile>,
-    /// ZigZag's machines that you have (their ids, as added): yours too,
+    /// BlazeStitch's machines that you have (their ids, as added): yours too,
     /// as they come (see [`Machines::yours`]).
     pub added: Vec<String>,
     /// The app's machine (an id), if any: every tab's, and new documents'
     /// (see `Studio::follow_app_machine`).
     pub current: Option<String>,
-    /// The machine ZigZag starts on (an id), chosen in Settings ›
+    /// The machine BlazeStitch starts on (an id), chosen in Settings ›
     /// Machines; none for Automatic (see [`Machines::default_machine`]).
     pub default: Option<String>,
     path: Option<PathBuf>,
@@ -43,7 +44,7 @@ pub struct Machines {
 }
 
 impl Machines {
-    /// The machines kept in `path` (none yet: ZigZag's first).
+    /// The machines kept in `path` (none yet: BlazeStitch's first).
     pub fn load_from(path: Option<PathBuf>) -> Machines {
         let mut m = Machines {
             path: path.clone(),
@@ -54,7 +55,7 @@ impl Machines {
             .and_then(|t| serde_json::from_str::<serde_json::Value>(&t).ok())
         else {
             // Nothing kept yet (a new install): new documents start on the
-            // first of ZigZag's machines, the Skitch, until another is
+            // first of BlazeStitch's machines, the Skitch, until another is
             // chosen.
             m.current = profile::builtin().first().map(|p| p.id.clone());
             m.added = m.current.iter().cloned().collect();
@@ -82,7 +83,7 @@ impl Machines {
                     v
                 }),
             // (Kept before there was a list of yours: the machines of
-            // ZigZag's it was set to start on, and was using.)
+            // BlazeStitch's it was set to start on, and was using.)
             None => [&m.default, &m.current]
                 .into_iter()
                 .flatten()
@@ -111,7 +112,7 @@ impl Machines {
         m
     }
 
-    /// The machine ZigZag starts on: the one chosen in Settings, else (on
+    /// The machine BlazeStitch starts on: the one chosen in Settings, else (on
     /// Automatic) your machine if you've made just one, else none (it
     /// starts on the one last used).
     pub fn default_machine(&self) -> Option<&str> {
@@ -124,7 +125,7 @@ impl Machines {
         }
     }
 
-    /// Your machines: ZigZag's that you have, then those you've made.
+    /// Your machines: BlazeStitch's that you have, then those you've made.
     pub fn yours(&self) -> Vec<&Profile> {
         self.added
             .iter()
@@ -146,7 +147,7 @@ impl Machines {
         true
     }
 
-    /// Make machine `id` one of yours (one of ZigZag's, chosen or added
+    /// Make machine `id` one of yours (one of BlazeStitch's, chosen or added
     /// from the catalogue). True if it wasn't.
     pub fn adopt(&mut self, id: &str) -> bool {
         if !self.adopt_unsaved(id) {
@@ -156,7 +157,7 @@ impl Machines {
         true
     }
 
-    /// Take machine `id` off your machines: one of ZigZag's goes back to
+    /// Take machine `id` off your machines: one of BlazeStitch's goes back to
     /// the catalogue, one you made is forgotten. The app's machine, if it
     /// was this one, becomes your first.
     pub fn let_go(&mut self, id: &str) {
@@ -173,14 +174,14 @@ impl Machines {
         self.save();
     }
 
-    /// The model of ZigZag's that machine `p` is (or was made from), if
+    /// The model of BlazeStitch's that machine `p` is (or was made from), if
     /// it's one.
     pub fn model_of<'a>(&'a self, p: &'a Profile) -> Option<&'a Profile> {
         let id = p.based_on.as_deref().unwrap_or(&p.id);
         profile::builtin().iter().find(|b| b.id == id)
     }
 
-    /// Model `id` of ZigZag's added to your machines: as it comes the
+    /// Model `id` of BlazeStitch's added to your machines: as it comes the
     /// first time, then (another of the same machine) yours, named with a
     /// number to tell it apart. Its id.
     pub fn add_model(&mut self, id: &str) -> Option<String> {
@@ -206,7 +207,7 @@ impl Machines {
         Some(new)
     }
 
-    /// One of ZigZag's machines you have, made yours to change: a copy
+    /// One of BlazeStitch's machines you have, made yours to change: a copy
     /// under the same name, in its place (the app's machine and the
     /// default follow). Its id; one already yours keeps its own.
     pub fn make_own(&mut self, id: &str) -> Option<String> {
@@ -284,12 +285,12 @@ impl Machines {
         let _ = crate::safe_write::write(path, serde_json::to_string_pretty(&v).unwrap_or_default().as_bytes());
     }
 
-    /// Every machine: ZigZag's, then yours.
+    /// Every machine: BlazeStitch's, then yours.
     pub fn all(&self) -> impl Iterator<Item = &Profile> {
         profile::builtin().iter().chain(&self.mine)
     }
 
-    /// The brand a machine is listed under: yours under [`YOURS`], ZigZag's
+    /// The brand a machine is listed under: yours under [`YOURS`], BlazeStitch's
     /// under its maker.
     pub fn brand_of(&self, p: &Profile) -> String {
         if self.is_mine(&p.id) {
@@ -355,7 +356,7 @@ impl Machines {
 
 impl Machines {
     /// Put one of your machines, changed, in place of what it was (by its
-    /// id). False if it isn't one of yours: ZigZag's own aren't changed.
+    /// id). False if it isn't one of yours: BlazeStitch's own aren't changed.
     pub fn replace(&mut self, p: Profile) -> bool {
         match self.mine_mut(&p.id.clone()) {
             Some(m) => {
@@ -378,7 +379,7 @@ impl Machines {
                 id: new.clone(),
                 name,
                 // (Yours now: where its values came from, and whether
-                // they've been sewn with, is no longer ZigZag's to say.)
+                // they've been sewn with, is no longer BlazeStitch's to say.)
                 source: String::new(),
                 tested: false,
                 based_on,
@@ -389,7 +390,7 @@ impl Machines {
     }
 
     /// A machine of your own that starts as a copy of machine `id` (one of
-    /// ZigZag's or one of yours). Its id, or `None` if there's no such
+    /// BlazeStitch's or one of yours). Its id, or `None` if there's no such
     /// machine.
     pub fn duplicate(&mut self, id: &str) -> Option<String> {
         let new = self.duplicate_unsaved(id)?;

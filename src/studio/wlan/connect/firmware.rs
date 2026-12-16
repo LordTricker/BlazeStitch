@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! A manual update always targets the release and stick the user confirmed.
 //! The server keeps the job through the reboot, including across Studio restarts.
 use super::*;
@@ -212,7 +213,7 @@ impl Stick {
                         dialog::body(ui, &message);
                         ui.collapsing(tr("Details"), |ui| {
                             let text = format!(
-                                "ZigZag Connect · {current} / {version}\ncode={reason}\njob={id}"
+                                "BlazeStitch Connect · {current} / {version}\ncode={reason}\njob={id}"
                             );
                             transfer::diagnostics(ui, text);
                         });

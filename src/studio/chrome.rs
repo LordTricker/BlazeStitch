@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Window chrome: the unified title bar / toolbar, the tool strip, and the
 //! status bar with the stitch player.
 
@@ -178,7 +179,7 @@ impl Studio {
                             self.request_fit();
                         }
                     });
-                // (To the left of the rest, when there's a newer ZigZag.)
+                // (To the left of the rest, when there's a newer BlazeStitch.)
                 ui.add_space(crate::theme::space::XS);
                 self.update_button(ui);
             });
@@ -779,7 +780,7 @@ impl Studio {
                     && self.ai()
                     && self.mcp.is_some()
                     && self.agent.installed(self.agent.kind, ui.ctx()) == Some(true);
-                // ZigZag fixes what needs no judgement itself, agent or none.
+                // BlazeStitch fixes what needs no judgement itself, agent or none.
                 // (Fix All is the menu's Auto-Fix All: every issue's first fix.)
                 let can_fix = n > 0 && can_auto;
                 // The title, staying put while the list scrolls under it: a

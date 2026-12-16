@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Prompt an AI agent from inside the app (like Paper's in-app agent): the
 //! Claude Code or Codex CLI runs in the background, connected to this
 //! studio's MCP server, so its tool calls edit the open design live. It
@@ -1358,9 +1359,9 @@ const IDEAS_ROOM: f32 = 300.0;
 const SHOWN_TURNS: usize = 3;
 
 /// Extra instructions for the agent, on top of the MCP server's own.
-const BRIEF: &str = "You are the design agent inside ZigZag, a machine-embroidery editor. \
+const BRIEF: &str = "You are the design agent inside BlazeStitch, a machine-embroidery editor. \
 The person is watching the canvas while you work. Make the design they ask for on the open document \
-using the ZigZag MCP tools (get_design first; add_svg for artwork you write as SVG, add_text for lettering, \
+using the BlazeStitch MCP tools (get_design first; add_svg for artwork you write as SVG, add_text for lettering, \
 transform_objects to size and place, set_object for stitch types and thread colors). Keep everything inside the hoop. \
 Draw with as much detail as the subject needs and the size allows: thread sets minimums, not a style. \
 A filled detail needs to be at least about 1.5 mm across and a satin column 1 to 7 mm wide; finer lines \
@@ -1401,7 +1402,7 @@ about its real size. Fix what it finds that you can without taking out shading, 
 types it suggests (a narrow band as satin) and the fill angles it suggests (rows along a piece's length for flow, \
 touching pieces set apart for dimension), keeping each change that reads better close up. Then review once more to check them and finish: don't start another round \
 (only put back a change that made things worse), and say in your summary what's left and why, and what it costs to sew (threads, trims). \
-With a tool's result ZigZag may add a note on your time, or on problems to leave: it's from the studio, so do as it says. Ask the person to choose only when there really are different ways to go or a trade-off that's theirs to weigh (fewer stops to cut the thread against some thread showing, two looks that are both fine): most replies need no choice, and when one way is clearly better and costs nothing they'd see, just do it. An optional change worth their while is always offered, never only mentioned in your summary (not \"optional X could …; I left it unchanged\"): one such change is offered as one choice, which shows as a question with a button for it and one for Not now. Then, at most one question in a reply, it goes to them with offer_choices: your question and a few options, each with its exact steps; they click one and it's made (an option to do them all, and one to keep it as it is, are added for you). Keep it short, so it fits the panel: up to four options, each a few words with one short sentence under it. Write it so a beginner understands the impact: each option in everyday words, and what they'd see on the fabric and what it means for sewing (\"the machine stops to cut the thread 27 times instead of 89, so it sews faster, but a few short lines of thread will show on the trunk\"), no setting names or unexplained jargon. Don't make those changes yourself, and don't only describe them. \
+With a tool's result BlazeStitch may add a note on your time, or on problems to leave: it's from the studio, so do as it says. Ask the person to choose only when there really are different ways to go or a trade-off that's theirs to weigh (fewer stops to cut the thread against some thread showing, two looks that are both fine): most replies need no choice, and when one way is clearly better and costs nothing they'd see, just do it. An optional change worth their while is always offered, never only mentioned in your summary (not \"optional X could …; I left it unchanged\"): one such change is offered as one choice, which shows as a question with a button for it and one for Not now. Then, at most one question in a reply, it goes to them with offer_choices: your question and a few options, each with its exact steps; they click one and it's made (an option to do them all, and one to keep it as it is, are added for you). Keep it short, so it fits the panel: up to four options, each a few words with one short sentence under it. Write it so a beginner understands the impact: each option in everyday words, and what they'd see on the fabric and what it means for sewing (\"the machine stops to cut the thread 27 times instead of 89, so it sews faster, but a few short lines of thread will show on the trunk\"), no setting names or unexplained jargon. Don't make those changes yourself, and don't only describe them. \
 When they ask to clean up, refine, improve or add detail to something already there, work from what's there: \
 look at it close up first (render_preview with artwork and object), keep what's good about its shapes and improve them \
 (edit_path to reshape, set_object for its stitching) and add layers on top (shading, highlights, fur or feather lines, \
@@ -1410,7 +1411,7 @@ at least as much detail as it began with, unless they asked for it simpler. \
 When they ask for options, alternatives or a few versions, make them with start_variants and save_variant: \
 the person sees them side by side with the original and picks one (show_comparison shows them again, or puts them away). \
 Some people want to learn to do a thing themselves rather than have it done. Showing how, in a lesson carried out in the \
-window, is another agent's work: ZigZag's teacher, which has its own conversation with the person and gets their message \
+window, is another agent's work: BlazeStitch's teacher, which has its own conversation with the person and gets their message \
 whenever they ask to be taught or have teaching mode on. You give no lessons and have no tool for them, and you aren't asked \
 to. When they ask how something is done, why something is as it is, \
 or how they'd put it right (something they could do by hand in the window), ask which they'd like with ask_teach_or_do \
@@ -1470,7 +1471,7 @@ fn login_path() -> Option<String> {
     Some(s[a..b].to_string())
 }
 
-/// Held by a test that points `ZIGZAG_CLAUDE` at a stand-in, for as long as
+/// Held by a test that points `BLAZESTITCH_CLAUDE` at a stand-in, for as long as
 /// it's set: the environment is the whole process's, and tests run side by
 /// side.
 #[cfg(test)]
@@ -1511,10 +1512,10 @@ fn install_dirs(os: Os, home: &str, appdata: Option<&str>, local: Option<&str>) 
     dirs
 }
 
-/// Where `kind`'s program is: $ZIGZAG_<NAME> (for tests, if it's there), the login PATH,
+/// Where `kind`'s program is: $BLAZESTITCH_<NAME> (for tests, if it's there), the login PATH,
 /// this process's PATH, then the usual install places.
 fn locate(kind: AgentKind, login: Option<&str>) -> Option<PathBuf> {
-    let env = format!("ZIGZAG_{}", kind.key().to_uppercase());
+    let env = format!("BLAZESTITCH_{}", kind.key().to_uppercase());
     // (Not there yet counts as not installed: a test copy watching for an
     // install to land there.)
     if let Some(p) = std::env::var_os(env) {
@@ -1915,10 +1916,10 @@ impl AgentState {
         let turns = news.join(" ");
         Some(match role {
             Role::Teacher => format!(
-                "Since you last had this chat, the person has been with ZigZag's work agent (another agent, which makes what they ask for and changes the design; it shares no conversation with you, and this note is all you know of it). {turns} The design may not be as you last read it: read it again (get_design) before a lesson."
+                "Since you last had this chat, the person has been with BlazeStitch's work agent (another agent, which makes what they ask for and changes the design; it shares no conversation with you, and this note is all you know of it). {turns} The design may not be as you last read it: read it again (get_design) before a lesson."
             ),
             Role::Work => format!(
-                "Since you last had this chat, the person has been with ZigZag's teacher (another agent, which demonstrates real actions in the window; it shares no conversation with you, and this note is all you know of it). {turns} A lesson's steps are carried out in the window, so the design may not be as you last read it (unless the lesson was shown on a copy beside it): read it again (get_design) before changing anything."
+                "Since you last had this chat, the person has been with BlazeStitch's teacher (another agent, which demonstrates real actions in the window; it shares no conversation with you, and this note is all you know of it). {turns} A lesson's steps are carried out in the window, so the design may not be as you last read it (unless the lesson was shown on a copy beside it): read it again (get_design) before changing anything."
             ),
         })
     }
@@ -2167,7 +2168,7 @@ impl AgentState {
         self.lookup = None;
     }
 
-    /// Once, when ZigZag first knows which agents are here: the panel opens
+    /// Once, when BlazeStitch first knows which agents are here: the panel opens
     /// on the agent last used (saved in agent.json), or, when that one isn't
     /// installed, the first that is (and remembers it). Setup shows only
     /// when none is. (Only then: an agent picked later shows its own setup.)
@@ -2244,7 +2245,7 @@ impl AgentState {
         match self.kind {
             AgentKind::Claude => {
                 let config = serde_json::json!({
-                    "mcpServers": { "zigzag": { "type": "http", "url": mcp_url } }
+                    "mcpServers": { "blazestitch": { "type": "http", "url": mcp_url } }
                 });
                 cmd.args(["-p", "--output-format", "stream-json", "--verbose"])
                     .args(["--mcp-config", &config.to_string(), "--strict-mcp-config"])
@@ -2275,16 +2276,16 @@ impl AgentState {
                 for p in &self.sending_images {
                     cmd.arg(format!("--image={}", p.display()));
                 }
-                // Only ZigZag's tools, as Claude Code is given: none of the
+                // Only BlazeStitch's tools, as Claude Code is given: none of the
                 // person's own plugins, apps or tool servers (a browser, a
                 // JS runner…), which go off looking for things on the web
-                // and fail in ways that read as ZigZag's. (A setting this
+                // and fail in ways that read as BlazeStitch's. (A setting this
                 // Codex doesn't know is ignored.)
                 for f in ["plugins", "apps", "browser_use", "computer_use"] {
                     cmd.arg("-c").arg(format!("features.{f}=false"));
                 }
                 for name in self.codex_servers() {
-                    if name != "zigzag" {
+                    if name != "blazestitch" {
                         cmd.arg("-c")
                             .arg(format!("mcp_servers.{name}.enabled=false"));
                     }
@@ -2361,7 +2362,7 @@ impl AgentState {
         cmd
     }
 
-    /// The folder the agent runs in: one of ZigZag's own, beside its
+    /// The folder the agent runs in: one of BlazeStitch's own, beside its
     /// settings. Antigravity has one inside it, for the files that set
     /// it up (Codex would read its AGENTS.md too).
     fn work_dir(&self) -> PathBuf {
@@ -2502,7 +2503,7 @@ impl AgentState {
             .ok()
             .and_then(|e| {
                 e.parent()
-                    .map(|d| d.join(format!("zigzag-mcp{}", std::env::consts::EXE_SUFFIX)))
+                    .map(|d| d.join(format!("blazestitch-mcp{}", std::env::consts::EXE_SUFFIX)))
             })
             .filter(|p| p.is_file());
         // (`panel`: these calls are this panel's agent's; `role`: which
@@ -2849,11 +2850,11 @@ fn claude_event(v: &Value, session: &mut Option<String>) -> Vec<(Option<String>,
 /// What to say when one of Codex's tool calls (to MCP server `server`)
 /// failed with `message`.
 fn codex_tool_error(server: &str, tool: &str, message: &str) -> String {
-    // Only ZigZag's tools are approved here: another server's failure (a
+    // Only BlazeStitch's tools are approved here: another server's failure (a
     // tool of Codex's own, from the person's plugins) is said as it is,
     // its first line, under its server's name. (Its words may well mention
     // cancelling without being about approval.)
-    if !server.is_empty() && server != "zigzag" {
+    if !server.is_empty() && server != "blazestitch" {
         let first = message
             .lines()
             .map(str::trim)
@@ -2878,7 +2879,7 @@ fn codex_tool_error(server: &str, tool: &str, message: &str) -> String {
         // Approval needed, and nobody to ask: Codex's exec refuses the call
         // ("user cancelled…" or "…requires approval, but approval policy is
         // never", by version).
-        return tr("Codex cancelled the edit: it wanted approval for ZigZag's tools, which it can't ask for when run from here. Updating Codex (`npm i -g @openai/codex`) should fix it.").into();
+        return tr("Codex cancelled the edit: it wanted approval for BlazeStitch's tools, which it can't ask for when run from here. Updating Codex (`npm i -g @openai/codex`) should fix it.").into();
     }
     if message.is_empty() {
         tr!("{tool} failed.", tool = tool)
@@ -2892,7 +2893,7 @@ fn codex_tool_error(server: &str, tool: &str, message: &str) -> String {
 /// that's on screen there, to put it right from, and goes on to; the
 /// person is told which step, in a sentence.
 fn tool_failure(server: &str, tool: &str, message: &str) -> Entry {
-    if matches!(server, "" | "zigzag") && tool == "teach" && message.starts_with("Step ") {
+    if matches!(server, "" | "blazestitch") && tool == "teach" && message.starts_with("Step ") {
         return Entry::Info(crate::teach::for_person(message));
     }
     Entry::Error(codex_tool_error(server, tool, message))
@@ -3006,10 +3007,10 @@ fn codex_event(v: &Value, session: &mut Option<String>) -> Vec<(Option<String>, 
     out
 }
 
-/// Antigravity's run settings (`--settings`, never saved): only ZigZag's
+/// Antigravity's run settings (`--settings`, never saved): only BlazeStitch's
 /// tools. Its shell, file writes and the web are refused outright; reading
 /// a file is let through only for the images going with the prompt and
-/// for the descriptions it keeps of ZigZag's tools (under `home`). Anything
+/// for the descriptions it keeps of BlazeStitch's tools (under `home`). Anything
 /// else it would ask about, and run like this there's nobody to ask, so
 /// it's refused too. `agentMode` "" is its default mode: `auto` (its usual
 /// for `-p`) would approve things by itself.
@@ -3041,11 +3042,11 @@ fn agy_settings(home: &str, images: &[PathBuf]) -> Value {
     })
 }
 
-/// Set up Antigravity's folder for a run: its MCP servers (just ZigZag's,
+/// Set up Antigravity's folder for a run: its MCP servers (just BlazeStitch's,
 /// at `mcp_url`: the port can change from one launch to the next) in
-/// `.agents/mcp_config.json`, and ZigZag's brief as the folder's
+/// `.agents/mcp_config.json`, and BlazeStitch's brief as the folder's
 /// `AGENTS.md`, which it reads as standing instructions. It has no flags
-/// for either. ZigZag's tools are loaded up front ("eager"), so it calls
+/// for either. BlazeStitch's tools are loaded up front ("eager"), so it calls
 /// them by name rather than looking each one up first.
 fn write_agy_workspace(dir: &std::path::Path, mcp_url: &str, brief: &str, role: Role) {
     let tools: serde_json::Map<String, Value> = crate::tools::specs_for(crate::tools::cached_tool_specs(), Some(role))
@@ -3056,7 +3057,7 @@ fn write_agy_workspace(dir: &std::path::Path, mcp_url: &str, brief: &str, role: 
         .map(|n| (n.to_string(), serde_json::json!({ "eager": true })))
         .collect();
     let config = serde_json::json!({
-        "mcpServers": { "zigzag": { "serverUrl": mcp_url, "tools": tools } }
+        "mcpServers": { "blazestitch": { "serverUrl": mcp_url, "tools": tools } }
     });
     let agents = dir.join(".agents");
     let _ = std::fs::create_dir_all(&agents);
@@ -3107,7 +3108,7 @@ impl AgyStream {
     }
 }
 
-/// A tool's name as Antigravity gives it, as ZigZag's (`mcp_zigzag_add_svg`
+/// A tool's name as Antigravity gives it, as BlazeStitch's (`mcp_zigzag_add_svg`
 /// is `add_svg`).
 fn agy_tool_name(n: &str) -> String {
     tool_name(n.trim_start_matches("mcp_zigzag_"))
@@ -3917,7 +3918,7 @@ impl Studio {
             self.ws.status = tr("Waiting for the stitches, then asking the agent…").into();
             return;
         }
-        // What needs no judgement first, by ZigZag itself: the agent is
+        // What needs no judgement first, by BlazeStitch itself: the agent is
         // asked about what's left.
         if !fixed && self.ws.has_fixes(&self.ed) {
             // (Each fix plans the design again: one slow to plan has them
@@ -3947,7 +3948,7 @@ impl Studio {
             lines.push(format!("{}. {what}: {}", k + 1, issue.message));
         }
         let prompt = format!(
-            "Fix these problems the studio found in the design (its Issues list). ZigZag has already fixed what needed no judgement (fix_issues); these are what's left:\n\n{}\n\nChange only what each one needs, and keep the design looking as it does. If one can't be fixed without making something else worse, leave it and say why.",
+            "Fix these problems the studio found in the design (its Issues list). BlazeStitch has already fixed what needed no judgement (fix_issues); these are what's left:\n\n{}\n\nChange only what each one needs, and keep the design looking as it does. If one can't be fixed without making something else worse, leave it and say why.",
             lines.join("\n")
         );
         if !objects.is_empty() {
@@ -4833,7 +4834,7 @@ impl Studio {
         // (The end of a sentence: "…the studio's MCP server, which {why}.")
         self.agent.mcp_off = addr.is_none().then(|| match (&self.mcp_ui.start_error, self.mcp_ui.port) {
             (Some(e), Some(port)) => tr!(
-                "couldn't start on port {port} ({error}): another copy of ZigZag may be using it. Quit that one, or pick another port in Settings and reopen ZigZag",
+                "couldn't start on port {port} ({error}): another copy of BlazeStitch may be using it. Quit that one, or pick another port in Settings and reopen BlazeStitch",
                 port = port,
                 error = e
             ),
@@ -5637,7 +5638,7 @@ fn guide_row(ui: &mut egui::Ui) {
     }
 }
 
-/// No agent to run yet: each one ZigZag works with, to install (or use, if
+/// No agent to run yet: each one BlazeStitch works with, to install (or use, if
 /// it's here already), with how to do it in a terminal folded away.
 fn install_steps(ui: &mut egui::Ui, a: &mut AgentState) {
     use crate::agent_setup::Step;
@@ -5687,7 +5688,7 @@ fn install_steps(ui: &mut egui::Ui, a: &mut AgentState) {
             p.warning,
             Icon::Warning,
             &tr!(
-                "The installer finished, but ZigZag can't find `{program}` yet. Quit ZigZag and open it again.",
+                "The installer finished, but BlazeStitch can't find `{program}` yet. Quit BlazeStitch and open it again.",
                 program = a.kind.program()
             ),
         );
@@ -6074,11 +6075,11 @@ mod tests {
     #[test]
     fn codex_runs_with_only_zigzags_tools() {
         let json = r#"[{"name":"node_repl","enabled":true},{"name":"computer-use","enabled":false},
-            {"name":"cua_repl"},{"name":"zigzag","enabled":true},{"name":"bad name;rm","enabled":true}]"#;
+            {"name":"cua_repl"},{"name":"blazestitch","enabled":true},{"name":"bad name;rm","enabled":true}]"#;
         let servers = parse_codex_servers(json);
         assert_eq!(
             servers,
-            ["node_repl", "cua_repl", "zigzag"],
+            ["node_repl", "cua_repl", "blazestitch"],
             "on, and safe to name"
         );
         assert!(parse_codex_servers("nope").is_empty());
@@ -6841,8 +6842,8 @@ mod tests {
         let mut s = None;
         let lines = [
             json!({"type":"thread.started","thread_id":"t1"}),
-            json!({"type":"item.started","item":{"id":"1","type":"mcp_tool_call","server":"zigzag","tool":"add_text","arguments":{"text":"CAMP"},"status":"in_progress"}}),
-            json!({"type":"item.completed","item":{"id":"1","type":"mcp_tool_call","server":"zigzag","tool":"add_text","status":"failed","error":{"message":"bad"}}}),
+            json!({"type":"item.started","item":{"id":"1","type":"mcp_tool_call","server":"blazestitch","tool":"add_text","arguments":{"text":"CAMP"},"status":"in_progress"}}),
+            json!({"type":"item.completed","item":{"id":"1","type":"mcp_tool_call","server":"blazestitch","tool":"add_text","status":"failed","error":{"message":"bad"}}}),
             json!({"type":"item.completed","item":{"id":"2","type":"agent_message","text":"Added CAMP."}}),
             json!({"type":"error","message":"Reconnecting... 1/5"}),
             json!({"type":"turn.completed","usage":{}}),
@@ -6870,9 +6871,9 @@ mod tests {
 
     #[test]
     fn a_tool_that_refuses_a_codex_call_says_why_in_its_own_words() {
-        // ZigZag's answer to a call it can't do comes back as the call's
+        // BlazeStitch's answer to a call it can't do comes back as the call's
         // result, marked failed, with no error of Codex's own.
-        let l = json!({"type":"item.completed","item":{"id":"1","type":"mcp_tool_call","server":"zigzag","tool":"set_object","status":"failed","error":null,
+        let l = json!({"type":"item.completed","item":{"id":"1","type":"mcp_tool_call","server":"blazestitch","tool":"set_object","status":"failed","error":null,
             "result":{"content":[{"type":"text","text":"no object named 'Face_mask'. Objects: Face mask, Mouth"}],"structured_content":null}}});
         let out = codex_event(&l, &mut None);
         assert_eq!(
@@ -6882,7 +6883,7 @@ mod tests {
             )
         );
         // With nothing said at all, it's still said that it failed.
-        let l = json!({"type":"item.completed","item":{"id":"2","type":"mcp_tool_call","server":"zigzag","tool":"set_object","status":"failed"}});
+        let l = json!({"type":"item.completed","item":{"id":"2","type":"mcp_tool_call","server":"blazestitch","tool":"set_object","status":"failed"}});
         assert_eq!(
             codex_event(&l, &mut None)[1].1,
             Entry::Error("set_object failed.".into())
@@ -6893,11 +6894,11 @@ mod tests {
     fn a_failed_batch_says_its_error_not_its_whole_answer() {
         let answer = r#"{"error":"Step 3 (edit_path) failed: edit 1: no such point. Nothing was changed.","results":[{"step":0,"tool":"move_object","result":"Sewing order: a → b"}]}"#;
         assert_eq!(
-            codex_tool_error("zigzag", "batch", answer),
+            codex_tool_error("blazestitch", "batch", answer),
             "batch: Step 3 (edit_path) failed: edit 1: no such point. Nothing was changed."
         );
         assert_eq!(
-            codex_tool_error("zigzag", "set_object", "no object called x"),
+            codex_tool_error("blazestitch", "set_object", "no object called x"),
             "set_object: no object called x"
         );
     }
@@ -6934,8 +6935,8 @@ mod tests {
         {
             let id = k.to_string();
             for l in [
-                json!({"type":"item.started","item":{"id":id,"type":"mcp_tool_call","server":"zigzag","tool":tool,"arguments":{},"status":"in_progress"}}),
-                json!({"type":"item.completed","item":{"id":id,"type":"mcp_tool_call","server":"zigzag","tool":tool,"status":"failed","error":{"message": if k == 1 { "user cancelled MCP tool call" } else { "MCP tool call requires approval, but approval policy is never" }}}}),
+                json!({"type":"item.started","item":{"id":id,"type":"mcp_tool_call","server":"blazestitch","tool":tool,"arguments":{},"status":"in_progress"}}),
+                json!({"type":"item.completed","item":{"id":id,"type":"mcp_tool_call","server":"blazestitch","tool":tool,"status":"failed","error":{"message": if k == 1 { "user cancelled MCP tool call" } else { "MCP tool call requires approval, but approval policy is never" }}}}),
             ] {
                 for (id, e) in codex_event(&l, &mut s) {
                     a.push(id, e);
@@ -7004,7 +7005,7 @@ mod tests {
             use std::os::unix::fs::PermissionsExt;
             std::fs::set_permissions(&fake, std::fs::Permissions::from_mode(0o755)).unwrap();
         }
-        unsafe { std::env::set_var("ZIGZAG_CLAUDE", &fake) };
+        unsafe { std::env::set_var("BLAZESTITCH_CLAUDE", &fake) };
         let mut a = AgentState {
             kind: AgentKind::Claude,
             path: Some(None),
@@ -7046,7 +7047,7 @@ mod tests {
             }
             std::thread::sleep(Duration::from_millis(20));
         }
-        unsafe { std::env::remove_var("ZIGZAG_CLAUDE") };
+        unsafe { std::env::remove_var("BLAZESTITCH_CLAUDE") };
         let _ = std::fs::remove_dir_all(&dir);
         assert!(gone, "the program the launcher started ended too");
         assert_eq!(a.log.last(), Some(&Entry::Error("Stopped.".into())));
@@ -7103,7 +7104,7 @@ mod tests {
             use std::os::unix::fs::PermissionsExt;
             std::fs::set_permissions(&fake, std::fs::Permissions::from_mode(0o755)).unwrap();
         }
-        unsafe { std::env::set_var("ZIGZAG_CLAUDE", &fake) };
+        unsafe { std::env::set_var("BLAZESTITCH_CLAUDE", &fake) };
         let mut h = studio();
         h.state_mut().agent.kind = AgentKind::Claude;
         h.state_mut().agent.config = None;
@@ -7125,7 +7126,7 @@ mod tests {
         assert!(h.state().agent.running(), "sent");
         assert!(h.state().agent.prompt.is_empty());
         h.state_mut().agent.stop();
-        unsafe { std::env::remove_var("ZIGZAG_CLAUDE") };
+        unsafe { std::env::remove_var("BLAZESTITCH_CLAUDE") };
     }
 
     #[test]
@@ -7160,7 +7161,7 @@ mod tests {
             use std::os::unix::fs::PermissionsExt;
             std::fs::set_permissions(&fake, std::fs::Permissions::from_mode(0o755)).unwrap();
         }
-        unsafe { std::env::set_var("ZIGZAG_CLAUDE", &fake) };
+        unsafe { std::env::set_var("BLAZESTITCH_CLAUDE", &fake) };
         let mut h = studio();
         h.state_mut().agent.kind = AgentKind::Claude;
         h.state_mut().agent.config = None;
@@ -7201,7 +7202,7 @@ mod tests {
         assert!(h.state().agent.queued.is_empty());
         assert_eq!(h.state().agent.prompt, "half wri", "the draft stays");
         h.state_mut().agent.stop();
-        unsafe { std::env::remove_var("ZIGZAG_CLAUDE") };
+        unsafe { std::env::remove_var("BLAZESTITCH_CLAUDE") };
         let _ = std::fs::remove_dir_all(&dir);
     }
 
@@ -7229,7 +7230,7 @@ mod tests {
             use std::os::unix::fs::PermissionsExt;
             std::fs::set_permissions(&fake, std::fs::Permissions::from_mode(0o755)).unwrap();
         }
-        unsafe { std::env::set_var("ZIGZAG_CLAUDE", &fake) };
+        unsafe { std::env::set_var("BLAZESTITCH_CLAUDE", &fake) };
         let mut h = studio();
         h.state_mut().agent.kind = AgentKind::Claude;
         h.state_mut().agent.config = None;
@@ -7279,7 +7280,7 @@ mod tests {
             use std::os::unix::fs::PermissionsExt;
             std::fs::set_permissions(&fake, std::fs::Permissions::from_mode(0o755)).unwrap();
         }
-        unsafe { std::env::set_var("ZIGZAG_CLAUDE", &fake) };
+        unsafe { std::env::set_var("BLAZESTITCH_CLAUDE", &fake) };
         let mut h = studio();
         h.state_mut().agent.kind = AgentKind::Claude;
         h.state_mut().agent.config = None;
@@ -7333,7 +7334,7 @@ mod tests {
         }
         assert_eq!(said(&h), ["make a badge", "in blue", "and bigger"]);
         h.state_mut().agent.stop();
-        unsafe { std::env::remove_var("ZIGZAG_CLAUDE") };
+        unsafe { std::env::remove_var("BLAZESTITCH_CLAUDE") };
         let _ = std::fs::remove_dir_all(&dir);
     }
 
@@ -7414,7 +7415,7 @@ mod tests {
         // Run it the way send() does.
         let ctx = egui::Context::default();
         a.prompt = "hello".into();
-        unsafe { std::env::set_var("ZIGZAG_CLAUDE", &fake) };
+        unsafe { std::env::set_var("BLAZESTITCH_CLAUDE", &fake) };
         a.send(Some("127.0.0.1:1".parse().unwrap()), &ctx);
         let _ = &mut cmd;
         for _ in 0..100 {
@@ -7432,7 +7433,7 @@ mod tests {
             a.log
         );
         assert!(matches!(a.log.last(), Some(Entry::Done(_))));
-        unsafe { std::env::remove_var("ZIGZAG_CLAUDE") };
+        unsafe { std::env::remove_var("BLAZESTITCH_CLAUDE") };
         let _ = std::fs::remove_dir_all(&dir);
     }
 
@@ -7489,7 +7490,7 @@ mod tests {
             use std::os::unix::fs::PermissionsExt;
             std::fs::set_permissions(&fake, std::fs::Permissions::from_mode(0o755)).unwrap();
         }
-        unsafe { std::env::set_var("ZIGZAG_CLAUDE", &fake) };
+        unsafe { std::env::set_var("BLAZESTITCH_CLAUDE", &fake) };
         let mut h = studio();
         h.state_mut().agent.kind = AgentKind::Claude;
         h.state_mut().agent.config = None;
@@ -7515,21 +7516,21 @@ mod tests {
         let told = send(&mut h, "make the sun red");
         assert!(told.contains("role=work") && told.contains("You are the design agent"), "{told}");
         assert!(!told.contains("--resume") && !told.contains("You are the teacher"), "{told}");
-        assert!(!told.contains("has been with ZigZag's"), "nothing to pass on yet: {told}");
+        assert!(!told.contains("has been with BlazeStitch's"), "nothing to pass on yet: {told}");
         assert_eq!((h.state().agent.role, h.state().agent.session.as_deref()), (Role::Work, Some("new1")));
         // Teaching mode on: the teacher, who starts a conversation of its
         // own (not the work agent's carried on), with its own brief and
         // a line on what the work agent was asked and answered.
         h.state_mut().prefs.teaching = true;
         let told = send(&mut h, "how do I make it blue?");
-        assert!(told.contains("role=teacher") && told.contains("You are the teacher inside ZigZag"), "{told}");
+        assert!(told.contains("role=teacher") && told.contains("You are the teacher inside BlazeStitch"), "{told}");
         assert!(
             h.state().agent.log.iter().any(|e| matches!(e, Entry::Info(t) if t.starts_with("The teacher answers from here"))),
             "the chat says who answers"
         );
         assert!(!told.contains("--resume"), "not the work agent's session: {told}");
         assert!(!told.contains("You are the design agent"), "nor its brief: {told}");
-        assert!(told.contains("has been with ZigZag's work agent"), "{told}");
+        assert!(told.contains("has been with BlazeStitch's work agent"), "{told}");
         assert!(told.contains("\\\"make the sun red\\\"") || told.contains("\"make the sun red\""), "{told}");
         assert!(told.contains("answer 1"), "{told}");
         let a = &h.state().agent;
@@ -7539,13 +7540,13 @@ mod tests {
         // pass on (the turn between was its own).
         let told = send(&mut h, "and thicker?");
         assert!(told.contains("role=teacher") && told.contains("--resume new2"), "{told}");
-        assert!(!told.contains("has been with ZigZag's"), "{told}");
+        assert!(!told.contains("has been with BlazeStitch's"), "{told}");
         // Off: the work agent again, its own session carried on, told in
         // a line what the teacher was asked; and nothing of teaching mode.
         h.state_mut().prefs.teaching = false;
         let told = send(&mut h, "now make it green");
         assert!(told.contains("role=work") && told.contains("--resume new1"), "{told}");
-        assert!(told.contains("has been with ZigZag's teacher"), "{told}");
+        assert!(told.contains("has been with BlazeStitch's teacher"), "{told}");
         assert!(told.contains("how do I make it blue?") && told.contains("and thicker?"), "{told}");
         assert!(!told.contains("Teaching mode") && !told.contains("You are the teacher inside"), "{told}");
         assert_eq!((h.state().agent.role, h.state().agent.session.as_deref()), (Role::Work, Some("new1")));
@@ -7562,7 +7563,7 @@ mod tests {
         assert!(a.session.is_none() && a.work_session().is_none() && a.role == Role::Work);
         let told = send(&mut h, "how do I add a border?");
         assert!(told.contains("role=work") && !told.contains("--resume") && !told.contains("has been with"), "{told}");
-        unsafe { std::env::remove_var("ZIGZAG_CLAUDE") };
+        unsafe { std::env::remove_var("BLAZESTITCH_CLAUDE") };
         let _ = std::fs::remove_dir_all(&dir);
     }
 
@@ -7603,12 +7604,12 @@ mod tests {
     #[test]
     fn a_lessons_failed_step_is_a_quiet_line_and_other_failures_are_warnings() {
         let long = "Step 7 couldn't be shown: nothing called \"Pink (085)\" is on screen. What is there (what's open in front first): #282828, Amber Red (333), Applique, and 155 more.";
-        match tool_failure("zigzag", "teach", long) {
+        match tool_failure("blazestitch", "teach", long) {
             Entry::Info(t) => assert_eq!(t, "Step 7 couldn't be shown: nothing called \"Pink (085)\" is on screen."),
             _ => panic!("a warning"),
         }
-        assert!(matches!(tool_failure("zigzag", "teach", "teach is called by itself"), Entry::Error(_)));
-        assert!(matches!(tool_failure("zigzag", "set_object", "Step 1 of what"), Entry::Error(_)));
+        assert!(matches!(tool_failure("blazestitch", "teach", "teach is called by itself"), Entry::Error(_)));
+        assert!(matches!(tool_failure("blazestitch", "set_object", "Step 1 of what"), Entry::Error(_)));
     }
 
     #[test]
@@ -7630,7 +7631,7 @@ mod tests {
         a.log.push(Entry::Tool("teach".into(), String::new(), Some(true)));
         a.log.push(Entry::Said("That's how.".into()));
         let note = a.turn_note(Role::Work).expect("the teacher's turn");
-        assert!(note.contains("has been with ZigZag's teacher") && note.contains("It gave a lesson in the window."), "{note}");
+        assert!(note.contains("has been with BlazeStitch's teacher") && note.contains("It gave a lesson in the window."), "{note}");
         assert!(!note.contains("make the sun red"), "not its own turns: {note}");
         // The few last turns only.
         for k in 0..6 {
@@ -7660,7 +7661,7 @@ mod tests {
             use std::os::unix::fs::PermissionsExt;
             std::fs::set_permissions(&fake, std::fs::Permissions::from_mode(0o755)).unwrap();
         }
-        unsafe { std::env::set_var("ZIGZAG_CLAUDE", &fake) };
+        unsafe { std::env::set_var("BLAZESTITCH_CLAUDE", &fake) };
         let mut h = studio();
         h.state_mut().agent.kind = AgentKind::Claude;
         h.state_mut().agent.config = None;
@@ -7724,7 +7725,7 @@ mod tests {
         // (It goes to the teacher, another agent: its own brief, its own
         // tools, and a line on what the work agent was asked.)
         assert!(told.contains("Teach me") && told.contains("chose to be shown how"), "{told}");
-        assert!(told.contains("role=teacher") && told.contains("You are the teacher inside ZigZag"), "{told}");
+        assert!(told.contains("role=teacher") && told.contains("You are the teacher inside BlazeStitch"), "{told}");
         assert!(!told.contains("You are the design agent"), "{told}");
         assert_eq!(h.state().agent.role, Role::Teacher);
         // Answered: it isn't asked again for that answer.
@@ -7763,7 +7764,7 @@ mod tests {
                 Some(Entry::TeachOrDo { task: "t".into(), asked: back })
             );
         }
-        unsafe { std::env::remove_var("ZIGZAG_CLAUDE") };
+        unsafe { std::env::remove_var("BLAZESTITCH_CLAUDE") };
         let _ = std::fs::remove_dir_all(&dir);
     }
 
@@ -8318,13 +8319,13 @@ mod tests {
             args.iter().any(|x| x == "features.plugins=false"),
             "{args:?}"
         );
-        // A tool that isn't ours, failing, isn't blamed on ZigZag.
+        // A tool that isn't ours, failing, isn't blamed on BlazeStitch.
         let v = json!({"type": "item.completed", "item": {"id": "item_1", "type": "mcp_tool_call",
             "server": "node_repl", "tool": "js", "status": "failed",
             "error": {"message": "fetch failed"}}});
         let said = codex_event(&v, &mut None);
         assert!(
-            matches!(&said[1].1, Entry::Error(m) if m.contains("node_repl") && m.contains("fetch failed") && !m.contains("ZigZag")),
+            matches!(&said[1].1, Entry::Error(m) if m.contains("node_repl") && m.contains("fetch failed") && !m.contains("BlazeStitch")),
             "{said:?}"
         );
     }
@@ -8393,10 +8394,10 @@ mod tests {
         h
     }
 
-    /// What ZigZag added to the answer to a call.
+    /// What BlazeStitch added to the answer to a call.
     fn note_of(r: &crate::mcp::ToolResult) -> Option<&str> {
         r.content.iter().find_map(|c| match c {
-            crate::mcp::Content::Text(t) => t.strip_prefix("Note from ZigZag: "),
+            crate::mcp::Content::Text(t) => t.strip_prefix("Note from BlazeStitch: "),
             _ => None,
         })
     }
@@ -8693,8 +8694,8 @@ mod tests {
             r#"{"event":"step_update","step_update":{"conversation_id":"c-42","step_index":2,"state":"ACTIVE","step_type":"tool","tool_name":"mcp_zigzag_get_design","tool_info":{"name":"mcp_zigzag_get_design","parameters":{}}}}"#,
             r#"{"event":"step_update","step_update":{"conversation_id":"c-42","step_index":2,"state":"ACTIVE","step_type":"tool","tool_name":"mcp_zigzag_get_design","tool_info":{"name":"mcp_zigzag_get_design","parameters":{}}}}"#,
             r#"{"event":"step_update","step_update":{"conversation_id":"c-42","step_index":2,"state":"DONE","step_type":"tool","tool_name":"mcp_zigzag_get_design","duration_seconds":0.4,"tool_info":{"name":"mcp_zigzag_get_design","parameters":{},"output":"{\"objects\":[]}"}}}"#,
-            r#"{"event":"step_update","step_update":{"conversation_id":"c-42","step_index":3,"state":"ACTIVE","step_type":"tool","tool_name":"call_mcp_tool","tool_info":{"name":"call_mcp_tool","parameters":{"server_name":"zigzag","tool_name":"set_object","arguments":{"object":1,"stitch":"satin"}}}}}"#,
-            r#"{"event":"step_update","step_update":{"conversation_id":"c-42","step_index":3,"state":"DONE","step_type":"tool","tool_name":"call_mcp_tool","tool_info":{"name":"call_mcp_tool","parameters":{"server_name":"zigzag","tool_name":"set_object","arguments":{"object":1,"stitch":"satin"}},"error":{"type":"TOOL_ERROR","message":"no object 1"}}}}"#,
+            r#"{"event":"step_update","step_update":{"conversation_id":"c-42","step_index":3,"state":"ACTIVE","step_type":"tool","tool_name":"call_mcp_tool","tool_info":{"name":"call_mcp_tool","parameters":{"server_name":"blazestitch","tool_name":"set_object","arguments":{"object":1,"stitch":"satin"}}}}}"#,
+            r#"{"event":"step_update","step_update":{"conversation_id":"c-42","step_index":3,"state":"DONE","step_type":"tool","tool_name":"call_mcp_tool","tool_info":{"name":"call_mcp_tool","parameters":{"server_name":"blazestitch","tool_name":"set_object","arguments":{"object":1,"stitch":"satin"}},"error":{"type":"TOOL_ERROR","message":"no object 1"}}}}"#,
             r#"{"event":"step_update","step_update":{"conversation_id":"c-42","step_index":4,"state":"ACTIVE","step_type":"agent_response","text_delta":"There's nothing to restyle yet."}}"#,
             r#"{"event":"result","result":{"conversation_id":"c-42","status":"SUCCESS","response":"Let me look at the design.There's nothing to restyle yet.","duration_seconds":12.2,"num_turns":1,"usage":{"total_tokens":10}}}"#,
         ]);
@@ -8773,18 +8774,18 @@ mod tests {
         for d in ["command(*)", "write_file(*)", "read_url(*)", "execute_url(*)", "download_url(*)"] {
             assert!(deny.contains(d), "{d} refused: {deny}");
         }
-        // Its folder: ZigZag's server on this launch's port, and the brief.
+        // Its folder: BlazeStitch's server on this launch's port, and the brief.
         let work = dir.join("agent").join("antigravity");
         let config: Value = serde_json::from_str(
             &std::fs::read_to_string(work.join(".agents/mcp_config.json")).unwrap(),
         )
         .unwrap();
         assert_eq!(
-            config["mcpServers"]["zigzag"]["serverUrl"],
+            config["mcpServers"]["blazestitch"]["serverUrl"],
             "http://127.0.0.1:4711/mcp?panel=1"
         );
         assert_eq!(config["mcpServers"].as_object().unwrap().len(), 1);
-        assert_eq!(config["mcpServers"]["zigzag"]["tools"]["add_svg"]["eager"], true);
+        assert_eq!(config["mcpServers"]["blazestitch"]["tools"]["add_svg"]["eager"], true);
         let brief = std::fs::read_to_string(work.join("AGENTS.md")).unwrap();
         assert!(brief.starts_with(BRIEF), "the brief");
         // An image going with the prompt can be read, and nothing else.
@@ -8840,11 +8841,11 @@ mod tests {
             ..Default::default()
         };
         a.found[AgentKind::Antigravity.index()] = Some(Some(fake.clone()));
-        unsafe { std::env::set_var("ZIGZAG_ANTIGRAVITY", &fake) };
+        unsafe { std::env::set_var("BLAZESTITCH_ANTIGRAVITY", &fake) };
         let ctx = egui::Context::default();
         a.prompt = "hello there".into();
         a.send(Some("127.0.0.1:1".parse().unwrap()), &ctx);
-        unsafe { std::env::remove_var("ZIGZAG_ANTIGRAVITY") };
+        unsafe { std::env::remove_var("BLAZESTITCH_ANTIGRAVITY") };
         let t = Instant::now();
         while a.running() && t.elapsed() < Duration::from_secs(20) {
             a.poll();

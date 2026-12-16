@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Studio-only raster work and GPU textures. One bounded worker, no fetching.
 use crate::app::Studio;
 use base64::{Engine, engine::general_purpose::STANDARD};
@@ -565,6 +566,7 @@ impl Studio {
             || self.ed.editing
             || self.layout.fields.is_some()
             || self.layout.offset_dialog.is_some()
+            || self.layout.outline_dialog.is_some()
             || self.layout.cleanup_dialog.is_some()
         {
             // Complete the active gesture first: its snapshot predates the

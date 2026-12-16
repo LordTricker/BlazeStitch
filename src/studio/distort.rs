@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Object › Distort & Transform: Illustrator's seven effects (Free Distort,
 //! Pucker & Bloat, Roughen, Transform, Tweak, Twist, Zig Zag), each a
 //! window that previews on the canvas as its settings change. The geometry
@@ -25,7 +26,7 @@ pub fn label(kind: Kind) -> &'static str {
         Kind::Transform => "Transform",
         Kind::Tweak => "Tweak",
         Kind::Twist => "Twist",
-        Kind::ZigZag => "Zig Zag",
+        Kind::BlazeStitch => "Zig Zag",
     }
 }
 
@@ -38,7 +39,7 @@ pub fn menu_label(kind: Kind) -> &'static str {
         Kind::Transform => "Transform…",
         Kind::Tweak => "Tweak…",
         Kind::Twist => "Twist…",
-        Kind::ZigZag => "Zig Zag…",
+        Kind::BlazeStitch => "Zig Zag…",
     }
 }
 
@@ -445,7 +446,7 @@ impl DistortDialog {
                     });
                 });
             }
-            Effect::ZigZag {
+            Effect::BlazeStitch {
                 size: v,
                 relative,
                 ridges,
@@ -792,7 +793,7 @@ mod tests {
         h.run_steps(2);
         let box_before = h.state().selection_bounds();
         assert_eq!(h.state().corner_widgets().len(), 4);
-        open(&mut h, &["sq"], Kind::ZigZag);
+        open(&mut h, &["sq"], Kind::BlazeStitch);
         h.get_by_label("Ridges");
         assert!(h.state().previewing());
         assert!(drawn(&h, "sq") > before, "the preview is on the canvas");
@@ -817,8 +818,8 @@ mod tests {
     fn ok_keeps_the_effect_live_and_the_window_opens_on_it_again() {
         let mut h = studio();
         let undo = h.state().ed.undo.len();
-        open(&mut h, &["sq"], Kind::ZigZag);
-        if let Effect::ZigZag { ridges, smooth, .. } = &mut dialog(&mut h).effect {
+        open(&mut h, &["sq"], Kind::BlazeStitch);
+        if let Effect::BlazeStitch { ridges, smooth, .. } = &mut dialog(&mut h).effect {
             (*ridges, *smooth) = (2, false);
         }
         h.run_steps(2);
@@ -827,7 +828,7 @@ mod tests {
         assert!(h.state().layout.distort_dialog.is_none());
         assert_eq!(h.state().ed.undo.len(), undo + 1, "{}", h.state().ws.status);
         assert_eq!(count(&h, "sq"), 12);
-        let want = Effect::ZigZag {
+        let want = Effect::BlazeStitch {
             size: 10.0,
             relative: false,
             ridges: 2,
@@ -840,15 +841,15 @@ mod tests {
             "still selected"
         );
         // Again: its settings, and OK with nothing changed is no edit.
-        open(&mut h, &["sq"], Kind::ZigZag);
+        open(&mut h, &["sq"], Kind::BlazeStitch);
         assert_eq!(dialog(&mut h).effect, want);
         h.get_by_label("Remove Effect");
         h.get_by_label("OK").click();
         h.run_steps(3);
         assert_eq!(h.state().ed.undo.len(), undo + 1);
         // Changed: ridges of the square, not of the ridges.
-        open(&mut h, &["sq"], Kind::ZigZag);
-        if let Effect::ZigZag { ridges, .. } = &mut dialog(&mut h).effect {
+        open(&mut h, &["sq"], Kind::BlazeStitch);
+        if let Effect::BlazeStitch { ridges, .. } = &mut dialog(&mut h).effect {
             *ridges = 4;
         }
         h.run_steps(2);
@@ -943,7 +944,7 @@ mod tests {
     #[test]
     fn an_open_line_takes_a_zig_zag_and_roughen_can_be_shuffled() {
         let mut h = studio();
-        open(&mut h, &["line"], Kind::ZigZag);
+        open(&mut h, &["line"], Kind::BlazeStitch);
         h.get_by_label("OK").click();
         h.run_steps(3);
         let p = path(&h, "line");

@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Settings › Checks: where Issues draws the line. The person's limits
 //! (how narrow a satin, how small a fill, how long a jump left uncut) for
 //! every design, beside the machine's, which come from Settings › Machines.
@@ -33,7 +34,7 @@ impl Studio {
     }
 
     /// The longest stitch the document's machine sews, mm, where its
-    /// format has a limit ZigZag knows.
+    /// format has a limit BlazeStitch knows.
     pub(crate) fn machine_longest_stitch(&self) -> Option<f64> {
         self.machine()
             .and_then(|p| p.format)

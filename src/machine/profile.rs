@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Machine profiles: what stays the same from design to design because the
 //! machine does. A profile is a name for a bundle of ordinary settings (the
 //! hoops the machine has, the file it reads, the shortest stitch it sews
@@ -33,14 +34,14 @@ pub struct Profile {
     pub min_stitch_mm: Option<f64>,
     /// The lock stitches it wants, if not the usual ones.
     pub lock: Option<Lock>,
-    /// How ZigZag sends a design straight to it (one of [`LINKS`]), if it
+    /// How BlazeStitch sends a design straight to it (one of [`LINKS`]), if it
     /// does: the rest take a file.
     pub link: Option<&'static str>,
     /// Where the values come from.
     pub source: String,
-    /// Someone has sewn on this machine from ZigZag with these values.
+    /// Someone has sewn on this machine from BlazeStitch with these values.
     pub tested: bool,
-    /// One of your own made from one of ZigZag's: that one's id (its
+    /// One of your own made from one of BlazeStitch's: that one's id (its
     /// model), so two of the same machine, named apart, still say what
     /// they are.
     pub based_on: Option<String>,
@@ -51,7 +52,7 @@ pub fn same_hoop(a: (f64, f64), b: (f64, f64)) -> bool {
     (a.0 - b.0).abs() < 0.005 && (a.1 - b.1).abs() < 0.005
 }
 
-/// The ways ZigZag sends a design straight to a machine instead of by a
+/// The ways BlazeStitch sends a design straight to a machine instead of by a
 /// file: what files and agents call each, and what people do. (A machine
 /// with one is offered Send; one without isn't.)
 pub const LINKS: [(&str, &str); 4] = [
@@ -124,7 +125,7 @@ impl Profile {
     }
 
     /// Read one machine. `None` without an id, a name or a hoop; a format
-    /// ZigZag doesn't write is left out, and a default hoop the machine
+    /// BlazeStitch doesn't write is left out, and a default hoop the machine
     /// doesn't have is its first.
     pub fn from_json(v: &Value) -> Option<Profile> {
         let id = v["id"].as_str().filter(|s| is_id(s))?.to_string();
@@ -317,7 +318,7 @@ pub fn builtin_hoops() -> &'static [(&'static str, &'static [(f64, f64)])] {
     generated::BUILTIN_HOOPS
 }
 
-/// The machines ZigZag comes with.
+/// The machines BlazeStitch comes with.
 pub fn builtin() -> &'static [Profile] {
     static BUILTIN: OnceLock<Vec<Profile>> = OnceLock::new();
     BUILTIN.get_or_init(|| {
@@ -368,7 +369,7 @@ mod tests {
                 "{}",
                 p.id
             );
-            // A format that's named is one ZigZag writes.
+            // A format that's named is one BlazeStitch writes.
             assert_eq!(v["format"].as_str(), p.format, "{}", p.id);
             assert!(
                 !p.source.is_empty(),
@@ -376,7 +377,7 @@ mod tests {
                 p.id
             );
         }
-        // Only what has been sewn from ZigZag says so.
+        // Only what has been sewn from BlazeStitch says so.
         let tested: Vec<&str> = builtin()
             .iter()
             .filter(|p| p.tested)
@@ -416,7 +417,7 @@ mod tests {
         let mut v = p.to_json();
         v["min_stitch_mm"] = json!(7.0);
         assert_eq!(Profile::from_json(&v).unwrap().min_stitch_mm, None);
-        // A default hoop the machine hasn't is its first; a format ZigZag
+        // A default hoop the machine hasn't is its first; a format BlazeStitch
         // doesn't write is none.
         let mut v = p.to_json();
         v["default_hoop"] = json!("90x90");

@@ -1,4 +1,5 @@
-//! Whether ZigZag has its AI features (Settings › General › AI): the Agent
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
+//! Whether BlazeStitch has its AI features (Settings › General › AI): the Agent
 //! panel, with its chats, comments and versions, and the server other
 //! agents connect to. Turned off, none of it shows, and none of it runs:
 //! agents at work stop, no agent's program is looked for, and nothing
@@ -10,9 +11,9 @@ use crate::dock::PanelId;
 use eframe::egui;
 use zigzag::{i18n::tr, tr};
 
-/// What agents that start ZigZag themselves (`--mcp-stdio`) are told.
+/// What agents that start BlazeStitch themselves (`--mcp-stdio`) are told.
 pub const OFF: &str =
-    "ZigZag's AI features are turned off. They're turned on in its Settings, under General.";
+    "BlazeStitch's AI features are turned off. They're turned on in its Settings, under General.";
 
 /// What turning them off does: said in Settings, and in the Agent panel
 /// where they can be turned off too.
@@ -367,7 +368,7 @@ mod tests {
         h.state_mut().prefs.agent_server = false;
         set(&mut h, true);
         assert!(h.state().mcp.is_none());
-        // Nor is there one when ZigZag was started without (--no-mcp).
+        // Nor is there one when BlazeStitch was started without (--no-mcp).
         h.state_mut().prefs.agent_server = true;
         h.state_mut().mcp_ui.port = None;
         h.state_mut().mcp_ui.from_settings = false;

@@ -1,6 +1,7 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Lettering fonts beyond the computer's own: a few that come with the app
 //! (in a `fonts` folder beside it), and the rest of zigzag.diy's catalogue,
-//! downloaded the first time they're wanted and kept in ZigZag's settings
+//! downloaded the first time they're wanted and kept in BlazeStitch's settings
 //! folder after that.
 //!
 //! The catalogue (`GET /v1/fonts`) lists each family's files at addresses
@@ -19,7 +20,7 @@ pub use zigzag::cloud::fonts::*;
 
 /// Where downloads and the catalogue are kept.
 fn cache_dir() -> Option<PathBuf> {
-    if let Some(d) = std::env::var_os("ZIGZAG_FONT_CACHE") {
+    if let Some(d) = std::env::var_os("BLAZESTITCH_FONT_CACHE") {
         return Some(PathBuf::from(d));
     }
     crate::dock::config_file("fonts")
@@ -67,7 +68,7 @@ fn add_outline_font_in(dir: &Path, path: &Path) -> Result<Vec<String>, String> {
     let mut probe = usvg::fontdb::Database::new();
     probe.load_font_data(bytes.clone());
     if probe.faces().next().is_none() {
-        return Err(tr("ZigZag can't read it as a font").to_string());
+        return Err(tr("BlazeStitch can't read it as a font").to_string());
     }
     // (Its faces, as far as their names can be read: a new weight or italic
     // of a family that's here already is added too, and said so.)
@@ -97,7 +98,7 @@ fn add_outline_font_in(dir: &Path, path: &Path) -> Result<Vec<String>, String> {
         if copied {
             let _ = std::fs::remove_file(&kept);
         }
-        return Err(tr("ZigZag can't read it as a font").to_string());
+        return Err(tr("BlazeStitch can't read it as a font").to_string());
     }
     let mut added: Vec<String> = zigzag::document::font_families()
         .into_iter()
@@ -156,7 +157,7 @@ fn bx_dir() -> Option<PathBuf> {
 }
 
 /// Add an Embrilliance BX font (see [`zigzag::formats::bx`]): read, a
-/// copy kept with ZigZag's fonts, and lettering can use it from now on
+/// copy kept with BlazeStitch's fonts, and lettering can use it from now on
 /// (one of the same name is replaced). The font, or why it can't be.
 pub fn add_bx_font(path: &std::path::Path) -> Result<std::sync::Arc<zigzag::formats::bx::BxFont>, String> {
     let dir = bx_dir().ok_or_else(|| tr("There's no folder to keep fonts in").to_string())?;
@@ -235,7 +236,7 @@ fn curl_get(url: &str) -> Result<Vec<u8>, String> {
         .args(["--proto", "=https,http", "--proto-redir", "=https"])
         .args(["--connect-timeout", "20"])
         .args(["--max-time", "120", "--max-filesize", "40000000"])
-        .args(["--user-agent", concat!("ZigZag/", env!("CARGO_PKG_VERSION"))])
+        .args(["--user-agent", concat!("BlazeStitch/", env!("CARGO_PKG_VERSION"))])
         .arg(url)
         .output()
         .map_err(|e| format!("curl: {e}"))?;
@@ -254,7 +255,7 @@ fn curl_get(url: &str) -> Result<Vec<u8>, String> {
 }
 
 /// The font store as the desktop has it: its settings folder, zigzag.diy
-/// (in ZigZag's own releases), and curl.
+/// (in BlazeStitch's own releases), and curl.
 pub fn font_store() -> FontStore {
     let mut s = FontStore::default();
     s.dir = cache_dir();
@@ -423,7 +424,7 @@ impl crate::app::Studio {
             title: tr!("{font} isn't on this computer", font = font),
             body: tr!(
                 "This design's lettering is set in {font}, which isn't installed here and \
-                 isn't one ZigZag can download. It's shown, and would sew, in a stand-in \
+                 isn't one BlazeStitch can download. It's shown, and would sew, in a stand-in \
                  font. Install {font} and open the design again to see it as it was made.",
                 font = font
             ),
@@ -572,7 +573,7 @@ impl crate::app::Studio {
                     family: f.clone(),
                     title: tr!("Couldn't download {font}", font = f),
                     body: tr!(
-                        "This lettering is set in {font}, which ZigZag couldn't download ({why}). \
+                        "This lettering is set in {font}, which BlazeStitch couldn't download ({why}). \
                          It's shown, and would sew, in a stand-in font until {font} is here.",
                         font = f,
                         why = why
@@ -750,7 +751,7 @@ mod tests {
         assert!(add_outline_font_in(&kept, &ttf).is_ok());
         assert!(kept.join(ttf.file_name().unwrap()).is_file());
         // A BX font, where the free ones are (see `zigzag::formats::bx`).
-        if let Some(samples) = std::env::var_os("ZIGZAG_BX_SAMPLES") {
+        if let Some(samples) = std::env::var_os("BLAZESTITCH_BX_SAMPLES") {
             let f = add_bx_font_in(&kept, &Path::new(&samples).join("Textured Font.bx")).unwrap();
             assert!(kept.join("Textured Font.bx").is_file());
             assert!(zigzag::formats::bx::names().contains(&f.name));

@@ -1,4 +1,4 @@
-﻿; ZigZag's own installer text (zh_Hans), after Inno Setup's (installer.iss).
+﻿; BlazeStitch's own installer text (zh_Hans), after Inno Setup's (installer.iss).
 ; UTF-8 with a byte order mark: Inno Setup needs it.
 ; Inno Setup has no Simplified Chinese of its own, so this one's wizard
 ; text is Default.isl's English, and so were its name and language ID:
@@ -12,4 +12,4 @@ LanguageID=$0804
 LanguageCodePage=936
 
 [CustomMessages]
-AddToPath=将 zigzag-cli 添加到 PATH，以便在终端中使用
+AddToPath=将 blazestitch-cli 添加到 PATH，以便在终端中使用

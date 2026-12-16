@@ -1,14 +1,15 @@
-//! Files the Mac asks ZigZag to open: a double-click in the Finder, Open
-//! With, a drop on the Dock icon, `open -a ZigZag file.svg`. The Finder
-//! doesn't put the file on the command line: it launches ZigZag (or finds
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
+//! Files the Mac asks BlazeStitch to open: a double-click in the Finder, Open
+//! With, a drop on the Dock icon, `open -a BlazeStitch file.svg`. The Finder
+//! doesn't put the file on the command line: it launches BlazeStitch (or finds
 //! it running) and sends it an "open documents" Apple Event. Those files
 //! open as tabs in the window, which comes to the front, the same way as
 //! files a later launch hands over (see `instance`).
 //!
 //! winit has the application delegate and doesn't pass this event on, so
-//! ZigZag takes it from the Apple Event manager instead. AppKit puts its own
+//! BlazeStitch takes it from the Apple Event manager instead. AppKit puts its own
 //! handler there while it finishes launching, before the event for the
-//! files ZigZag was launched with arrives: ZigZag's goes in on the
+//! files BlazeStitch was launched with arrives: BlazeStitch's goes in on the
 //! "will finish launching" notification, which comes in between.
 //!
 //! Elsewhere there's no such event, and nothing arrives here.
@@ -95,7 +96,7 @@ mod mac {
     define_class!(
         #[unsafe(super(NSObject))]
         #[thread_kind = MainThreadOnly]
-        #[name = "ZigZagOpenDocuments"]
+        #[name = "BlazeStitchOpenDocuments"]
         struct Opener;
 
         impl Opener {
@@ -183,7 +184,7 @@ mod mac {
             );
         }
         // Neither the notification centre nor the Apple Event manager keeps
-        // it: it stays for as long as ZigZag runs.
+        // it: it stays for as long as BlazeStitch runs.
         std::mem::forget(opener);
     }
 }

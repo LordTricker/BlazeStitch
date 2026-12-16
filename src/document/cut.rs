@@ -1,5 +1,6 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Cutting by hand on the canvas, the tools of Illustrator's Eraser group
-//! that ZigZag didn't have: the Scissors (split a path where it's clicked)
+//! that BlazeStitch didn't have: the Scissors (split a path where it's clicked)
 //! and the Eraser (rub out what's under a brush, or inside a box). After
 //! VectorCraft's `path.split` and `path.eraseRegion`
 //! (`crates/engine/src/cmd/draw2/cut.rs`), on this document's terms: an

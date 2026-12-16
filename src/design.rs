@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Turns imported shapes into an ordered, machine-independent stitch plan:
 //! color blocks made of continuous runs, with trims between runs.
 //!
@@ -2805,7 +2806,7 @@ fn satin_pieces_strip(
                     pull: mm(p.satin_pull(f)),
                     underlay: p.satin_underlay_for(f, w / 10.0),
                     underlay_inset: mm(p.underlay_inset_mm()),
-                    underlay_spacing: mm(p.underlay_spacing_mm(crate::params::defaults::ZIGZAG_SPACING_MM)),
+                    underlay_spacing: mm(p.underlay_spacing_mm(crate::params::defaults::BLAZESTITCH_SPACING_MM)),
                     run_len: mm(2.5),
                     short_stitches: p.short_stitches_on(),
                     split: p.satin_split().map(mm),
@@ -3175,7 +3176,7 @@ fn applique_runs(rings: &[Polyline], shape: &Shape, opt: &PlanOptions) -> ShapeR
         pull: 0.0,
         underlay: 0,
         underlay_inset: satin::UNDERLAY_INSET,
-        underlay_spacing: satin::ZIGZAG_UNDERLAY_SPACING,
+        underlay_spacing: satin::BLAZESTITCH_UNDERLAY_SPACING,
         run_len: 25.0,
         short_stitches: false,
         split: None,
@@ -3199,7 +3200,7 @@ fn applique_runs(rings: &[Polyline], shape: &Shape, opt: &PlanOptions) -> ShapeR
         pull: mm(p.satin_pull(f)),
         underlay: if p.underlay_on() { underlay::CENTER } else { 0 },
         underlay_inset: satin::UNDERLAY_INSET,
-        underlay_spacing: satin::ZIGZAG_UNDERLAY_SPACING,
+        underlay_spacing: satin::BLAZESTITCH_UNDERLAY_SPACING,
         run_len: mm(2.5),
         short_stitches: p.short_stitches_on(),
         split: None,
@@ -7752,13 +7753,13 @@ fn end_stitch(pts: &Polyline, shortest: f64) -> Vec<P> {
 }
 
 /// Whether to say, on stderr, why the planner cuts the thread where it
-/// does (`ZIGZAG_TRIMS` set): each trim, how far the jump was, and what
+/// does (`BLAZESTITCH_TRIMS` set): each trim, how far the jump was, and what
 /// the searches that ordered and cut the columns expected. For finding
 /// the cause of a trim in a letter without adding prints of one's own;
 /// `zigzag convert` and the census pass it through.
 fn trim_report() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *ON.get_or_init(|| std::env::var_os("ZIGZAG_TRIMS").is_some())
+    *ON.get_or_init(|| std::env::var_os("BLAZESTITCH_TRIMS").is_some())
 }
 
 /// A point in mm, for [`trim_report`].
@@ -13580,45 +13581,45 @@ mod tests {
     }
 
     /// Every letter and digit as a satin, in typefaces of your own: the
-    /// faces `ZIGZAG_FACES` names (`Futura:bold;Georgia;Times New
-    /// Roman:italic`), and every `.svg` in the folder `ZIGZAG_DESIGNS`
-    /// names, if it does. With `ZIGZAG_LETTERS` naming a file, what each
+    /// faces `BLAZESTITCH_FACES` names (`Futura:bold;Georgia;Times New
+    /// Roman:italic`), and every `.svg` in the folder `BLAZESTITCH_DESIGNS`
+    /// names, if it does. With `BLAZESTITCH_LETTERS` naming a file, what each
     /// came to is written there the first time, and held to after: a
     /// letter with more of it filled, more trims, more stitches off the
     /// shape, more travel in plain sight or stitches leaning clearly
     /// further than they did fails. (Delete the file to take what there is
-    /// now as the measure.) With `ZIGZAG_OVERLAP` set, the faces' letters
-    /// are sewn with the `overlap` setting; `ZIGZAG_FONT_SIZE` sets how
+    /// now as the measure.) With `BLAZESTITCH_OVERLAP` set, the faces' letters
+    /// are sewn with the `overlap` setting; `BLAZESTITCH_FONT_SIZE` sets how
     /// big they're set, in mm (21, letters about 15 mm tall, unless it
     /// says; 11 is about the 8 mm new text starts at). Fonts that aren't
-    /// installed can be tried from a folder: `ZIGZAG_FONT_DIR` (see
+    /// installed can be tried from a folder: `BLAZESTITCH_FONT_DIR` (see
     /// [`crate::svg::bundled_font_dir`]).
     /// `cargo test --lib -- --ignored letters_in_faces_of_your_own --nocapture`
     #[test]
     #[ignore]
     fn letters_in_faces_of_your_own() {
         let mut found: Vec<(String, Lettered)> = Vec::new();
-        // (The letters as one setting or another sews them: `ZIGZAG_AUTO`,
-        // mitred where that's clean, else cut; `ZIGZAG_MITRED`, every corner
-        // mitred; `ZIGZAG_OVERLAP`, strokes laid over each other. Cut, the
-        // default, otherwise; `ZIGZAG_CUT` says so too.)
-        let id = if std::env::var_os("ZIGZAG_OVERLAP").is_some() {
+        // (The letters as one setting or another sews them: `BLAZESTITCH_AUTO`,
+        // mitred where that's clean, else cut; `BLAZESTITCH_MITRED`, every corner
+        // mitred; `BLAZESTITCH_OVERLAP`, strokes laid over each other. Cut, the
+        // default, otherwise; `BLAZESTITCH_CUT` says so too.)
+        let id = if std::env::var_os("BLAZESTITCH_OVERLAP").is_some() {
             "satin_overlap"
-        } else if std::env::var_os("ZIGZAG_CUT").is_some() {
+        } else if std::env::var_os("BLAZESTITCH_CUT").is_some() {
             "satin_cut"
-        } else if std::env::var_os("ZIGZAG_MITRED").is_some() {
+        } else if std::env::var_os("BLAZESTITCH_MITRED").is_some() {
             "satin_mitred"
-        } else if std::env::var_os("ZIGZAG_AUTO").is_some() {
+        } else if std::env::var_os("BLAZESTITCH_AUTO").is_some() {
             "satin_cut=0"
         } else {
             "satin"
         };
-        let size: f64 = std::env::var("ZIGZAG_FONT_SIZE")
+        let size: f64 = std::env::var("BLAZESTITCH_FONT_SIZE")
             .ok()
             .and_then(|v| v.parse().ok())
             .filter(|v: &f64| *v > 0.0)
             .unwrap_or(21.0);
-        for face in std::env::var("ZIGZAG_FACES")
+        for face in std::env::var("BLAZESTITCH_FACES")
             .unwrap_or_default()
             .split(';')
             .map(str::trim)
@@ -13650,7 +13651,7 @@ mod tests {
                 found.push((format!("{face} {ch}"), lettered(&shapes)));
             }
         }
-        if let Ok(dir) = std::env::var("ZIGZAG_DESIGNS") {
+        if let Ok(dir) = std::env::var("BLAZESTITCH_DESIGNS") {
             let mut paths: Vec<_> = std::fs::read_dir(&dir)
                 .unwrap()
                 .map(|e| e.unwrap().path())
@@ -13665,7 +13666,7 @@ mod tests {
         }
         assert!(
             !found.is_empty(),
-            "ZIGZAG_FACES or ZIGZAG_DESIGNS: something to sew"
+            "BLAZESTITCH_FACES or BLAZESTITCH_DESIGNS: something to sew"
         );
         let sum = |f: &dyn Fn(&Lettered) -> usize| found.iter().map(|(_, l)| f(l)).sum::<usize>();
         println!(
@@ -13704,7 +13705,7 @@ mod tests {
                 .filter(|(_, l)| l.fills == 0 && l.bare > 100)
                 .count(),
         );
-        if std::env::var("ZIGZAG_BROKEN").is_ok() {
+        if std::env::var("BLAZESTITCH_BROKEN").is_ok() {
             for (name, l) in &broken {
                 println!(
                     "  {name}: {} columns, {} filled, {} trims, {} owed",
@@ -13715,7 +13716,7 @@ mod tests {
                 println!("  {name}: {} stretches of travel in plain sight", l.exposed);
             }
         }
-        let Ok(file) = std::env::var("ZIGZAG_LETTERS") else {
+        let Ok(file) = std::env::var("BLAZESTITCH_LETTERS") else {
             return;
         };
         let line = |name: &str, l: &Lettered| {

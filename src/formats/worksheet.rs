@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Production worksheet: a self-contained HTML page to print and keep next
 //! to the machine, and a proof to show the client.
 //!
@@ -474,7 +475,7 @@ body:not(.proof) .client {{ display: none; }}
 </section>
 
 <section class="page operator">
-<div class="head"><div><h1>{title}</h1><div class="dim">Production worksheet · ZigZag</div></div>
+<div class="head"><div><h1>{title}</h1><div class="dim">Production worksheet · BlazeStitch</div></div>
 <dl class="fields"><dt>Client</dt><dd contenteditable></dd><dt>Order</dt><dd contenteditable></dd><dt>Date</dt><dd class="date" contenteditable></dd></dl></div>
 <div class="top">
 <img id="design-img" alt="Stitch preview" src="data:image/png;base64,{img}">

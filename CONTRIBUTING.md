@@ -1,6 +1,6 @@
-# Contributing to ZigZag
+# Contributing to BlazeStitch
 
-Thanks for helping improve ZigZag! A photo of a design you stitched, a bug
+Thanks for helping improve BlazeStitch! A photo of a design you stitched, a bug
 report, a clearer explanation in the docs, and a code change are all welcome.
 
 **You can open a focused pull request right away.** There's no need to open
@@ -10,7 +10,7 @@ us what you're trying to make.
 
 ## What we're building
 
-ZigZag aims to make machine embroidery easy for anyone to get into. You
+BlazeStitch aims to make machine embroidery easy for anyone to get into. You
 should be able to stitch your first design without spending a fortune on
 software or wrestling with a clunky, outdated editor.
 
@@ -22,8 +22,8 @@ reach for it.
 
 ## Report a bug
 
-In ZigZag, choose **Help → Report an Issue…** to start a GitHub issue with
-your ZigZag version and operating system filled in. You can also
+In BlazeStitch, choose **Help → Report an Issue…** to start a GitHub issue with
+your BlazeStitch version and operating system filled in. You can also
 [file a report on GitHub](https://github.com/simpsoka/zigzag/issues/new)
 and include those details yourself.
 
@@ -57,7 +57,7 @@ From the repository root, choose the commands that fit your change.
 ```sh
 cargo test                                       # Core tests, skips the editor
 cargo test --features gui                        # Includes editor tests
-cargo run --profile trial --features gui --bin zigzag-studio
+cargo run --profile trial --features gui --bin blazestitch-studio
 ```
 
 To try Bluetooth upload to a Brother Skitch, use `--features gui,ble` in

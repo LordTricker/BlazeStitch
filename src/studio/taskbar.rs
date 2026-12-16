@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! The contextual task bar, after Illustrator's (and VectorCraft's
 //! `canvas.rs` task bar): a small floating bar under the selection with the
 //! next things you're likely to do to it — how it's stitched, its thread,
@@ -265,7 +266,13 @@ impl Studio {
                         let passes = s.params.run_repeats();
                         row.push(Item::Words {
                             id: "passes",
-                            options: vec![tr("Single").into(), tr("Double").into(), tr("Triple").into()],
+                            options: vec![
+                                tr("Single").into(),
+                                tr("Double").into(),
+                                tr("Triple").into(),
+                                tr!("{n} passes", n = 4).into(),
+                                tr!("{n} passes", n = 5).into(),
+                            ],
                             chosen: PASSES.iter().position(|&n| n == passes).unwrap_or(PASSES.len()),
                         });
                     }
@@ -654,7 +661,7 @@ const OUTLINE_KINDS: [zigzag::params::Kind; 3] = [
 ];
 
 /// A running outline's passes: an even count returns to the first point.
-const PASSES: [u32; 3] = [1, 2, 3];
+const PASSES: [u32; 5] = [1, 2, 3, 4, 5];
 
 /// One of the outline's stitch types, as its icon (lit when it's the one).
 pub(crate) fn kind_button(

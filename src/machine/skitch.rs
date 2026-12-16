@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Bluetooth LE client for the Brother PP1 ("Skitch").
 //!
 //! The machine must be paired with the computer first: long-press the

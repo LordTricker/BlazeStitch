@@ -1,7 +1,8 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! File › Browse…: the embroidery files on this computer, as pictures.
 //!
 //! The "This Computer" side of the Cloud Designs window: SVG and machine
-//! files (every format ZigZag reads) shown as the cloud's designs are, as
+//! files (every format BlazeStitch reads) shown as the cloud's designs are, as
 //! pictures or as a list, sorted the same way, with its folders first.
 //! Both views share one selection. Open takes each selected file to its
 //! own tab. Double-click opens one immediately.
@@ -494,7 +495,7 @@ fn browsable(ext: &str) -> bool {
     ext == "svg" || zigzag::formats::READABLE_FORMATS.contains(&ext)
 }
 
-/// List a folder: its folders, SVG drawings and the machine files ZigZag
+/// List a folder: its folders, SVG drawings and the machine files BlazeStitch
 /// reads.
 pub fn list(folder: &Path) -> Result<Vec<Entry>, String> {
     let rd = std::fs::read_dir(folder).map_err(|e| e.to_string())?;
@@ -1539,7 +1540,7 @@ impl Studio {
             Some(e) if e.is_empty() && self.browse.error.is_none() => {
                 crate::theme::caption(
                     ui,
-                    tr("No embroidery files here. ZigZag shows PES, PEC, DST, EXP, JEF, VP3, ZHS and CSE files, and the folders they may be in."),
+                    tr("No embroidery files here. BlazeStitch shows PES, PEC, DST, EXP, JEF, VP3, ZHS and CSE files, and the folders they may be in."),
                 );
             }
             Some(_) if self.browse.error.is_some() => {}

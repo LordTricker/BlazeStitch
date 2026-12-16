@@ -1,15 +1,15 @@
-ZigZag for Linux (x86-64)
+BlazeStitch for Linux (x86-64)
 ========================
 
-zigzag-studio   The visual editor. Run ./zigzag-studio to open it.
+blazestitch-studio   The visual editor. Run ./blazestitch-studio to open it.
 zigzag          Command-line tool. Run ./zigzag --help for commands.
-zigzag-mcp      MCP bridge; keep it beside zigzag-studio for --headless mode.
-zigzag-studio.png
-               ZigZag's icon, for a launcher or menu entry of your own.
+blazestitch-mcp      MCP bridge; keep it beside blazestitch-studio for --headless mode.
+blazestitch-studio.png
+               BlazeStitch's icon, for a launcher or menu entry of your own.
 LICENSE, NOTICE, THIRD-PARTY-NOTICES.md
                License and notices for the included open source code.
 share/          A desktop entry, AppStream metainfo and icons
-               (io.github.simpsoka.zigzag), for packagers and launchers.
+               (pl.blazecode.blazestitch), for packagers and launchers.
 
 Requirements
 ------------
@@ -31,28 +31,28 @@ On Ubuntu, install the runtime dependencies if they are missing:
 
 Also install the portal backend appropriate for your desktop. Most desktop
 installations already include it. Use your normal desktop account to run
-ZigZag; Bluetooth access follows your distribution's BlueZ permissions.
+BlazeStitch; Bluetooth access follows your distribution's BlueZ permissions.
 
 Install and run
 ---------------
 Extract the archive, open a terminal in the extracted folder, and run:
 
-  ./zigzag-studio
+  ./blazestitch-studio
 
 Keep the folder somewhere permanent and add it to PATH to use its tools
 from any terminal. For an MCP client, set its command to the absolute path
-of zigzag-mcp. Add --headless to use it without an open editor window.
+of blazestitch-mcp. Add --headless to use it without an open editor window.
 
 Open from zigzag.diy
 --------------------
-The Open button on a zigzag.diy share page opens the design in ZigZag. Each
-time zigzag-studio starts it writes ~/.local/share/applications/
-zigzag-studio.desktop (x-scheme-handler/zigzag, pointing at itself) and makes
+The Open button on a zigzag.diy share page opens the design in BlazeStitch. Each
+time blazestitch-studio starts it writes ~/.local/share/applications/
+blazestitch-studio.desktop (x-scheme-handler/blazestitch, pointing at itself) and makes
 it the default with xdg-mime, so start it once from where you keep it (again
-after moving the folder). The same entry puts ZigZag in your applications
+after moving the folder). The same entry puts BlazeStitch in your applications
 menu with its icon (~/.local/share/icons/hicolor/256x256/apps/
-zigzag-studio.png). Designs it opens from links are saved in
-~/Downloads/ZigZag.
+blazestitch-studio.png). Designs it opens from links are saved in
+~/Downloads/BlazeStitch.
 
 Updates and checksums
 ---------------------

@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Illustrator's Pathfinder, after VectorCraft's (`crates/pathops/src/
 //! pathfinder.rs` and the engine's `run_pf`), on this document's terms: an
 //! object is an element of the SVG, its look is its thread and stitch
@@ -1426,7 +1427,7 @@ mod tests {
     #[test]
     #[ignore]
     fn designs_of_your_own_go_through_the_pathfinder() {
-        let dir = std::env::var("ZIGZAG_DESIGNS").expect("ZIGZAG_DESIGNS: a folder of .svg files");
+        let dir = std::env::var("BLAZESTITCH_DESIGNS").expect("BLAZESTITCH_DESIGNS: a folder of .svg files");
         let mut seen = 0;
         for entry in std::fs::read_dir(&dir).unwrap() {
             let path = entry.unwrap().path();

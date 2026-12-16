@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>io.github.simpsoka.zigzag</id>
+  <id>pl.blazecode.blazestitch</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>Apache-2.0</project_license>
-  <name>ZigZag</name>
+  <name>BlazeStitch</name>
   <summary>Turn SVG artwork into machine embroidery</summary>
   <developer id="diy.zigzag">
-    <name>ZigZag</name>
+    <name>BlazeStitch</name>
   </developer>
   <description>
     <p>
-      ZigZag turns artwork into machine embroidery and shows the stitches as
+      BlazeStitch turns artwork into machine embroidery and shows the stitches as
       they will sew. Draw or import SVG artwork, add lettering, and save the
       design for your machine as PES, DST, a Brother PEN file and more.
     </p>
   </description>
-  <launchable type="desktop-id">io.github.simpsoka.zigzag.desktop</launchable>
-  <url type="homepage">https://zigzag.diy/</url>
-  <url type="vcs-browser">https://github.com/simpsoka/zigzag</url>
-  <url type="bugtracker">https://github.com/simpsoka/zigzag/issues</url>
+  <launchable type="desktop-id">pl.blazecode.blazestitch.desktop</launchable>
+  <url type="homepage">https://github.com/LordTricker/BlazeStitch</url>
+  <url type="vcs-browser">https://github.com/LordTricker/BlazeStitch</url>
+  <url type="bugtracker">https://github.com/LordTricker/BlazeStitch/issues</url>
   <categories>
     <category>Graphics</category>
   </categories>

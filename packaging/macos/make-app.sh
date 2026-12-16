@@ -1,9 +1,10 @@
 #!/bin/bash
-# Build ZigZag.app (and optionally a .dmg) on a Mac.
+# Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
+# Build BlazeStitch.app (and optionally a .dmg) on a Mac.
 #
-#   packaging/macos/make-app.sh             # dist/ZigZag.app
+#   packaging/macos/make-app.sh             # dist/BlazeStitch.app
 #   packaging/macos/make-app.sh --install   # …and copy it to /Applications
-#   packaging/macos/make-app.sh --dmg       # …and make dist/ZigZag-<version>.dmg to share
+#   packaging/macos/make-app.sh --dmg       # …and make dist/BlazeStitch-<version>.dmg to share
 #   packaging/macos/make-app.sh --universal # Apple Silicon + Intel in one app
 #   packaging/macos/make-app.sh --release   # all of it, signed with your Developer ID
 #                                           # and notarized: the DMG to publish
@@ -114,7 +115,7 @@ if ! grep -q "<!-- Cargo.lock: $lock -->" THIRD-PARTY-NOTICES.md 2>/dev/null; th
 fi
 
 FEATURES="${FEATURES:-gui,ble}"
-BINS="zigzag-studio zigzag zigzag-mcp"
+BINS="blazestitch-studio zigzag blazestitch-mcp"
 version=$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)
 # The oldest macOS the app runs on (Info.plist's LSMinimumSystemVersion):
 # the binaries are built for it too.
@@ -123,10 +124,10 @@ export MACOSX_DEPLOYMENT_TARGET=11.0
 build() { # build [target triple]
     if [[ -n "$1" ]]; then
         cargo build --release --features "$FEATURES" --target "$1" \
-            --bin zigzag-studio --bin zigzag --bin zigzag-mcp
+            --bin blazestitch-studio --bin zigzag --bin blazestitch-mcp
     else
         cargo build --release --features "$FEATURES" \
-            --bin zigzag-studio --bin zigzag --bin zigzag-mcp
+            --bin blazestitch-studio --bin zigzag --bin blazestitch-mcp
     fi
 }
 
@@ -148,8 +149,8 @@ notarize_file() { # notarize_file <file>
     fi
 }
 
-APP="dist/ZigZag.app"
-DMG="dist/ZigZag-$version.dmg"
+APP="dist/BlazeStitch.app"
+DMG="dist/BlazeStitch-$version.dmg"
 bash packaging/macos/make-icons.sh
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
@@ -170,7 +171,7 @@ fi
 sed "s/@VERSION@/$version/g" packaging/macos/Info.plist > "$APP/Contents/Info.plist"
 cp packaging/macos/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 cp packaging/macos/AppIcon-dark.icns "$APP/Contents/Resources/AppIcon-dark.icns"
-# The license, the credits for the code ZigZag ports, and the notices of the
+# The license, the credits for the code BlazeStitch ports, and the notices of the
 # libraries it's built from go with every copy.
 cp LICENSE NOTICE THIRD-PARTY-NOTICES.md "$APP/Contents/Resources/"
 # The lettering fonts that come with the app (src/svg.rs finds them here).
@@ -181,7 +182,7 @@ printf 'APPL????' > "$APP/Contents/PkgInfo"
 if [[ $sign == 1 ]]; then
     # Developer ID, hardened runtime, secure timestamp: what notarization
     # requires. The helper tools first, then the app around them.
-    for b in zigzag zigzag-mcp zigzag-studio; do
+    for b in zigzag blazestitch-mcp blazestitch-studio; do
         codesign --force --options runtime --timestamp --sign "$identity" "$APP/Contents/MacOS/$b"
     done
     codesign --force --options runtime --timestamp --sign "$identity" "$APP"
@@ -197,7 +198,7 @@ echo "Built $APP ($version)"
 
 if [[ $notarize == 1 ]]; then
     # The app itself, so it opens without a network check even out of the DMG.
-    zip="dist/ZigZag-notarize.zip"
+    zip="dist/BlazeStitch-notarize.zip"
     rm -f "$zip"
     ditto -c -k --keepParent "$APP" "$zip"
     notarize_file "$zip"
@@ -212,7 +213,7 @@ if [[ $dmg == 1 ]]; then
     cp -R "$APP" "$staging/"
     cp LICENSE NOTICE THIRD-PARTY-NOTICES.md "$staging/"
     ln -s /Applications "$staging/Applications"
-    hdiutil create -volname "ZigZag $version" -srcfolder "$staging" -ov -format UDZO "$DMG" >/dev/null
+    hdiutil create -volname "BlazeStitch $version" -srcfolder "$staging" -ov -format UDZO "$DMG" >/dev/null
     rm -rf "$staging"
     if [[ $sign == 1 ]]; then
         codesign --force --timestamp --sign "$identity" "$DMG"
@@ -226,11 +227,11 @@ if [[ $dmg == 1 ]]; then
 fi
 
 if [[ $install == 1 ]]; then
-    rm -rf /Applications/ZigZag.app
+    rm -rf /Applications/BlazeStitch.app
     # The app was called Threadline before: don't leave the old one behind.
     rm -rf /Applications/Threadline.app
     cp -R "$APP" /Applications/
-    echo "Installed /Applications/ZigZag.app"
+    echo "Installed /Applications/BlazeStitch.app"
 fi
 
 if [[ $notarize == 1 && $dmg == 1 ]]; then
@@ -239,8 +240,8 @@ if [[ $notarize == 1 && $dmg == 1 ]]; then
     shasum -a 256 "$DMG"
 fi
 
-if [[ -z "${ZIGZAG_OFFICIAL_BUILD:-}" ]]; then
+if [[ -z "${BLAZESTITCH_OFFICIAL_BUILD:-}" ]]; then
     echo
     echo "Built from source: this copy doesn't connect to zigzag.diy or look for updates."
-    echo "(ZigZag's own releases are built with ZIGZAG_OFFICIAL_BUILD=1.)"
+    echo "(BlazeStitch's own releases are built with BLAZESTITCH_OFFICIAL_BUILD=1.)"
 fi

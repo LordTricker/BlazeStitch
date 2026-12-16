@@ -1,10 +1,11 @@
-//! Crash logs: when something inside ZigZag fails badly enough to stop it
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
+//! Crash logs: when something inside BlazeStitch fails badly enough to stop it
 //! (a Rust panic), what failed and where is written to a text file in the
-//! settings folder (`crashes/`). The next time ZigZag opens it says so and
+//! settings folder (`crashes/`). The next time BlazeStitch opens it says so and
 //! offers to report it: a GitHub issue started with the gist of it, and the
 //! file shown so it can be attached. Nothing is sent anywhere by itself.
 //!
-//! Failures ZigZag carries on from (a shape the planner couldn't stitch)
+//! Failures BlazeStitch carries on from (a shape the planner couldn't stitch)
 //! are logged the same way, once each, without the prompt.
 //!
 //! A crash outside Rust (the system ending the app) isn't seen here; on a
@@ -61,15 +62,15 @@ fn text(
     backtrace: &str,
 ) -> String {
     scrub(&format!(
-        "ZigZag {} on {} ({})\n{}\n{}\n\nWhat failed: {message}\nWhere: {location}\nThread: {thread}\n\nBacktrace:\n{backtrace}\n",
+        "BlazeStitch {} on {} ({})\n{}\n{}\n\nWhat failed: {message}\nWhere: {location}\nThread: {thread}\n\nBacktrace:\n{backtrace}\n",
         env!("CARGO_PKG_VERSION"),
         std::env::consts::OS,
         std::env::consts::ARCH,
         crate::agent_log::iso_utc(when),
         if quit {
-            "ZigZag stopped."
+            "BlazeStitch stopped."
         } else {
-            "ZigZag carried on without this piece."
+            "BlazeStitch carried on without this piece."
         },
     ))
 }
@@ -167,7 +168,7 @@ pub fn install() {
             &std::backtrace::Backtrace::force_capture().to_string(),
         );
         if let Some(file) = write(&dir, now, quit, &log) {
-            eprintln!("ZigZag: this was written to {}", file.display());
+            eprintln!("BlazeStitch: this was written to {}", file.display());
         }
     }));
 }
@@ -179,10 +180,10 @@ pub fn issue_url(log: &str) -> String {
         gist.push_str("\n… (the rest is in the attached log)");
     }
     let body = format!(
-        "**What you were doing when ZigZag stopped**\n\n\n**The crash log** (please also drag the log file in here)\n\n```\n{gist}\n```\n"
+        "**What you were doing when BlazeStitch stopped**\n\n\n**The crash log** (please also drag the log file in here)\n\n```\n{gist}\n```\n"
     );
     let mut url = String::from(
-        "https://github.com/simpsoka/zigzag/issues/new?title=ZigZag%20stopped%20unexpectedly&body=",
+        "https://github.com/LordTricker/BlazeStitch/issues/new?title=BlazeStitch%20stopped%20unexpectedly&body=",
     );
     for b in body.bytes() {
         match b {
@@ -237,7 +238,7 @@ impl crate::app::Studio {
         }
     }
 
-    /// "ZigZag stopped last time": report it, look at the log, or neither.
+    /// "BlazeStitch stopped last time": report it, look at the log, or neither.
     pub(crate) fn crash_window(&mut self, ctx: &eframe::egui::Context) {
         use crate::dialog;
         use eframe::egui;
@@ -250,7 +251,7 @@ impl crate::app::Studio {
             egui::Id::unique("crash"),
             dialog::Place::Center,
             |ui| {
-                dialog::heading(ui, tr("ZigZag stopped unexpectedly last time"));
+                dialog::heading(ui, tr("BlazeStitch stopped unexpectedly last time"));
                 dialog::body(
                     ui,
                     tr("It kept a short log of what went wrong. Reporting it helps get the problem fixed: a GitHub issue opens with the gist of the log already in it, and the log file is shown so you can attach it. Nothing is sent unless you post it."),
@@ -301,9 +302,9 @@ mod tests {
             "/Users/quentin/.cargo/registry/src/x/kurbo-0.11/src/bezpath.rs:10:5",
             "0: zigzag::design::plan\n   at /home/ximena/zigzag/src/design.rs:1\n1: C:\\Users\\Zoltan\\zigzag\\src\\main.rs",
         );
-        assert!(log.starts_with(&format!("ZigZag {} on ", env!("CARGO_PKG_VERSION"))));
+        assert!(log.starts_with(&format!("BlazeStitch {} on ", env!("CARGO_PKG_VERSION"))));
         assert!(log.contains("2026-11-1"), "{log}");
-        assert!(log.contains("ZigZag stopped."));
+        assert!(log.contains("BlazeStitch stopped."));
         assert!(log.contains("What failed: index out of bounds: the len is 3 but the index is 7"));
         assert!(log.contains("Where: ~/.cargo/registry/src/x/kurbo-0.11/src/bezpath.rs:10:5"));
         assert!(log.contains("at ~/zigzag/src/design.rs:1"));
@@ -313,7 +314,7 @@ mod tests {
         }
         // One that was handled says so.
         let log = text(UNIX_EPOCH, false, "planner", "x", "src/design.rs:1:1", "");
-        assert!(log.contains("ZigZag carried on without this piece."));
+        assert!(log.contains("BlazeStitch carried on without this piece."));
     }
 
     #[test]
@@ -359,7 +360,7 @@ mod tests {
     #[test]
     fn the_issue_starts_with_the_gist_of_the_log() {
         let url = issue_url("What failed: a & b\nWhere: src/x.rs:1:2\n");
-        assert!(url.starts_with("https://github.com/simpsoka/zigzag/issues/new?title="));
+        assert!(url.starts_with("https://github.com/LordTricker/BlazeStitch/issues/new?title="));
         assert!(url.contains("What%20failed%3A%20a%20%26%20b%0AWhere%3A%20src%2Fx.rs%3A1%3A2"));
         assert!(!url.contains("the%20rest%20is%20in"));
         // A long log is cut to fit an address; the file has the rest.

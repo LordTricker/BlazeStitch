@@ -3,16 +3,16 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleName</key>
-	<string>ZigZag</string>
+	<string>BlazeStitch</string>
 	<key>CFBundleDisplayName</key>
-	<string>ZigZag</string>
+	<string>BlazeStitch</string>
 	<key>CFBundleIdentifier</key>
-	<string>dev.zigzag.studio</string>
+	<string>pl.blazecode.blazestitch.studio</string>
 	<key>CFBundleExecutable</key>
-	<string>zigzag-studio</string>
+	<string>blazestitch-studio</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
-	<!-- The languages ZigZag is translated into (zigzag::i18n::LANGUAGES):
+	<!-- The languages BlazeStitch is translated into (zigzag::i18n::LANGUAGES):
 	     the system's own dialogs and menu items follow it into them. -->
 	<key>CFBundleLocalizations</key>
 	<array>
@@ -52,19 +52,19 @@
 	<key>NSSupportsAutomaticGraphicsSwitching</key>
 	<true/>
 	<key>NSBluetoothAlwaysUsageDescription</key>
-	<string>ZigZag uses Bluetooth to send designs to your Brother Skitch embroidery machine.</string>
+	<string>BlazeStitch uses Bluetooth to send designs to your Brother Skitch embroidery machine.</string>
 	<key>NSDesktopFolderUsageDescription</key>
-	<string>ZigZag shows the embroidery files in your Desktop folder when you browse it in File › Browse.</string>
+	<string>BlazeStitch shows the embroidery files in your Desktop folder when you browse it in File › Browse.</string>
 	<key>NSDocumentsFolderUsageDescription</key>
-	<string>ZigZag shows the embroidery files in your Documents folder when you browse it in File › Browse.</string>
+	<string>BlazeStitch shows the embroidery files in your Documents folder when you browse it in File › Browse.</string>
 	<key>NSDownloadsFolderUsageDescription</key>
-	<string>ZigZag shows the embroidery files in your Downloads folder when you browse it in File › Browse.</string>
+	<string>BlazeStitch shows the embroidery files in your Downloads folder when you browse it in File › Browse.</string>
 	<key>NSRemovableVolumesUsageDescription</key>
-	<string>ZigZag shows the embroidery files on a USB stick or a machine's card when you browse it in File › Browse.</string>
+	<string>BlazeStitch shows the embroidery files on a USB stick or a machine's card when you browse it in File › Browse.</string>
 	<key>NSNetworkVolumesUsageDescription</key>
-	<string>ZigZag shows the embroidery files on a network drive when you browse it in File › Browse.</string>
+	<string>BlazeStitch shows the embroidery files on a network drive when you browse it in File › Browse.</string>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>ZigZag finds embroidery machines with Wi-Fi on your network to send designs to them.</string>
+	<string>BlazeStitch finds embroidery machines with Wi-Fi on your network to send designs to them.</string>
 	<key>CFBundleDocumentTypes</key>
 	<array>
 		<dict>
@@ -88,11 +88,11 @@
 			<string>Default</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>dev.zigzag.pes</string>
-				<string>dev.zigzag.pec</string>
-				<string>dev.zigzag.dst</string>
-				<string>dev.zigzag.jef</string>
-				<string>dev.zigzag.vp3</string>
+				<string>pl.blazecode.blazestitch.pes</string>
+				<string>pl.blazecode.blazestitch.pec</string>
+				<string>pl.blazecode.blazestitch.dst</string>
+				<string>pl.blazecode.blazestitch.jef</string>
+				<string>pl.blazecode.blazestitch.vp3</string>
 			</array>
 		</dict>
 		<dict>
@@ -104,7 +104,7 @@
 			<string>Alternate</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>dev.zigzag.exp</string>
+				<string>pl.blazecode.blazestitch.exp</string>
 			</array>
 		</dict>
 		<dict>
@@ -116,7 +116,7 @@
 			<string>Alternate</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>dev.zigzag.zhs</string>
+				<string>pl.blazecode.blazestitch.zhs</string>
 			</array>
 		</dict>
 		<dict>
@@ -128,7 +128,7 @@
 			<string>Alternate</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>dev.zigzag.cse</string>
+				<string>pl.blazecode.blazestitch.cse</string>
 			</array>
 		</dict>
 		<dict>
@@ -140,7 +140,7 @@
 			<string>Alternate</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>dev.zigzag.bx</string>
+				<string>pl.blazecode.blazestitch.bx</string>
 			</array>
 		</dict>
 		<dict>
@@ -165,7 +165,7 @@
 	<array>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>dev.zigzag.pes</string>
+			<string>pl.blazecode.blazestitch.pes</string>
 			<key>UTTypeDescription</key>
 			<string>Brother PES embroidery</string>
 			<key>UTTypeConformsTo</key>
@@ -182,7 +182,7 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>dev.zigzag.pec</string>
+			<string>pl.blazecode.blazestitch.pec</string>
 			<key>UTTypeDescription</key>
 			<string>Brother PEC embroidery</string>
 			<key>UTTypeConformsTo</key>
@@ -199,7 +199,7 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>dev.zigzag.dst</string>
+			<string>pl.blazecode.blazestitch.dst</string>
 			<key>UTTypeDescription</key>
 			<string>Tajima DST embroidery</string>
 			<key>UTTypeConformsTo</key>
@@ -216,7 +216,7 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>dev.zigzag.exp</string>
+			<string>pl.blazecode.blazestitch.exp</string>
 			<key>UTTypeDescription</key>
 			<string>Melco EXP embroidery</string>
 			<key>UTTypeConformsTo</key>
@@ -233,7 +233,7 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>dev.zigzag.jef</string>
+			<string>pl.blazecode.blazestitch.jef</string>
 			<key>UTTypeDescription</key>
 			<string>Janome JEF embroidery</string>
 			<key>UTTypeConformsTo</key>
@@ -250,7 +250,7 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>dev.zigzag.vp3</string>
+			<string>pl.blazecode.blazestitch.vp3</string>
 			<key>UTTypeDescription</key>
 			<string>Pfaff VP3 embroidery</string>
 			<key>UTTypeConformsTo</key>
@@ -267,7 +267,7 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>dev.zigzag.zhs</string>
+			<string>pl.blazecode.blazestitch.zhs</string>
 			<key>UTTypeDescription</key>
 			<string>Zeng Hsing ZHS embroidery</string>
 			<key>UTTypeConformsTo</key>
@@ -284,7 +284,7 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>dev.zigzag.cse</string>
+			<string>pl.blazecode.blazestitch.cse</string>
 			<key>UTTypeDescription</key>
 			<string>Coloreel CSE embroidery</string>
 			<key>UTTypeConformsTo</key>
@@ -301,7 +301,7 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>dev.zigzag.bx</string>
+			<string>pl.blazecode.blazestitch.bx</string>
 			<key>UTTypeDescription</key>
 			<string>Embrilliance BX font</string>
 			<key>UTTypeConformsTo</key>
@@ -321,7 +321,7 @@
 	<array>
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>dev.zigzag.studio.open</string>
+			<string>pl.blazecode.blazestitch.studio.open</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>zigzag</string>
@@ -331,6 +331,6 @@
 		</dict>
 	</array>
 	<key>NSHumanReadableCopyright</key>
-	<string>ZigZag</string>
+	<string>BlazeStitch</string>
 </dict>
 </plist>

@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! What this kind of device has, in one place. The rest of the studio asks
 //! here rather than naming a platform, so a device that lacks something
 //! (an iPad: no other programs, updates from the App Store, no Quit) is a
@@ -7,12 +8,12 @@
 //! choose (Settings › General › Layout), whose default is the only part
 //! that goes by the device (see [`COMPACT_FIRST`]).
 
-/// Whether other programs can be run and reach ZigZag: agents beside it
+/// Whether other programs can be run and reach BlazeStitch: agents beside it
 /// (Claude Code, Codex) and the MCP server they call. Not on an iPad,
 /// which runs apps and nothing else.
 pub const PROGRAMS: bool = !cfg!(target_os = "ios");
 
-/// Whether ZigZag looks for its own updates and says how to get them. (An
+/// Whether BlazeStitch looks for its own updates and says how to get them. (An
 /// iPad's come from the App Store.)
 pub const UPDATES: bool = !cfg!(target_os = "ios");
 

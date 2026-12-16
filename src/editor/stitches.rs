@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! The stitches as the GPU draws them, whichever API draws them (the
 //! studio's OpenGL and wgpu renderers, a native app's wgpu): each color
 //! block's thread segments go into a vertex buffer once, in design units,
@@ -581,7 +582,7 @@ pub fn bytes(v: &[f32]) -> &[u8] {
     unsafe { std::slice::from_raw_parts(v.as_ptr() as *const u8, std::mem::size_of_val(v)) }
 }
 
-/// Measurements for comparing the renderers (`ZIGZAG_BENCH`, see
+/// Measurements for comparing the renderers (`BLAZESTITCH_BENCH`, see
 /// `crate::render_bench`): what was uploaded, and when stitches were
 /// first drawn. Nearly free when no one reads them.
 pub mod bench {
@@ -597,11 +598,11 @@ pub mod bench {
     static GPU_NS: AtomicU64 = AtomicU64::new(0);
     static GPU_N: AtomicU64 = AtomicU64::new(0);
 
-    /// Whether to time the stitches on the GPU (`ZIGZAG_GPU_TIME=1`): a
+    /// Whether to time the stitches on the GPU (`BLAZESTITCH_GPU_TIME=1`): a
     /// copy of each frame's draws into a texture, timed.
     pub fn timing() -> bool {
         static ON: OnceLock<bool> = OnceLock::new();
-        *ON.get_or_init(|| std::env::var_os("ZIGZAG_GPU_TIME").is_some())
+        *ON.get_or_init(|| std::env::var_os("BLAZESTITCH_GPU_TIME").is_some())
     }
 
     /// A timed copy of a frame's stitches took `took` on the GPU.
@@ -624,12 +625,12 @@ pub mod bench {
     }
 
     /// How many times each frame's stitches are drawn
-    /// (`ZIGZAG_GPU_REPEAT`, for the bench: makes the GPU's share of a
+    /// (`BLAZESTITCH_GPU_REPEAT`, for the bench: makes the GPU's share of a
     /// frame the stitches').
     pub fn repeat() -> usize {
         static R: OnceLock<usize> = OnceLock::new();
         *R.get_or_init(|| {
-            std::env::var("ZIGZAG_GPU_REPEAT")
+            std::env::var("BLAZESTITCH_GPU_REPEAT")
                 .ok()
                 .and_then(|v| v.parse().ok())
                 .unwrap_or(1usize)
@@ -648,7 +649,7 @@ pub mod bench {
         if n > 0
             && let Some(s) = START.get()
             && FIRST.set(s.elapsed()).is_ok()
-            && std::env::var_os("ZIGZAG_BENCH").is_some()
+            && std::env::var_os("BLAZESTITCH_BENCH").is_some()
         {
             eprintln!(
                 "bench: first stitches drawn {:.0} ms after start",

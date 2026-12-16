@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Groups made and unmade: objects put into a group, taken out of one,
 //! and grouped anew.
 //!
@@ -67,7 +68,7 @@ fn element_children<'a, 'i>(
 }
 
 /// What moves when the element `n` does: itself, or the group that holds
-/// only it (ZigZag's own wrapper round lettering or a paste, Illustrator's
+/// only it (BlazeStitch's own wrapper round lettering or a paste, Illustrator's
 /// round each object, with the object's name and settings on it), as far
 /// out as that goes short of `stop`.
 fn unit<'a, 'i>(
@@ -460,7 +461,7 @@ impl Document {
                 let Some(group) = u.parent_element().filter(|p| is_group(*p)) else {
                     continue;
                 };
-                // (Out past ZigZag's own wrappers, which aren't groups
+                // (Out past BlazeStitch's own wrappers, which aren't groups
                 // anyone sees: an object taken out of the only group it
                 // shows in is out of every group.)
                 let outer = group
@@ -571,11 +572,11 @@ mod tests {
     /// grouped anew, and put into one another's groups: each stays where
     /// it was, in its color, in its place in the order, with its settings,
     /// and so it comes back from the file.
-    /// `ZIGZAG_DESIGNS=<folder> cargo test --lib -- --ignored groups_of_your_own`
+    /// `BLAZESTITCH_DESIGNS=<folder> cargo test --lib -- --ignored groups_of_your_own`
     #[test]
     #[ignore]
     fn groups_of_your_own() {
-        let Ok(dir) = std::env::var("ZIGZAG_DESIGNS") else {
+        let Ok(dir) = std::env::var("BLAZESTITCH_DESIGNS") else {
             return;
         };
         type Seen = Vec<(usize, [f64; 4], [u8; 3], String)>;

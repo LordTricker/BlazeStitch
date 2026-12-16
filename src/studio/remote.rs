@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Agents elsewhere: Claude.ai's connectors, cloud agents and the like,
 //! signed in at zigzag.diy (zigzag-server's `oauth.ts`), reach the design
 //! in front through zigzag.diy's relay (its `relay.ts`) while
@@ -49,7 +50,7 @@ pub struct Status {
 }
 
 /// The connection to zigzag.diy's relay, while it's wanted. Dropping it
-/// stops it (and tells zigzag.diy this ZigZag has gone).
+/// stops it (and tells zigzag.diy this BlazeStitch has gone).
 pub struct Remote {
     rx: Receiver<Call>,
     pending: Arc<AtomicUsize>,
@@ -179,7 +180,7 @@ impl Link {
                     match e.status {
                         // The session ran out, or was ended: sign in again.
                         401 => api.set_session(None),
-                        // zigzag.diy forgot this ZigZag: say hello again.
+                        // zigzag.diy forgot this BlazeStitch: say hello again.
                         409 => hello = false,
                         _ => {}
                     }
@@ -197,7 +198,7 @@ impl Link {
                 }
             }
         }
-        // (Gone: zigzag.diy stops offering this ZigZag at once.)
+        // (Gone: zigzag.diy stops offering this BlazeStitch at once.)
         if api.session().is_some() {
             let _ = api.json("POST", "/v1/relay/bye", &json!({ "device": self.device }));
         }
@@ -248,7 +249,7 @@ impl Link {
             .spawn(move || {
                 let result = answer
                     .recv_timeout(CALL_TIMEOUT)
-                    .unwrap_or_else(|_| ToolResult::error("ZigZag was busy and didn't get to this in time. Try again."));
+                    .unwrap_or_else(|_| ToolResult::error("BlazeStitch was busy and didn't get to this in time. Try again."));
                 let payload = json!({ "id": id, "result": crate::mcp::result_json(&result) });
                 if let Err(e) = back.json("POST", "/v1/relay/result", &payload)
                     && e.status == 401
@@ -263,12 +264,12 @@ impl Link {
     }
 }
 
-/// This launch's name for itself at zigzag.diy (a call goes to the ZigZag
+/// This launch's name for itself at zigzag.diy (a call goes to the BlazeStitch
 /// heard from last).
 fn device_id() -> String {
     let mut b = [0u8; 12];
     for (i, x) in b.iter_mut().enumerate() {
-        // (Not a secret: only to tell two open ZigZags apart.)
+        // (Not a secret: only to tell two open BlazeStitchs apart.)
         let t = std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .map(|d| d.as_nanos())
@@ -279,7 +280,7 @@ fn device_id() -> String {
 }
 
 /// What this computer is called ("Kelly's MacBook Pro"), for an agent to
-/// say where ZigZag is open.
+/// say where BlazeStitch is open.
 fn computer_name() -> String {
     #[cfg(target_os = "macos")]
     if let Ok(out) = std::process::Command::new("/usr/sbin/scutil")

@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! What assistive tools are told is in the window: an open menu above
 //! what it covers.
 //!
@@ -167,7 +168,7 @@ mod tests {
                 notes: String::new(),
                 page: String::new(),
                 asset: Some(Asset {
-                    name: "ZigZag-99.0.0.dmg".into(),
+                    name: "BlazeStitch-99.0.0.dmg".into(),
                     url: String::new(),
                     size: 1000,
                 }),

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 """Letters set as satins, each sewn in a few styles side by side, on one
 sheet to look at: for judging by eye what the census's measures should
 see (judged.txt here).
@@ -7,7 +8,7 @@ see (judged.txt here).
   e.g. tools/census/sheet.py n.png 15 Helvetica=NVW "Arial:bold=NVW"
 
 FAMILY:bold for a bold face, as in fonts.txt; 15 mm tall unless 8. A style is the satin's id,
-its settings: satin (as ZigZag sews it), satin_cut (the `cut` setting),
+its settings: satin (as BlazeStitch sews it), satin_cut (the `cut` setting),
 and so on; STYLE@VAR=VALUE+VAR=VALUE sets those in the planner's
 environment too. Each letter is drawn as its stitches, each a thread's width in the order
 sewn (so underlay and laps under satin are hidden, as on the cloth;

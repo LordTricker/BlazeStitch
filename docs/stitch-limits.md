@@ -2,7 +2,7 @@
 
 A stitch limits file says where design checks draw the line: how narrow a satin may be, how small a fill, how long a jump may be left uncut. It also records the machine those limits go with. A shop can give its file to whoever digitizes for it. Anyone can then check a design against the file and know whether the design will sew within the shop's limits.
 
-ZigZag reads and writes these files in **Settings › Checks** (Import… and Export…). The command line checks a design against one:
+BlazeStitch reads and writes these files in **Settings › Checks** (Import… and Export…). The command line checks a design against one:
 
 ```bash
 zigzag check --limits shop.json design.svg

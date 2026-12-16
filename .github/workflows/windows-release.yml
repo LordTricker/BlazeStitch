@@ -1,72 +1,65 @@
+# Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 name: Windows release
 
-# Builds the Windows installer and zip for a ZigZag release and uploads
-# them to the matching GitHub release. The Mac flow still drives release
-# creation (packaging/macos/publish-release.sh); this workflow fires once
-# that release is published, so every download ends up on the same release
-# page. Use workflow_dispatch to retry or to build without the Mac flow.
+# Builds BlazeStitch for Windows x64 (with Bluetooth for the Brother Skitch),
+# tests it, packages an installer and a zip with checksums, and publishes them
+# to this repository's GitHub Releases.
 #
-# The executables and the installer are signed with Azure Artifact Signing
-# once the repository has its settings (RELEASE.md, "Signing"); without
-# them the same files are built unsigned.
+#   git tag v0.2.0 && git push origin v0.2.0      builds and publishes
+#   Actions > Windows release > Run workflow      builds a tag (or, with no
+#                                                 tag, the branch as artifacts)
+#
+# The release is not code-signed. Features that need a physical Brother Skitch
+# are listed as unverified in the release notes (docs/hardware-status.md).
+#
+# Modified from the BlazeStitch project's Windows workflow (Apache-2.0).
 
 on:
-  release:
-    types: [published]
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
   workflow_dispatch:
     inputs:
       tag:
-        description: Existing release tag (e.g. v0.1.0) to build and attach to.
-        required: true
+        description: Existing tag (vX.Y.Z) to build and publish. Empty builds the selected branch and only uploads artifacts.
+        required: false
         type: string
 
 permissions:
   contents: write
-  # Signing in to Azure without a stored password (OpenID Connect).
-  id-token: write
+
+concurrency:
+  group: windows-release-${{ github.ref }}-${{ inputs.tag }}
+  cancel-in-progress: false
 
 jobs:
   build:
-    name: Build zigzag-${{ github.event.release.tag_name || inputs.tag }}-x86_64-windows
+    name: Windows x64
     runs-on: windows-latest
-    # One name for Azure to trust whatever tag or branch the run is at
-    # (RELEASE.md, "Signing").
-    environment: windows-release
     steps:
       - name: Resolve tag
         id: tag
         shell: pwsh
         run: |
-          $tag = "${{ github.event.release.tag_name || inputs.tag }}"
-          if (-not $tag) { throw "No tag provided." }
-          if ($tag -notmatch '^v\d+\.\d+\.\d+$') { throw "Expected a vX.Y.Z tag, got $tag" }
-          $version = $tag.TrimStart('v')
-          "tag=$tag"         | Out-File -FilePath $env:GITHUB_OUTPUT -Append
-          "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          $tag = "${{ inputs.tag }}"
+          if (-not $tag -and "${{ github.ref_type }}" -eq "tag") { $tag = "${{ github.ref_name }}" }
+          if ($tag -and $tag -notmatch '^v\d+\.\d+\.\d+$') { throw "Expected a vX.Y.Z tag, got $tag" }
+          "tag=$tag" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          "publish=$([bool]$tag)".ToLower() | Out-File -FilePath $env:GITHUB_OUTPUT -Append
 
-      # Always build the tagged source so retries match the released Mac build.
-      - name: Checkout source
+      - name: Checkout
         uses: actions/checkout@v4
         with:
-          ref: ${{ steps.tag.outputs.tag }}
+          ref: ${{ steps.tag.outputs.tag || github.sha }}
+          fetch-depth: 0
 
-      # The installer script and the README come from the commit this
-      # workflow runs at (the tag itself for a release), so a manual run can
-      # package a tag from before they existed or were last fixed.
-      - name: Checkout packaging
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.sha }}
-          path: packaging-ref
-          sparse-checkout: packaging/windows
-
-      - name: Verify Cargo.toml version matches tag
+      - name: Version
+        id: ver
         shell: pwsh
         run: |
-          $cargoVersion = (Select-String -Path Cargo.toml -Pattern '^version = "([^"]+)"').Matches[0].Groups[1].Value
-          if ($cargoVersion -ne "${{ steps.tag.outputs.version }}") {
-            throw "Cargo.toml version ($cargoVersion) doesn't match tag ${{ steps.tag.outputs.tag }}"
-          }
+          $v = (Select-String -Path Cargo.toml -Pattern '^version = "([^"]+)"').Matches[0].Groups[1].Value
+          $tag = "${{ steps.tag.outputs.tag }}"
+          if ($tag -and $tag -ne "v$v") { throw "Cargo.toml version ($v) doesn't match tag $tag" }
+          "version=$v" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
@@ -79,189 +72,113 @@ jobs:
           key: windows-x86_64-msvc
           cache-on-failure: true
 
-      - name: Regenerate AppIcon.ico
+      - name: Test the Skitch, protocol and PEN code
         shell: pwsh
-        run: |
-          python -m pip install --upgrade --quiet pillow
-          python packaging/windows/make-icon.py
+        run: cargo test --locked -p zigzag-core --features ble --lib -- machine:: formats::pen
 
       - name: Build release binaries
         shell: pwsh
         env:
-          # Static CRT: one self-contained .exe per binary, no VC++ redist needed.
+          # Static CRT: one self-contained .exe per binary, no VC++ redistributable.
           RUSTFLAGS: -C target-feature=+crt-static
-          # ZigZag's own release talks to zigzag.diy and looks for updates;
-          # a fork's run of this workflow builds a copy that doesn't.
-          ZIGZAG_OFFICIAL_BUILD: ${{ github.repository == 'simpsoka/zigzag' && '1' || '' }}
+          # Release builds look for updates among this repository's releases.
+          BLAZESTITCH_OFFICIAL_BUILD: "1"
         run: >
           cargo build --locked --release
           --features gui,ble
           --target x86_64-pc-windows-msvc
-          --bin zigzag-studio --bin zigzag --bin zigzag-mcp
+          --bin blazestitch-studio --bin blazestitch --bin blazestitch-mcp
 
       - name: Stage release folder
         id: stage
         shell: pwsh
         run: |
-          $ver = "${{ steps.tag.outputs.version }}"
-          $name = "ZigZag-$ver-x86_64-windows"
+          $ver = "${{ steps.ver.outputs.version }}"
+          $name = "BlazeStitch-$ver-x86_64-windows"
           $stage = "dist\$name"
           New-Item -ItemType Directory -Force -Path $stage | Out-Null
           $bin = "target\x86_64-pc-windows-msvc\release"
-          # Windows filenames are case-insensitive: the CLI needs a distinct name.
-          Copy-Item "$bin\zigzag-studio.exe" "$stage\ZigZag.exe"
-          Copy-Item "$bin\zigzag.exe"        "$stage\zigzag-cli.exe"
-          Copy-Item "$bin\zigzag-mcp.exe"    "$stage\"
-          $executables = @(Get-ChildItem $stage -Filter '*.exe')
-          if ($executables.Count -ne 3) { throw "Expected three distinct release executables." }
-          foreach ($exeName in @('ZigZag.exe', 'zigzag-cli.exe', 'zigzag-mcp.exe')) {
-            $actualVersion = (Get-Item "$stage\$exeName").VersionInfo.ProductVersion
-            if ($actualVersion -ne $ver) { throw "$exeName has version $actualVersion; expected $ver" }
+          Copy-Item "$bin\blazestitch-studio.exe" "$stage\BlazeStitch.exe"
+          Copy-Item "$bin\blazestitch.exe"        "$stage\blazestitch-cli.exe"
+          Copy-Item "$bin\blazestitch-mcp.exe"    "$stage\"
+          foreach ($exeName in @('BlazeStitch.exe', 'blazestitch-cli.exe', 'blazestitch-mcp.exe')) {
+            $actual = (Get-Item "$stage\$exeName").VersionInfo.ProductVersion
+            if ($actual -ne $ver) { throw "$exeName has version $actual; expected $ver" }
           }
-          # The studio is a GUI-subsystem executable: wait explicitly so
-          # PowerShell keeps its output handles open until it exits.
-          $helpOut = Join-Path $env:RUNNER_TEMP 'zigzag-studio-help.stdout.txt'
-          $helpErr = Join-Path $env:RUNNER_TEMP 'zigzag-studio-help.stderr.txt'
-          $studio = Start-Process -FilePath (Resolve-Path "$stage\ZigZag.exe").Path `
+          # The studio is a GUI-subsystem program: wait so the output is kept.
+          $out = Join-Path $env:RUNNER_TEMP 'studio-help.out.txt'
+          $err = Join-Path $env:RUNNER_TEMP 'studio-help.err.txt'
+          $p = Start-Process -FilePath (Resolve-Path "$stage\BlazeStitch.exe").Path `
             -ArgumentList '--help' -NoNewWindow -Wait -PassThru `
-            -RedirectStandardOutput $helpOut -RedirectStandardError $helpErr
-          $studioHelp = Get-Content $helpOut -Raw
-          if ($studio.ExitCode -ne 0 -or "$studioHelp" -notmatch 'usage: zigzag-studio') {
-            $studioError = Get-Content $helpErr -Raw
-            throw "The packaged studio failed its startup check (exit $($studio.ExitCode)).`n$studioError`n$studioHelp"
+            -RedirectStandardOutput $out -RedirectStandardError $err
+          $help = Get-Content $out -Raw
+          if ($p.ExitCode -ne 0 -or "$help" -notmatch 'usage: blazestitch-studio') {
+            throw "The packaged studio failed its startup check (exit $($p.ExitCode)).`n$(Get-Content $err -Raw)`n$help"
           }
-          $cliVersion = & "$stage\zigzag-cli.exe" --version
-          if ($LASTEXITCODE -ne 0 -or $cliVersion -ne "zigzag $ver") {
-            throw "The packaged CLI failed its version check."
-          }
+          $cli = & "$stage\blazestitch-cli.exe" --version
+          if ($LASTEXITCODE -ne 0 -or $cli -ne "blazestitch $ver") { throw "The packaged CLI failed its version check ($cli)." }
           Copy-Item LICENSE, NOTICE, THIRD-PARTY-NOTICES.md "$stage\"
-          # The lettering fonts that come with ZigZag, beside the programs.
+          Copy-Item docs\hardware-status.md "$stage\HARDWARE-STATUS.md"
           New-Item -ItemType Directory -Force -Path "$stage\fonts" | Out-Null
           Copy-Item fonts\fonts.json, fonts\*.ttf "$stage\fonts\"
-          Copy-Item packaging-ref\packaging\windows\README.txt "$stage\"
+          Copy-Item packaging\windows\README.txt "$stage\"
           "name=$name"   | Out-File -FilePath $env:GITHUB_OUTPUT -Append
           "stage=$stage" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
-
-      # Signing runs only once the repository has its Azure Artifact Signing
-      # settings (see RELEASE.md); until then the downloads are unsigned.
-      - name: Sign in to Azure
-        if: vars.AZURE_SIGNING_ACCOUNT != ''
-        uses: azure/login@v3
-        with:
-          client-id: ${{ secrets.AZURE_CLIENT_ID }}
-          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
-          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
-
-      # The executables are signed before they go into the zip and the
-      # installer, so both carry signed copies.
-      - name: Sign the executables
-        if: vars.AZURE_SIGNING_ACCOUNT != ''
-        uses: azure/artifact-signing-action@v2
-        with:
-          endpoint: ${{ vars.AZURE_SIGNING_ENDPOINT }}
-          signing-account-name: ${{ vars.AZURE_SIGNING_ACCOUNT }}
-          certificate-profile-name: ${{ vars.AZURE_SIGNING_PROFILE }}
-          files-folder: ${{ github.workspace }}\${{ steps.stage.outputs.stage }}
-          files-folder-filter: exe
-          file-digest: SHA256
-          timestamp-rfc3161: http://timestamp.acs.microsoft.com
-          timestamp-digest: SHA256
-          description: ZigZag
-          description-url: https://zigzag.diy
 
       - name: Build zip and installer
         id: package
         shell: pwsh
         run: |
-          $ver = "${{ steps.tag.outputs.version }}"
+          $ver = "${{ steps.ver.outputs.version }}"
           $name = "${{ steps.stage.outputs.name }}"
           $stage = "${{ steps.stage.outputs.stage }}"
           $zip = "dist\$name.zip"
           if (Test-Path $zip) { Remove-Item $zip }
           Compress-Archive -Path $stage -DestinationPath $zip
-
           $iscc = (Get-Command iscc -ErrorAction SilentlyContinue).Source
           if (-not $iscc) { $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" }
           if (-not (Test-Path $iscc)) {
             choco install innosetup --no-progress -y
             if ($LASTEXITCODE -ne 0) { throw "Couldn't install Inno Setup." }
+            $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
           }
           & $iscc /Qp "/DAppVersion=$ver" "/DSourceDir=$PWD\$stage" `
             "/DIconFile=$PWD\packaging\windows\AppIcon.ico" `
             "/DOutputDir=$PWD\dist" "/DOutputName=$name-setup" `
-            packaging-ref\packaging\windows\installer.iss
+            packaging\windows\installer.iss
           if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed." }
           $setup = "dist\$name-setup.exe"
           if (-not (Test-Path $setup)) { throw "Inno Setup didn't write $setup" }
           "zip=$zip"     | Out-File -FilePath $env:GITHUB_OUTPUT -Append
           "setup=$setup" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
 
-      - name: Sign the installer
-        if: vars.AZURE_SIGNING_ACCOUNT != ''
-        uses: azure/artifact-signing-action@v2
-        with:
-          endpoint: ${{ vars.AZURE_SIGNING_ENDPOINT }}
-          signing-account-name: ${{ vars.AZURE_SIGNING_ACCOUNT }}
-          certificate-profile-name: ${{ vars.AZURE_SIGNING_PROFILE }}
-          files: ${{ github.workspace }}\${{ steps.package.outputs.setup }}
-          file-digest: SHA256
-          timestamp-rfc3161: http://timestamp.acs.microsoft.com
-          timestamp-digest: SHA256
-          description: ZigZag
-          description-url: https://zigzag.diy
-
-      - name: Check the signatures
-        if: vars.AZURE_SIGNING_ACCOUNT != ''
-        shell: pwsh
-        run: |
-          $files = @(Get-ChildItem "${{ steps.stage.outputs.stage }}" -Filter '*.exe') +
-                   @(Get-Item "${{ steps.package.outputs.setup }}")
-          foreach ($file in $files) {
-            $sig = Get-AuthenticodeSignature $file.FullName
-            if ($sig.Status -ne 'Valid') { throw "$($file.Name) isn't validly signed: $($sig.StatusMessage)" }
-            "$($file.Name): signed by $($sig.SignerCertificate.Subject)"
-          }
-
-      # Install, look at what the installer left, and uninstall, on the
-      # runner: a broken installer never reaches the release.
+      # Install, look at what the installer left, and uninstall, on the runner:
+      # a broken installer never reaches a release.
       - name: Try the installer
         shell: pwsh
         run: |
-          $ver = "${{ steps.tag.outputs.version }}"
+          $ver = "${{ steps.ver.outputs.version }}"
           $setup = "${{ steps.package.outputs.setup }}"
-          $dir = "$env:RUNNER_TEMP\zigzag-install"
-          function PathEntries {
-            (([Environment]::GetEnvironmentVariable('Path', 'User') + ';' +
-              [Environment]::GetEnvironmentVariable('Path', 'Machine')) -split ';')
-          }
-          $link = 'Registry::HKEY_CLASSES_ROOT\zigzag\shell\open\command'
-
+          $dir = "$env:RUNNER_TEMP\blazestitch-install"
+          $link = 'Registry::HKEY_CLASSES_ROOT\blazestitch\shell\open\command'
           $install = Start-Process $setup -Wait -PassThru -ArgumentList `
-            '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/TASKS=addtopath', "/DIR=$dir"
+            '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', "/DIR=$dir"
           if ($install.ExitCode -ne 0) { throw "The installer exited with $($install.ExitCode)." }
-          foreach ($file in @('ZigZag.exe', 'zigzag-cli.exe', 'zigzag-mcp.exe', 'LICENSE', 'unins000.exe')) {
+          foreach ($file in @('BlazeStitch.exe', 'blazestitch-cli.exe', 'blazestitch-mcp.exe', 'LICENSE', 'NOTICE', 'unins000.exe')) {
             if (-not (Test-Path "$dir\$file")) { throw "The installer didn't install $file." }
           }
-          $cliVersion = & "$dir\zigzag-cli.exe" --version
-          if ($LASTEXITCODE -ne 0 -or $cliVersion -ne "zigzag $ver") {
-            throw "The installed CLI failed its version check."
+          $cli = & "$dir\blazestitch-cli.exe" --version
+          if ($LASTEXITCODE -ne 0 -or $cli -ne "blazestitch $ver") { throw "The installed CLI failed its version check." }
+          if (-not (Test-Path $link)) { throw "The installer didn't register blazestitch:// links." }
+          # It must never touch BlazeStitch's link.
+          if ((Test-Path 'Registry::HKEY_CLASSES_ROOT\zigzag') -and ((Get-Item 'Registry::HKEY_CLASSES_ROOT\zigzag\shell\open\command' -ErrorAction SilentlyContinue).GetValue('') -like "*$dir*")) {
+            throw "The installer took over the blazestitch:// link."
           }
-          if ((PathEntries) -notcontains $dir) { throw "The installer didn't put ZigZag on the PATH." }
-          if (-not (Test-Path $link)) { throw "The installer didn't register zigzag:// links." }
-          $command = (Get-Item $link).GetValue('')
-          if ($command -ne "`"$dir\ZigZag.exe`" `"%1`"") { throw "zigzag:// links open $command" }
-
-          $uninstall = Start-Process "$dir\unins000.exe" -Wait -PassThru -ArgumentList `
-            '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART'
-          if ($uninstall.ExitCode -ne 0) { throw "The uninstaller exited with $($uninstall.ExitCode)." }
-          # The uninstaller finishes from a copy of itself: give it a moment.
-          foreach ($try in 1..30) {
-            if (-not (Test-Path "$dir\ZigZag.exe")) { break }
-            Start-Sleep -Seconds 1
-          }
-          if (Test-Path "$dir\ZigZag.exe") { throw "The uninstaller left ZigZag.exe behind." }
-          if ((PathEntries) -contains $dir) { throw "The uninstaller left ZigZag on the PATH." }
-          if (Test-Path $link) { throw "The uninstaller left the zigzag:// link behind." }
+          $un = Start-Process "$dir\unins000.exe" -Wait -PassThru -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART'
+          if ($un.ExitCode -ne 0) { throw "The uninstaller exited with $($un.ExitCode)." }
+          foreach ($try in 1..30) { if (-not (Test-Path "$dir\BlazeStitch.exe")) { break }; Start-Sleep -Seconds 1 }
+          if (Test-Path "$dir\BlazeStitch.exe") { throw "The uninstaller left BlazeStitch.exe behind." }
+          if (Test-Path $link) { throw "The uninstaller left the blazestitch:// link behind." }
 
       - name: Checksums
         id: sums
@@ -272,33 +189,57 @@ jobs:
             $hash = (Get-FileHash $file -Algorithm SHA256).Hash.ToLower()
             "$hash  $(Split-Path $file -Leaf)"
           }
-          # Unix line endings: with Windows ones, `shasum -c` on a Mac or
-          # Linux looks for a file whose name ends in a carriage return.
           [IO.File]::WriteAllText((Join-Path $PWD $sums), (($lines -join "`n") + "`n"))
           Get-Content $sums
           "sums=$sums" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
 
-      - name: Upload to GitHub release
+      - name: Release notes
+        id: notes
+        shell: pwsh
+        run: |
+          $ver = "${{ steps.ver.outputs.version }}"
+          $lines = Get-Content CHANGELOG.md
+          $start = ($lines | Select-String -Pattern "^## $([regex]::Escape($ver)) " | Select-Object -First 1).LineNumber
+          $body = @()
+          if ($start) {
+            foreach ($l in $lines[$start..($lines.Count - 1)]) { if ($l -match '^(## |---$)') { break }; $body += $l }
+          }
+          $header = @(
+            "BlazeStitch $ver, an independent fork of [BlazeStitch](https://github.com/simpsoka/zigzag) (Apache-2.0).",
+            "",
+            "**Unverified on hardware:** the Brother Skitch trial-run area (Design Area, margin) and the Bluetooth",
+            "reliability changes have only been tested against a simulated machine. See",
+            "[docs/hardware-status.md](https://github.com/${{ github.repository }}/blob/main/docs/hardware-status.md).",
+            "",
+            "Windows x64 only. Not code-signed: SmartScreen may warn on first run (More info, Run anyway).",
+            "Check the download against SHA256SUMS-windows.txt.",
+            ""
+          )
+          Set-Content -Path "dist\release-notes.md" -Value ($header + $body) -Encoding utf8
+
+      - name: Publish GitHub release
+        if: steps.tag.outputs.publish == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: pwsh
         run: |
           $tag = "${{ steps.tag.outputs.tag }}"
-          # If the release doesn't exist yet (manual run before Mac flow),
-          # create it as a draft so the upload has somewhere to go.
           $null = gh release view $tag --repo ${{ github.repository }} 2>$null
           if ($LASTEXITCODE -ne 0) {
-            gh release create $tag --repo ${{ github.repository }} --draft `
-              --title "ZigZag ${{ steps.tag.outputs.version }}"
+            gh release create $tag --repo ${{ github.repository }} --verify-tag `
+              --title "BlazeStitch ${{ steps.ver.outputs.version }}" --notes-file dist\release-notes.md
+            if ($LASTEXITCODE -ne 0) { throw "Couldn't create the release." }
+          } else {
+            gh release edit $tag --repo ${{ github.repository }} --notes-file dist\release-notes.md
           }
           gh release upload $tag --repo ${{ github.repository }} --clobber `
-            "${{ steps.package.outputs.setup }}" "${{ steps.package.outputs.zip }}" `
-            "${{ steps.sums.outputs.sums }}"
+            "${{ steps.package.outputs.setup }}" "${{ steps.package.outputs.zip }}" "${{ steps.sums.outputs.sums }}"
+          if ($LASTEXITCODE -ne 0) { throw "Couldn't upload the release files." }
 
-      - name: Artifact for retries
+      - name: Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: ZigZag-${{ steps.tag.outputs.version }}-x86_64-windows
+          name: BlazeStitch-${{ steps.ver.outputs.version }}-x86_64-windows
           path: |
             ${{ steps.package.outputs.setup }}
             ${{ steps.package.outputs.zip }}

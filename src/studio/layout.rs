@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Object layout in the studio: multi-select, drag to move, scale/rotate
 //! handles, numeric position and size, mirror, duplicate, copy/paste, nudge.
 //! Every finished gesture is one undo step written into the SVG.
@@ -92,6 +93,8 @@ pub struct LayoutState {
     pub offset_dialog: Option<f64>,
     /// The Round Corners window, when open.
     pub corner_dialog: Option<CornerDialog>,
+    /// The Add Outline window, when open.
+    pub outline_dialog: Option<OutlineDialog>,
     /// The Convert Threads window, when open.
     pub convert_dialog: Option<crate::thread_match::ConvertDialog>,
     /// The Recolor Artwork window, when open.
@@ -124,6 +127,30 @@ pub struct CornerDialog {
     pub only: Vec<zigzag::bezier::AnchorRef>,
     pub shown: Option<(f64, zigzag::bezier::CornerKind)>,
     pub cut: usize,
+}
+
+/// The Add Outline window: how the outline is sewn, how bold it is, and how
+/// far it is from the shape.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct OutlineDialog {
+    pub kind: zigzag::params::Kind,
+    /// Running stitch: how many times it goes over its line (1 to 9).
+    pub passes: u32,
+    /// Satin and blanket: how wide (mm).
+    pub width: f64,
+    /// Distance outside the shape (mm; inside, if negative).
+    pub offset: f64,
+}
+
+impl Default for OutlineDialog {
+    fn default() -> Self {
+        OutlineDialog {
+            kind: zigzag::params::Kind::Run,
+            passes: 1,
+            width: zigzag::params::defaults::OUTLINE_SATIN_WIDTH,
+            offset: 0.0,
+        }
+    }
 }
 
 /// The Transform panel's reference point of `b`.
@@ -1099,6 +1126,120 @@ impl Studio {
             self.ed.dirty = true;
         } else {
             self.layout.corner_dialog = Some(d);
+        }
+    }
+
+    /// The Add Outline window: choose how the outline is sewn (a running
+    /// stitch, a satin or a blanket stitch), how bold it is (passes of the
+    /// running stitch, the width of the others) and how far outside the
+    /// shape it goes, then add it to the selected shapes in one undo step.
+    pub fn outline_window(&mut self, ctx: &egui::Context) {
+        use zigzag::params::Kind;
+        let Some(mut d) = self.layout.outline_dialog else {
+            return;
+        };
+        let mut open = true;
+        let (mut ok, mut cancel) = (false, false);
+        let window = egui::Window::new(tr("Add Outline"))
+            .id(egui::Id::unique("add-outline"))
+            .title_frame(crate::theme::title_frame(ctx))
+            .open(&mut open)
+            .resizable(false)
+            .collapsible(false);
+        crate::dialog::opens(window, ctx, egui::Align2::CENTER_TOP, Vec2::new(0.0, 90.0))
+            .show(ctx, |ui| {
+                crate::theme::form(ui, "outline-form", |f| {
+                    f.row(tr("Stitch"), |ui, _| {
+                        crate::theme::segmented(
+                            ui,
+                            "outline-stitch",
+                            &mut d.kind,
+                            &[
+                                (Kind::Run, tr("Run")),
+                                (Kind::Satin, tr("Satin")),
+                                (Kind::Blanket, tr("Blanket")),
+                            ],
+                        );
+                    });
+                    if d.kind == Kind::Run {
+                        f.row(tr("Passes"), |ui, l| {
+                            let mut p = d.passes as f64;
+                            ui.add(egui::Slider::new(&mut p, 1.0..=9.0).step_by(1.0))
+                                .labelled_by(l)
+                                .on_hover_text(tr("How many times the running stitch goes over its line: more is bolder"));
+                            d.passes = p.round().clamp(1.0, 9.0) as u32;
+                        });
+                    } else {
+                        f.row(tr("Width"), |ui, l| {
+                            ui.add(crate::units::drag_mm(&mut d.width, 0.6..=10.0, 0.05))
+                                .labelled_by(l);
+                        });
+                    }
+                    f.row(tr("Distance"), |ui, l| {
+                        ui.add(crate::units::drag_mm(&mut d.offset, -20.0..=20.0, 0.1))
+                            .labelled_by(l);
+                    });
+                });
+                crate::theme::caption(
+                    ui,
+                    if d.offset.abs() < 0.05 {
+                        tr("The outline follows the edge of each selected shape.")
+                    } else {
+                        tr("The outline goes round a new line this far outside each shape (inside, if negative). That line isn't sewn.")
+                    },
+                );
+                ui.add_space(crate::theme::space::S);
+                ui.allocate_ui_with_layout(
+                    egui::vec2(ui.available_width(), 24.0),
+                    egui::Layout::right_to_left(egui::Align::Center),
+                    |ui| {
+                        let accent = crate::theme::pal_ui(ui).accent;
+                        ok = ui
+                            .add(egui::Button::new(egui::RichText::new(tr("OK")).color(egui::Color32::WHITE)).fill(accent))
+                            .clicked()
+                            || ui.input(|i| i.key_pressed(Key::Enter));
+                        cancel = ui.button(tr("Cancel")).clicked() || ui.input(|i| i.key_pressed(Key::Escape));
+                    },
+                );
+            });
+        self.layout.outline_dialog = Some(d);
+        if ok {
+            self.layout.outline_dialog = None;
+            self.add_outline_styled_selected(d);
+        } else if cancel || !open {
+            self.layout.outline_dialog = None;
+        }
+    }
+
+    /// Add the outline the Add Outline window asked for.
+    pub fn add_outline_styled_selected(&mut self, d: OutlineDialog) {
+        let idx: Vec<usize> = self
+            .sel_indices()
+            .into_iter()
+            .filter(|&i| self.takes_outline(i))
+            .collect();
+        if idx.is_empty() {
+            self.ws.status = tr("Select a filled shape to outline.").into();
+            return;
+        }
+        let mut made = 0;
+        let r = self.structural(|doc| {
+            made = doc
+                .add_outline_styled(&idx, d.kind, d.width, d.passes, d.offset, None)?
+                .len();
+            Ok(())
+        });
+        match r {
+            Ok(()) => {
+                self.ws.status = trn!(
+                    "Added {n} outline.",
+                    "Added {n} outlines.",
+                    n = made
+                );
+            }
+            Err(e) => {
+                self.ws.status = tr!("Couldn't add an outline: {error}", error = format!("{e:#}"))
+            }
         }
     }
 
@@ -2685,7 +2826,7 @@ mod tests {
     fn paste_a_machine_design_in_a_new_tab_and_group_its_threads() {
         use crate::commands::Action;
         use zigzag::formats::read::{StitchBlock, StitchFile, to_svg};
-        // A DST has no thread chart. ZigZag shows a different color
+        // A DST has no thread chart. BlazeStitch shows a different color
         // for each of the three blocks.
         let blocks = [[30, 30, 30], [200, 40, 40], [30, 90, 170]]
             .into_iter()

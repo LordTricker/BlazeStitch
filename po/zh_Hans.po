@@ -1,4 +1,4 @@
-# ZigZag in 简体中文 (Simplified Chinese).
+# BlazeStitch in 简体中文 (Simplified Chinese).
 # First drafted by Claude, to be checked by someone whose language it is:
 # a translation that's been checked can lose this line.
 msgid ""
@@ -203,11 +203,11 @@ msgstr "针迹类型"
 msgid "Fill"
 msgstr "填充"
 
-#: src/editor/tools/brush.rs src/editor/tools/pen.rs src/studio/commands.rs src/studio/dock.rs src/studio/trace_ui/controls.rs src/studio/widgets.rs
+#: src/editor/tools/brush.rs src/editor/tools/pen.rs src/studio/commands.rs src/studio/dock.rs src/studio/layout.rs src/studio/trace_ui/controls.rs src/studio/widgets.rs
 msgid "Satin"
 msgstr "缎纹"
 
-#: src/editor/tools/brush.rs src/studio/commands.rs src/studio/lettering.rs src/studio/trace_ui/controls.rs src/studio/widgets.rs
+#: src/editor/tools/brush.rs src/studio/commands.rs src/studio/layout.rs src/studio/lettering.rs src/studio/trace_ui/controls.rs src/studio/widgets.rs
 msgid "Run"
 msgstr "平针"
 
@@ -215,7 +215,7 @@ msgstr "平针"
 msgid "Contour Fill"
 msgstr "轮廓填充"
 
-#: src/studio/commands.rs src/studio/widgets.rs
+#: src/studio/commands.rs src/studio/layout.rs src/studio/widgets.rs
 msgid "Blanket"
 msgstr "毛毯边"
 
@@ -343,9 +343,13 @@ msgstr "路径"
 msgid "Offset Path…"
 msgstr "偏移路径…"
 
-#: src/studio/commands.rs src/studio/dock.rs
+#: src/studio/commands.rs src/studio/dock.rs src/studio/layout.rs
 msgid "Add Outline"
 msgstr "添加轮廓"
+
+#: src/studio/commands.rs
+msgid "Custom Outline…"
+msgstr "Custom Outline…"
 
 #: src/studio/commands.rs src/studio/dock.rs
 msgid "Remove Outline"
@@ -735,7 +739,7 @@ msgstr "序列"
 msgid "Issues"
 msgstr "问题"
 
-#: src/studio/commands.rs src/studio/dock.rs src/studio/lettering.rs src/studio/trace_ui/controls.rs
+#: src/studio/commands.rs src/studio/dock.rs src/studio/layout.rs src/studio/lettering.rs src/studio/trace_ui/controls.rs
 msgid "Stitch"
 msgstr "针迹"
 
@@ -764,8 +768,8 @@ msgid "Help"
 msgstr "帮助"
 
 #: src/studio/commands.rs
-msgid "What's New in ZigZag"
-msgstr "ZigZag 的新功能"
+msgid "What's New in BlazeStitch"
+msgstr "BlazeStitch 的新功能"
 
 #: src/studio/commands.rs
 msgid "Getting Started"
@@ -776,8 +780,8 @@ msgid "Tools Glossary"
 msgstr "工具词汇表"
 
 #: src/studio/commands.rs
-msgid "ZigZag on GitHub"
-msgstr "GitHub 上的 ZigZag"
+msgid "BlazeStitch on GitHub"
+msgstr "GitHub 上的 BlazeStitch"
 
 #: src/studio/commands.rs
 msgid "Report an Issue…"
@@ -792,8 +796,8 @@ msgid "Show Crash Logs"
 msgstr "显示崩溃日志"
 
 #: src/studio/commands.rs
-msgid "About ZigZag"
-msgstr "关于 ZigZag"
+msgid "About BlazeStitch"
+msgstr "关于 BlazeStitch"
 
 #: src/studio/commands.rs
 msgid "Check for Updates…"
@@ -804,8 +808,8 @@ msgid "Settings…"
 msgstr "设置…"
 
 #: src/studio/commands.rs src/studio/update.rs
-msgid "Quit ZigZag"
-msgstr "退出 ZigZag"
+msgid "Quit BlazeStitch"
+msgstr "退出 BlazeStitch"
 
 #: src/machine/profile.rs
 msgid "Bluetooth (Brother Skitch)"
@@ -904,8 +908,8 @@ msgid "Machine error"
 msgstr "机器错误"
 
 #: src/machine/protocol.rs
-msgid "The machine reported a problem ZigZag doesn't know."
-msgstr "机器报告了 ZigZag 无法识别的问题。"
+msgid "The machine reported a problem BlazeStitch doesn't know."
+msgstr "机器报告了 BlazeStitch 无法识别的问题。"
 
 #: src/machine/protocol.rs
 msgid "Check the machine's lights and the error code."
@@ -2626,8 +2630,8 @@ msgid "Something else"
 msgstr "其他"
 
 #: src/studio/support.rs
-msgid "ZigZag"
-msgstr "ZigZag"
+msgid "BlazeStitch"
+msgstr "BlazeStitch"
 
 #: src/studio/support.rs
 msgid "System"
@@ -2740,8 +2744,8 @@ msgid "You've been signed out. Sign in again in Settings › Account to change y
 msgstr "你已退出登录。请在“设置 › 账户”中重新登录以更改你的共享。"
 
 #: src/cloud/share.rs
-msgid "This computer's shares aren't known to zigzag.diy any more, so they can't be changed. Delete shares.json in ZigZag's settings folder to share as someone new."
-msgstr "zigzag.diy 已不再识别这台电脑的共享，因此无法更改。删除 ZigZag 设置文件夹中的 shares.json，即可以新身份共享。"
+msgid "This computer's shares aren't known to zigzag.diy any more, so they can't be changed. Delete shares.json in BlazeStitch's settings folder to share as someone new."
+msgstr "zigzag.diy 已不再识别这台电脑的共享，因此无法更改。删除 BlazeStitch 设置文件夹中的 shares.json，即可以新身份共享。"
 
 #: src/cloud/share.rs
 msgid "zigzag.diy didn't make a file for it."
@@ -2948,7 +2952,7 @@ msgstr "已画出一条平针线。"
 msgid "Brush style"
 msgstr "画笔样式"
 
-#: src/editor/tools/brush.rs src/studio/dock.rs src/studio/lettering.rs src/studio/shapes.rs src/studio/trace_ui/controls.rs
+#: src/editor/tools/brush.rs src/studio/dock.rs src/studio/layout.rs src/studio/lettering.rs src/studio/shapes.rs src/studio/trace_ui/controls.rs
 msgid "Width"
 msgstr "宽度"
 
@@ -3978,8 +3982,8 @@ msgid "{server} {tool} failed."
 msgstr "{server} {tool} 失败。"
 
 #: src/studio/agent.rs
-msgid "Codex cancelled the edit: it wanted approval for ZigZag's tools, which it can't ask for when run from here. Updating Codex (`npm i -g @openai/codex`) should fix it."
-msgstr "Codex 取消了编辑：它需要 ZigZag 工具的批准，但从这里运行时无法请求。更新 Codex（`npm i -g @openai/codex`）应能解决。"
+msgid "Codex cancelled the edit: it wanted approval for BlazeStitch's tools, which it can't ask for when run from here. Updating Codex (`npm i -g @openai/codex`) should fix it."
+msgstr "Codex 取消了编辑：它需要 BlazeStitch 工具的批准，但从这里运行时无法请求。更新 Codex（`npm i -g @openai/codex`）应能解决。"
 
 #: src/studio/agent.rs
 msgid "{tool} failed."
@@ -4225,8 +4229,8 @@ msgid "{agent} is working on {name}: it works on one document at a time. Send th
 msgstr "{agent} 正在处理 {name}：它一次只处理一个文稿。等它完成后再发送，或输入 /stop 让它停止。"
 
 #: src/studio/agent.rs
-msgid "couldn't start on port {port} ({error}): another copy of ZigZag may be using it. Quit that one, or pick another port in Settings and reopen ZigZag"
-msgstr "无法在端口 {port} 上启动（{error}）：可能有另一个 ZigZag 正在使用它。退出那个 ZigZag，或在“设置”中选择其他端口并重新打开 ZigZag"
+msgid "couldn't start on port {port} ({error}): another copy of BlazeStitch may be using it. Quit that one, or pick another port in Settings and reopen BlazeStitch"
+msgstr "无法在端口 {port} 上启动（{error}）：可能有另一个 BlazeStitch 正在使用它。退出那个 BlazeStitch，或在“设置”中选择其他端口并重新打开 BlazeStitch"
 
 #: src/studio/agent.rs
 msgid "couldn't start ({error})"
@@ -4313,8 +4317,8 @@ msgid "It works on your design while you watch."
 msgstr "它会在你的图案上操作，你可以看着它做。"
 
 #: src/studio/agent.rs
-msgid "The installer finished, but ZigZag can't find `{program}` yet. Quit ZigZag and open it again."
-msgstr "安装程序已完成，但 ZigZag 还找不到 `{program}`。请退出 ZigZag 再重新打开。"
+msgid "The installer finished, but BlazeStitch can't find `{program}` yet. Quit BlazeStitch and open it again."
+msgstr "安装程序已完成，但 BlazeStitch 还找不到 `{program}`。请退出 BlazeStitch 再重新打开。"
 
 #: src/studio/agent.rs
 msgid "Install from a terminal instead"
@@ -4766,8 +4770,8 @@ msgid "Looking in the folder…"
 msgstr "正在读取文件夹…"
 
 #: src/studio/browse.rs
-msgid "No embroidery files here. ZigZag shows PES, PEC, DST, EXP, JEF, VP3, ZHS and CSE files, and the folders they may be in."
-msgstr "这里没有刺绣文件。ZigZag 会显示 PES、PEC、DST、EXP、JEF、VP3, ZHS 和 CSE 文件，以及可能包含它们的文件夹。"
+msgid "No embroidery files here. BlazeStitch shows PES, PEC, DST, EXP, JEF, VP3, ZHS and CSE files, and the folders they may be in."
+msgstr "这里没有刺绣文件。BlazeStitch 会显示 PES、PEC、DST、EXP、JEF、VP3, ZHS 和 CSE 文件，以及可能包含它们的文件夹。"
 
 #: src/studio/browse.rs src/studio/library.rs
 msgid "Modified"
@@ -5242,8 +5246,8 @@ msgid "There's no settings folder to keep crash logs in."
 msgstr "没有可存放崩溃日志的设置文件夹。"
 
 #: src/studio/crash.rs
-msgid "ZigZag stopped unexpectedly last time"
-msgstr "ZigZag 上次意外退出"
+msgid "BlazeStitch stopped unexpectedly last time"
+msgstr "BlazeStitch 上次意外退出"
 
 #: src/studio/crash.rs
 msgid "It kept a short log of what went wrong. Reporting it helps get the problem fixed: a GitHub issue opens with the gist of the log already in it, and the log file is shown so you can attach it. Nothing is sent unless you post it."
@@ -5741,12 +5745,12 @@ msgid "The thread is sewn on to the next letter, uncut"
 msgstr "线不剪断，一直绣到下一个字母"
 
 #: src/studio/dock.rs
-msgid "ZigZag cuts the thread after this letter"
-msgstr "ZigZag 在此字母之后剪线"
+msgid "BlazeStitch cuts the thread after this letter"
+msgstr "BlazeStitch 在此字母之后剪线"
 
 #: src/studio/dock.rs
-msgid "ZigZag sews the thread on to the next letter"
-msgstr "ZigZag 把线一直绣到下一个字母"
+msgid "BlazeStitch sews the thread on to the next letter"
+msgstr "BlazeStitch 把线一直绣到下一个字母"
 
 #: src/studio/dock.rs
 msgid "After this letter"
@@ -5797,12 +5801,12 @@ msgid "The thread is cut after this object"
 msgstr "在此对象之后剪线"
 
 #: src/studio/dock.rs
-msgid "ZigZag cuts the thread after this object"
-msgstr "ZigZag 在此对象之后剪线"
+msgid "BlazeStitch cuts the thread after this object"
+msgstr "BlazeStitch 在此对象之后剪线"
 
 #: src/studio/dock.rs
-msgid "ZigZag sews the thread on to the next object"
-msgstr "ZigZag 把线一直绣到下一个对象"
+msgid "BlazeStitch sews the thread on to the next object"
+msgstr "BlazeStitch 把线一直绣到下一个对象"
 
 #: src/studio/dock.rs
 msgid "The thread changes after this object"
@@ -5813,8 +5817,8 @@ msgid "The last object sewn"
 msgstr "最后绣的对象"
 
 #: src/studio/dock.rs
-msgid "After this object: left to ZigZag"
-msgstr "此对象之后：由 ZigZag 决定"
+msgid "After this object: left to BlazeStitch"
+msgstr "此对象之后：由 BlazeStitch 决定"
 
 #: src/studio/dock.rs
 msgid "After this object"
@@ -6310,7 +6314,7 @@ msgstr "条纹镜像重复：a b c b a b c…"
 msgid "Row spacing within each stripe"
 msgstr "每条条纹内的行距"
 
-#: src/studio/dock.rs
+#: src/studio/dock.rs src/studio/layout.rs
 msgid "Passes"
 msgstr "遍数"
 
@@ -6839,8 +6843,8 @@ msgid "That isn't a font file"
 msgstr "这不是字体文件"
 
 #: src/studio/fonts.rs
-msgid "ZigZag can't read it as a font"
-msgstr "ZigZag 无法将其作为字体读取"
+msgid "BlazeStitch can't read it as a font"
+msgstr "BlazeStitch 无法将其作为字体读取"
 
 #: src/studio/fonts.rs
 msgid "Downloading the font {font}…"
@@ -6859,8 +6863,8 @@ msgid "{font} isn't on this computer"
 msgstr "这台电脑上没有 {font}"
 
 #: src/studio/fonts.rs
-msgid "This design's lettering is set in {font}, which isn't installed here and isn't one ZigZag can download. It's shown, and would sew, in a stand-in font. Install {font} and open the design again to see it as it was made."
-msgstr "此图案的文字使用 {font}，这里未安装，ZigZag 也无法下载。它以替代字体显示，绣出来也会是替代字体。安装 {font} 后重新打开此图案，即可看到原貌。"
+msgid "This design's lettering is set in {font}, which isn't installed here and isn't one BlazeStitch can download. It's shown, and would sew, in a stand-in font. Install {font} and open the design again to see it as it was made."
+msgstr "此图案的文字使用 {font}，这里未安装，BlazeStitch 也无法下载。它以替代字体显示，绣出来也会是替代字体。安装 {font} 后重新打开此图案，即可看到原貌。"
 
 #: src/studio/fonts.rs
 msgid "BX fonts"
@@ -6895,8 +6899,8 @@ msgid "Couldn't download {font}"
 msgstr "无法下载 {font}"
 
 #: src/studio/fonts.rs
-msgid "This lettering is set in {font}, which ZigZag couldn't download ({why}). It's shown, and would sew, in a stand-in font until {font} is here."
-msgstr "此文字使用 {font}，ZigZag 无法下载它（{why}）。在 {font} 可用之前，它以替代字体显示，绣出来也会是替代字体。"
+msgid "This lettering is set in {font}, which BlazeStitch couldn't download ({why}). It's shown, and would sew, in a stand-in font until {font} is here."
+msgstr "此文字使用 {font}，BlazeStitch 无法下载它（{why}）。在 {font} 可用之前，它以替代字体显示，绣出来也会是替代字体。"
 
 #: src/studio/fonts.rs src/studio/sew.rs src/studio/trace_ui/models.rs src/studio/update.rs src/studio/wlan.rs src/studio/wlan/connect/firmware.rs
 msgid "Try Again"
@@ -7173,6 +7177,31 @@ msgstr[0] "已将 {n} 个拐角圆角化。"
 msgid "Made {n} corner sharp."
 msgid_plural "Made {n} corners sharp."
 msgstr[0] "已将 {n} 个拐角变为尖角。"
+
+#: src/studio/layout.rs
+msgid "How many times the running stitch goes over its line: more is bolder"
+msgstr "How many times the running stitch goes over its line: more is bolder"
+
+#: src/studio/layout.rs
+msgid "Distance"
+msgstr "Distance"
+
+#: src/studio/layout.rs
+msgid "The outline follows the edge of each selected shape."
+msgstr "The outline follows the edge of each selected shape."
+
+#: src/studio/layout.rs
+msgid "The outline goes round a new line this far outside each shape (inside, if negative). That line isn't sewn."
+msgstr "The outline goes round a new line this far outside each shape (inside, if negative). That line isn't sewn."
+
+#: src/studio/layout.rs
+msgid "Select a filled shape to outline."
+msgstr "Select a filled shape to outline."
+
+#: src/studio/layout.rs
+msgid "Added {n} outline."
+msgid_plural "Added {n} outlines."
+msgstr[0] "Added {n} outline."
 
 #: src/studio/layout.rs
 msgid "Offset Path"
@@ -7530,8 +7559,8 @@ msgid "Sign in to keep designs in the cloud."
 msgstr "登录以在云端保存图案。"
 
 #: src/studio/library.rs
-msgid "Couldn't find ZigZag's folder to save it in."
-msgstr "找不到用于存储的 ZigZag 文件夹。"
+msgid "Couldn't find BlazeStitch's folder to save it in."
+msgstr "找不到用于存储的 BlazeStitch 文件夹。"
 
 #: src/studio/library.rs
 msgid "Saved here. Sign in to update it in the cloud too."
@@ -7662,8 +7691,8 @@ msgid "{file} is no longer in front: save it again there to choose."
 msgstr "{file} 已不在最前面：在那里再存储一次以进行选择。"
 
 #: src/studio/link.rs
-msgid "That ZigZag link can't be opened: {why}."
-msgstr "无法打开该 ZigZag 链接：{why}。"
+msgid "That BlazeStitch link can't be opened: {why}."
+msgstr "无法打开该 BlazeStitch 链接：{why}。"
 
 #: src/studio/link.rs
 msgid "it's too long"
@@ -7674,12 +7703,12 @@ msgid "it has spaces or control characters in it"
 msgstr "它包含空格或控制字符"
 
 #: src/studio/link.rs
-msgid "it isn't a zigzag:// link"
-msgstr "它不是 zigzag:// 链接"
+msgid "it isn't a blazestitch:// link"
+msgstr "它不是 blazestitch:// 链接"
 
 #: src/studio/link.rs
-msgid "ZigZag only knows zigzag://open"
-msgstr "ZigZag 只识别 zigzag://open"
+msgid "BlazeStitch only knows blazestitch://open"
+msgstr "BlazeStitch 只识别 blazestitch://open"
 
 #: src/studio/link.rs
 msgid "it isn't encoded properly"
@@ -7710,8 +7739,8 @@ msgid "the file's address has no host"
 msgstr "文件地址中没有主机"
 
 #: src/studio/link.rs
-msgid "the file isn't an SVG or a stitch file ZigZag reads"
-msgstr "该文件不是 ZigZag 能读取的 SVG 或针迹文件"
+msgid "the file isn't an SVG or a stitch file BlazeStitch reads"
+msgstr "该文件不是 BlazeStitch 能读取的 SVG 或针迹文件"
 
 #: src/studio/link.rs
 msgid "too many files with that name"
@@ -7722,8 +7751,8 @@ msgid "Couldn't open the shared design: {why}."
 msgstr "无法打开共享的图案：{why}。"
 
 #: src/studio/link.rs
-msgid "Couldn't open the shared design: it isn't a {format} file ZigZag can read."
-msgstr "无法打开共享的图案：它不是 ZigZag 能读取的 {format} 文件。"
+msgid "Couldn't open the shared design: it isn't a {format} file BlazeStitch can read."
+msgstr "无法打开共享的图案：它不是 BlazeStitch 能读取的 {format} 文件。"
 
 #: src/studio/link.rs
 msgid "Couldn't save the shared design in {folder}: {error}"
@@ -7760,6 +7789,10 @@ msgstr "共享的图案"
 #: src/studio/machine.rs
 msgid "This build has no Bluetooth. Rebuild with --features gui,ble."
 msgstr "此版本没有蓝牙功能。请用 --features gui,ble 重新构建。"
+
+#: src/studio/machine.rs
+msgid "Bluetooth log: {path}"
+msgstr "Bluetooth log: {path}"
 
 #: src/studio/machine.rs src/studio/wlan/connect/transfer.rs
 msgid "Not connected to the machine."
@@ -7799,6 +7832,11 @@ msgstr "结束任务"
 msgid "{doing} didn't work: {error}"
 msgstr "{doing}失败：{error}"
 
+#: src/studio/machine.rs
+msgctxt "task"
+msgid "Reconnecting to the machine"
+msgstr "Reconnecting to the machine"
+
 #: src/studio/machine_export.rs
 msgid "{format} ({machine})…"
 msgstr "{format}（{machine}）…"
@@ -7828,12 +7866,12 @@ msgid "triangle locks"
 msgstr "三角锁针"
 
 #: src/studio/machines.rs
-msgid "{source} Sewn from ZigZag."
-msgstr "{source}已从 ZigZag 绣过。"
+msgid "{source} Sewn from BlazeStitch."
+msgstr "{source}已从 BlazeStitch 绣过。"
 
 #: src/studio/machines.rs
-msgid "{source} Not yet sewn from ZigZag."
-msgstr "{source}尚未从 ZigZag 绣过。"
+msgid "{source} Not yet sewn from BlazeStitch."
+msgstr "{source}尚未从 BlazeStitch 绣过。"
 
 #: src/studio/machines.rs
 msgid "One of your machines."
@@ -7928,8 +7966,8 @@ msgid "The studio was started with --no-mcp. Start it without that to let agents
 msgstr "工作室是以 --no-mcp 启动的。不带该参数启动，即可让智能体在画布上工作。"
 
 #: src/studio/mcp_chip.rs
-msgid "Agents can still work headless, on a document no one sees: zigzag-studio --mcp-stdio."
-msgstr "智能体仍可在无界面模式下处理无人查看的文稿：zigzag-studio --mcp-stdio。"
+msgid "Agents can still work headless, on a document no one sees: blazestitch-studio --mcp-stdio."
+msgstr "智能体仍可在无界面模式下处理无人查看的文稿：blazestitch-studio --mcp-stdio。"
 
 #: src/studio/mcp_chip.rs src/studio/rehearse/live.rs src/studio/wlan.rs
 msgid "Address"
@@ -8006,8 +8044,8 @@ msgid "Services"
 msgstr "服务"
 
 #: src/studio/native_menu.rs
-msgid "Hide ZigZag"
-msgstr "隐藏 ZigZag"
+msgid "Hide BlazeStitch"
+msgstr "隐藏 BlazeStitch"
 
 #: src/studio/native_menu.rs
 msgid "Hide Others"
@@ -8976,12 +9014,12 @@ msgid "Default: {name}"
 msgstr "默认：{name}"
 
 #: src/studio/settings.rs
-msgid "ZigZag opens on this machine"
-msgstr "ZigZag 打开时使用此机器"
+msgid "BlazeStitch opens on this machine"
+msgstr "BlazeStitch 打开时使用此机器"
 
 #: src/studio/settings.rs
-msgid "Make it the default: ZigZag opens on it"
-msgstr "设为默认：ZigZag 打开时使用此机器"
+msgid "Make it the default: BlazeStitch opens on it"
+msgstr "设为默认：BlazeStitch 打开时使用此机器"
 
 #: src/studio/settings.rs
 msgid "Set as Default"
@@ -9084,8 +9122,8 @@ msgid "Add Machine…"
 msgstr "添加机器…"
 
 #: src/studio/settings.rs
-msgid "Add a machine: one ZigZag knows, or one of your own"
-msgstr "添加一台机器：ZigZag 认识的，或你自己的"
+msgid "Add a machine: one BlazeStitch knows, or one of your own"
+msgstr "添加一台机器：BlazeStitch 认识的，或你自己的"
 
 #: src/studio/settings.rs
 msgid "Custom Machine…"
@@ -9096,8 +9134,8 @@ msgid "One of your own, starting with this document's hoop"
 msgstr "你自己的机器，从此文稿的绣框开始"
 
 #: src/studio/settings.rs
-msgid "Add your machine with +: one ZigZag knows, or one of your own."
-msgstr "用 + 添加你的机器：ZigZag 认识的，或你自己的。"
+msgid "Add your machine with +: one BlazeStitch knows, or one of your own."
+msgstr "用 + 添加你的机器：BlazeStitch 认识的，或你自己的。"
 
 #: src/studio/settings.rs
 msgid "Custom machine"
@@ -9124,8 +9162,8 @@ msgid "By file"
 msgstr "通过文件"
 
 #: src/studio/settings.rs
-msgid "How a design gets to this machine. One ZigZag connects to has Send in the toolbar and the File menu; the rest take an exported file."
-msgstr "图案如何传到这台机器。ZigZag 能连接的机器在工具栏和“文件”菜单中有“发送”；其余的使用导出的文件。"
+msgid "How a design gets to this machine. One BlazeStitch connects to has Send in the toolbar and the File menu; the rest take an exported file."
+msgstr "图案如何传到这台机器。BlazeStitch 能连接的机器在工具栏和“文件”菜单中有“发送”；其余的使用导出的文件。"
 
 #: src/studio/settings.rs
 msgid "Min stitch"
@@ -9140,8 +9178,8 @@ msgid "The Skitch uses its own lock stitches."
 msgstr "Skitch 使用自己的锁针方式。"
 
 #: src/studio/settings.rs
-msgid "On export, ZigZag adds short stitches to secure the thread at the start of each run and before each cut. Connected objects can share a run. Choose None to omit these stitches."
-msgstr "导出时，ZigZag 会在每段连续刺绣开始时和每次剪线前添加短针迹来固定绣线。相连的多个对象可以连续绣成一段。选择“无”可省略这些锁针。"
+msgid "On export, BlazeStitch adds short stitches to secure the thread at the start of each run and before each cut. Connected objects can share a run. Choose None to omit these stitches."
+msgstr "导出时，BlazeStitch 会在每段连续刺绣开始时和每次剪线前添加短针迹来固定绣线。相连的多个对象可以连续绣成一段。选择“无”可省略这些锁针。"
 
 #: src/studio/settings.rs
 msgid "Tie-ins & tie-offs"
@@ -9212,12 +9250,12 @@ msgid "The language of the menus and panels"
 msgstr "菜单和面板的语言"
 
 #: src/studio/settings.rs
-msgid "Translations are new: some panels are still in English. Agents, and the files ZigZag makes, use English."
-msgstr "翻译刚刚推出：有些面板仍是英文。智能体以及 ZigZag 生成的文件使用英文。"
+msgid "Translations are new: some panels are still in English. Agents, and the files BlazeStitch makes, use English."
+msgstr "翻译刚刚推出：有些面板仍是英文。智能体以及 BlazeStitch 生成的文件使用英文。"
 
 #: src/studio/settings.rs
-msgid "Translations are new: some panels are still in English. The files ZigZag makes use English."
-msgstr "翻译刚刚推出：有些面板仍是英文。ZigZag 生成的文件使用英文。"
+msgid "Translations are new: some panels are still in English. The files BlazeStitch makes use English."
+msgstr "翻译刚刚推出：有些面板仍是英文。BlazeStitch 生成的文件使用英文。"
 
 #: src/studio/settings.rs
 msgid "Measurements"
@@ -9349,32 +9387,32 @@ msgid "Automatic ({renderer})"
 msgstr "自动（{renderer}）"
 
 #: src/studio/settings.rs
-msgid "This build of ZigZag has OpenGL only."
-msgstr "此版本的 ZigZag 只有 OpenGL。"
+msgid "This build of BlazeStitch has OpenGL only."
+msgstr "此版本的 BlazeStitch 只有 OpenGL。"
 
 #: src/studio/settings.rs
-msgid "What draws ZigZag's window"
-msgstr "绘制 ZigZag 窗口所用的方式"
+msgid "What draws BlazeStitch's window"
+msgstr "绘制 BlazeStitch 窗口所用的方式"
 
 #: src/studio/settings.rs
-msgid "Drawn with {running} now; with {wanted} from the next time ZigZag opens."
-msgstr "现在用 {running} 绘制；下次打开 ZigZag 时改用 {wanted}。"
+msgid "Drawn with {running} now; with {wanted} from the next time BlazeStitch opens."
+msgstr "现在用 {running} 绘制；下次打开 BlazeStitch 时改用 {wanted}。"
 
 #: src/studio/settings.rs
-msgid "Drawn with {running}. A change takes effect the next time ZigZag opens; if it can't start, ZigZag opens with the other."
-msgstr "用 {running} 绘制。更改在下次打开 ZigZag 时生效；如果无法启动，ZigZag 会改用另一个打开。"
+msgid "Drawn with {running}. A change takes effect the next time BlazeStitch opens; if it can't start, BlazeStitch opens with the other."
+msgstr "用 {running} 绘制。更改在下次打开 BlazeStitch 时生效；如果无法启动，BlazeStitch 会改用另一个打开。"
 
 #: src/studio/settings.rs
 msgid "Updates"
 msgstr "更新"
 
 #: src/studio/settings.rs
-msgid "Look for updates when ZigZag opens"
-msgstr "ZigZag 打开时检查更新"
+msgid "Look for updates when BlazeStitch opens"
+msgstr "BlazeStitch 打开时检查更新"
 
 #: src/studio/settings.rs
-msgid "Asks GitHub for ZigZag's latest release, when it opens and once a day. Nothing about you or your designs is sent."
-msgstr "在打开时以及每天一次向 GitHub 查询 ZigZag 的最新版本。不会发送任何关于你或你的图案的信息。"
+msgid "Asks GitHub for BlazeStitch's latest release, when it opens and once a day. Nothing about you or your designs is sent."
+msgstr "在打开时以及每天一次向 GitHub 查询 BlazeStitch 的最新版本。不会发送任何关于你或你的图案的信息。"
 
 #: src/studio/settings.rs
 msgid "Download updates so they're ready"
@@ -9445,16 +9483,16 @@ msgid "Forget every kept chat"
 msgstr "忘记所有保留的对话"
 
 #: src/studio/settings.rs
-msgid "Each design's chats with the agent, kept in ZigZag's settings folder (not in the file). A design's last chat comes back with it for a day; older ones are under the clock in the Agent panel."
-msgstr "每个图案与智能体的对话，保存在 ZigZag 的设置文件夹中（不在文件中）。图案最近的对话会随它保留一天；更早的在“智能体”面板的时钟图标下。"
+msgid "Each design's chats with the agent, kept in BlazeStitch's settings folder (not in the file). A design's last chat comes back with it for a day; older ones are under the clock in the Agent panel."
+msgstr "每个图案与智能体的对话，保存在 BlazeStitch 的设置文件夹中（不在文件中）。图案最近的对话会随它保留一天；更早的在“智能体”面板的时钟图标下。"
 
 #: src/studio/settings.rs
 msgid "Exports"
 msgstr "导出位置"
 
 #: src/studio/settings.rs
-msgid "Back to Documents/ZigZag"
-msgstr "恢复为 文稿/ZigZag"
+msgid "Back to Documents/BlazeStitch"
+msgstr "恢复为 文稿/BlazeStitch"
 
 #: src/studio/settings.rs
 msgid "Where agents put the files they save or export when you don't say where: the Agent panel's and those connected to the Agent Server."
@@ -9489,16 +9527,16 @@ msgid "Listening on port {port}"
 msgstr "正在监听端口 {port}"
 
 #: src/studio/settings.rs
-msgid "A change to the server takes effect the next time ZigZag opens."
-msgstr "对服务器的更改在下次打开 ZigZag 时生效。"
+msgid "A change to the server takes effect the next time BlazeStitch opens."
+msgstr "对服务器的更改在下次打开 BlazeStitch 时生效。"
 
 #: src/studio/settings.rs
 msgid "Allow remote agents"
 msgstr "允许远程智能体"
 
 #: src/studio/settings.rs
-msgid "For Claude.ai, ChatGPT and agents running in the cloud, through zigzag.diy: add https://api.zigzag.diy/mcp as a connector there and allow it. They work on the design in front while ZigZag is open, and can't open or save files on this computer or send to your machine."
-msgstr "适用于 Claude.ai、ChatGPT 和云端智能体，经由 zigzag.diy：在那里添加 https://api.zigzag.diy/mcp 作为连接器并允许它。ZigZag 打开时，它们处理前台的设计，不能打开或保存这台电脑上的文件，也不能发送到你的机器。"
+msgid "For Claude.ai, ChatGPT and agents running in the cloud, through zigzag.diy: add https://api.zigzag.diy/mcp as a connector there and allow it. They work on the design in front while BlazeStitch is open, and can't open or save files on this computer or send to your machine."
+msgstr "适用于 Claude.ai、ChatGPT 和云端智能体，经由 zigzag.diy：在那里添加 https://api.zigzag.diy/mcp 作为连接器并允许它。BlazeStitch 打开时，它们处理前台的设计，不能打开或保存这台电脑上的文件，也不能发送到你的机器。"
 
 #: src/studio/settings.rs
 msgid "Log"
@@ -9513,8 +9551,8 @@ msgid "Keep a log of what agents do"
 msgstr "记录智能体的操作"
 
 #: src/studio/settings.rs
-msgid "Every tool call: when, which tool, what it was asked and what it answered. Kept on this computer, in ZigZag's settings folder."
-msgstr "每次工具调用：时间、工具、请求内容和回应内容。保存在这台电脑上 ZigZag 的设置文件夹中。"
+msgid "Every tool call: when, which tool, what it was asked and what it answered. Kept on this computer, in BlazeStitch's settings folder."
+msgstr "每次工具调用：时间、工具、请求内容和回应内容。保存在这台电脑上 BlazeStitch 的设置文件夹中。"
 
 #: src/studio/sew.rs
 msgctxt "step"
@@ -9618,8 +9656,8 @@ msgid "Threaded with the first color"
 msgstr "已穿好第一种颜色"
 
 #: src/studio/sew.rs src/studio/wlan/connect/setup.rs
-msgid "Use ZigZag Connect"
-msgstr "使用 ZigZag Connect"
+msgid "Use BlazeStitch Connect"
+msgstr "使用 BlazeStitch Connect"
 
 #: src/studio/sew.rs
 msgid "Pair the Skitch with this computer"
@@ -9638,8 +9676,8 @@ msgid "Bluetooth Permission"
 msgstr "蓝牙权限"
 
 #: src/studio/sew.rs
-msgid "Check ZigZag is allowed to use Bluetooth"
-msgstr "检查 ZigZag 是否被允许使用蓝牙"
+msgid "Check BlazeStitch is allowed to use Bluetooth"
+msgstr "检查 BlazeStitch 是否被允许使用蓝牙"
 
 #: src/studio/sew.rs
 msgid "It won't show up in the Mac's Bluetooth settings: it pairs from here."
@@ -9694,6 +9732,22 @@ msgid "Too big for this machine: it sews up to {size}."
 msgstr "对这台机器来说太大：它最大可绣 {size}。"
 
 #: src/studio/sew.rs
+msgid "Design Area"
+msgstr "Design Area"
+
+#: src/studio/sew.rs
+msgid "Whole Hoop"
+msgstr "Whole Hoop"
+
+#: src/studio/sew.rs
+msgid "Margin"
+msgstr "Margin"
+
+#: src/studio/sew.rs
+msgid "How far outside the design the trial run goes, 0 to 5 mm. It never goes past the frame"
+msgstr "How far outside the design the trial run goes, 0 to 5 mm. It never goes past the frame"
+
+#: src/studio/sew.rs
 msgid "Send the design"
 msgstr "发送图案"
 
@@ -9716,6 +9770,10 @@ msgstr "先描一遍轮廓"
 #: src/studio/sew.rs
 msgid "After sending, the needle goes around the design's outline without sewing, so you can check where it lands"
 msgstr "发送后，针会沿图案轮廓走一圈但不刺绣，以便你确认落针位置"
+
+#: src/studio/sew.rs
+msgid "Trial area"
+msgstr "Trial area"
 
 #: src/studio/sew.rs src/studio/wlan.rs
 msgid "Send Design"
@@ -9740,6 +9798,10 @@ msgstr "检查针是否避开绣框的磁铁、接缝和帽檐。"
 #: src/studio/sew.rs
 msgid "Put on the first thread"
 msgstr "穿上第一种线"
+
+#: src/studio/sew.rs
+msgid "Trial again with another area:"
+msgstr "Trial again with another area:"
 
 #: src/studio/sew.rs
 msgid "Press Start on the machine"
@@ -9923,8 +9985,8 @@ msgid "{description} (error {code})"
 msgstr "{description}（错误 {code}）"
 
 #: src/studio/share.rs
-msgid "This copy of ZigZag was built from source, so it doesn't connect to zigzag.diy. Sharing, signing in and Cloud Designs are in ZigZag's own releases."
-msgstr "这份 ZigZag 是从源代码构建的，因此不会连接 zigzag.diy。分享、登录和云端图案只在 ZigZag 的官方版本中提供。"
+msgid "BlazeStitch runs no online service, so sharing, signing in and Cloud Designs aren't available."
+msgstr "BlazeStitch runs no online service, so sharing, signing in and Cloud Designs aren't available."
 
 #: src/studio/share.rs
 msgid "Taken down after reports: others can't see it"
@@ -10067,8 +10129,8 @@ msgid "What others can download"
 msgstr "他人可以下载什么"
 
 #: src/studio/share.rs
-msgid "Recommended. Others can open it in ZigZag and change it, as well as sew it."
-msgstr "推荐。他人可以在 ZigZag 中打开并修改，也可以绣。"
+msgid "Recommended. Others can open it in BlazeStitch and change it, as well as sew it."
+msgstr "推荐。他人可以在 BlazeStitch 中打开并修改，也可以绣。"
 
 #: src/studio/share.rs
 msgid "Others can sew it, not change it."
@@ -10535,8 +10597,8 @@ msgid "Make this object's stitches from its shape and settings again"
 msgstr "根据形状和设置重新生成此对象的针迹"
 
 #: src/studio/support.rs
-msgid "Your message is on its way to ZigZag's support."
-msgstr "你的消息正在发送给 ZigZag 支持。"
+msgid "Your message is on its way to BlazeStitch's support."
+msgstr "你的消息正在发送给 BlazeStitch 支持。"
 
 #: src/studio/support.rs
 msgid "Thanks for writing"
@@ -10555,8 +10617,8 @@ msgid "Contact Support"
 msgstr "联系支持"
 
 #: src/studio/support.rs
-msgid "A message to the people who make ZigZag. Which version you have, and on what, goes with it."
-msgstr "发送给 ZigZag 开发者的消息。你使用的版本和设备信息会随之附上。"
+msgid "A message to the people who make BlazeStitch. Which version you have, and on what, goes with it."
+msgstr "发送给 BlazeStitch 开发者的消息。你使用的版本和设备信息会随之附上。"
 
 #: src/studio/support.rs
 msgctxt "message"
@@ -10728,8 +10790,8 @@ msgid "Save All"
 msgstr "全部存储"
 
 #: src/studio/tabs.rs
-msgid "If you don't, nothing is lost: they come back as they are the next time you open ZigZag. Their files stay as they were until you save."
-msgstr "如果不存储，也不会丢失任何内容：下次打开 ZigZag 时它们会原样恢复。在你存储之前，它们的文件保持不变。"
+msgid "If you don't, nothing is lost: they come back as they are the next time you open BlazeStitch. Their files stay as they were until you save."
+msgstr "如果不存储，也不会丢失任何内容：下次打开 BlazeStitch 时它们会原样恢复。在你存储之前，它们的文件保持不变。"
 
 #: src/studio/tabs.rs
 msgid "Don't Save"
@@ -10800,6 +10862,10 @@ msgstr "齿伸入形状的距离"
 #: src/studio/taskbar.rs
 msgid "Outline width"
 msgstr "轮廓宽度"
+
+#: src/studio/taskbar.rs
+msgid "{n} passes"
+msgstr "{n} passes"
 
 #: src/studio/taskbar.rs
 msgid "Remove outline"
@@ -11622,8 +11688,8 @@ msgid "GitHub's answer about the latest release couldn't be read."
 msgstr "无法读取 GitHub 关于最新版本的回应。"
 
 #: src/studio/update.rs
-msgid "The latest release on GitHub isn't one ZigZag can update to."
-msgstr "GitHub 上的最新版本不是 ZigZag 可以更新到的版本。"
+msgid "The latest release on GitHub isn't one BlazeStitch can update to."
+msgstr "GitHub 上的最新版本不是 BlazeStitch 可以更新到的版本。"
 
 #: src/studio/update.rs
 msgid "The update didn't pass its own check on this Mac, so it wasn't installed ({error}). Nothing was changed."
@@ -11638,12 +11704,12 @@ msgid "The update's signature isn't valid, so it wasn't installed ({error})."
 msgstr "更新的签名无效，因此未安装（{error}）。"
 
 #: src/studio/update.rs
-msgid "The update isn't signed by ZigZag's developer, so it wasn't installed."
-msgstr "更新未经 ZigZag 开发者签名，因此未安装。"
+msgid "The update isn't signed by BlazeStitch's developer, so it wasn't installed."
+msgstr "更新未经 BlazeStitch 开发者签名，因此未安装。"
 
 #: src/studio/update.rs
-msgid "ZigZag couldn't tell where it's installed."
-msgstr "ZigZag 无法确定自己的安装位置。"
+msgid "BlazeStitch couldn't tell where it's installed."
+msgstr "BlazeStitch 无法确定自己的安装位置。"
 
 #: src/studio/update.rs
 msgid "The version before this one isn't kept on this Mac any more."
@@ -11654,36 +11720,36 @@ msgid "The version kept on this Mac couldn't be checked, so it wasn't put back."
 msgstr "无法验证这台 Mac 上保留的版本，因此未恢复。"
 
 #: src/studio/update.rs
-msgid "ZigZag couldn't move itself aside ({error}), so it can't replace itself."
-msgstr "ZigZag 无法将自身移开（{error}），因此无法替换自身。"
+msgid "BlazeStitch couldn't move itself aside ({error}), so it can't replace itself."
+msgstr "BlazeStitch 无法将自身移开（{error}），因此无法替换自身。"
 
 #: src/studio/update.rs
 msgid "Couldn't put the earlier version in place ({error}). Nothing was changed."
 msgstr "无法将先前的版本放到位（{error}）。未做任何更改。"
 
 #: src/studio/update.rs
-msgid "Couldn't put the earlier version in place ({error}), and this ZigZag is now at {old}. Move it back to {app}."
-msgstr "无法将先前的版本放到位（{error}），此 ZigZag 现在位于 {old}。请将它移回 {app}。"
+msgid "Couldn't put the earlier version in place ({error}), and this BlazeStitch is now at {old}. Move it back to {app}."
+msgstr "无法将先前的版本放到位（{error}），此 BlazeStitch 现在位于 {old}。请将它移回 {app}。"
 
 #: src/studio/update.rs
-msgid "This release doesn't have a download ZigZag can install by itself."
-msgstr "此版本没有 ZigZag 可自行安装的下载文件。"
+msgid "This release doesn't have a download BlazeStitch can install by itself."
+msgstr "此版本没有 BlazeStitch 可自行安装的下载文件。"
 
 #: src/studio/update.rs
-msgid "ZigZag is running from where it was downloaded, not from Applications, so it can't replace itself. Move it to Applications first, or download it from GitHub instead."
-msgstr "ZigZag 是从下载位置运行的，不在“应用程序”中，因此无法替换自身。请先将它移到“应用程序”，或改为从 GitHub 下载。"
+msgid "BlazeStitch is running from where it was downloaded, not from Applications, so it can't replace itself. Move it to Applications first, or download it from GitHub instead."
+msgstr "BlazeStitch 是从下载位置运行的，不在“应用程序”中，因此无法替换自身。请先将它移到“应用程序”，或改为从 GitHub 下载。"
 
 #: src/studio/update.rs
-msgid "This copy of ZigZag wasn't signed by its developer (it was built from source), so it can't check that an update is the real thing."
-msgstr "此 ZigZag 副本未经开发者签名（它是从源代码构建的），因此无法验证更新是否真实。"
+msgid "This copy of BlazeStitch wasn't signed by its developer (it was built from source), so it can't check that an update is the real thing."
+msgstr "此 BlazeStitch 副本未经开发者签名（它是从源代码构建的），因此无法验证更新是否真实。"
 
 #: src/studio/update.rs
-msgid "Files from an earlier update are still at {folder}. Keep them until ZigZag has been recovered."
-msgstr "之前更新的文件仍在 {folder}。在 ZigZag 恢复之前请保留它们。"
+msgid "Files from an earlier update are still at {folder}. Keep them until BlazeStitch has been recovered."
+msgstr "之前更新的文件仍在 {folder}。在 BlazeStitch 恢复之前请保留它们。"
 
 #: src/studio/update.rs
-msgid "ZigZag can't write to {folder} ({error}), so it can't replace itself."
-msgstr "ZigZag 无法写入 {folder}（{error}），因此无法替换自身。"
+msgid "BlazeStitch can't write to {folder} ({error}), so it can't replace itself."
+msgstr "BlazeStitch 无法写入 {folder}（{error}），因此无法替换自身。"
 
 #: src/studio/update.rs
 msgid "Couldn't start the download ({error})."
@@ -11714,8 +11780,8 @@ msgid "Couldn't open the download ({error})."
 msgstr "无法打开下载的文件（{error}）。"
 
 #: src/studio/update.rs
-msgid "The download isn't ZigZag {version}, so it wasn't installed."
-msgstr "下载的不是 ZigZag {version}，因此未安装。"
+msgid "The download isn't BlazeStitch {version}, so it wasn't installed."
+msgstr "下载的不是 BlazeStitch {version}，因此未安装。"
 
 #: src/studio/update.rs
 msgid "Couldn't copy the update into place ({error})."
@@ -11730,20 +11796,20 @@ msgid "Couldn't put the update in place ({error}). Nothing was changed."
 msgstr "无法将更新放到位（{error}）。未做任何更改。"
 
 #: src/studio/update.rs
-msgid "Couldn't put the update in place ({error}), and the old ZigZag is now at {old}. Move it back to {app}."
-msgstr "无法将更新放到位（{error}），旧的 ZigZag 现在位于 {old}。请将它移回 {app}。"
+msgid "Couldn't put the update in place ({error}), and the old BlazeStitch is now at {old}. Move it back to {app}."
+msgstr "无法将更新放到位（{error}），旧的 BlazeStitch 现在位于 {old}。请将它移回 {app}。"
 
 #: src/studio/update.rs
-msgid "The update is installed, but ZigZag couldn't reopen itself ({error}). Quit and open it again."
-msgstr "更新已安装，但 ZigZag 无法自行重新打开（{error}）。请退出后再打开。"
+msgid "The update is installed, but BlazeStitch couldn't reopen itself ({error}). Quit and open it again."
+msgstr "更新已安装，但 BlazeStitch 无法自行重新打开（{error}）。请退出后再打开。"
 
 #: src/studio/update.rs
-msgid "This copy of ZigZag was built from source, so it doesn't look for updates. Build it again from newer source, or download ZigZag's own release."
-msgstr "这份 ZigZag 是从源代码构建的，因此不会检查更新。请用更新的源代码重新构建，或下载 ZigZag 的官方版本。"
+msgid "This copy of BlazeStitch was built from source, so it doesn't look for updates. Build it again from newer source, or download BlazeStitch's own release."
+msgstr "这份 BlazeStitch 是从源代码构建的，因此不会检查更新。请用更新的源代码重新构建，或下载 BlazeStitch 的官方版本。"
 
 #: src/studio/update.rs
-msgid "ZigZag isn't running as an app here, so it can't replace itself."
-msgstr "ZigZag 在这里不是作为应用运行的，因此无法替换自身。"
+msgid "BlazeStitch isn't running as an app here, so it can't replace itself."
+msgstr "BlazeStitch 在这里不是作为应用运行的，因此无法替换自身。"
 
 #: src/studio/update.rs
 msgid "{got} of {total} MB"
@@ -11754,8 +11820,8 @@ msgid "Update to {version}"
 msgstr "更新到 {version}"
 
 #: src/studio/update.rs
-msgid "Downloads it and checks it's ZigZag's. Nothing changes until you relaunch."
-msgstr "下载并检查它确实来自 ZigZag。重新启动之前不会有任何改变。"
+msgid "Downloads it and checks it's BlazeStitch's. Nothing changes until you relaunch."
+msgstr "下载并检查它确实来自 BlazeStitch。重新启动之前不会有任何改变。"
 
 #: src/studio/update.rs
 msgid "Opens the release on GitHub in your browser"
@@ -11766,32 +11832,32 @@ msgid "Downloading {percent}%"
 msgstr "正在下载 {percent}%"
 
 #: src/studio/update.rs
-msgid "Downloading the update. ZigZag stays as it is until you relaunch."
-msgstr "正在下载更新。重新启动之前 ZigZag 保持原样。"
+msgid "Downloading the update. BlazeStitch stays as it is until you relaunch."
+msgstr "正在下载更新。重新启动之前 BlazeStitch 保持原样。"
 
 #: src/studio/update.rs src/studio/wlan.rs
 msgid "Checking…"
 msgstr "正在检查…"
 
 #: src/studio/update.rs
-msgid "Checking the update is ZigZag's and runs on this Mac"
-msgstr "正在检查更新来自 ZigZag 且能在这台 Mac 上运行"
+msgid "Checking the update is BlazeStitch's and runs on this Mac"
+msgstr "正在检查更新来自 BlazeStitch 且能在这台 Mac 上运行"
 
 #: src/studio/update.rs
 msgid "Relaunch to Update"
 msgstr "重新启动以更新"
 
 #: src/studio/update.rs
-msgid "Puts the update in place and reopens ZigZag. Your open documents come back."
-msgstr "安装更新并重新打开 ZigZag。你打开的文稿会恢复。"
+msgid "Puts the update in place and reopens BlazeStitch. Your open documents come back."
+msgstr "安装更新并重新打开 BlazeStitch。你打开的文稿会恢复。"
 
 #: src/studio/update.rs
 msgid "Quit to Finish Updating"
 msgstr "退出以完成更新"
 
 #: src/studio/update.rs
-msgid "The update is in place: quit ZigZag and open it again"
-msgstr "更新已就位：请退出 ZigZag 并重新打开"
+msgid "The update is in place: quit BlazeStitch and open it again"
+msgstr "更新已就位：请退出 BlazeStitch 并重新打开"
 
 #: src/studio/update.rs src/studio/wlan/connect/firmware.rs
 msgid "Update Failed"
@@ -11806,8 +11872,8 @@ msgid "Update menu"
 msgstr "更新菜单"
 
 #: src/studio/update.rs
-msgid "ZigZag {version} (you have {current}): what's new, and more"
-msgstr "ZigZag {version}（你的版本为 {current}）：新功能及更多"
+msgid "BlazeStitch {version} (you have {current}): what's new, and more"
+msgstr "BlazeStitch {version}（你的版本为 {current}）：新功能及更多"
 
 #: src/studio/update.rs
 msgid "What's New in {version}…"
@@ -11842,8 +11908,8 @@ msgid "See what's new in this version"
 msgstr "查看此版本的新功能"
 
 #: src/studio/update.rs
-msgid "What's new in ZigZag {version}"
-msgstr "ZigZag {version} 的新功能"
+msgid "What's new in BlazeStitch {version}"
+msgstr "BlazeStitch {version} 的新功能"
 
 #: src/studio/update.rs
 msgid "This version's changes are in the release notes."
@@ -11854,8 +11920,8 @@ msgid "All Release Notes"
 msgstr "所有发布说明"
 
 #: src/studio/update.rs
-msgid "Opens ZigZag's releases on GitHub in your browser"
-msgstr "在浏览器中打开 GitHub 上的 ZigZag 发布页面"
+msgid "Opens BlazeStitch's releases on GitHub in your browser"
+msgstr "在浏览器中打开 GitHub 上的 BlazeStitch 发布页面"
 
 #: src/studio/update.rs
 msgid "Puts the version you had before back in place of this one and opens it. Your open documents come back."
@@ -11866,36 +11932,36 @@ msgid "Looking for updates…"
 msgstr "正在检查更新…"
 
 #: src/studio/update.rs
-msgid "Asking GitHub for ZigZag's latest release."
-msgstr "正在向 GitHub 查询 ZigZag 的最新版本。"
+msgid "Asking GitHub for BlazeStitch's latest release."
+msgstr "正在向 GitHub 查询 BlazeStitch 的最新版本。"
 
 #: src/studio/update.rs
-msgid "ZigZag is up to date"
-msgstr "ZigZag 已是最新版本"
+msgid "BlazeStitch is up to date"
+msgstr "BlazeStitch 已是最新版本"
 
 #: src/studio/update.rs
 msgid "{version} is the newest version."
 msgstr "{version} 是最新版本。"
 
 #: src/studio/update.rs
-msgid "Going back to ZigZag {version}…"
-msgstr "正在退回 ZigZag {version}…"
+msgid "Going back to BlazeStitch {version}…"
+msgstr "正在退回 BlazeStitch {version}…"
 
 #: src/studio/update.rs
-msgid "Checking it and putting it in place. ZigZag will reopen."
-msgstr "正在检查并放到位。ZigZag 将重新打开。"
+msgid "Checking it and putting it in place. BlazeStitch will reopen."
+msgstr "正在检查并放到位。BlazeStitch 将重新打开。"
 
 #: src/studio/update.rs
-msgid "ZigZag {version} didn't open"
-msgstr "ZigZag {version} 未能打开"
+msgid "BlazeStitch {version} didn't open"
+msgstr "BlazeStitch {version} 未能打开"
 
 #: src/studio/update.rs
-msgid "So ZigZag {version} was put back, and nothing of yours was changed. The update won't be offered again by itself; ZigZag › Check for Updates still has it."
-msgstr "因此已恢复 ZigZag {version}，你的内容未做任何更改。此更新不会再自动提示；仍可通过“ZigZag › 检查更新”获取。"
+msgid "So BlazeStitch {version} was put back, and nothing of yours was changed. The update won't be offered again by itself; BlazeStitch › Check for Updates still has it."
+msgstr "因此已恢复 BlazeStitch {version}，你的内容未做任何更改。此更新不会再自动提示；仍可通过“BlazeStitch › 检查更新”获取。"
 
 #: src/studio/update.rs
-msgid "ZigZag {version} is available"
-msgstr "ZigZag {version} 现已推出"
+msgid "BlazeStitch {version} is available"
+msgstr "BlazeStitch {version} 现已推出"
 
 #: src/studio/update.rs
 msgid "You have {version}."
@@ -11906,44 +11972,44 @@ msgid "Install and Relaunch"
 msgstr "安装并重新启动"
 
 #: src/studio/update.rs
-msgid "Downloads it, checks it's signed by ZigZag's developer, puts it in place of this one and opens it. Your open documents come back."
-msgstr "下载更新，检查它是否由 ZigZag 开发者签名，用它替换当前版本并打开。你打开的文稿会恢复。"
+msgid "Downloads it, checks it's signed by BlazeStitch's developer, puts it in place of this one and opens it. Your open documents come back."
+msgstr "下载更新，检查它是否由 BlazeStitch 开发者签名，用它替换当前版本并打开。你打开的文稿会恢复。"
 
 #: src/studio/update.rs
 msgid "Later"
 msgstr "以后"
 
 #: src/studio/update.rs
-msgid "ZigZag {version} is ready"
-msgstr "ZigZag {version} 已准备好"
+msgid "BlazeStitch {version} is ready"
+msgstr "BlazeStitch {version} 已准备好"
 
 #: src/studio/update.rs
 msgid "You have {version}. The update is downloaded and checked."
 msgstr "你的版本为 {version}。更新已下载并检查。"
 
 #: src/studio/update.rs
-msgid "Downloading ZigZag {version}…"
-msgstr "正在下载 ZigZag {version}…"
+msgid "Downloading BlazeStitch {version}…"
+msgstr "正在下载 BlazeStitch {version}…"
 
 #: src/studio/update.rs
-msgid "Installing ZigZag {version}…"
-msgstr "正在安装 ZigZag {version}…"
+msgid "Installing BlazeStitch {version}…"
+msgstr "正在安装 BlazeStitch {version}…"
 
 #: src/studio/update.rs
-msgid "Reopening ZigZag…"
-msgstr "正在重新打开 ZigZag…"
+msgid "Reopening BlazeStitch…"
+msgstr "正在重新打开 BlazeStitch…"
 
 #: src/studio/update.rs
-msgid "ZigZag {version} is in place"
-msgstr "ZigZag {version} 已就位"
+msgid "BlazeStitch {version} is in place"
+msgstr "BlazeStitch {version} 已就位"
 
 #: src/studio/update.rs
-msgid "ZigZag couldn't reopen itself. Quit it and open it again to finish: your open documents come back."
-msgstr "ZigZag 无法自行重新打开。请退出后再次打开以完成：你打开的文稿会恢复。"
+msgid "BlazeStitch couldn't reopen itself. Quit it and open it again to finish: your open documents come back."
+msgstr "BlazeStitch 无法自行重新打开。请退出后再次打开以完成：你打开的文稿会恢复。"
 
 #: src/studio/update.rs
-msgid "ZigZag {version} wasn't installed"
-msgstr "ZigZag {version} 未安装"
+msgid "BlazeStitch {version} wasn't installed"
+msgstr "BlazeStitch {version} 未安装"
 
 #: src/studio/update.rs src/studio/wlan/connect/firmware.rs
 msgid "Couldn't look for updates"
@@ -12178,32 +12244,32 @@ msgid "No files on the stick."
 msgstr "U 盘中没有文件。"
 
 #: src/studio/wlan/connect/setup.rs
-msgid "ZigZag account"
-msgstr "ZigZag 账户"
+msgid "BlazeStitch account"
+msgstr "BlazeStitch 账户"
 
 #: src/studio/wlan/connect/setup.rs
-msgid "Add ZigZag Connect"
-msgstr "添加 ZigZag Connect"
+msgid "Add BlazeStitch Connect"
+msgstr "添加 BlazeStitch Connect"
 
 #: src/studio/wlan/connect/setup.rs
-msgid "ZigZag Connect USB stick with a poppy on its screen"
-msgstr "屏幕上显示虞美人花的 ZigZag Connect U 盘"
+msgid "BlazeStitch Connect USB stick with a poppy on its screen"
+msgstr "屏幕上显示虞美人花的 BlazeStitch Connect U 盘"
 
 #: src/studio/wlan/connect/setup.rs
 msgid "Send designs over Wi-Fi"
 msgstr "通过 Wi-Fi 发送图案"
 
 #: src/studio/wlan/connect/setup.rs
-msgid "ZigZag Connect is a Wi-Fi USB stick that stays plugged into your embroidery machine. Designs you send from ZigZag appear in the machine’s USB menu."
-msgstr "ZigZag Connect 是一款可一直插在绣花机上的 Wi-Fi U 盘。从 ZigZag 发送的图案会显示在绣花机的 USB 菜单中。"
+msgid "BlazeStitch Connect is a Wi-Fi USB stick that stays plugged into your embroidery machine. Designs you send from BlazeStitch appear in the machine’s USB menu."
+msgstr "BlazeStitch Connect 是一款可一直插在绣花机上的 Wi-Fi U 盘。从 BlazeStitch 发送的图案会显示在绣花机的 USB 菜单中。"
 
 #: src/studio/wlan/connect/setup.rs
-msgid "Learn more about ZigZag Connect"
-msgstr "详细了解 ZigZag Connect"
+msgid "Learn more about BlazeStitch Connect"
+msgstr "详细了解 BlazeStitch Connect"
 
 #: src/studio/wlan/connect/setup.rs
-msgid "Set up ZigZag Connect"
-msgstr "设置 ZigZag Connect"
+msgid "Set up BlazeStitch Connect"
+msgstr "设置 BlazeStitch Connect"
 
 #: src/studio/wlan/connect/setup.rs
 msgid "Set up Wi-Fi"
@@ -12222,12 +12288,12 @@ msgid "Setup help"
 msgstr "设置帮助"
 
 #: src/studio/wlan/connect/setup.rs
-msgid "Plug in the stick and join ZigZag-Setup on your phone. If setup doesn’t open, visit 192.168.4.1 on your phone."
-msgstr "插入 U 盘，用手机连接 ZigZag-Setup。如果设置页面未打开，请在手机上访问 192.168.4.1。"
+msgid "Plug in the stick and join BlazeStitch-Setup on your phone. If setup doesn’t open, visit 192.168.4.1 on your phone."
+msgstr "插入 U 盘，用手机连接 BlazeStitch-Setup。如果设置页面未打开，请在手机上访问 192.168.4.1。"
 
 #: src/studio/wlan/connect/setup.rs
-msgid "Already see “Add to ZigZag” on the stick? Continue to the next step."
-msgstr "U 盘上已显示“Add to ZigZag”？请继续下一步。"
+msgid "Already see “Add to BlazeStitch” on the stick? Continue to the next step."
+msgstr "U 盘上已显示“Add to BlazeStitch”？请继续下一步。"
 
 #: src/studio/wlan/connect/setup.rs
 msgid "Continue to sign in"
@@ -12278,8 +12344,8 @@ msgid "Enter the pairing code"
 msgstr "输入配对码"
 
 #: src/studio/wlan/connect/setup.rs
-msgid "Use the code shown on your stick under “Add to ZigZag”."
-msgstr "使用 U 盘上“Add to ZigZag”下方显示的配对码。"
+msgid "Use the code shown on your stick under “Add to BlazeStitch”."
+msgstr "使用 U 盘上“Add to BlazeStitch”下方显示的配对码。"
 
 #: src/studio/wlan/connect/setup.rs
 msgid "Pair device"
@@ -12350,20 +12416,20 @@ msgid "Unconfirmed"
 msgstr "未确认"
 
 #: src/studio/wlan/connect.rs
-msgid "Unexpected response from ZigZag Connect."
-msgstr "ZigZag Connect 返回了意外的响应。"
+msgid "Unexpected response from BlazeStitch Connect."
+msgstr "BlazeStitch Connect 返回了意外的响应。"
 
 #: src/studio/wlan/connect.rs
-msgid "What is ZigZag Connect?"
-msgstr "什么是 ZigZag Connect？"
+msgid "What is BlazeStitch Connect?"
+msgstr "什么是 BlazeStitch Connect？"
 
 #: src/studio/wlan/connect.rs
 msgid "Pair a stick"
 msgstr "配对 U 盘"
 
 #: src/studio/wlan/connect.rs
-msgid "Connect the stick to Wi-Fi. Enter the six characters shown under “Add to ZigZag”."
-msgstr "将 U 盘连接到 Wi-Fi，然后输入“Add to ZigZag”下方显示的六个字符。"
+msgid "Connect the stick to Wi-Fi. Enter the six characters shown under “Add to BlazeStitch”."
+msgstr "将 U 盘连接到 Wi-Fi，然后输入“Add to BlazeStitch”下方显示的六个字符。"
 
 #: src/studio/wlan/connect.rs
 msgid "Pair"
@@ -12410,8 +12476,8 @@ msgid "This machine's file isn't known: set it in Settings › Machines."
 msgstr "不知道这台机器的文件格式：请在“设置 › 机器”中设定。"
 
 #: src/studio/wlan.rs
-msgid "This document's machine isn't one ZigZag sends to over Wi-Fi or by USB (choose one in the Document panel, or set the file it reads in Settings › Machines)."
-msgstr "此文稿的机器不是 ZigZag 能通过 Wi-Fi 或 USB 发送的机器（在“文稿”面板中选择一台，或在“设置 › 机器”中设定它读取的文件）。"
+msgid "This document's machine isn't one BlazeStitch sends to over Wi-Fi or by USB (choose one in the Document panel, or set the file it reads in Settings › Machines)."
+msgstr "此文稿的机器不是 BlazeStitch 能通过 Wi-Fi 或 USB 发送的机器（在“文稿”面板中选择一台，或在“设置 › 机器”中设定它读取的文件）。"
 
 #: src/studio/wlan.rs
 msgid "Pick where to send it first."
@@ -12667,16 +12733,16 @@ msgid "Local Network"
 msgstr "本地网络"
 
 #: src/studio/wlan.rs
-msgid "Turn ZigZag on. Then come back here and Refresh."
-msgstr "打开 ZigZag 的开关。然后回到这里点按“刷新”。"
+msgid "Turn BlazeStitch on. Then come back here and Refresh."
+msgstr "打开 BlazeStitch 的开关。然后回到这里点按“刷新”。"
 
 #: src/studio/wlan.rs
 msgid "Privacy & Security  ›  Local Network"
 msgstr "隐私与安全性  ›  本地网络"
 
 #: src/studio/wlan.rs
-msgid "Local Network: ZigZag's switch turned on"
-msgstr "本地网络：ZigZag 的开关已打开"
+msgid "Local Network: BlazeStitch's switch turned on"
+msgstr "本地网络：BlazeStitch 的开关已打开"
 
 #: src/studio/wlan.rs
 msgid "Look again for a machine"

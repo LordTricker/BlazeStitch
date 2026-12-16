@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Teaching mode: the agent shows how a thing is done by hand, by doing
 //! it in the window with a pointer of its own (the `teach` tool).
 //!
@@ -20,7 +21,7 @@
 //! The model is VectorCraft's Learn panel (a tutorial's numbered steps,
 //! each naming the tool or command it uses, and `learn.locateTool`, which
 //! marks a tool where the layout shows it and opens its group's flyout to
-//! reach it); what's ZigZag's own is that an agent writes the lesson for
+//! reach it); what's BlazeStitch's own is that an agent writes the lesson for
 //! what was asked, and that it's performed.
 
 use crate::app::{Studio, Tool, shape_bounds};
@@ -348,7 +349,7 @@ fn panel_named(name: &str) -> Option<PanelId> {
 }
 
 /// The Mac's application menu: the system's alone, not one of the window's.
-const APP_MENU: &str = "ZigZag";
+const APP_MENU: &str = "BlazeStitch";
 
 /// A menu command by its path, "Object › Path › Add Outline" (also with
 /// `>`), in English or as the menus show it: the path as shown, what it
@@ -727,7 +728,7 @@ impl Act {
                     // keys would (on a Mac they're the system menu's,
                     // which a key put into the window doesn't reach).
                     shortcut_command(key, mods, keys).ok_or_else(|| {
-                        "no menu command has that shortcut: gui_guide (topic menus) lists each command's; or choose the command from its menu, {\"menu\": …}. (Keys go to ZigZag's window, never to a system dialog: a file is given with the command that asks for one, {\"menu\": \"File › Place…\", \"file\": \"/path\"}.)".to_string()
+                        "no menu command has that shortcut: gui_guide (topic menus) lists each command's; or choose the command from its menu, {\"menu\": …}. (Keys go to BlazeStitch's window, never to a system dialog: a file is given with the command that asks for one, {\"menu\": \"File › Place…\", \"file\": \"/path\"}.)".to_string()
                     })?
                 } else {
                     What::Key(key, mods)
@@ -1636,19 +1637,6 @@ fn closing(which: usize) -> String {
         tr("Happy stitching!"),
     ];
     lines[which % lines.len()].to_string()
-}
-
-/// What a lesson's video ends on, after its last words: the ZigZag
-/// wordmark sewn, with its sound, a little over two seconds; in one of
-/// three sets of thread colours (Ocean, Berry, Retro), any of them from
-/// video to video. An MP4 only: a GIF has no sound, and ends with the
-/// lesson. (The clips are made with the intro page of the site's
-/// repository, `tools/intro`, from the codes in `outro/settings.json`,
-/// and made smaller for keeping here: 1920×1080 at 30 frames a second.)
-fn ending(which: usize) -> crate::film::Ending {
-    const CLIPS: [&[u8]; 3] =
-        [include_bytes!("outro/ocean.mp4"), include_bytes!("outro/berry.mp4"), include_bytes!("outro/retro.mp4")];
-    crate::film::Ending { mp4: CLIPS[which % CLIPS.len()] }
 }
 
 /// How a video made of the window ended.
@@ -2641,7 +2629,7 @@ pub struct Teach {
     /// A video that's been taken, its file still being finished.
     film_saving: Option<crate::film::Saving>,
     /// Capture mode's own video of a lesson has been asked for (see
-    /// `ZIGZAG_CAPTURE_LESSON` in [`crate::capture`]).
+    /// `BLAZESTITCH_CAPTURE_LESSON` in [`crate::capture`]).
     film_scripted: bool,
 }
 
@@ -4749,7 +4737,7 @@ impl Studio {
         if self.teach.undrawn < 8 || self.teach.drawn.is_some_and(|t| t.elapsed() < UNSEEN) {
             return;
         }
-        const WHERE: &str = "ZigZag's window isn't in sight now (covered by other windows, minimised, hidden or on another desktop)";
+        const WHERE: &str = "BlazeStitch's window isn't in sight now (covered by other windows, minimised, hidden or on another desktop)";
         // What's on screen asked for: it waits for the window (the person
         // is often in another one while the teacher works, a picture being
         // made), the app's icon asking for them, and the teacher goes on as
@@ -4764,7 +4752,7 @@ impl Studio {
             self.teach.look_called = false;
             let (p, _) = self.teach.look.take().unwrap();
             let result = crate::mcp::ToolResult::error(format!(
-                "{WHERE}, so what's on screen can't be read. Ask the person to bring ZigZag's window into view, then ask again."
+                "{WHERE}, so what's on screen can't be read. Ask the person to bring BlazeStitch's window into view, then ask again."
             ));
             self.mcp_ui.note(&p.call.name, &p.call.args, p.at, &result);
             self.log_call(&p.call.name, &p.call.args, p.at, &result);
@@ -4780,7 +4768,7 @@ impl Studio {
         {
             let p = self.teach.parked.take().unwrap();
             let result = crate::mcp::ToolResult::text(format!(
-                "The lesson is open (at step {} of {n}), but {WHERE}, so it isn't playing: it goes on by itself as soon as the person has the window in view. Tell them the lesson is waiting for them in ZigZag's window. Don't call teach again unless they ask. How it went can be read later: gui_guide's screen topic has it under `lesson`.",
+                "The lesson is open (at step {} of {n}), but {WHERE}, so it isn't playing: it goes on by itself as soon as the person has the window in view. Tell them the lesson is waiting for them in BlazeStitch's window. Don't call teach again unless they ask. How it went can be read later: gui_guide's screen topic has it under `lesson`.",
                 (at + 1).min(n)
             ));
             self.mcp_ui.note(&p.call.name, &p.call.args, p.at, &result);
@@ -5356,10 +5344,10 @@ impl Studio {
         let chance = std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .map_or(0, |d| d.subsec_micros() as usize);
-        let rec = crate::film::Recorder::start_with(path, encoder, shape.aspect(), Some(ending(chance / 11)));
+        let rec = crate::film::Recorder::start_with(path, encoder, shape.aspect(), None);
         self.teach.filmed = None;
         self.teach.film = Some(Filming {
-            // (A copy of ZigZag with no window hands each frame over.)
+            // (A copy of BlazeStitch with no window hands each frame over.)
             rec: if rehearse::on() { rec.unseen() } else { rec },
             stage: Stage::Lead(now + FILM_LEAD),
             cam: {
@@ -5847,7 +5835,7 @@ impl Studio {
         }
         if self.capture.is_some()
             && !self.teach.film_scripted
-            && let Some(to) = std::env::var_os("ZIGZAG_CAPTURE_LESSON")
+            && let Some(to) = std::env::var_os("BLAZESTITCH_CAPTURE_LESSON")
         {
             self.teach.film_scripted = true;
             self.teach_film(std::path::PathBuf::from(to));
@@ -8054,7 +8042,7 @@ impl Studio {
             return Ok(crate::mcp::ToolResult::text(if was { "The lesson is closed." } else { "No lesson was open." }));
         }
         if self.egui_ctx.is_none() && !cfg!(test) {
-            return Err("teach needs the window (this is ZigZag running without one): tell the person the steps instead, from gui_guide".into());
+            return Err("teach needs the window (this is BlazeStitch running without one): tell the person the steps instead, from gui_guide".into());
         }
         // (Its answer waits for the lesson: not a step of something else.)
         if self.ed.batching || self.ed.person_choosing {
@@ -12303,17 +12291,17 @@ mod tests {
         h.state_mut().teach_end();
     }
 
-    /// (Investigating only) ZIGZAG_LESSON=lesson.json: the lesson played
-    /// with Next pressed at points along `ZIGZAG_NEXT_STEP` (default 2),
+    /// (Investigating only) BLAZESTITCH_LESSON=lesson.json: the lesson played
+    /// with Next pressed at points along `BLAZESTITCH_NEXT_STEP` (default 2),
     /// what each left.
     #[test]
     #[ignore]
     fn a_kept_lesson_with_next_pressed_along_a_step() {
-        let Ok(path) = std::env::var("ZIGZAG_LESSON") else { return };
+        let Ok(path) = std::env::var("BLAZESTITCH_LESSON") else { return };
         let v: Value = serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
         let lesson = v["lesson"].clone();
-        let at: usize = std::env::var("ZIGZAG_NEXT_STEP").ok().and_then(|s| s.parse().ok()).unwrap_or(2);
-        let dt: f32 = std::env::var("ZIGZAG_DT").ok().and_then(|s| s.parse().ok()).unwrap_or(1.0 / 60.0);
+        let at: usize = std::env::var("BLAZESTITCH_NEXT_STEP").ok().and_then(|s| s.parse().ok()).unwrap_or(2);
+        let dt: f32 = std::env::var("BLAZESTITCH_DT").ok().and_then(|s| s.parse().ok()).unwrap_or(1.0 / 60.0);
         for frames in [2usize, 5, 10, 20, 40, 60, 90] {
             let path = PathBuf::from(concat!(env!("CARGO_MANIFEST_DIR"), "/examples/badge.svg"));
             let mut h = Harness::builder()
@@ -12326,8 +12314,8 @@ mod tests {
             h.state_mut().egui_ctx = Some(h.ctx.clone());
             h.run_steps(3);
             teach(&mut h, json!({ "steps": lesson["steps"].clone() }));
-            // ZIGZAG_BACK_FROM=k: played to step k first, then Back to step `at`.
-            if let Some(from) = std::env::var("ZIGZAG_BACK_FROM").ok().and_then(|s| s.parse::<usize>().ok()) {
+            // BLAZESTITCH_BACK_FROM=k: played to step k first, then Back to step `at`.
+            if let Some(from) = std::env::var("BLAZESTITCH_BACK_FROM").ok().and_then(|s| s.parse::<usize>().ok()) {
                 for _ in 0..40000 {
                     h.step();
                     if h.state().teach.open.as_ref().is_some_and(|r| r.at + 1 >= from) || h.state().teach.failure().is_some() {

@@ -1,8 +1,9 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! The Send to Machine window: for a machine that takes a design as a
 //! file and then works it on its own screen. It sends over the local
 //! network to a Brother or Baby Lock machine with Wireless LAN, or to a
 //! USB drive (a stick, or a machine plugged in by its cable that shows up
-//! as one) for any machine whose file ZigZag writes. Unlike the Skitch
+//! as one) for any machine whose file BlazeStitch writes. Unlike the Skitch
 //! window there's no job to follow: find where to send, check the design
 //! fits, send, and say where it is.
 //!
@@ -56,7 +57,7 @@ pub enum Dest {
     Wifi(String),
     /// A USB drive, by where it's mounted.
     Drive(PathBuf),
-    /// A paired ZigZag Connect stick, by its server ID.
+    /// A paired BlazeStitch Connect stick, by its server ID.
     Stick(String),
 }
 
@@ -975,7 +976,7 @@ fn sewn_bounds(cmds: &[zigzag::formats::Cmd]) -> zigzag::geom::Bounds {
 }
 
 /// The format to send: the machine profile's, if these machines read it
-/// and ZigZag writes it, else PES.
+/// and BlazeStitch writes it, else PES.
 fn format_for(profile_format: Option<&str>) -> &'static str {
     match profile_format {
         Some("dst") => "dst",
@@ -1166,8 +1167,8 @@ impl Studio {
         if !self.sends_by_window() {
             return Err(said!(
                 shown,
-                tr("This document's machine isn't one ZigZag sends to over Wi-Fi or by USB (choose one in the Document panel, or set the file it reads in Settings › Machines)."),
-                "This document's machine isn't one ZigZag sends to over Wi-Fi or by USB (choose one in the Document panel, or set the file it reads in Settings › Machines)."
+                tr("This document's machine isn't one BlazeStitch sends to over Wi-Fi or by USB (choose one in the Document panel, or set the file it reads in Settings › Machines)."),
+                "This document's machine isn't one BlazeStitch sends to over Wi-Fi or by USB (choose one in the Document panel, or set the file it reads in Settings › Machines)."
             ));
         }
         // (The stitches as the design is now, before checking they fit.)
@@ -1280,9 +1281,9 @@ impl Studio {
             .filter(|_| connected)
             .unwrap_or_default();
         let tip = if failed && s.connect_batch.is_some() {
-            format!("ZigZag Connect · {state}")
+            format!("BlazeStitch Connect · {state}")
         } else if !wifi {
-            format!("{} · ZigZag Connect", tr("Send to Machine"))
+            format!("{} · BlazeStitch Connect", tr("Send to Machine"))
         } else if self.wlan.drive.is_some() && connected {
             tr("Send to Machine").to_owned()
         } else if !s.searched && s.searching.is_none() {
@@ -2767,7 +2768,7 @@ fn back_button(ui: &mut egui::Ui) -> egui::Response {
     resp.on_hover_cursor(egui::CursorIcon::PointingHand)
 }
 
-/// ZigZag's own icon, as a texture: the app's, small (made from
+/// BlazeStitch's own icon, as a texture: the app's, small (made from
 /// `packaging/macos/AppIcon.png` by `make-icons.sh`), light or dark as the
 /// app is.
 fn app_icon(ctx: &egui::Context) -> Option<egui::TextureHandle> {
@@ -2842,7 +2843,7 @@ const CARD_PAD: f32 = 14.0;
 
 /// Where the Local Network switch is, as System Settings shows it, in two
 /// steps: the Local Network row on the Privacy & Security page (pressed,
-/// again and again), then ZigZag's row there with its switch being turned
+/// again and again), then BlazeStitch's row there with its switch being turned
 /// on. (Pictures to follow, not the real switch.)
 fn permission_mock(ui: &mut egui::Ui) {
     let p = pal_ui(ui);
@@ -2879,7 +2880,7 @@ fn permission_mock(ui: &mut egui::Ui) {
                     Pos2::new(row.left() + CARD_PAD + 13.0, cy),
                     Vec2::splat(22.0),
                 );
-                painter.rect_filled(icon, 5.5, Color32::from_rgb(10, 132, 255));
+                painter.rect_filled(icon, 5.5, Color32::from_rgb(255, 128, 48));
                 for rad in [3.0, 6.5] {
                     painter.circle_stroke(
                         icon.center(),
@@ -2902,14 +2903,14 @@ fn permission_mock(ui: &mut egui::Ui) {
             },
         );
         ui.add_space(space::M + space::S);
-        step(ui, 2, tr("Turn ZigZag on. Then come back here and Refresh."));
+        step(ui, 2, tr("Turn BlazeStitch on. Then come back here and Refresh."));
         settings_card(
             ui,
             tr("Privacy & Security  ›  Local Network"),
-            tr("Local Network: ZigZag's switch turned on"),
+            tr("Local Network: BlazeStitch's switch turned on"),
             |painter, row| {
                 let cy = row.center().y;
-                // ZigZag's own icon, as System Settings shows it.
+                // BlazeStitch's own icon, as System Settings shows it.
                 let icon = egui::Rect::from_center_size(
                     Pos2::new(row.left() + CARD_PAD + 13.0, cy),
                     Vec2::splat(26.0),
@@ -2926,7 +2927,7 @@ fn permission_mock(ui: &mut egui::Ui) {
                 painter.text(
                     Pos2::new(icon.right() + space::S, cy),
                     egui::Align2::LEFT_CENTER,
-                    "ZigZag",
+                    "BlazeStitch",
                     egui::FontId::proportional(13.0),
                     strong,
                 );
@@ -4063,7 +4064,7 @@ mod tests {
         assert!(h.state().wlan.snapshot().found.is_empty());
         assert!(h.query_by_label("0 of 254 found").is_some());
         // The machine it's looking for is named, and the name is the menu
-        // to change it: the machines ZigZag connects to (Wi-Fi, a USB
+        // to change it: the machines BlazeStitch connects to (Wi-Fi, a USB
         // cable, Bluetooth), not those that only take a file.
         assert!(h.query_by_label("No machine found").is_none());
         let name = h.state().machine_label().unwrap();
@@ -4124,10 +4125,10 @@ mod tests {
         // Where the Local Network switch is, once that link's been clicked.
         // Where the Local Network switch is: a page of its own, named in
         // the title bar, with Back to the window as it was.
-        assert!(h.query_by_label_contains("ZigZag's switch").is_none());
+        assert!(h.query_by_label_contains("BlazeStitch's switch").is_none());
         h.state_mut().wlan.page = Page::Permission;
         h.run_steps(2);
-        assert!(h.query_by_label_contains("ZigZag's switch").is_some());
+        assert!(h.query_by_label_contains("BlazeStitch's switch").is_some());
         assert!(h.query_by_label_contains(" of 254 found").is_none(), "its own page");
         h.get_by_label("Back").click();
         // (The click, the slide back, and the window in its place again.)
@@ -4271,7 +4272,7 @@ mod tests {
         h.run_steps(2);
         assert!(h.query_by_label("Not found").is_some());
         let instructions = h.get_by_label("Instructions").rect();
-        let connect = h.get_by_label("Use ZigZag Connect").rect();
+        let connect = h.get_by_label("Use BlazeStitch Connect").rect();
         assert!(instructions.right() < connect.left());
         assert!((instructions.center().y - connect.center().y).abs() < 1.);
         assert!(connect.right() < h.get_by_label("Refresh").rect().left());
@@ -4455,12 +4456,12 @@ mod tests {
         h.state_mut().wlan.sim_drives = Some(SimDrives::new());
         h.get_by_label("USB machine status").click();
         h.run_steps(6);
-        h.get_by_label("Use ZigZag Connect").click();
+        h.get_by_label("Use BlazeStitch Connect").click();
         h.run_steps(20);
         assert_eq!(h.state().wlan.page, Page::Connect);
         h.get_by_label("Send designs over Wi-Fi");
         assert!(h.query_by_label("Back").is_none());
-        for label in ["Cancel", "Use ZigZag Connect", "Set up ZigZag Connect", "Setup help"] {
+        for label in ["Cancel", "Use BlazeStitch Connect", "Set up BlazeStitch Connect", "Setup help"] {
             h.get_by_label(label).click();
             h.run_steps(6);
         }
@@ -4470,7 +4471,7 @@ mod tests {
         h.get_by_label("Sign in or create an account");
         h.get_by_label("Cancel").click();
         h.run_steps(6);
-        h.get_by_label("Use ZigZag Connect").click();
+        h.get_by_label("Use BlazeStitch Connect").click();
         h.run_steps(6);
         h.get_by_label("Set up Wi-Fi");
     }

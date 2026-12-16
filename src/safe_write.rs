@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Writing a file whole or not at all.
 //!
 //! `std::fs::write` empties the file first: a crash, a full disk or a pulled
@@ -256,12 +257,12 @@ mod tests {
         let xattr = |args: &[&str]| {
             std::process::Command::new("/usr/bin/xattr").args(args).arg(&f).output().unwrap()
         };
-        assert!(xattr(&["-w", "diy.zigzag.test", "kept"]).status.success());
+        assert!(xattr(&["-w", "pl.blazecode.blazestitch.test", "kept"]).status.success());
         let made = std::fs::metadata(&f).unwrap().created().unwrap();
         std::thread::sleep(std::time::Duration::from_millis(1100));
         write(&f, b"two").unwrap();
         assert_eq!(std::fs::read(&f).unwrap(), b"two");
-        let out = xattr(&["-p", "diy.zigzag.test"]);
+        let out = xattr(&["-p", "pl.blazecode.blazestitch.test"]);
         assert_eq!(String::from_utf8_lossy(&out.stdout).trim(), "kept");
         let after = std::fs::metadata(&f).unwrap();
         assert_eq!(after.created().unwrap(), made);

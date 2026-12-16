@@ -1,10 +1,11 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Frame-time benchmarks for the gestures that must feel smooth: typing
 //! on the canvas and dragging objects, on a traced logo (hundreds of
 //! shapes, tens of thousands of stitches). Each figure is a whole frame:
 //! the UI pass plus egui's tessellation of what it painted, which is
 //! where directly drawn stitches cost.
 //!
-//! `cargo test --release --features gui --bin zigzag-studio perf_bench -- --ignored --nocapture`
+//! `cargo test --release --features gui --bin blazestitch-studio perf_bench -- --ignored --nocapture`
 
 #![cfg(test)]
 
@@ -179,17 +180,17 @@ fn typing_and_dragging_on_a_traced_logo() {
 }
 
 /// Frame times of the everyday gestures on designs of your own: every
-/// `.svg` in the folder `ZIGZAG_DESIGNS` names. Each figure is the UI pass
+/// `.svg` in the folder `BLAZESTITCH_DESIGNS` names. Each figure is the UI pass
 /// of a frame (what [`Studio::frame`] takes; the app draws stitches on the
 /// GPU, so the painter's tessellation of them here would say nothing).
 /// With `TL_PROFILE=1`, each frame's sections go to stderr as well; with
-/// `ZIGZAG_VIEW=shapes`, it's all in the Shapes view.
+/// `BLAZESTITCH_VIEW=shapes`, it's all in the Shapes view.
 ///
-/// `ZIGZAG_DESIGNS=<folder> cargo test --release --features gui --bin zigzag-studio perf_bench::gestures -- --ignored --nocapture`
+/// `BLAZESTITCH_DESIGNS=<folder> cargo test --release --features gui --bin blazestitch-studio perf_bench::gestures -- --ignored --nocapture`
 #[test]
 #[ignore]
 fn gestures_on_designs_of_your_own() {
-    let dir = std::env::var("ZIGZAG_DESIGNS").expect("ZIGZAG_DESIGNS: a folder of .svg files");
+    let dir = std::env::var("BLAZESTITCH_DESIGNS").expect("BLAZESTITCH_DESIGNS: a folder of .svg files");
     let mut files: Vec<_> = std::fs::read_dir(&dir)
         .unwrap()
         .map(|e| e.unwrap().path())
@@ -205,7 +206,7 @@ fn gestures_on_designs_of_your_own() {
                 Studio::with_file(None, None),
             );
         h.state_mut().ed.planner.timed = true;
-        if std::env::var("ZIGZAG_VIEW").as_deref() == Ok("shapes") {
+        if std::env::var("BLAZESTITCH_VIEW").as_deref() == Ok("shapes") {
             h.state_mut().set_stitch_view(crate::canvas::StitchView::Shapes);
         }
         let doc = zigzag::document::Document::open(&file).unwrap();
@@ -357,11 +358,11 @@ fn gestures_on_designs_of_your_own() {
 /// Planning a design of your own from nothing, over and over (to look at
 /// with a sampling profiler), and how long each object takes by itself.
 ///
-/// `ZIGZAG_DESIGN=<file.svg> cargo test --release --features gui --bin zigzag-studio perf_bench::planning -- --ignored --nocapture`
+/// `BLAZESTITCH_DESIGN=<file.svg> cargo test --release --features gui --bin blazestitch-studio perf_bench::planning -- --ignored --nocapture`
 #[test]
 #[ignore]
 fn planning_a_design_of_your_own() {
-    let file = std::env::var("ZIGZAG_DESIGN").expect("ZIGZAG_DESIGN: an .svg file");
+    let file = std::env::var("BLAZESTITCH_DESIGN").expect("BLAZESTITCH_DESIGN: an .svg file");
     let doc = zigzag::document::Document::open(std::path::Path::new(&file)).unwrap();
     let names = zigzag::svg::display_names(&doc.shapes);
     let opt = doc.plan_options();
@@ -381,7 +382,7 @@ fn planning_a_design_of_your_own() {
             s.params.kind
         );
     }
-    let secs: f64 = std::env::var("ZIGZAG_SECONDS")
+    let secs: f64 = std::env::var("BLAZESTITCH_SECONDS")
         .ok()
         .and_then(|s| s.parse().ok())
         .unwrap_or(0.0);
@@ -427,14 +428,14 @@ fn planning_a_design_of_your_own() {
 /// with a Shape tool, drawing a path with the Pen, and dragging an object
 /// with smart guides on and off; on the bench grid (36 objects, 213,000
 /// stitches), a traced logo (hundreds of objects) and, with
-/// `ZIGZAG_DESIGNS` naming a folder, every `.svg` in it.
+/// `BLAZESTITCH_DESIGNS` naming a folder, every `.svg` in it.
 ///
 /// Each line is the UI pass of a frame (mean and slowest); then, with
 /// `TL_PROFILE=quiet`, that less the painter's drawing of the stitches
 /// (the app draws those on the GPU); then egui's tessellation of
 /// everything painted but the stitches; then the slowest frame's sections.
 ///
-/// `TL_PROFILE=quiet cargo test --release --features gui --bin zigzag-studio perf_bench::making -- --ignored --nocapture`
+/// `TL_PROFILE=quiet cargo test --release --features gui --bin blazestitch-studio perf_bench::making -- --ignored --nocapture`
 #[test]
 #[ignore]
 fn making_and_aligning() {
@@ -446,7 +447,7 @@ fn making_and_aligning() {
         example("bench-grid.svg"),
         example("agent-badge-preview.png"),
     ];
-    if let Ok(dir) = std::env::var("ZIGZAG_DESIGNS") {
+    if let Ok(dir) = std::env::var("BLAZESTITCH_DESIGNS") {
         let mut more: Vec<_> = std::fs::read_dir(&dir)
             .unwrap()
             .map(|e| e.unwrap().path())
@@ -736,11 +737,11 @@ fn times(
 /// Stepping through the font menu with the arrow keys: what each step
 /// costs. First the menu by itself (every installed font listed, one
 /// step a frame); then the text taking each font in turn, on an empty
-/// canvas or (with `ZIGZAG_DESIGN`) on a design of your own: the switch
+/// canvas or (with `BLAZESTITCH_DESIGN`) on a design of your own: the switch
 /// (the SVG rewritten and read back), the frame after it (the plan, when
 /// it's made there), and how long until the stitches are the new font's.
 ///
-/// `cargo test --release --features gui --bin zigzag-studio perf_bench::stepping -- --ignored --nocapture`
+/// `cargo test --release --features gui --bin blazestitch-studio perf_bench::stepping -- --ignored --nocapture`
 #[test]
 #[ignore]
 fn stepping_through_fonts() {
@@ -796,13 +797,13 @@ fn stepping_through_fonts() {
             Studio::with_file(None, None),
         );
     h.state_mut().ed.planner.timed = true;
-    if let Ok(file) = std::env::var("ZIGZAG_DESIGN") {
+    if let Ok(file) = std::env::var("BLAZESTITCH_DESIGN") {
         let doc = zigzag::document::Document::open(std::path::Path::new(&file)).unwrap();
         h.state_mut().set_document(doc);
     }
     h.run_steps(5);
     settle(&mut h);
-    let text = std::env::var("ZIGZAG_TEXT").unwrap_or_else(|_| "Campfire Club".into());
+    let text = std::env::var("BLAZESTITCH_TEXT").unwrap_or_else(|_| "Campfire Club".into());
     let spec = zigzag::document::TextSpec {
         text,
         ..Default::default()
@@ -821,7 +822,7 @@ fn stepping_through_fonts() {
     let mut slowest: (f64, String) = (0.0, String::new());
     let mut on_worker = 0;
     let mut rows: Vec<(f64, String)> = Vec::new();
-    let n: usize = std::env::var("ZIGZAG_FONTS")
+    let n: usize = std::env::var("BLAZESTITCH_FONTS")
         .ok()
         .and_then(|v| v.parse().ok())
         .unwrap_or(40);
@@ -885,7 +886,7 @@ fn stepping_through_fonts() {
 /// frame costs while the chat scrolls, with its earlier turns folded and
 /// shown, beside a frame that only redraws.
 ///
-/// `cargo test --release --features gui --bin zigzag-studio perf_bench::scrolling -- --ignored --nocapture`
+/// `cargo test --release --features gui --bin blazestitch-studio perf_bench::scrolling -- --ignored --nocapture`
 #[test]
 #[ignore]
 fn scrolling_the_agent_chat() {
@@ -958,7 +959,7 @@ fn scrolling_the_agent_chat() {
 /// Codex that only waits: how long that frame holds the window up, and
 /// where the time goes.
 ///
-/// `cargo test --release --features gui --bin zigzag-studio perf_bench::sending -- --ignored --nocapture`
+/// `cargo test --release --features gui --bin blazestitch-studio perf_bench::sending -- --ignored --nocapture`
 #[cfg(unix)]
 #[test]
 #[ignore]
@@ -976,7 +977,7 @@ fn sending_a_prompt() {
         use std::os::unix::fs::PermissionsExt;
         std::fs::set_permissions(&fake, std::fs::Permissions::from_mode(0o755)).unwrap();
     }
-    unsafe { std::env::set_var("ZIGZAG_CODEX", &fake) };
+    unsafe { std::env::set_var("BLAZESTITCH_CODEX", &fake) };
     let mut h = studio_with_logo();
     settle(&mut h);
     // A server for the agent to reach, as the app has.
@@ -1009,20 +1010,20 @@ fn sending_a_prompt() {
         h.state_mut().agent.stop();
         h.run_steps(3);
     }
-    unsafe { std::env::remove_var("ZIGZAG_CODEX") };
+    unsafe { std::env::remove_var("BLAZESTITCH_CODEX") };
     let _ = std::fs::remove_dir_all(&dir);
 }
 
 /// Bringing forward a tab that came back from the last session with
 /// unsaved changes: each stage, on every `recovery-*.svg` in the folder
-/// `ZIGZAG_RECOVERY` names (copies: the session there is rewritten).
+/// `BLAZESTITCH_RECOVERY` names (copies: the session there is rewritten).
 ///
-/// `ZIGZAG_RECOVERY=<folder> cargo test --profile trial --features gui --bin zigzag-studio perf_bench::reopening -- --ignored --nocapture`
+/// `BLAZESTITCH_RECOVERY=<folder> cargo test --profile trial --features gui --bin blazestitch-studio perf_bench::reopening -- --ignored --nocapture`
 #[test]
 #[ignore]
 fn reopening_recovered_tabs() {
     let dir = std::path::PathBuf::from(
-        std::env::var("ZIGZAG_RECOVERY").expect("ZIGZAG_RECOVERY: a folder of recovery-*.svg"),
+        std::env::var("BLAZESTITCH_RECOVERY").expect("BLAZESTITCH_RECOVERY: a folder of recovery-*.svg"),
     );
     let mut files: Vec<_> = std::fs::read_dir(&dir)
         .unwrap()
@@ -1034,16 +1035,16 @@ fn reopening_recovered_tabs() {
         })
         .collect();
     files.sort();
-    if let Ok(only) = std::env::var("ZIGZAG_ONLY") {
+    if let Ok(only) = std::env::var("BLAZESTITCH_ONLY") {
         files.retain(|f| f.to_string_lossy().contains(&only));
     }
     let ms = |t: std::time::Instant| t.elapsed().as_secs_f64() * 1000.0;
     let badge = concat!(env!("CARGO_MANIFEST_DIR"), "/examples/badge.svg");
     for f in &files {
         let name = f.file_name().unwrap().to_string_lossy().into_owned();
-        // (`ZIGZAG_COLD`: straight to the studio, as a launch is, nothing
+        // (`BLAZESTITCH_COLD`: straight to the studio, as a launch is, nothing
         // planned yet in this process.)
-        let cold = std::env::var_os("ZIGZAG_COLD").is_some();
+        let cold = std::env::var_os("BLAZESTITCH_COLD").is_some();
         let t = std::time::Instant::now();
         let xml = std::fs::read_to_string(f).unwrap();
         let read = ms(t);

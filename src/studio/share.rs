@@ -1,6 +1,7 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! File › Share…: a page for the design at zigzag.diy/share/:id, with its
 //! picture, stitch player and downloads (the share page, served by the
-//! zigzag-front Worker from what ZigZag's server keeps).
+//! zigzag-front Worker from what BlazeStitch's server keeps).
 //!
 //! What the person chooses, as the server knows it (zigzag-server's
 //! `storage.ts` › Share page):
@@ -22,15 +23,15 @@
 //!   moves it, once there is one.
 //!
 //! Sharing needs no account. The first share makes a guest on the server
-//! and keeps its secret in ZigZag's settings folder (`shares.json`, only
+//! and keeps its secret in BlazeStitch's settings folder (`shares.json`, only
 //! this user may read it): whoever has the secret can change and delete
 //! what it shared, so it never leaves this computer except to the server,
 //! and the dialog says that a share can only be managed from here.
 //!
-//! A share uploads three things: the design as ZigZag saves it (its
+//! A share uploads three things: the design as BlazeStitch saves it (its
 //! source, with every setting), its picture, and its stitch plan
 //! (`formats::plan`), from which the server writes machine files byte for
-//! byte as ZigZag would. Each design's share is remembered by the design's
+//! byte as BlazeStitch would. Each design's share is remembered by the design's
 //! own id (the one its chats are kept under), so sharing it again updates
 //! the same page and link.
 
@@ -45,15 +46,16 @@ use crate::icons::Icon;
 use crate::theme::space;
 use zigzag::{i18n::tr, tr};
 
-/// ZigZag's server, for its own releases ([`crate::about::OFFICIAL`]).
-/// `ZIGZAG_SERVER` points the app at another one (the dev deployment, or
+/// The server a copy would use if it had one ([`crate::about::ONLINE`] is
+/// off: BlazeStitch runs none, and never uses BlazeStitch's).
+/// `BLAZESTITCH_SERVER` points the app at another one (the dev deployment, or
 /// one running locally), in any build.
 pub use zigzag::cloud::SERVER;
 
 /// The server to talk to: none in a copy built from source, or in tests
-/// (see [`crate::about::ONLINE`]), unless `ZIGZAG_SERVER` names one.
+/// (see [`crate::about::ONLINE`]), unless `BLAZESTITCH_SERVER` names one.
 pub(crate) fn server() -> Option<String> {
-    std::env::var("ZIGZAG_SERVER")
+    std::env::var("BLAZESTITCH_SERVER")
         .ok()
         .filter(|s| {
             // (This computer only: not `http://localhost.example.com`.)
@@ -69,7 +71,7 @@ pub(crate) fn server() -> Option<String> {
 
 /// Said when something needs zigzag.diy in a copy that has no server.
 pub(crate) fn no_server() -> String {
-    tr("This copy of ZigZag was built from source, so it doesn't connect to zigzag.diy. Sharing, signing in and Cloud Designs are in ZigZag's own releases.").into()
+    tr("BlazeStitch runs no online service, so sharing, signing in and Cloud Designs aren't available.").into()
 }
 
 pub use zigzag::cloud::share::*;
@@ -77,7 +79,7 @@ pub use zigzag::cloud::{Api, Cred, Refused, UploadParts, fingerprint};
 #[allow(unused_imports)]
 pub use zigzag::cloud::Upload;
 
-/// `shares.json` in ZigZag's settings folder.
+/// `shares.json` in BlazeStitch's settings folder.
 pub fn store_in_config() -> Store {
     // (Tests never touch this computer's shares.)
     if cfg!(test) {
@@ -522,7 +524,7 @@ impl Studio {
             return r.design.clone();
         }
         // One whose file isn't known yet (shared before it was saved, or
-        // by an older ZigZag) or isn't there any more: this is it, here now.
+        // by an older BlazeStitch) or isn't there any more: this is it, here now.
         if let Some(r) = store.shares.iter_mut().find(|r| {
             same(r)
                 && r.file
@@ -1256,7 +1258,7 @@ impl Studio {
                         ui,
                         s.editable && !s.proof,
                         tr("Editable design and machine files"),
-                        tr("Recommended. Others can open it in ZigZag and change it, as well as sew it."),
+                        tr("Recommended. Others can open it in BlazeStitch and change it, as well as sew it."),
                     ) && (!s.editable || s.proof)
                     {
                         s.editable = true;
@@ -2407,18 +2409,18 @@ mod tests {
     }
 
     /// Against a real zigzag-server (`wrangler dev`, say):
-    /// `ZIGZAG_SERVER=http://localhost:8799 cargo test --features gui -- --ignored live_share`.
-    /// A proof from the app against a server (`ZIGZAG_SERVER`, say a
+    /// `BLAZESTITCH_SERVER=http://localhost:8799 cargo test --features gui -- --ignored live_share`.
+    /// A proof from the app against a server (`BLAZESTITCH_SERVER`, say a
     /// local `wrangler dev`), in two steps with a person between: the
     /// first shares the badge as a proof and writes what it needs to
-    /// `ZIGZAG_LIVE_PROOF` (a file), printing the page's address; answer
+    /// `BLAZESTITCH_LIVE_PROOF` (a file), printing the page's address; answer
     /// it there, then the second (same file) reads the answer back as the
     /// app does.
     #[test]
     #[ignore]
     fn live_proof() {
-        let base = std::env::var("ZIGZAG_SERVER").expect("ZIGZAG_SERVER");
-        let keep = PathBuf::from(std::env::var("ZIGZAG_LIVE_PROOF").expect("ZIGZAG_LIVE_PROOF"));
+        let base = std::env::var("BLAZESTITCH_SERVER").expect("BLAZESTITCH_SERVER");
+        let keep = PathBuf::from(std::env::var("BLAZESTITCH_LIVE_PROOF").expect("BLAZESTITCH_LIVE_PROOF"));
         if let Ok(t) = std::fs::read_to_string(&keep) {
             let v: Value = serde_json::from_str(&t).unwrap();
             let out = Mutex::new(Vec::new());
@@ -2428,7 +2430,7 @@ mod tests {
             });
             let msgs = out.into_inner().unwrap();
             let [Msg::Answers(got)] = msgs.as_slice() else { panic!("no answers") };
-            if let Some(st) = std::env::var("ZIGZAG_LIVE_STATUS").ok().filter(|s| !s.is_empty()) {
+            if let Some(st) = std::env::var("BLAZESTITCH_LIVE_STATUS").ok().filter(|s| !s.is_empty()) {
                 let out = Mutex::new(Vec::new());
                 let job = Job::Status {
                     design: "live".into(),
@@ -2469,7 +2471,7 @@ mod tests {
     #[test]
     #[ignore]
     fn live_share() {
-        let base = std::env::var("ZIGZAG_SERVER").expect("ZIGZAG_SERVER");
+        let base = std::env::var("BLAZESTITCH_SERVER").expect("BLAZESTITCH_SERVER");
         let badge = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("examples/badge.svg");
         let mut studio = Studio::with_file(Some(badge), None);
         let upload = studio.share_upload().unwrap();

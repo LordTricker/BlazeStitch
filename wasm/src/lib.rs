@@ -1,4 +1,5 @@
-//! ZigZag's machine-file engine as a plain-ABI WebAssembly module: no
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
+//! BlazeStitch's machine-file engine as a plain-ABI WebAssembly module: no
 //! imports and no generated glue, so any host can run it. `js/index.js`
 //! wraps it for JavaScript; use that rather than these functions.
 //!
@@ -372,7 +373,7 @@ pub extern "C" fn zz_drop(h: u32) {
 
 #[unsafe(no_mangle)]
 pub extern "C" fn zz_version() -> i32 {
-    give(Ok(env!("ZIGZAG_VERSION").as_bytes().to_vec()))
+    give(Ok(env!("BLAZESTITCH_VERSION").as_bytes().to_vec()))
 }
 
 #[unsafe(no_mangle)]

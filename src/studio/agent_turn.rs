@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! What keeps a turn of the panel's agent from going on and on.
 //!
 //! Mostly that's a problem it can't solve: it changes something, checks,
@@ -98,7 +99,7 @@ impl Turn {
             self.more = false;
             self.told_soon = true;
             return Some(format!(
-                "Time to wrap up: finish the change you're on (or undo it, if it isn't an improvement), start nothing new, and end your turn with a short summary that says what's left. ZigZag ends the turn itself in about {} min.",
+                "Time to wrap up: finish the change you're on (or undo it, if it isn't an improvement), start nothing new, and end your turn with a short summary that says what's left. BlazeStitch ends the turn itself in about {} min.",
                 mins(self.left(elapsed))
             ));
         }

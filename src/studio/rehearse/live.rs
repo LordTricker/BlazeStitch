@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Local hardware testing. Discovery is opt-in and never selects a machine.
 //! Each operation owns its UDP socket. The UI never waits for network I/O.
 use super::{

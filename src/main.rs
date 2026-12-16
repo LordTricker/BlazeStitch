@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 use anyhow::{Context, Result, bail};
 use clap::{Parser, Subcommand};
 use std::path::{Path, PathBuf};
@@ -627,7 +628,7 @@ fn write_all(doc: &Document, d: &Design, path: &Path, hoop: (f64, f64), extras: 
         }
     }
     for p in kept {
-        eprintln!("kept {} as it was (not ZigZag's)", p.display());
+        eprintln!("kept {} as it was (not BlazeStitch's)", p.display());
     }
     let omitted = bundle::omitted(&bundle::formats_in(&files));
     if !omitted.is_empty() {
@@ -659,7 +660,7 @@ fn write_output(doc: &Document, d: &Design, path: &Path, hoop: (f64, f64)) -> Re
         eprintln!("wrote {}", p.display());
     }
     for p in kept {
-        eprintln!("kept {} as it was (not ZigZag's)", p.display());
+        eprintln!("kept {} as it was (not BlazeStitch's)", p.display());
     }
     Ok(())
 }
@@ -791,7 +792,7 @@ fn machine_lines(p: &zigzag::machine::profile::Profile) -> String {
         min_stitch,
         lock,
         link,
-        if p.tested { "; sewn from ZigZag" } else { "" }
+        if p.tested { "; sewn from BlazeStitch" } else { "" }
     )
 }
 
@@ -1178,7 +1179,7 @@ mod tests {
         assert!(!s.contains("min stitch"));
         assert!(!s.contains("lock"));
         assert!(!s.contains("sends over"));
-        assert!(!s.contains("sewn from ZigZag"));
+        assert!(!s.contains("sewn from BlazeStitch"));
     }
 
     #[test]
@@ -1197,7 +1198,7 @@ mod tests {
         let p = zigzag::machine::profile::builtin_named("brother-skitch").unwrap();
         let s = machine_lines(p);
         assert!(s.contains("; sends over Bluetooth (Brother Skitch)"), "{s}");
-        assert!(s.contains("; sewn from ZigZag"), "{s}");
+        assert!(s.contains("; sewn from BlazeStitch"), "{s}");
     }
 
     #[test]

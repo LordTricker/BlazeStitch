@@ -1,3 +1,4 @@
+# Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 [workspace]
 members = ["crates/*"]
 # Run each member's tests with the usual cargo test [--features gui].
@@ -6,7 +7,7 @@ exclude = ["vendor/vectorcraft-geom", "vendor/vectorcraft-trace", "wasm"]
 resolver = "3"
 
 [workspace.package]
-version = "0.1.24"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.95"
 license = "Apache-2.0"
@@ -33,24 +34,26 @@ version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
-description = "Fast SVG-to-embroidery pipeline (PES, DST, Brother PEN) with direct Brother Skitch (PP1) upload"
+description = "BlazeStitch: SVG-to-embroidery studio and pipeline (PES, DST, Brother PEN) with direct Brother Skitch (PP1) upload. An independent fork of BlazeStitch."
+authors = ["Oskar Moszczyński (BlazeCode)", "BlazeStitch authors (original project)"]
+repository = "https://github.com/LordTricker/BlazeStitch"
 autobins = false
 
 # Cargo installs the selected package's binaries. Keep the entry points
 # here and the implementations and their dependencies in separate crates.
 [[bin]]
-name = "zigzag"
+name = "blazestitch"
 path = "crates/cli/main.rs"
 required-features = ["commands"]
 
 [[bin]]
-name = "zigzag-mcp"
+name = "blazestitch-mcp"
 path = "crates/mcp/main.rs"
 required-features = ["commands"]
 
-# Visual editor (egui on wgpu or OpenGL). `cargo run --profile trial --features gui --bin zigzag-studio`
+# Visual editor (egui on wgpu or OpenGL). `cargo run --profile trial --features gui --bin blazestitch-studio`
 [[bin]]
-name = "zigzag-studio"
+name = "blazestitch-studio"
 path = "src/studio/main.rs"
 required-features = ["gui-gl"]
 

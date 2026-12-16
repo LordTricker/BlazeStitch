@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Panels, Illustrator-style. Each panel lives in the left dock, the right
 //! dock, or floats over the canvas; drag a panel by its header to move it
 //! (between panels, to the other dock, or out onto the canvas). A dock can
@@ -225,7 +226,7 @@ fn row_name_as(
 
 /// Whether this is a touch screen, where nothing is hovered to find a
 /// dock's edge by: an iPad or Android device, or any screen touched since
-/// ZigZag started.
+/// BlazeStitch started.
 pub fn touch_screen(ctx: &egui::Context) -> bool {
     use egui::os::OperatingSystem;
     let id = egui::Id::unique("touch-screen");
@@ -336,17 +337,17 @@ pub struct DockUi {
     /// Window › Reset Panels was chosen: the docks go back to the widths
     /// they start at when next drawn.
     pub reset_widths: bool,
-    /// What ZigZag does after each object of its own accord, and the
+    /// What BlazeStitch does after each object of its own accord, and the
     /// plan that's of: see `Studio::planned_after`.
     planned_after: Option<(u64, std::rc::Rc<PlannedAfter>)>,
     /// A panel's menu held open for a screenshot (capture mode's
-    /// `ZIGZAG_CAPTURE_SHOW=agent-menu`).
+    /// `BLAZESTITCH_CAPTURE_SHOW=agent-menu`).
     pub peek_menu: Option<PanelId>,
     /// The first row's After menu held open for a screenshot (capture
-    /// mode's `ZIGZAG_CAPTURE_SHOW=row-command`).
+    /// mode's `BLAZESTITCH_CAPTURE_SHOW=row-command`).
     pub peek_command: bool,
     /// Every text's letters listed, for a screenshot (capture mode's
-    /// `ZIGZAG_CAPTURE_SHOW=letters`).
+    /// `BLAZESTITCH_CAPTURE_SHOW=letters`).
     pub peek_letters: bool,
     /// A row's command place is pointed at (or its bar is open): what
     /// the thread does there, to light up on the canvas this frame.
@@ -704,19 +705,19 @@ fn layout_file() -> Option<std::path::PathBuf> {
     config_file("panels.json")
 }
 
-/// A settings file in ZigZag's folder (Application Support on a Mac,
+/// A settings file in BlazeStitch's folder (Application Support on a Mac,
 /// AppData on Windows).
 pub(crate) fn config_file(name: &str) -> Option<std::path::PathBuf> {
     Some(config_dir()?.join(name))
 }
 
-/// ZigZag's settings folder. The first time it's missing and one it used
-/// to have is there (the app used to be called Threadline, and on Windows
-/// it was kept under `.config` when started from a shell that sets HOME),
-/// that one is moved over, so sessions, panel layouts and palettes come
-/// along.
+/// BlazeStitch's settings folder. The first time it's missing and one it used
+/// to have is there (on Windows, one kept under `.config` when started from
+/// a shell that sets HOME), that one is moved over, so sessions, panel
+/// layouts and palettes come along. Nothing of BlazeStitch's (or any other
+/// program's) is ever read or moved.
 fn config_dir() -> Option<std::path::PathBuf> {
-    // (A copy of ZigZag rehearsing a lesson keeps what it keeps in a
+    // (A copy of BlazeStitch rehearsing a lesson keeps what it keeps in a
     // folder of its own: nothing of the person's is read or written.)
     if let Some(d) = crate::teach::rehearse::config_dir() {
         return Some(d);
@@ -750,7 +751,7 @@ enum Os {
     Other,
 }
 
-/// ZigZag's settings folder on `os`, with the environment `env`, and the
+/// BlazeStitch's settings folder on `os`, with the environment `env`, and the
 /// folders it used to be kept in (most likely first).
 ///
 /// Windows sets no HOME (only shells such as Git Bash do), so the folder
@@ -766,16 +767,16 @@ fn config_dirs(
     match os {
         Os::Mac => {
             let base = var("HOME")?.join("Library/Application Support");
-            Some((base.join("ZigZag"), vec![base.join("threadline")]))
+            Some((base.join("BlazeStitch"), Vec::new()))
         }
         Os::Windows => {
             if let Some(base) = var("XDG_CONFIG_HOME") {
-                return Some((base.join("zigzag"), vec![base.join("threadline")]));
+                return Some((base.join("blazestitch"), Vec::new()));
             }
             let base = var("APPDATA")
                 .or_else(|| Some(var("USERPROFILE")?.join("AppData").join("Roaming")))?;
             let mut old = Vec::new();
-            for name in ["zigzag", "threadline"] {
+            for name in ["blazestitch"] {
                 for home in [var("HOME"), var("USERPROFILE")].into_iter().flatten() {
                     let d = home.join(".config").join(name);
                     if !old.contains(&d) {
@@ -783,12 +784,11 @@ fn config_dirs(
                     }
                 }
             }
-            old.push(base.join("threadline"));
-            Some((base.join("ZigZag"), old))
+            Some((base.join("BlazeStitch"), old))
         }
         Os::Other => {
             let base = var("XDG_CONFIG_HOME").or_else(|| Some(var("HOME")?.join(".config")))?;
-            Some((base.join("zigzag"), vec![base.join("threadline")]))
+            Some((base.join("blazestitch"), Vec::new()))
         }
     }
 }
@@ -2193,7 +2193,7 @@ impl Studio {
         }
     }
 
-    /// What ZigZag does of its own accord after each object, by the
+    /// What BlazeStitch does of its own accord after each object, by the
     /// objects' uids: cuts the thread ([`Self::planned_cuts`]), or sews
     /// it on to the next (the connections the canvas shows: travel
     /// longer than a hop). Worked out once for each plan (not each
@@ -2248,7 +2248,7 @@ impl Studio {
             .filter(|&j| self.ed.doc.shapes[j].params.via.is_some())
     }
 
-    /// The objects ZigZag cuts the thread after without being told to (by
+    /// The objects BlazeStitch cuts the thread after without being told to (by
     /// index): the plan's trims within a color block, between one object
     /// and the next. (Not a cut inside one object, a letter's pieces say;
     /// nor one that's set on either object, which shows as set; nor the
@@ -3767,7 +3767,7 @@ impl Studio {
         // A command chosen from a Sequence row: whose, and which.
         let mut command: Option<(usize, RowCommand)> = None;
         let mut peek = true;
-        // Where ZigZag cuts the thread of its own accord, for the rows'
+        // Where BlazeStitch cuts the thread of its own accord, for the rows'
         // dim marks (Show Commands).
         let cuts = self.planned_after();
         // A connection lit on the canvas (under the pointer, or in hand):
@@ -4469,9 +4469,9 @@ impl Studio {
                                         (Some(Link::Trim), _) => tr("The thread is cut after this letter"),
                                         (Some(Link::Jump), _) => tr("The thread jumps to the next letter, uncut"),
                                         (Some(Link::Run), _) => tr("The thread is sewn on to the next letter, uncut"),
-                                        (None, LetterAfter::Cut) => tr("ZigZag cuts the thread after this letter"),
+                                        (None, LetterAfter::Cut) => tr("BlazeStitch cuts the thread after this letter"),
                                         (None, LetterAfter::Jump) => tr("The thread jumps to the next letter, uncut"),
-                                        (None, _) => tr("ZigZag sews the thread on to the next letter"),
+                                        (None, _) => tr("BlazeStitch sews the thread on to the next letter"),
                                     });
                                 place.widget_info(|| {
                                     egui::WidgetInfo::labeled(egui::Role::Button, true, tr("After this letter"))
@@ -4795,7 +4795,7 @@ impl Studio {
                         let stopped = pr.stop == Some(true)
                             && cuts.change.get(&uid) == Some(&self.ed.doc.shapes[i].color);
                         let thread_end = block_end && !stopped;
-                        // Set by the person: blue. An agent's: as ZigZag's
+                        // Set by the person: blue. An agent's: as BlazeStitch's
                         // own (it's the automatic choice made for them),
                         // as quiet as the count beside it.
                         let by_agent = match next_cut {
@@ -4854,11 +4854,11 @@ impl Studio {
                                     Some(Mark::Jump) => tr("The thread jumps to the next object, uncut"),
                                     Some(Mark::Run) => tr("The thread is sewn on to the next object, uncut"),
                                     Some(_) => tr("The thread is cut after this object"),
-                                    None if cut => tr("ZigZag cuts the thread after this object"),
-                                    None if sewn => tr("ZigZag sews the thread on to the next object"),
+                                    None if cut => tr("BlazeStitch cuts the thread after this object"),
+                                    None if sewn => tr("BlazeStitch sews the thread on to the next object"),
                                     None if change.is_some() => tr("The thread changes after this object"),
                                     None if last => tr("The last object sewn"),
-                                    None => tr("After this object: left to ZigZag"),
+                                    None => tr("After this object: left to BlazeStitch"),
                                 })
                             };
                             end.widget_info(|| {
@@ -4891,7 +4891,7 @@ impl Studio {
                                 );
                             }
                             // At rest a row shows only what the person set
-                            // (blue). What ZigZag decided, or an agent set, is
+                            // (blue). What BlazeStitch decided, or an agent set, is
                             // there when the row's pointed at or its object is
                             // selected: a row's worth at a time, not a column
                             // of marks down the list.
@@ -5542,7 +5542,7 @@ impl Studio {
 
     /// What the thread can do after an object: each one's mark and name,
     /// whether it's set, and what choosing it does, and to which object
-    /// (one that's set is taken off; nothing set, ZigZag decides). Nothing
+    /// (one that's set is taken off; nothing set, BlazeStitch decides). Nothing
     /// to do where it can't be chosen.
     fn after_choices(&self, bar: AfterBar) -> [(Mark, &'static str, bool, Option<(usize, RowCommand)>); 4] {
         let AfterBar { i, next_cut, routed, block_end, thread_end, .. } = bar;
@@ -7514,7 +7514,7 @@ impl Studio {
             // and how the thread goes on from it: a menu of each, as a
             // Layers row's menu has them, the marks of what's set beside
             // its name (lit as the Layers bar lights them: an agent's as
-            // quiet as ZigZag's own).
+            // quiet as BlazeStitch's own).
             fm.row(tr("Sewing"), |ui, lid| {
                 use crate::flyout::{RowIcon, menu_row};
                 let lit = if pr.agent_set == Some(true) { p.text } else { p.accent };
@@ -8495,13 +8495,13 @@ mod tests {
             &[("APPDATA", appdata), ("USERPROFILE", r"C:\Users\ana")],
         )
         .expect("a folder, HOME or not");
-        assert_eq!(dir, PathBuf::from(appdata).join("ZigZag"));
+        assert_eq!(dir, PathBuf::from(appdata).join("BlazeStitch"));
         // Where a launch from Git Bash kept them is moved over.
         assert_eq!(
             old[0],
             PathBuf::from(r"C:\Users\ana")
                 .join(".config")
-                .join("zigzag")
+                .join("blazestitch")
         );
         // A shell's HOME doesn't move it: the same folder either way.
         let (with_home, _) = dirs_with(
@@ -8519,7 +8519,7 @@ mod tests {
             PathBuf::from(r"C:\Users\ana")
                 .join("AppData")
                 .join("Roaming")
-                .join("ZigZag")
+                .join("BlazeStitch")
         );
         // XDG_CONFIG_HOME, where set, wins (as for a test run's own folder).
         let (xdg, _) = dirs_with(
@@ -8527,7 +8527,7 @@ mod tests {
             &[("APPDATA", appdata), ("XDG_CONFIG_HOME", r"D:\run\config")],
         )
         .unwrap();
-        assert_eq!(xdg, PathBuf::from(r"D:\run\config").join("zigzag"));
+        assert_eq!(xdg, PathBuf::from(r"D:\run\config").join("blazestitch"));
     }
 
     #[test]
@@ -8535,17 +8535,17 @@ mod tests {
         let (mac, _) = dirs_with(Os::Mac, &[("HOME", "/Users/ana")]).unwrap();
         assert_eq!(
             mac,
-            PathBuf::from("/Users/ana/Library/Application Support/ZigZag")
+            PathBuf::from("/Users/ana/Library/Application Support/BlazeStitch")
         );
         let (linux, old) = dirs_with(Os::Other, &[("HOME", "/home/ana")]).unwrap();
-        assert_eq!(linux, PathBuf::from("/home/ana/.config/zigzag"));
-        assert_eq!(old, [PathBuf::from("/home/ana/.config/threadline")]);
+        assert_eq!(linux, PathBuf::from("/home/ana/.config/blazestitch"));
+        assert!(old.is_empty());
         let (xdg, _) = dirs_with(
             Os::Other,
             &[("HOME", "/home/ana"), ("XDG_CONFIG_HOME", "/tmp/cfg")],
         )
         .unwrap();
-        assert_eq!(xdg, PathBuf::from("/tmp/cfg/zigzag"));
+        assert_eq!(xdg, PathBuf::from("/tmp/cfg/blazestitch"));
         assert!(dirs_with(Os::Other, &[]).is_none());
     }
 
@@ -9858,7 +9858,7 @@ mod tests {
         assert_eq!((p.trim, p.stop), (None, Some(true)));
         assert_eq!(h.state().ed.design.blocks.len(), blocks + 1);
         assert_eq!(h.state().ed.undo.len(), 1);
-        // A cut too (each its own); then both off: ZigZag decides.
+        // A cut too (each its own); then both off: BlazeStitch decides.
         h.query_all_by_label("After this object").next().unwrap().click();
         h.run_steps(4);
         // (The bar's marks are named when pointed at.)
@@ -9980,9 +9980,9 @@ mod tests {
         let end = h.query_all_by_label("After this object").next().unwrap().rect();
         h.hover_at(end.center());
         h.run_steps(40);
-        assert!(h.query_by_label("ZigZag cuts the thread after this object").is_some());
+        assert!(h.query_by_label("BlazeStitch cuts the thread after this object").is_some());
         assert_eq!(h.state().ed.doc.shapes[first].params.trim, None);
-        // Set on the object: it's the object's now, not ZigZag's.
+        // Set on the object: it's the object's now, not BlazeStitch's.
         h.state_mut().ed.doc.shapes[first].params.trim = Some(true);
         h.state_mut().replan();
         assert!(h.state().planned_cuts().iter().all(|&c| !c));
@@ -9991,7 +9991,7 @@ mod tests {
     #[test]
     fn a_trim_or_stop_set_on_a_row_is_in_the_plan_and_the_counts_and_undone_in_a_step() {
         use egui_kittest::kittest::Queryable;
-        // Two squares of one thread, well apart: a cut of ZigZag's own.
+        // Two squares of one thread, well apart: a cut of BlazeStitch's own.
         let svg = r##"<svg xmlns="http://www.w3.org/2000/svg" width="100mm" height="40mm" viewBox="0 0 100 40">
             <rect id="one" x="5" y="5" width="12" height="12" fill="#c00000"/>
             <rect id="two" x="70" y="5" width="12" height="12" fill="#c00000"/>
@@ -10007,13 +10007,13 @@ mod tests {
         h.state_mut().dock.active[PanelId::Objects.index()] = Some(PanelId::Sequence);
         h.state_mut().replan();
         h.run_steps(4);
-        // (What ZigZag cuts by itself here, if anything: the measure.)
+        // (What BlazeStitch cuts by itself here, if anything: the measure.)
         let (own, shown) = (h.state().ed.design.trim_count(), h.state().planned_cuts());
         assert_eq!(shown.iter().filter(|&&c| c).count(), own);
         assert_eq!(h.state().ed.design.blocks.len(), 1);
         let first = h.state().ed.design.sew_order[0];
         let second = h.state().ed.design.sew_order[1];
-        // ZigZag's own cut, pointed at on either row: where it is (for
+        // BlazeStitch's own cut, pointed at on either row: where it is (for
         // the canvas's red point).
         let cut = h.state().link_at(first, true);
         assert!(matches!(cut, Some(Link::Cut(_))), "{cut:?}");
@@ -10038,7 +10038,7 @@ mod tests {
         }
         // Trim After, on the first row: a cut in the plan (and so in the
         // count under the list and along the bottom), the object's own
-        // (what the Stitch panel's box shows), and none of ZigZag's.
+        // (what the Stitch panel's box shows), and none of BlazeStitch's.
         // (An agent's before, say: set by hand now, and so the person's.)
         h.state_mut().ed.doc.shapes[first].params.agent_set = Some(true);
         pick(&mut h, "After this object", "Trim After");
@@ -10048,7 +10048,7 @@ mod tests {
         let s = h.state();
         assert_eq!(s.ed.doc.shapes[first].params.trim, Some(true));
         assert_eq!(s.ed.design.trim_count(), 1);
-        assert!(s.planned_cuts().iter().all(|&c| !c), "the object's now, not ZigZag's");
+        assert!(s.planned_cuts().iter().all(|&c| !c), "the object's now, not BlazeStitch's");
         assert_eq!(s.ed.undo.len(), 1);
         // A stop as well: each its own (as the Stitch panel has them); a
         // block more at the machine and in the list.
@@ -10110,7 +10110,7 @@ mod tests {
         let s = h.state();
         assert_eq!(s.ed.doc.shapes[second].params.trim_before, Some(true));
         assert_eq!(s.ed.design.trim_count(), 1);
-        assert!(s.planned_cuts().iter().all(|&c| !c), "its own, not ZigZag's too");
+        assert!(s.planned_cuts().iter().all(|&c| !c), "its own, not BlazeStitch's too");
         let steps = s.ed.undo.len();
         let end = h.query_all_by_label("After this object").next().unwrap().rect();
         h.hover_at(end.center());
@@ -10168,12 +10168,12 @@ mod tests {
         let end = h.query_all_by_label("After this object").next().unwrap().rect();
         h.hover_at(end.center());
         h.run_steps(40);
-        assert!(h.query_by_label("ZigZag sews the thread on to the next object").is_some());
+        assert!(h.query_by_label("BlazeStitch sews the thread on to the next object").is_some());
         // And the way it goes, for the canvas, from either row.
         let way = h.state().link_at(first, true);
         assert!(matches!(&way, Some(Link::Way(w)) if w.len() >= 2), "{way:?}");
         assert_eq!(h.state().link_at(second, false), way);
-        // A cut set there: the object's, and no connection of ZigZag's.
+        // A cut set there: the object's, and no connection of BlazeStitch's.
         h.state_mut().ed.doc.shapes[first].params.trim = Some(true);
         h.state_mut().replan();
         h.run_steps(3);
@@ -10185,7 +10185,7 @@ mod tests {
     fn a_command_set_on_a_row_leaves_the_list_as_it_is() {
         use egui_kittest::kittest::Queryable;
         // Four squares of one thread, drawn in an order that isn't the
-        // shortest way round them: ZigZag sews a, c, then the far two.
+        // shortest way round them: BlazeStitch sews a, c, then the far two.
         let svg = r##"<svg xmlns="http://www.w3.org/2000/svg" width="100mm" height="40mm" viewBox="0 0 100 40">
             <rect id="a" x="2" y="5" width="8" height="8" fill="#c00000"/>
             <rect id="b" x="80" y="5" width="8" height="8" fill="#c00000"/>
@@ -10345,7 +10345,7 @@ mod tests {
         assert!(!r.is_error);
         h.state_mut().replan();
         h.run_steps(4);
-        if let Ok(to) = std::env::var("ZIGZAG_WRITE_TEXT_SVG") {
+        if let Ok(to) = std::env::var("BLAZESTITCH_WRITE_TEXT_SVG") {
             std::fs::write(to, h.state().ed.doc.to_svg().unwrap()).unwrap();
         }
         let cuts = h.state().ed.design.trim_count();
@@ -12681,7 +12681,7 @@ mod tests {
     /// The dot by a changed setting says what it means when it's pointed
     /// at, as its label does: in a row of a narrow panel or a wide one,
     /// and in a group.
-    /// A connection taken off is as it was before it: cut, where ZigZag
+    /// A connection taken off is as it was before it: cut, where BlazeStitch
     /// cuts. Its way, changed on the canvas, is kept with the object it
     /// goes to, and stayed there, so the thread was still sewn across,
     /// with nothing set to take off.
@@ -12741,7 +12741,7 @@ mod tests {
         for joined in [true, false] {
             for what in ["Run to Next", "Trim After", "Jump to Next"] {
                 let (mut h, a, b) = new();
-                assert_eq!(h.state().ed.design.trim_count(), 1, "ZigZag cuts it");
+                assert_eq!(h.state().ed.design.trim_count(), 1, "BlazeStitch cuts it");
                 if joined {
                     open(&mut h);
                     choose(&mut h, "Run to Next");
@@ -12770,7 +12770,7 @@ mod tests {
                 assert_eq!(h.state().ed.design.routes.len(), 1);
             }
         }
-        // A cut taken off again: ZigZag's to decide, with no route.
+        // A cut taken off again: BlazeStitch's to decide, with no route.
         let (mut h, a, b) = new();
         route(&mut h, b);
         for _ in 0..2 {
@@ -15269,7 +15269,7 @@ mod tests {
         // No MCP server for an agent to work through: no Ask. (Nor Fix:
         // a satin too wide is split already, nothing with a sure fix.)
         assert!(h.state().mcp.is_none());
-        assert!(h.query_by_label("Fix All").is_none(), "nothing ZigZag fixes by itself");
+        assert!(h.query_by_label("Fix All").is_none(), "nothing BlazeStitch fixes by itself");
         assert!(
             h.query_by_label(&format!("Ask {}", AgentKind::Claude.name())).is_none(),
             "no agent to fix them"
@@ -15288,7 +15288,7 @@ mod tests {
             use std::os::unix::fs::PermissionsExt;
             std::fs::set_permissions(&fake, std::fs::Permissions::from_mode(0o755)).unwrap();
         }
-        unsafe { std::env::set_var("ZIGZAG_CLAUDE", &fake) };
+        unsafe { std::env::set_var("BLAZESTITCH_CLAUDE", &fake) };
         {
             let s = h.state_mut();
             s.mcp = Some(
@@ -15303,7 +15303,7 @@ mod tests {
             s.review.notes[0].text = "longer rays".into();
         }
         h.run_steps(2);
-        // (Fix is ZigZag's own; Ask, beside it, the agent's.)
+        // (Fix is BlazeStitch's own; Ask, beside it, the agent's.)
         h.get_all_by_label(&format!("Ask {}", AgentKind::Claude.name())).next().unwrap().click();
         h.run_steps(2);
         let sent = h
@@ -15324,7 +15324,7 @@ mod tests {
         let tab = h.state().session.rec;
         assert_eq!(h.state().review.pending(tab), 1, "the note isn't sent");
         assert!(!sent.contains("longer rays"), "{sent}");
-        unsafe { std::env::remove_var("ZIGZAG_CLAUDE") };
+        unsafe { std::env::remove_var("BLAZESTITCH_CLAUDE") };
         assert!(h.state().agent_showing(), "the conversation in view");
         let _ = std::fs::remove_dir_all(&dir);
     }
@@ -15700,7 +15700,7 @@ fn underlay_rows(
             }
             if gap {
                 let (label, default) = if satin_width.is_some() {
-                    (tr("Zigzag gap"), defaults::ZIGZAG_SPACING_MM)
+                    (tr("Zigzag gap"), defaults::BLAZESTITCH_SPACING_MM)
                 } else {
                     (tr("Row gap"), f.fill_underlay_spacing)
                 };

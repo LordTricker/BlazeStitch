@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Shared machine session window and Skitch controls: sewing a design, the way a slicer's device page
 //! follows a print. Before sending it's the send sheet: the machine (with
 //! pairing help), the design, the threads to have ready, options and a
@@ -1081,7 +1082,7 @@ impl Studio {
             Session::Skitch(s) if s.link == Link::Connected => self.details(ui, s),
             Session::Wifi(_) => {
                 self.wifi_details(ui);
-                if ui.link(tr("Use ZigZag Connect")).clicked() {
+                if ui.link(tr("Use BlazeStitch Connect")).clicked() {
                     self.rehearsal.open = false;
                     self.wlan.open = true;
                     self.wlan.page = crate::wlan::Page::Connect;
@@ -1139,7 +1140,7 @@ impl Studio {
                     if cfg!(target_os = "macos")
                         && ui
                             .button(tr("Bluetooth Permission"))
-                            .on_hover_text(tr("Check ZigZag is allowed to use Bluetooth"))
+                            .on_hover_text(tr("Check BlazeStitch is allowed to use Bluetooth"))
                             .clicked()
                     {
                         open_bluetooth_settings();
@@ -1167,7 +1168,7 @@ impl Studio {
                     if cfg!(target_os = "macos")
                         && ui
                             .button(tr("Bluetooth Permission"))
-                            .on_hover_text(tr("Check ZigZag is allowed to use Bluetooth"))
+                            .on_hover_text(tr("Check BlazeStitch is allowed to use Bluetooth"))
                             .clicked()
                     {
                         open_bluetooth_settings();
@@ -1417,6 +1418,9 @@ impl Studio {
         let started = self.at_stitch(s) > 0;
         let st = s.status.unwrap_or(Status::Idle);
         let note = |k: usize| tr!("Thread {k} of {total}", k = k + 1, total = total);
+        // (What the trial run goes round: clicked here, beside the button
+        // that starts it; written back after the cards, which borrow `self`.)
+        let mut trial = self.machine.trial;
         let thread = |k: usize| threads.get(k).map(|t| self.thread(t.0));
         match st {
             Status::Idle => card(ui, None, |ui| {
@@ -1425,6 +1429,7 @@ impl Studio {
                     ui,
                     tr("The needle goes around the outline without sewing, to check where it lands."),
                 );
+                Self::trial_controls(ui, &mut trial);
             }),
             Status::WaitingForMaskTrace => card(ui, Some(p.accent), |ui| {
                 title(ui, tr("Press Accept on the machine"));
@@ -1442,6 +1447,8 @@ impl Studio {
                 if let Some(t) = thread(0) {
                     self.thread_row(ui, &t, &note(0));
                 }
+                caption(ui, tr("Trial again with another area:"));
+                Self::trial_controls(ui, &mut trial);
             }),
             Status::ReadyToSew => card(ui, Some(p.accent), |ui| {
                 title(ui, tr("Press Start on the machine"));
@@ -1525,6 +1532,7 @@ impl Studio {
                 }
             }),
         }
+        self.machine.trial = trial;
     }
 
     pub(crate) fn running_card(
@@ -1838,7 +1846,7 @@ impl Studio {
     }
 
     /// The machine at the right of the status bar, there whenever the
-    /// document's machine is one ZigZag sends to: its icon, and (connected)
+    /// document's machine is one BlazeStitch sends to: its icon, and (connected)
     /// what it's doing and how far, with a small bar. Click for the Skitch
     /// window (or, for a machine on Wi-Fi, see [`Studio::wlan_chip`]). While the window's minimized this is how you
     /// follow it; a thread change, an error or the end bring the window
@@ -2323,7 +2331,7 @@ pub(crate) fn open_url(url: &str) {
     let _ = std::process::Command::new(cmd).arg(url).spawn();
 }
 
-/// The Mac's Bluetooth privacy settings, where ZigZag is allowed (or
+/// The Mac's Bluetooth privacy settings, where BlazeStitch is allowed (or
 /// not) to use Bluetooth. (A BLE machine like the Skitch never shows in the
 /// Bluetooth device list; it pairs when an app connects to it.)
 fn open_bluetooth_settings() {
@@ -2839,7 +2847,7 @@ mod tests {
             needs_homing: false,
             ..fast()
         });
-        // The machine's icon is in the status bar for a machine ZigZag
+        // The machine's icon is in the status bar for a machine BlazeStitch
         // sends to; it opens the window.
         h.get_by_label("Skitch status").click();
         h.run_steps(2);

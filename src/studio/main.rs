@@ -1,7 +1,8 @@
-//! ZigZag studio: visual stitch editor (egui, OpenGL via glow) with an
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
+//! BlazeStitch studio: visual stitch editor (egui, OpenGL via glow) with an
 //! MCP server so agents can work on the same canvas.
 
-// A window app on Windows, so opening ZigZag.exe doesn't also open a console
+// A window app on Windows, so opening BlazeStitch.exe doesn't also open a console
 // window. `attach_console` gives a launch from a terminal its output back.
 #![cfg_attr(windows, windows_subsystem = "windows")]
 
@@ -123,7 +124,7 @@ mod issue_spot;
 mod zoom;
 mod wlan;
 
-/// Runs `cmd` without a console window of its own. ZigZag is a window app
+/// Runs `cmd` without a console window of its own. BlazeStitch is a window app
 /// on Windows (above), so a console program it starts (curl, claude, codex)
 /// would otherwise open a console window for as long as it runs. Elsewhere
 /// it does nothing.
@@ -139,7 +140,7 @@ pub(crate) fn no_console(cmd: &mut std::process::Command) -> &mut std::process::
 
 /// Windows starts a window app without a console, so `--help`, crash
 /// messages and logs printed from a terminal would go nowhere. Use the
-/// console of the terminal that started ZigZag, if any (as Alacritty and
+/// console of the terminal that started BlazeStitch, if any (as Alacritty and
 /// WezTerm do). Output that is already piped somewhere (an agent's
 /// `--mcp-stdio`, a script reading `--help`) stays where it goes.
 #[cfg(windows)]
@@ -159,19 +160,19 @@ fn attach_console() {
 #[cfg(not(windows))]
 fn attach_console() {}
 
-const USAGE: &str = "usage: zigzag-studio [design.svg | zigzag://open?url=… ...] [--select N] [--new-window] [--mcp-port PORT | --no-mcp | --mcp-stdio]\n\n  --mcp-stdio   no window: serve the MCP tools over stdin/stdout (headless, for agents)
-  --new-window  a window of its own, even with ZigZag running already (also ZIGZAG_NEW_WINDOW=1)
+const USAGE: &str = "usage: blazestitch-studio [design.svg | blazestitch://open?url=… ...] [--select N] [--new-window] [--mcp-port PORT | --no-mcp | --mcp-stdio]\n\n  --mcp-stdio   no window: serve the MCP tools over stdin/stdout (headless, for agents)
+  --new-window  a window of its own, even with BlazeStitch running already (also BLAZESTITCH_NEW_WINDOW=1)
 
-With ZigZag running already, the files open as tabs in its window instead.";
+With BlazeStitch running already, the files open as tabs in its window instead.";
 
 fn main() -> eframe::Result {
     // An updater asking whether this copy runs at all, before it's put in
     // the place of one that does (see `update::self_check`). Before
-    // anything that touches the settings folder or a running ZigZag.
+    // anything that touches the settings folder or a running BlazeStitch.
     if std::env::args_os().nth(1).is_some_and(|a| a == update::SELF_CHECK) {
         std::process::exit(update::self_check());
     }
-    // A lesson rehearsed out of sight for a ZigZag that's running (see
+    // A lesson rehearsed out of sight for a BlazeStitch that's running (see
     // `teach::rehearse`): no window, nothing kept, nothing of the person's
     // settings touched. Before anything reads the settings folder.
     {
@@ -190,27 +191,27 @@ fn main() -> eframe::Result {
     }
     gpu::bench::start();
     attach_console();
-    // A failure that stops ZigZag leaves a log to report (see `crash`).
+    // A failure that stops BlazeStitch leaves a log to report (see `crash`).
     crash::install();
     // (To see the crash log and the report offer work: this fails on
     // purpose, as a real failure would.)
-    if std::env::var_os("ZIGZAG_CRASH_TEST").is_some() {
+    if std::env::var_os("BLAZESTITCH_CRASH_TEST").is_some() {
         panic!("a crash made on purpose, to test the crash log");
     }
     let mut paths = Vec::new();
-    // `zigzag://` links (Windows and Linux; macOS sends an Apple Event).
+    // `blazestitch://` links (Windows and Linux; macOS sends an Apple Event).
     let mut links = Vec::new();
     let mut select = None;
     // The agent server's port: as the command line says, else the
     // environment, else Settings (which can also turn it off).
-    let mut mcp_port = std::env::var("ZIGZAG_MCP_PORT")
+    let mut mcp_port = std::env::var("BLAZESTITCH_MCP_PORT")
         .or_else(|_| std::env::var("THREADLINE_MCP_PORT"))
         .ok()
         .and_then(|v| v.parse().ok())
         .map(Some)
         .unwrap_or_else(|| settings::Prefs::load().agent_port());
     let mut headless = false;
-    let mut new_window = std::env::var_os("ZIGZAG_NEW_WINDOW").is_some();
+    let mut new_window = std::env::var_os("BLAZESTITCH_NEW_WINDOW").is_some();
     let mut args = std::env::args_os().skip(1);
     while let Some(a) = args.next() {
         match a.to_str() {
@@ -238,15 +239,15 @@ fn main() -> eframe::Result {
     if !platform::PROGRAMS {
         mcp_port = None;
     }
-    // Only one window: with ZigZag running already, it opens these files
+    // Only one window: with BlazeStitch running already, it opens these files
     // and this launch is done (see `instance`). Not without a window, nor
     // for a capture run (a recording, or a script taking pictures), which
     // wants a window of its own, nor when asked for a window of its own
     // (a dev build next to the installed app, say).
     let capture = [
-        "ZIGZAG_CAPTURE",
-        "ZIGZAG_CAPTURE_STILL",
-        "ZIGZAG_CAPTURE_SHOW",
+        "BLAZESTITCH_CAPTURE",
+        "BLAZESTITCH_CAPTURE_STILL",
+        "BLAZESTITCH_CAPTURE_SHOW",
     ]
     .iter()
     .any(|v| std::env::var_os(v).is_some());
@@ -312,7 +313,7 @@ fn main() -> eframe::Result {
     // status line, a restored session's): Settings', the installer's, or
     // the system's. (Not headless, above: everything there is for agents.)
     language::apply(prefs.language.as_deref());
-    // wgpu or OpenGL, as chosen in Settings (or by ZIGZAG_RENDERER).
+    // wgpu or OpenGL, as chosen in Settings (or by BLAZESTITCH_RENDERER).
     let renderer = gpu::launch_renderer(prefs.renderer);
     let mut options = eframe::NativeOptions {
         renderer: renderer.eframe(),
@@ -320,8 +321,8 @@ fn main() -> eframe::Result {
             // Room for the layout at the interface size in Settings.
             let (first, min) = ui_scale::first_window(prefs.ui_size);
             let v = eframe::egui::ViewportBuilder::default()
-                .with_title("ZigZag")
-                .with_app_id("zigzag-studio")
+                .with_title("BlazeStitch")
+                .with_app_id("blazestitch-studio")
                 .with_inner_size(first)
                 .with_min_inner_size(min)
                 .with_drag_and_drop(true);
@@ -332,7 +333,7 @@ fn main() -> eframe::Result {
                     .with_titlebar_shown(false)
                     .with_title_shown(false)
             } else {
-                // ZigZag's icon on the window and in the taskbar, not
+                // BlazeStitch's icon on the window and in the taskbar, not
                 // eframe's egui logo. (A Mac has its bundle's, which
                 // app_icon.rs turns with the theme.)
                 match eframe::icon_data::from_png_bytes(include_bytes!("AppIcon-256.png")) {
@@ -354,7 +355,7 @@ fn main() -> eframe::Result {
     }
     // Frames wgpu may queue ahead (eframe's default is 1, low latency).
     #[cfg(feature = "wgpu")]
-    if let Some(n) = std::env::var("ZIGZAG_WGPU_LATENCY")
+    if let Some(n) = std::env::var("BLAZESTITCH_WGPU_LATENCY")
         .ok()
         .and_then(|v| v.parse().ok())
     {
@@ -363,7 +364,7 @@ fn main() -> eframe::Result {
     let started = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
     let up = started.clone();
     let result = eframe::run_native(
-        "ZigZag",
+        "BlazeStitch",
         options,
         Box::new(move |cc| {
             up.store(true, std::sync::atomic::Ordering::SeqCst);
@@ -373,7 +374,7 @@ fn main() -> eframe::Result {
         }),
     );
     // The renderer couldn't make its device or context, so the window
-    // never opened: ZigZag starts again with the other one (a process can
+    // never opened: BlazeStitch starts again with the other one (a process can
     // make only one event loop), saying why in the status bar. Once only.
     if let Err(e) = &result
         && !started.load(std::sync::atomic::Ordering::SeqCst)
@@ -392,7 +393,7 @@ fn main() -> eframe::Result {
             // (Files the Finder asked to open came as an event to this
             // process, not as arguments: handed on as arguments.)
             .args(open_documents::take())
-            .env("ZIGZAG_RENDERER", other.id())
+            .env("BLAZESTITCH_RENDERER", other.id())
             .env(
                 gpu::FALLBACK_ENV,
                 format!(

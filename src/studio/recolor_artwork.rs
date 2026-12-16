@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Edit › Edit Colors › Recolor Artwork… (also in the Threads panel's
 //! menu): new threads for the design, VectorCraft's Recolor Artwork made
 //! for thread. Each thread of the design is a row, the thread it is now and
@@ -8,7 +9,7 @@
 //! deals a hue at random, the way Brother's Color Shuffling does. Every new
 //! color is a thread of the chart chosen (Limit to).
 //!
-//! The canvas shows the new threads while the window is open, as ZigZag's
+//! The canvas shows the new threads while the window is open, as BlazeStitch's
 //! other dialogs preview: the plan already made, its colors swapped
 //! (nothing is planned again until Recolor, which is one undo step; Cancel
 //! leaves the design as it was). Matching to the chart runs off the UI

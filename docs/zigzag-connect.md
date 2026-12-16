@@ -1,16 +1,16 @@
-# Send to Machine and ZigZag Connect
+# Send to Machine and BlazeStitch Connect
 
 **Proposal · 12 December 2026**
 
-**Start with the current design.** Use the machine and hoop already selected in ZigZag. Keep the existing Send to Machine window, its machine dropdown, and the native Wi-Fi and USB discovery behavior. ZigZag Connect adds one way to send to the selected machine. Brother Skitch PP1 keeps its separate Bluetooth controls and playback experience.
+**Start with the current design.** Use the machine and hoop already selected in BlazeStitch. Keep the existing Send to Machine window, its machine dropdown, and the native Wi-Fi and USB discovery behavior. BlazeStitch Connect adds one way to send to the selected machine. Brother Skitch PP1 keeps its separate Bluetooth controls and playback experience.
 
-**First milestone** — Send the same design to two sticks from one account. The first gets a PES file at the drive root. The second gets a JEF file in `EMB/Embf/`. One stick can be offline. Closing and reopening ZigZag preserves both assignments and both transfer results.
+**First milestone** — Send the same design to two sticks from one account. The first gets a PES file at the drive root. The second gets a JEF file in `EMB/Embf/`. One stick can be offline. Closing and reopening BlazeStitch preserves both assignments and both transfer results.
 
 ## Connect a stick in Studio
 
-1. Choose your machine in the **Document** panel before pairing. Click the machine icon in the status bar, then **Use ZigZag Connect** beside **Instructions**.
-2. Follow the Wi-Fi instructions on the stick and sign in when prompted. Enter the six characters from **Add to ZigZag** and choose **Pair**. The local access code is separate.
-3. A blue **Z** beside a machine means it has a paired stick, even when the stick is offline. ZigZag remembers the assignment on this computer. In **Settings → ZigZag Connect**, you can pair a stick, check its status and firmware, or change its machine.
+1. Choose your machine in the **Document** panel before pairing. Click the machine icon in the status bar, then **Use BlazeStitch Connect** beside **Instructions**.
+2. Follow the Wi-Fi instructions on the stick and sign in when prompted. Enter the six characters from **Add to BlazeStitch** and choose **Pair**. The local access code is separate.
+3. A blue **Z** beside a machine means it has a paired stick, even when the stick is offline. BlazeStitch remembers the assignment on this computer. In **Settings → BlazeStitch Connect**, you can pair a stick, check its status and firmware, or change its machine.
 4. While a newly paired stick comes online, **Connecting…** replaces the Send button for up to 20 seconds. If it still says **Offline**, check the stick’s Wi-Fi connection and refresh the list.
 5. Check the machine and stick before choosing **Send**. Studio waits up to two minutes for the stick to confirm each file. If confirmation times out, check the stick before sending again. Sending a design does not start sewing.
 
@@ -18,7 +18,7 @@ In **File → Browse…**, choose **This Computer** or **Cloud Designs**. Click 
 
 ## Device settings
 
-A green dot beside the stick’s name means it’s online. In **Settings → ZigZag Connect**, use **Firmware** to check the installed version and **Machine** to change the assignment.
+A green dot beside the stick’s name means it’s online. In **Settings → BlazeStitch Connect**, use **Firmware** to check the installed version and **Machine** to change the assignment.
 
 Choose **Files → Manage files…** to review the files on the stick. Select a file, then Shift-click another to select the range. Command-click (Ctrl-click on Windows or Linux) adds or removes individual files. Choose **Delete…** for the selection or **Delete All…** for the entire list. Review the filenames or count before confirming. Keep the machine idle until deletion finishes. This leaves your original designs on the computer intact.
 
@@ -26,7 +26,7 @@ On the stick’s local web page, firmware 0.2.10 adds **Display → Rotate displ
 
 ## Send several designs
 
-Select designs in **Browse → This Computer** or **Browse → Cloud Designs** and choose **Send to Device…**. With Connect firmware 0.2.15 or later, ZigZag can group up to eight designs and 1 MiB of original file data into a single gzip download. The stick unpacks the designs before taking the drive offline and reconnects it once per group. Larger selections split into groups. Oversized files and older sticks use individual transfers.
+Select designs in **Browse → This Computer** or **Browse → Cloud Designs** and choose **Send to Device…**. With Connect firmware 0.2.15 or later, BlazeStitch can group up to eight designs and 1 MiB of original file data into a single gzip download. The stick unpacks the designs before taking the drive offline and reconnects it once per group. Larger selections split into groups. Oversized files and older sticks use individual transfers.
 
 Each design gets its own receipt. If a transfer stops partway through, **Try Again** skips confirmed files.
 
@@ -37,7 +37,7 @@ A green **Sent** requires a completed job for the exact file and byte count. Unt
 - **Try Again** checks the stick for the original destination filename first. It stops if that name is taken. In a batch, confirmed files are skipped.
 - **Check Again** checks an unconfirmed transfer without uploading. A missing receipt or matching filename alone cannot confirm delivery. If the upload response was lost, inspect the stick before starting another send.
 - **Details → Copy diagnostics** includes the file name, size, elapsed time, firmware, stage, job ID when known, error code and retry counts. A generic device error does not identify which part of the write failed.
-- **Settings → ZigZag Connect → History → View history…** lists up to 20 recent sends for the stick. Expand a job to copy its diagnostics. History is read-only. Retry from the original Send window while its design or Browse selection is still current.
+- **Settings → BlazeStitch Connect → History → View history…** lists up to 20 recent sends for the stick. Expand a job to copy its diagnostics. History is read-only. Retry from the original Send window while its design or Browse selection is still current.
 
 The design row shows the output format. After a confirmed transfer, **Sent** returns to **Send** after three seconds. Errors and their details stay below the affected stick.
 
@@ -61,7 +61,7 @@ The following sections describe the broader roadmap, including offline queues an
 | First release | Desktop setup, multiple sticks, single-file exports, visible queues and recovery. Start hardware testing with PES and JEF. Allow other supported single-file writers and custom machines through the test flow. |
 | What counts as success | The stick confirms the write. The person verifies that the machine can open the design. |
 
-ZigZag already has account verification, synced machines, stitch planning and file writers. The server and stick already handle pairing, delivery and receipts. The main missing pieces are **syncing assignments, a destination picker that works for file-only machines, and reliable status across clients**.
+BlazeStitch already has account verification, synced machines, stitch planning and file writers. The server and stick already handle pairing, delivery and receipts. The main missing pieces are **syncing assignments, a destination picker that works for file-only machines, and reliable status across clients**.
 
 ## What the person sees
 
@@ -75,26 +75,26 @@ Open **File → Send to Machine**. Keep the existing design thumbnail, dimension
 
 | Situation | What appears in the existing list |
 | --- | --- |
-| No direct USB connection found | Keep **Not found**, **Instructions**, and **Refresh**. Place a blue **Use ZigZag Connect** link immediately after Instructions. |
+| No direct USB connection found | Keep **Not found**, **Instructions**, and **Refresh**. Place a blue **Use BlazeStitch Connect** link immediately after Instructions. |
 | Compatible Wi-Fi machine or USB cable found | Keep the existing destination and **Send** controls. No account or additional setup is required. |
-| Stick paired with the selected machine | Show a stick icon, the machine name, **ZigZag Connect** with the stick label, and **Send**. Suppress the redundant **Not found** row. |
+| Stick paired with the selected machine | Show a stick icon, the machine name, **BlazeStitch Connect** with the stick label, and **Send**. Suppress the redundant **Not found** row. |
 | Multiple matching sticks | Show one destination per stick. Give each its own Send action and transfer result. Keep other machines’ sticks out of the list. |
 
 ### First use
 
-**Use ZigZag Connect** opens a brief introduction on the first visit. Show the device with a sample design on its screen alongside **Send designs over Wi-Fi**.
+**Use BlazeStitch Connect** opens a brief introduction on the first visit. Show the device with a sample design on its screen alongside **Send designs over Wi-Fi**.
 
-> ZigZag Connect is a Wi-Fi USB stick that stays plugged into your embroidery machine. Designs you send from ZigZag appear in the machine’s USB menu.
+> BlazeStitch Connect is a Wi-Fi USB stick that stays plugged into your embroidery machine. Designs you send from BlazeStitch appear in the machine’s USB menu.
 
-**What is ZigZag Connect?** in Settings and both **Learn more about ZigZag Connect** links in Send to Machine open the [ZigZag Connect landing page](https://zigzag.diy/connect-usb/) without starting setup. Record the introduction as seen locally only after **Set up ZigZag Connect**. Closing or cancelling the introduction leaves it available. Later visits start setup directly.
+**What is BlazeStitch Connect?** in Settings and both **Learn more about BlazeStitch Connect** links in Send to Machine open the [BlazeStitch Connect landing page](https://zigzag.diy/connect-usb/) without starting setup. Record the introduction as seen locally only after **Set up BlazeStitch Connect**. Closing or cancelling the introduction leaves it available. Later visits start setup directly.
 
-### Set up a ZigZag Connect stick
+### Set up a BlazeStitch Connect stick
 
 Keep the Back icon and centered progress indicator. With a selected machine, signed-in users see **Wi-Fi → Pair device**. Signed-out users see **Wi-Fi → Sign in → Pair device**.
 
-1. **Wi-Fi.** Show a small outline of the stick beside “Scan the QR code on the stick with your phone and choose your 2.4 GHz Wi-Fi network.” Use **Setup help** for plugging it in, joining ZigZag-Setup and reopening the phone setup page. The QR code sets up Wi-Fi only. The Wi-Fi password stays in that setup flow. If the stick already shows **Add to ZigZag**, continue directly to pairing. Reserve firmware installation and first-boot confirmation for help with an unprepared board.
+1. **Wi-Fi.** Show a small outline of the stick beside “Scan the QR code on the stick with your phone and choose your 2.4 GHz Wi-Fi network.” Use **Setup help** for plugging it in, joining BlazeStitch-Setup and reopening the phone setup page. The QR code sets up Wi-Fi only. The Wi-Fi password stays in that setup flow. If the stick already shows **Add to BlazeStitch**, continue directly to pairing. Reserve firmware installation and first-boot confirmation for help with an unprepared board.
 2. **Sign in** if needed. Show **Sign in or create an account**, then “We’ll email you a sign-in code.” Use `hello@example.com` as the placeholder for the empty email field. Email a six-digit sign-in code and show a centered field with **Verify email**. The first verification creates the account. Email verification never pairs a device.
-3. **Pair device.** Use the current account automatically. Show `ABC 123` as an example on the stick illustration. Ask for the **six-character pairing code from the stick’s screen** under **Add to ZigZag**. Accept paste, spaces and lowercase. The code works once for ten minutes. Distinguish this from the email code and the eight-digit local administration code. For an expired code, ask for the current one. For too many attempts, show the retry time.
+3. **Pair device.** Use the current account automatically. Show `ABC 123` as an example on the stick illustration. Ask for the **six-character pairing code from the stick’s screen** under **Add to BlazeStitch**. Accept paste, spaces and lowercase. The code works once for ten minutes. Distinguish this from the email code and the eight-digit local administration code. For an expired code, ask for the current one. For too many attempts, show the retry time.
 4. **Return to the machine.** Wait for the stick to confirm the link. Associate it with the machine selected at the start of setup and preserve its hoop. Return to the same window. There is no device naming, second machine choice or hoop prompt. If that machine has been removed, ask for a replacement. Let users change the assignment later without re-pairing.
 5. Offer a test transfer when needed. Confirm that the machine can open the file from its USB menu before marking compatibility as verified.
 
@@ -153,11 +153,11 @@ Generate bytes locally with the existing export writers. Validate format limits,
 
 ## Implementation sequence
 
-Baseline reviewed in ZigZag `main` at `87de71d`, zigzag-server `8ad0baf` and zigzag-connect `6692d7a` (0.2.0 pre-release). ZigZag’s current review checkout predates the shared Send window. The server code has Connect routes on main. Production deployment and hardware compatibility remain to be verified.
+Baseline reviewed in BlazeStitch `main` at `87de71d`, zigzag-server `8ad0baf` and zigzag-connect `6692d7a` (0.2.0 pre-release). BlazeStitch’s current review checkout predates the shared Send window. The server code has Connect routes on main. Production deployment and hardware compatibility remain to be verified.
 
 ### 1. Prove the complete path on a bench
 
-- Verify migrations 0026–0028, the Connect binding, file storage and account routes on a test server. Point a development build at it with `ZIGZAG_SERVER` and use matching test firmware. Respect the app’s existing official-build and custom-server rules.
+- Verify migrations 0026–0028, the Connect binding, file storage and account routes on a test server. Point a development build at it with `BLAZESTITCH_SERVER` and use matching test firmware. Respect the app’s existing official-build and custom-server rules.
 - Use the existing email flow, `POST /v1/connect/link`, `GET /v1/connect/devices`, `POST /v1/connect/devices/{id}/files?path=…` with raw bytes and `GET /v1/connect/devices/{id}` for jobs. The stick polls its inbox, downloads the file and acknowledges it. The app uses the account session. Only the stick receives its device token.
 - Pass when one actual machine can open a test file, then see a second design without a power cycle. Record manual refresh steps if required. Test the hardware early while UI work proceeds.
 

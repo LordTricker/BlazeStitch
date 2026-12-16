@@ -1,15 +1,16 @@
 #!/bin/bash
+# Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 # Run the app in a disk image before it's published: that it starts on
 # each kind of Mac it's built for, plans a stitch, and draws its window.
 #
-#   packaging/macos/smoke-test.sh dist/ZigZag-0.1.15.dmg
+#   packaging/macos/smoke-test.sh dist/BlazeStitch-0.1.15.dmg
 #
 # publish-release.sh runs this before it tags anything. The app runs from
 # the image with a scratch home folder: your settings, your open documents
-# and a ZigZag that's already running are left alone.
+# and a BlazeStitch that's already running are left alone.
 set -euo pipefail
 dmg=${1:-}
-[[ -f "$dmg" ]] || { echo "Usage: $0 <ZigZag-x.y.z.dmg>" >&2; exit 1; }
+[[ -f "$dmg" ]] || { echo "Usage: $0 <BlazeStitch-x.y.z.dmg>" >&2; exit 1; }
 [[ $(uname) == Darwin ]] || { echo "Run this on a Mac." >&2; exit 1; }
 
 work=$(mktemp -d "${TMPDIR:-/tmp}/zigzag-smoke.XXXXXX")
@@ -21,9 +22,9 @@ cleanup() {
 trap cleanup EXIT
 mkdir -p "$mount"
 hdiutil attach -nobrowse -readonly -noautoopen -quiet -mountpoint "$mount" "$dmg"
-app="$mount/ZigZag.app"
-exe="$app/Contents/MacOS/zigzag-studio"
-[[ -x "$exe" ]] || { echo "No ZigZag.app in $dmg" >&2; exit 1; }
+app="$mount/BlazeStitch.app"
+exe="$app/Contents/MacOS/blazestitch-studio"
+[[ -x "$exe" ]] || { echo "No BlazeStitch.app in $dmg" >&2; exit 1; }
 
 svg="$(cd "$(dirname "$0")/../.." && pwd)/examples/badge.svg"
 ran=0
@@ -45,7 +46,7 @@ for arch in $(lipo -archs "$exe"); do
     shots="$work/shots-$arch"
     log="$work/launch-$arch.log"
     mkdir -p "$home" "$shots"
-    HOME="$home" ZIGZAG_CAPTURE="$shots" ZIGZAG_CAPTURE_STILL=2 \
+    HOME="$home" BLAZESTITCH_CAPTURE="$shots" BLAZESTITCH_CAPTURE_STILL=2 \
         arch "-$arch" "$exe" "$svg" --no-mcp > "$log" 2>&1 &
     pid=$!
     for _ in $(seq 1 120); do
@@ -60,8 +61,8 @@ for arch in $(lipo -archs "$exe"); do
     fi
     wait "$pid" || { cat "$log" >&2; echo "The $arch app quit with an error." >&2; exit 1; }
     [[ -s "$shots/still-001.png" ]] || { cat "$log" >&2; echo "The $arch app drew no window." >&2; exit 1; }
-    if ls "$home/Library/Application Support/ZigZag/crashes/"*.txt >/dev/null 2>&1; then
-        cat "$home/Library/Application Support/ZigZag/crashes/"*.txt >&2
+    if ls "$home/Library/Application Support/BlazeStitch/crashes/"*.txt >/dev/null 2>&1; then
+        cat "$home/Library/Application Support/BlazeStitch/crashes/"*.txt >&2
         echo "The $arch app logged a crash." >&2
         exit 1
     fi

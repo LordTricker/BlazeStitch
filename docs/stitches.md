@@ -54,7 +54,7 @@ match a preset.
   The tips stop short of meeting across narrow gaps.
 
 Underlay and automatic connecting stitches stay under the solid part of
-the fill. Where a connector would show through the tips, ZigZag can trim
+the fill. Where a connector would show through the tips, BlazeStitch can trim
 the thread. Fade opens the spacing across the rows and turns off underlay.
 
 For interlocking colors with **Inside**, overlap two shapes by at least

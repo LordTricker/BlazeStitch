@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Stitches drawn by the GPU.
 //!
 //! Each color block's thread segments go into a vertex buffer once, in
@@ -12,7 +13,7 @@
 //! frame draws) is the core's: `zigzag::editor::stitches`. This module is
 //! the window's side: the renderer chosen, and the paint callback each
 //! frame. The drawing itself is [`opengl`] (glow, GLSL) or, with the
-//! `wgpu` feature and `ZIGZAG_RENDERER=wgpu`, [`webgpu`] (wgpu, WGSL:
+//! `wgpu` feature and `BLAZESTITCH_RENDERER=wgpu`, [`webgpu`] (wgpu, WGSL:
 //! Metal, Vulkan, DX12), which has no OpenGL in it.
 //!
 //! The painter's [`crate::canvas::draw_design_cached`] remains for the
@@ -55,7 +56,7 @@ pub const HAS_WGPU: bool = cfg!(feature = "wgpu");
 
 /// Set on a launch that fell back to the other renderer (see `main`):
 /// the status bar's message.
-pub const FALLBACK_ENV: &str = "ZIGZAG_RENDERER_FALLBACK";
+pub const FALLBACK_ENV: &str = "BLAZESTITCH_RENDERER_FALLBACK";
 
 /// What draws the window: eframe's renderer, picked at launch.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -111,10 +112,10 @@ pub fn resolve(choice: crate::settings::RendererChoice) -> Renderer {
     if HAS_WGPU { r } else { Renderer::OpenGl }
 }
 
-/// The renderer to launch with: `ZIGZAG_RENDERER` (`wgpu` or `opengl`,
+/// The renderer to launch with: `BLAZESTITCH_RENDERER` (`wgpu` or `opengl`,
 /// for testing) if set, else the choice in Settings.
 pub fn launch_renderer(choice: crate::settings::RendererChoice) -> Renderer {
-    let forced = std::env::var("ZIGZAG_RENDERER")
+    let forced = std::env::var("BLAZESTITCH_RENDERER")
         .ok()
         .and_then(|v| crate::settings::RendererChoice::from_id(&v.to_ascii_lowercase()));
     resolve(forced.unwrap_or(choice))

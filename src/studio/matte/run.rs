@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Running a [`Model`] with tract.
 
 use super::*;
@@ -17,9 +18,9 @@ pub struct Matte {
 }
 
 /// How many threads a model's run on: every core, unless
-/// `ZIGZAG_MATTE_THREADS` says (1 is how tract runs by itself).
+/// `BLAZESTITCH_MATTE_THREADS` says (1 is how tract runs by itself).
 pub fn threads() -> usize {
-    std::env::var("ZIGZAG_MATTE_THREADS")
+    std::env::var("BLAZESTITCH_MATTE_THREADS")
         .ok()
         .and_then(|v| v.parse().ok())
         .filter(|&n: &usize| n > 0)
@@ -194,14 +195,14 @@ mod tests {
 
     /// A model itself, on a picture of a dark disc on white: its subject's
     /// the disc; and how long it took. (Needs the model's file:
-    /// ZIGZAG_MATTE_MODEL=path, and ZIGZAG_MATTE_ID=its id, BiRefNet lite
-    /// if not given. ZIGZAG_MATTE_PICTURE=a picture of your own, timed too.)
+    /// BLAZESTITCH_MATTE_MODEL=path, and BLAZESTITCH_MATTE_ID=its id, BiRefNet lite
+    /// if not given. BLAZESTITCH_MATTE_PICTURE=a picture of your own, timed too.)
     #[test]
     #[ignore]
     fn the_model_finds_a_disc_on_white() {
-        let path = std::env::var("ZIGZAG_MATTE_MODEL").expect("ZIGZAG_MATTE_MODEL");
-        let id = std::env::var("ZIGZAG_MATTE_ID").unwrap_or_else(|_| BIREFNET_LITE.id.into());
-        let m = model(&id).expect("ZIGZAG_MATTE_ID: one of the models");
+        let path = std::env::var("BLAZESTITCH_MATTE_MODEL").expect("BLAZESTITCH_MATTE_MODEL");
+        let id = std::env::var("BLAZESTITCH_MATTE_ID").unwrap_or_else(|_| BIREFNET_LITE.id.into());
+        let m = model(&id).expect("BLAZESTITCH_MATTE_ID: one of the models");
         let png = vectorcraft_trace::Raster::from_fn(200, 160, |x, y| {
             let (fx, fy) = (x as f64 - 100.0, y as f64 - 80.0);
             if fx * fx + fy * fy < 50.0 * 50.0 {
@@ -230,7 +231,7 @@ mod tests {
             mask[80 * 200 + 100]
         );
         assert!(mask[5 * 200 + 5] < 50, "the corner: {}", mask[5 * 200 + 5]);
-        if let Ok(own) = std::env::var("ZIGZAG_MATTE_PICTURE") {
+        if let Ok(own) = std::env::var("BLAZESTITCH_MATTE_PICTURE") {
             let img = Image::decode(&std::fs::read(&own).unwrap()).unwrap();
             let t = std::time::Instant::now();
             let mask = matte.mask(&img).unwrap();

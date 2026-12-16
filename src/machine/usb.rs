@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Sending a design to a machine plugged into the computer by its USB
 //! cable. Brother's home and PR machines (and Baby Lock's, which Brother
 //! makes) show up as a drive when connected: the design is written at its
@@ -6,7 +7,7 @@
 //! drives that say they're a machine are listed. Machines of other makers
 //! connect by USB only through their makers' own programs.)
 //!
-//! Drives are found with each system's own tools, as the rest of ZigZag
+//! Drives are found with each system's own tools, as the rest of BlazeStitch
 //! uses `curl`: `diskutil` on a Mac (USB or SD only, not disk images or
 //! the startup disk), the removable drives PowerShell lists on Windows,
 //! and the mounts under `/media` and `/run/media` on Linux. A drive is a

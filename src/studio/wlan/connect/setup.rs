@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Guided setup from Send to Machine. Settings has its own compact form.
 use super::*;
 use crate::{account, dialog, theme};
@@ -110,8 +111,8 @@ impl Studio {
         let page = flow.page;
         let title = match page {
             Stage::Intro => NAME,
-            Stage::Account | Stage::Verify => tr("ZigZag account"),
-            Stage::Network | Stage::Pair => tr("Add ZigZag Connect"),
+            Stage::Account | Stage::Verify => tr("BlazeStitch account"),
+            Stage::Network | Stage::Pair => tr("Add BlazeStitch Connect"),
         };
         let mut open = true;
         let area = ctx.content_rect();
@@ -172,20 +173,20 @@ impl Studio {
     fn connect_intro_page(&mut self, ui: &mut Ui) {
         ui.horizontal_top(|ui|{
             let image=self.wlan.setup.intro_image.get_or_insert_with(||stick_image(ui.ctx()));
-            ui.add(egui::Image::new((image.id(),egui::vec2(106.,138.))).alt_text(tr("ZigZag Connect USB stick with a poppy on its screen")));
+            ui.add(egui::Image::new((image.id(),egui::vec2(106.,138.))).alt_text(tr("BlazeStitch Connect USB stick with a poppy on its screen")));
             ui.add_space(5.);
             ui.vertical(|ui|{
                 ui.set_width(ui.available_width());
                 ui.add_space(7.);
                 ui.spacing_mut().item_spacing.y=8.;
                 ui.label(RichText::new(tr("Send designs over Wi-Fi")).size(16.).strong());
-                ui.label(tr("ZigZag Connect is a Wi-Fi USB stick that stays plugged into your embroidery machine. Designs you send from ZigZag appear in the machine’s USB menu."));
-                landing_link(ui, tr("Learn more about ZigZag Connect"));
+                ui.label(tr("BlazeStitch Connect is a Wi-Fi USB stick that stays plugged into your embroidery machine. Designs you send from BlazeStitch appear in the machine’s USB menu."));
+                landing_link(ui, tr("Learn more about BlazeStitch Connect"));
             });
         });
         theme::hline(ui);
         dialog::buttons(ui, |ui| {
-            if dialog::primary(ui, tr("Set up ZigZag Connect"), true).clicked() {
+            if dialog::primary(ui, tr("Set up BlazeStitch Connect"), true).clicked() {
                 self.wlan.setup.introduced = true;
                 #[cfg(not(test))]
                 if let Some(marker) = crate::dock::config_file("connect-introduction-seen") {
@@ -219,9 +220,9 @@ impl Studio {
             });
         });
         if s.wifi_help {
-            ui.label(tr("Plug in the stick and join ZigZag-Setup on your phone. If setup doesn’t open, visit 192.168.4.1 on your phone."));
+            ui.label(tr("Plug in the stick and join BlazeStitch-Setup on your phone. If setup doesn’t open, visit 192.168.4.1 on your phone."));
             ui.label(tr(
-                "Already see “Add to ZigZag” on the stick? Continue to the next step.",
+                "Already see “Add to BlazeStitch” on the stick? Continue to the next step.",
             ));
         }
         theme::hline(ui);
@@ -390,7 +391,7 @@ impl Studio {
                         .strong(),
                 );
                 ui.label(tr(
-                    "Use the code shown on your stick under “Add to ZigZag”.",
+                    "Use the code shown on your stick under “Add to BlazeStitch”.",
                 ));
                 let input = ui.add(
                     egui::TextEdit::singleline(&mut s.code)
@@ -729,7 +730,7 @@ impl Studio {
 
     pub(in crate::wlan) fn use_connect_link(&self, ui: &mut Ui) -> bool {
         if self.offers_connect() && !self.has_connect_stick() {
-            let text = tr("Use ZigZag Connect");
+            let text = tr("Use BlazeStitch Connect");
             let r = ui
                 .add(
                     egui::Label::new(RichText::new(text).size(11.5).color(pal_ui(ui).accent))
@@ -888,7 +889,7 @@ impl Studio {
                                     ui.close();
                                 }
                                 ui.separator();
-                                if ui.button(tr("Learn more about ZigZag Connect")).clicked() {
+                                if ui.button(tr("Learn more about BlazeStitch Connect")).clicked() {
                                     show_landing_page();
                                     ui.close();
                                 }

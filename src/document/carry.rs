@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! What an element's look rests on outside itself: the stylesheet's rules,
 //! what the groups it's in say, the gradients it refers to, the namespaces
 //! its attributes are in. An element copied into another document takes
@@ -228,7 +229,7 @@ impl<'x, 'a, 'i> Source<'x, 'a, 'i> {
         self.write_style(n, edits);
     }
 
-    /// Keep rules matched by id when ZigZag changes the element's id.
+    /// Keep rules matched by id when BlazeStitch changes the element's id.
     /// Unlike a copy, the element stays in its document and keeps its class.
     pub fn keep_id_style(&self, n: Node, edits: &mut Edits) {
         if self.sheet.rules.iter().any(|r| {

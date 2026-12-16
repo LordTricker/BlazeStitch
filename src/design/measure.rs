@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! How cleanly satin stitching came out, in numbers: what the letter
 //! census counts (`tools/census`), and what an agent reads before and
 //! after it changes something to see whether that made it better
@@ -355,7 +356,7 @@ pub fn drawn_column(s: &Shape) -> Option<Rails> {
         .flatten()
 }
 
-/// Letters set as satins, each planned on its own as ZigZag plans it.
+/// Letters set as satins, each planned on its own as BlazeStitch plans it.
 pub fn lettered(shapes: &[Shape]) -> Lettered {
     measured(shapes, &[], &PlanOptions::default())
 }

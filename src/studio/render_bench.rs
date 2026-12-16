@@ -1,5 +1,6 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Comparing the stitch renderers (OpenGL and wgpu, see `gpu`) in the real
-//! window. Off unless the studio is started with `ZIGZAG_BENCH=<mode>`:
+//! window. Off unless the studio is started with `BLAZESTITCH_BENCH=<mode>`:
 //!
 //! - `pan`: the view pans in a circle and zooms in and out, every frame;
 //! - `player`: the stitch player runs through the design, over and over;
@@ -8,8 +9,8 @@
 //!
 //! Frames aren't paced by the display while it runs (no vsync), so their
 //! times are what the CPU and GPU take. Once the first stitches are drawn
-//! and a second has passed, it measures for `ZIGZAG_BENCH_SECS` (default
-//! 8), prints one `bench:` line on stderr and quits. `ZIGZAG_GPU_REPEAT=n`
+//! and a second has passed, it measures for `BLAZESTITCH_BENCH_SECS` (default
+//! 8), prints one `bench:` line on stderr and quits. `BLAZESTITCH_GPU_REPEAT=n`
 //! draws the stitches n times a frame, so the GPU's share shows.
 
 use crate::app::Studio;
@@ -17,13 +18,13 @@ use eframe::egui;
 use std::time::{Duration, Instant};
 
 /// Frames go as fast as they can (the bench is on).
-/// (`ZIGZAG_VSYNC=1` keeps the display's pacing for a bench; `=0` drops
+/// (`BLAZESTITCH_VSYNC=1` keeps the display's pacing for a bench; `=0` drops
 /// it without one.)
 pub fn unpaced() -> bool {
-    match std::env::var("ZIGZAG_VSYNC").as_deref() {
+    match std::env::var("BLAZESTITCH_VSYNC").as_deref() {
         Ok("0") => true,
         Ok("1") => false,
-        _ => std::env::var_os("ZIGZAG_BENCH").is_some(),
+        _ => std::env::var_os("BLAZESTITCH_BENCH").is_some(),
     }
 }
 
@@ -50,14 +51,14 @@ pub struct RenderBench {
 
 impl RenderBench {
     pub fn from_env() -> Option<Self> {
-        let mode = match std::env::var("ZIGZAG_BENCH").ok()?.as_str() {
+        let mode = match std::env::var("BLAZESTITCH_BENCH").ok()?.as_str() {
             "player" => Mode::Player,
             "upload" => Mode::Upload,
             _ => Mode::Pan,
         };
         Some(RenderBench {
             mode,
-            secs: std::env::var("ZIGZAG_BENCH_SECS")
+            secs: std::env::var("BLAZESTITCH_BENCH_SECS")
                 .ok()
                 .and_then(|v| v.parse().ok())
                 .unwrap_or(8.0),

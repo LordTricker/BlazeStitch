@@ -1,148 +1,90 @@
-<img src="packaging/macos/AppIcon-dark.png" alt="ZigZag dark mode app icon" width="160" height="160">
+<img src="packaging/macos/AppIcon-dark.png" alt="BlazeStitch app icon: a flame outlined in running stitches" width="160" height="160">
 
-# ZigZag
+# BlazeStitch
 
-**[Visit zigzag.diy](https://zigzag.diy/)** · Download for
-[Mac](https://github.com/simpsoka/zigzag/releases/latest/download/ZigZag.dmg),
-[Windows](https://github.com/simpsoka/zigzag/releases/latest),
-[Linux](https://github.com/simpsoka/zigzag/releases/latest),
-[iPad](https://apps.apple.com/us/app/zigzag-embroidery/id6841150393) or
-[Android](https://play.google.com/store/apps/details?id=dev.zigzag.studio)
+**BlazeStitch is an independent fork of [ZigZag](https://github.com/simpsoka/zigzag)**,
+the embroidery editor by [simpsoka](https://github.com/simpsoka) and its contributors.
+It is developed separately by **Oskar Moszczyński ([BlazeCode](https://github.com/BlazeCodePL))**,
+is **not affiliated with, endorsed by, or supported by the ZigZag project**, and has no
+connection to zigzag.diy. If something is broken here, report it
+[here](https://github.com/LordTricker/BlazeStitch/issues), not to the ZigZag authors.
 
-ZigZag is a visual embroidery editor. Turn SVG artwork into stitches,
-fine-tune it in the editor, and export it for your machine, or send it there
-directly. Draw in Illustrator, draw in ZigZag, or let an AI agent draw: it has
-**MCP (Model Context Protocol)** support built in, so agents work on the design
-alongside you. It's written in Rust, and the same engine runs the `zigzag`
-command-line tool.
+- Original project: **ZigZag**, <https://github.com/simpsoka/zigzag> (Apache-2.0)
+- This fork: <https://github.com/LordTricker/BlazeStitch>
+- The full Git history of the original is kept; the `upstream` remote points at it.
+- All the original code, credits and licenses are preserved: see [LICENSE](LICENSE),
+  [NOTICE](NOTICE) and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+BlazeStitch is a visual embroidery editor. Turn SVG artwork into stitches, fine-tune
+them in the editor, and export for your machine or send them there directly. It has
+**MCP (Model Context Protocol)** support built in, so an AI agent can work on the design
+alongside you. It is written in Rust.
+
+## What is different from ZigZag
+
+| Area | BlazeStitch |
+|---|---|
+| Name, logo, colours | Own name, a flame outlined in running stitches, ember-orange accent |
+| Identifiers | `pl.blazecode.blazestitch`, `blazestitch://` links, own settings folder (`%APPDATA%\BlazeStitch`), own installer ID. Installs next to ZigZag without touching it |
+| Updates | Looks at **this repository's** GitHub Releases (release builds only), never at ZigZag's |
+| Online services | None. The sharing, accounts, Cloud Designs and font catalogue of zigzag.diy are not used |
+| Brother Skitch trial run | Choose **Design Area** (default) or **Whole Hoop**, with a 0 to 5 mm margin |
+| Brother Skitch Bluetooth | Replies are matched to their commands, silent commands are retried, the link reconnects, and a log is kept |
+| Releases | Windows x64 builds from GitHub Actions |
+
+Details, and the hardware status of each change, are in the [CHANGELOG](CHANGELOG.md)
+and in [docs/hardware-status.md](docs/hardware-status.md).
+
+## Hardware verification status
+
+None of the changes below has been tried on a physical Brother Skitch PP1 yet. **Until it
+has, treat them as unverified.** They are covered by unit tests and a simulated machine only.
+
+| Feature | Status |
+|---|---|
+| Trial run **Design Area**, margin 0 to 5 mm | **Unverified** on hardware |
+| Trial run **Whole Hoop** | Same command as before; behaviour as in ZigZag |
+| Bluetooth retries, reply matching, reconnect, log | **Unverified** on hardware |
+| Upload, sewing, thread-break recovery | Inherited from ZigZag (which reports testing on a real PP1) |
 
 ## What it does
 
-- **Draws like Illustrator:** Pen, Curvature, Brush, Shape Builder, Pathfinder,
-  smart guides, groups and layers.
-- **Digitizes:** tatami fills, satin, running stitch, appliqué, motifs,
-  cross-stitch and more, with underlay, pull compensation and presets for eight
-  kinds of fabric.
-- **Sets lettering:** in system fonts, fonts you add or Embrilliance BX fonts,
-  straight, on an arc or along a path.
-- **Traces images:** logos and photos become flat shapes in real thread colors.
-- **Keeps thread out of sight:** travel is routed under later stitches, and
-  trims are kept to where nothing else works.
-- **Checks before you sew:** design issues are shown on the canvas, with a
-  stitch player, density map and worksheet.
-- **Opens** PES, PEC, DST, EXP, JEF, VP3, ZHS and CSE files, and **exports** PES, PEC,
-  DST, EXP, JEF and VP3.
-- **Sends to machines:** a Brother Skitch (PP1) over Bluetooth, or a Brother or
-  Baby Lock machine over Wi-Fi or its USB cable.
-
-If your embroidery machine reads designs from a USB drive,
-[**ZigZag Connect**](https://zigzag.diy/connect-usb/) lets you send designs
-from ZigZag over Wi-Fi while the USB stick stays in your machine.
-
-https://github.com/user-attachments/assets/94812f25-82f4-429f-85db-5e20c1d5e723
+- **Draws like Illustrator:** Pen, Curvature, Brush, Shape Builder, Pathfinder, smart
+  guides, groups and layers.
+- **Digitizes:** tatami fills, satin, running stitch, appliqué, motifs, cross-stitch and
+  more, with underlay, pull compensation and fabric presets.
+- **Sets lettering** in system fonts, added fonts or Embrilliance BX fonts.
+- **Traces images:** logos and photos become flat shapes in real thread colours.
+- **Checks before you sew:** issues shown on the canvas, stitch player, density map.
+- **Opens** PES, PEC, DST, EXP, JEF, VP3, ZHS and CSE files; **exports** PES, PEC, DST,
+  EXP, JEF and VP3.
+- **Sends to machines:** a Brother Skitch (PP1) over Bluetooth, or a Brother or Baby Lock
+  machine over Wi-Fi or USB.
 
 ## Download
 
-### Mac
+Windows x64 builds (installer and zip, with Bluetooth support) are on the
+[Releases page](https://github.com/LordTricker/BlazeStitch/releases/latest). Checksums are
+in `SHA256SUMS-windows.txt` on each release. Releases are not code-signed, so Windows
+SmartScreen may warn on first run ("More info" then "Run anyway").
 
-**[Download ZigZag.dmg](https://github.com/simpsoka/zigzag/releases/latest/download/ZigZag.dmg)**
-
-For Apple Silicon and Intel Macs, macOS 11 or later. Open the DMG, then drag
-ZigZag into Applications. The release is signed and notarized by Apple.
-No Rust installation is needed.
-
-Or with [Homebrew](https://brew.sh):
-
-```sh
-brew install --cask simpsoka/zigzag/zigzag
-```
-
-To update a Homebrew installation:
-
-```sh
-brew upgrade --cask --greedy simpsoka/zigzag/zigzag
-```
-
-ZigZag also updates itself: it tells you when there's a newer release and
-installs it when you say (ZigZag › Check for Updates…).
-
-### Windows
-
-**[Download ZigZag for Windows](https://github.com/simpsoka/zigzag/releases/latest)**
-— the `ZigZag-<version>-x86_64-windows-setup.exe` asset on the latest release.
-
-For 64-bit Windows 10 (version 1709 or later) and Windows 11. Run the
-installer: it needs no administrator rights, adds ZigZag to the Start menu
-and to *Open with* for SVG and stitch files, and can put `zigzag-cli` on the
-PATH. Uninstall it from Settings › Apps. The
-`ZigZag-<version>-x86_64-windows.zip` asset holds the same files without an
-installer: unzip it and double-click **ZigZag.exe**. Windows SmartScreen may
-warn the first time a download runs; click *More info* → *Run anyway*. No
-Rust installation is needed.
-
-### Linux
-
-**[Download ZigZag for Linux](https://github.com/simpsoka/zigzag/releases/latest)**
-— the `ZigZag-<version>-x86_64-linux.tar.gz` asset on the latest release.
-
-For x86-64 Linux desktops with glibc 2.35 or newer (Ubuntu 22.04+, Debian 12+),
-X11 or Wayland, and OpenGL. Extract the archive and run `./zigzag-studio`
-inside the extracted folder. It also includes the `zigzag` CLI and
-`zigzag-mcp` bridge; no Rust installation is needed. See the included
-`README.txt` for runtime dependencies and Bluetooth setup.
-
-### iPad
-
-**[ZigZag on the App Store](https://apps.apple.com/us/app/zigzag-embroidery/id6841150393)**
-
-### Android
-
-**[ZigZag on Google Play](https://play.google.com/store/apps/details?id=dev.zigzag.studio)**
-
-For Android 10 or later.
-
-[Release notes and checksums](https://github.com/simpsoka/zigzag/releases/latest)
-· [Changelog](CHANGELOG.md)
-
-## See ZigZag in action
-
-**The five-minute introduction**
-
-<a href="https://www.youtube.com/watch?v=jHyS5McgbJA">
-  <img src="packaging/media/intro-video.jpg" alt="Watch the ZigZag introduction on YouTube (5 minutes)" width="720">
-</a>
-
-**Stitching on a Brother Skitch (PP1)**
-
-<a href="https://github.com/simpsoka/zigzag/raw/refs/heads/main/packaging/media/skitch-pp1-demo.mp4">
-  <img src="packaging/media/skitch-pp1-demo.jpg" alt="Download the video of ZigZag stitching a design on a Brother Skitch PP1" width="320">
-</a>
-
-[Download the video (MP4, 1080p)](https://github.com/simpsoka/zigzag/raw/refs/heads/main/packaging/media/skitch-pp1-demo.mp4)
-· [Original post on X](https://x.com/simpsoka/status/2115254318161182876).
+The inherited macOS and Linux packaging scripts are kept in `packaging/`, but BlazeStitch
+does not publish or test those builds.
 
 ## Connect an agent
 
-With ZigZag open, its MCP server is at `http://127.0.0.1:7878/mcp`. For Claude
-Code:
+With BlazeStitch open, its MCP server is at `http://127.0.0.1:7878/mcp`. For Claude Code:
 
 ```sh
-claude mcp add --transport http zigzag http://127.0.0.1:7878/mcp
+claude mcp add --transport http blazestitch http://127.0.0.1:7878/mcp
 ```
-
-Then try: *"Draw a 50 mm round badge with mountains and a sun for my thin
-cotton cap, check it, and show me the preview."* Other clients and every tool
-are in [Agents](docs/agents.md).
 
 ## Use the command line
 
 ```sh
-zigzag convert logo.svg -o logo.pes -o preview.png   # artwork to stitches
-zigzag convert old.dst -o old.pes                    # one machine format to another
-zigzag info logo.svg                                 # stats and checks
+blazestitch convert logo.svg -o logo.pes -o preview.png   # artwork to stitches
+blazestitch info logo.svg                                 # stats and checks
 ```
-
-The rest is in [Command line](docs/command-line.md).
 
 ## Documentation
 
@@ -154,82 +96,37 @@ The rest is in [Command line](docs/command-line.md).
 | [Stitch limits](docs/stitch-limits.md) | Check designs against a shop's limits |
 | [Machines](docs/machines.md) | Sending over Bluetooth, Wi-Fi and USB, and simulating a transfer |
 | [Agents](docs/agents.md) | Connecting over MCP, and the tools |
-| [Command line](docs/command-line.md) | `zigzag`, and stitch settings in SVG layer names |
+| [Command line](docs/command-line.md) | `blazestitch`, and stitch settings in SVG layer names |
 | [Comparison](docs/comparison.md) | Beside Ink/Stitch and Hatch |
 | [Development](docs/development.md) | Building, the code, tests and the Mac app |
 
 ## Build from source
 
-To try a change in the studio, quit ZigZag and run
+You need Rust 1.95 or later and, on Windows, the MSVC build tools.
 
 ```sh
-cargo run --profile trial --features gui --bin zigzag-studio
+cargo run --profile trial --features gui,ble --bin blazestitch-studio   # development
+cargo build --release --features gui,ble                                # release, with Bluetooth
 ```
 
-The first `trial` build compiles its own dependencies, even if you've already
-built with `--release`. Repeat the same command after each edit to reuse
-that work. Use `--features gui,ble` if you're testing Bluetooth.
-
-For release builds, use
-
-```sh
-cargo build --release                        # command line and MCP bridge
-cargo build --release --features gui,ble     # and the studio, with Skitch upload
-```
-
-What each system needs, and how a source build differs from a release, is in
-[Development](docs/development.md).
+What each system needs is in [Development](docs/development.md). A build made from
+source does not check for updates; only the release builds made by the
+[Windows release workflow](.github/workflows/windows-release.yml) do.
 
 ## Privacy
 
-ZigZag works without an account, sends no usage statistics or crash reports,
-and keeps your designs on your computer unless you share them. It asks GitHub
-whether there's a newer release (Settings › General turns that off) and talks
-to zigzag.diy only when you sign in, sync or share a design. The details are
-in the [privacy policy](https://zigzag.diy/privacy/).
+BlazeStitch works without an account, sends no usage statistics or crash reports and keeps
+your designs on your computer. A release build asks GitHub (this repository's releases)
+whether a newer version exists. Settings › General turns that off.
 
-## Testing
+## License and attribution
 
-- Over 2,000 tests of the library, the editor and its MCP server (UI
-  interactions via egui_kittest, a full agent workflow, a real HTTP JSON-RPC
-  session, the Skitch and Wi-Fi flows against simulated machines).
-- Every writer (PES, DST, EXP, JEF, VP3) reads back through pyembroidery with
-  identical stitch positions; our readers read pyembroidery-written files.
-- PEN output checked against hand-computed sequences.
-- Studio run on Mesa OpenGL and driven by an agent over MCP.
-- Tested on a real Brother Skitch (PP1). Sending over Wi-Fi and USB cable hasn't
-  yet been tried from ZigZag on a real machine.
+BlazeStitch is licensed under the **Apache License 2.0**, as is the original ZigZag.
+Copyright of the original code belongs to the ZigZag authors and contributors; changes in
+this fork are copyright Oskar Moszczyński (BlazeCode) and contributors. Modified source
+files carry a notice saying so, and the complete record of changes is this repository's
+Git history (`git diff upstream/main`). See [NOTICE](NOTICE) for the credits of the
+projects ZigZag itself builds on.
 
-## Forks and the ZigZag name
-
-You're welcome to fork ZigZag under its [license](LICENSE). The license
-covers the code, not the name: Apache 2.0 grants no rights to the project's
-trademarks (section 6). If you publish a fork, give it its own identity:
-
-- **Name:** don't call it ZigZag, or a name that could be mistaken for it
-  ("ZigZag Pro", "ZigZag Studio", "ZagZig"). Saying it's "based on ZigZag" or
-  "a fork of ZigZag" is fine, and appreciated.
-- **Look:** use your own app icon, wordmark and colors, not ZigZag's icon,
-  wordmark, intro video or color scheme.
-- **Identifiers:** change the bundle identifier, file associations and
-  anything else that would let your build install over, or be mistaken for,
-  ZigZag on someone's computer.
-
-Builds made from source already leave zigzag.diy and ZigZag's update
-check alone (see [Build](docs/development.md#build)).
-
-The aim is that nobody installs your fork thinking it's ZigZag, or sends us
-a bug report for it. The more your project looks and sounds like its own
-thing, the better. If you're unsure whether something is too close, open an
-issue and ask.
-
-## Credits
-
-See [NOTICE](NOTICE), and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for
-the licenses of the libraries ZigZag is built from (regenerate it with
-`packaging/licenses/generate.sh` after changing dependencies). PES/PEC/DST layouts
-and the Brother palette are from [pyembroidery](https://github.com/EmbroidePy/pyembroidery) (MIT).
-Image Trace is vendored from [VectorCraft](https://github.com/storytold/vectorcraft)
-(MIT OR Apache-2.0), whose curve fitting, live corners, snap targets and colour
-difference were also ported (see [vendor/README.md](vendor/README.md)).
-Tatami, satin and short-stitch approaches follow [Ink/Stitch](https://inkstitch.org).
+"ZigZag" and its icon, wordmark and colour scheme belong to the ZigZag project and are not
+used here. Apache 2.0 grants no trademark rights (section 6).

@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Opaque SVG image sources. Core never decodes a reference image; the
 //! Studio renderer decodes `source` lazily. Placement and inherited
 //! presentation remain on ordinary SVG elements in `Document::xml`.
@@ -12,7 +13,7 @@ use anyhow::{Context, Result, bail};
 use std::sync::Arc;
 
 const SLOT: &str = "data-zigzag-source-slot";
-/// How strongly ZigZag draws an image, once that's been set (0 to 1): its
+/// How strongly BlazeStitch draws an image, once that's been set (0 to 1): its
 /// own setting, not the SVG's `opacity`, which other editors draw it by.
 const SHOWN: &str = "data-reference-opacity";
 /// How strongly one is drawn till then, of its own opacity: a backdrop,

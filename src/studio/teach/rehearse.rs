@@ -1,10 +1,11 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! A lesson rehearsed out of sight before it's shown.
 //!
 //! An agent writes a lesson from what it has read of the window, and until
 //! the lesson is carried out nothing says whether each step can be: the
 //! control it names may not be there when its turn comes. Found while the
 //! person watches, that's a lesson that stops at its second step. So the
-//! lesson is carried out first where no one sees it: a second ZigZag, with
+//! lesson is carried out first where no one sees it: a second BlazeStitch, with
 //! no window, started on a copy of the design, the panels and the settings
 //! as they are, plays it through as fast as its frames come. If a step
 //! can't be shown there, the agent is told so, with what was on screen, and
@@ -33,7 +34,7 @@ use std::sync::OnceLock;
 use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
 use std::time::{Duration, Instant};
 
-/// The argument a copy of ZigZag is started with to rehearse a lesson: the
+/// The argument a copy of BlazeStitch is started with to rehearse a lesson: the
 /// folder with what it needs comes after it.
 pub const FLAG: &str = "--rehearse";
 
@@ -52,7 +53,7 @@ const DT: f64 = 1.0 / 60.0;
 /// for the app's work.)
 pub(super) const SPEED: f64 = 16.0;
 
-/// How long a rehearsal may take, by its own count; and when the ZigZag
+/// How long a rehearsal may take, by its own count; and when the BlazeStitch
 /// that asked for it stops waiting.
 const LIMIT: Duration = Duration::from_secs(20);
 const GIVE_UP: Duration = Duration::from_secs(26);
@@ -61,13 +62,13 @@ static ON: AtomicBool = AtomicBool::new(false);
 static DIR: OnceLock<PathBuf> = OnceLock::new();
 static STOP: Mutex<Option<&'static str>> = Mutex::new(None);
 
-/// This ZigZag is a copy rehearsing a lesson: it has no window, and
+/// This BlazeStitch is a copy rehearsing a lesson: it has no window, and
 /// nothing it does may reach outside the app.
 pub fn on() -> bool {
     ON.load(Ordering::Relaxed)
 }
 
-/// Where a rehearsing copy keeps what ZigZag keeps: a folder of its own.
+/// Where a rehearsing copy keeps what BlazeStitch keeps: a folder of its own.
 pub fn config_dir() -> Option<PathBuf> {
     if !on() {
         return None;
@@ -268,7 +269,7 @@ pub(super) fn working(s: &Studio) -> bool {
     s.ed.dirty || s.ed.planner.pending || s.trace_busy() || s.images.import_busy()
 }
 
-/// Carry `lesson` out on `s`, a ZigZag no one sees, with `screen` for its
+/// Carry `lesson` out on `s`, a BlazeStitch no one sees, with `screen` for its
 /// window, the view `view` once the design is laid out, and at most
 /// `limit` to do it in.
 pub(crate) fn play(
@@ -372,7 +373,7 @@ pub(crate) fn play(
     report(shown, failed, stopped, frames.count)
 }
 
-/// The frames of a ZigZag with no window: each a sixtieth of a second on
+/// The frames of a BlazeStitch with no window: each a sixtieth of a second on
 /// from the last, by its own clock.
 struct Frames<'a> {
     ctx: &'a egui::Context,
@@ -489,7 +490,7 @@ impl Studio {
                 || !crate::platform::PROGRAMS
                 || self.egui_ctx.is_none()
                 || self.capture.is_some()
-                || std::env::var_os("ZIGZAG_NO_REHEARSAL").is_some())
+                || std::env::var_os("BLAZESTITCH_NO_REHEARSAL").is_some())
         {
             return false;
         }
@@ -547,7 +548,7 @@ impl Studio {
         self.copy_folder("rehearsal", &self.ed.doc, self.rehearsal_state(lesson, screen))
     }
 
-    /// A folder of its own for a copy of ZigZag no one sees (`kind`: what
+    /// A folder of its own for a copy of BlazeStitch no one sees (`kind`: what
     /// it's for), with `doc` for its design and `state` for its window.
     pub(super) fn copy_folder(
         &self,
@@ -588,7 +589,7 @@ impl Studio {
         }
     }
 
-    /// Start a copy of ZigZag no one sees, on the folder `dir`, for what
+    /// Start a copy of BlazeStitch no one sees, on the folder `dir`, for what
     /// `flag` says (a rehearsal, a lesson's video).
     pub(super) fn copy_spawn(&self, flag: &str, dir: &Path) -> std::io::Result<std::process::Child> {
         #[cfg(not(test))]
@@ -602,10 +603,10 @@ impl Studio {
         cmd.stderr(std::fs::File::create(dir.join("log.txt")).map_or_else(|_| std::process::Stdio::null(), Into::into));
         // The fonts downloaded before, for the design's lettering: read
         // where they're kept, since its own folder has none.
-        if std::env::var_os("ZIGZAG_FONT_CACHE").is_none()
+        if std::env::var_os("BLAZESTITCH_FONT_CACHE").is_none()
             && let Some(fonts) = crate::dock::config_file("fonts").filter(|f| f.is_dir())
         {
-            cmd.env("ZIGZAG_FONT_CACHE", fonts);
+            cmd.env("BLAZESTITCH_FONT_CACHE", fonts);
         }
         cmd.spawn()
     }
@@ -1043,7 +1044,7 @@ impl Studio {
         use crate::mcp::ToolResult;
         let Some(report) = report else {
             return ToolResult::error(
-                "The draft couldn't be made (the copy of ZigZag that carries it out didn't run). Call teach with the steps themselves, without `draft`.",
+                "The draft couldn't be made (the copy of BlazeStitch that carries it out didn't run). Call teach with the steps themselves, without `draft`.",
             );
         };
         if let Some(why) = &report.failed {
@@ -1123,7 +1124,7 @@ fn preparing() -> &'static str {
     tr("Preparing the lesson…")
 }
 
-/// A lesson being rehearsed: the copy of ZigZag at it, the folder it was
+/// A lesson being rehearsed: the copy of BlazeStitch at it, the folder it was
 /// given, and the call that waits to hear.
 pub(crate) struct Rehearsal {
     source: Option<Source>,
@@ -1173,7 +1174,7 @@ impl Drop for Rehearsal {
         // (Kept to look at, when asked. A lesson's own folder is the
         // lesson's to clear away.)
         if self.join.is_none()
-            && std::env::var_os("ZIGZAG_REHEARSAL_KEEP").is_none()
+            && std::env::var_os("BLAZESTITCH_REHEARSAL_KEEP").is_none()
             && let Some(dir) = &self.dir
         {
             let _ = std::fs::remove_dir_all(dir);
@@ -1368,7 +1369,7 @@ impl Drop for Ahead {
         let _ = self.child.kill();
         let _ = self.child.wait();
         if let Some(dir) = &self.dir
-            && std::env::var_os("ZIGZAG_REHEARSAL_KEEP").is_none()
+            && std::env::var_os("BLAZESTITCH_REHEARSAL_KEEP").is_none()
         {
             let _ = std::fs::remove_dir_all(dir);
         }
@@ -1423,7 +1424,7 @@ impl Studio {
                 || !crate::platform::PROGRAMS
                 || self.egui_ctx.is_none()
                 || self.capture.is_some()
-                || std::env::var_os("ZIGZAG_NO_REHEARSAL").is_some())
+                || std::env::var_os("BLAZESTITCH_NO_REHEARSAL").is_some())
         {
             return;
         }
@@ -1469,14 +1470,14 @@ pub(crate) struct Origin {
 
 impl Drop for Origin {
     fn drop(&mut self) {
-        if std::env::var_os("ZIGZAG_REHEARSAL_KEEP").is_none() {
+        if std::env::var_os("BLAZESTITCH_REHEARSAL_KEEP").is_none() {
             let _ = std::fs::remove_dir_all(&self.dir);
         }
     }
 }
 
 /// The copy's whole run: `dir` is the folder it was started with. What it
-/// found is left there for the ZigZag that started it.
+/// found is left there for the BlazeStitch that started it.
 pub fn run(dir: &Path) -> i32 {
     begin(dir);
     match rehearse_in(dir) {
@@ -1492,7 +1493,7 @@ pub fn run(dir: &Path) -> i32 {
     }
 }
 
-/// This ZigZag is a copy no one sees, from here on, started with `dir`:
+/// This BlazeStitch is a copy no one sees, from here on, started with `dir`:
 /// what it keeps, it keeps there.
 pub(super) fn begin(dir: &Path) {
     ON.store(true, Ordering::Relaxed);
@@ -1516,7 +1517,7 @@ fn rehearse_in(dir: &Path) -> Result<Report, String> {
     Ok(report)
 }
 
-/// A ZigZag with no window, set up from the folder it was started with.
+/// A BlazeStitch with no window, set up from the folder it was started with.
 pub(super) struct Copy {
     pub studio: Studio,
     pub ctx: egui::Context,
@@ -1724,7 +1725,7 @@ mod tests {
     #[ignore]
     fn next_goes_straight_to_the_end_of_a_rehearsed_step() {
         use egui_kittest::Harness;
-        let app = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("target/debug/zigzag-studio");
+        let app = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("target/debug/blazestitch-studio");
         assert!(app.is_file(), "build the app first: {}", app.display());
         let shape = |pts: &[[f64; 2]]| {
             let mut acts = vec![json!({ "menu": "Edit > Deselect All" }), json!({ "tool": "Curvature" })];
@@ -1812,7 +1813,7 @@ mod tests {
     #[ignore]
     fn a_lesson_opened_from_its_card_is_rehearsed_behind_it() {
         use egui_kittest::Harness;
-        let app = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("target/debug/zigzag-studio");
+        let app = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("target/debug/blazestitch-studio");
         assert!(app.is_file(), "build the app first: {}", app.display());
         let kept = std::env::temp_dir().join(format!("zigzag-ahead-kept-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&kept);
@@ -1884,7 +1885,7 @@ mod tests {
     #[ignore]
     fn next_goes_to_a_steps_end_while_the_rest_is_still_rehearsed() {
         use egui_kittest::Harness;
-        let app = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("target/debug/zigzag-studio");
+        let app = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("target/debug/blazestitch-studio");
         assert!(app.is_file(), "build the app first: {}", app.display());
         let kept = std::env::temp_dir().join(format!("zigzag-ahead-part-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&kept);
@@ -1960,12 +1961,12 @@ mod tests {
     /// The whole of it, with the app itself for the copy: a teach call
     /// waits on its rehearsal, and is answered by how it went. Needs the
     /// app built beside the tests, from the same source (`cargo build
-    /// --features gui --bin zigzag-studio`), so it's run by hand.
+    /// --features gui --bin blazestitch-studio`), so it's run by hand.
     #[test]
     #[ignore]
     fn a_teach_call_waits_on_its_rehearsal_and_is_answered_by_it() {
         use egui_kittest::Harness;
-        let app = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("target/debug/zigzag-studio");
+        let app = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("target/debug/blazestitch-studio");
         assert!(app.is_file(), "build the app first: {}", app.display());
         let path = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("examples/badge.svg");
         let mut h = Harness::builder()

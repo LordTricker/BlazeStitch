@@ -1,14 +1,15 @@
-//! zigzag-mcp: stdio ↔ HTTP bridge for MCP clients that launch servers as
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
+//! blazestitch-mcp: stdio ↔ HTTP bridge for MCP clients that launch servers as
 //! a command (e.g. Claude Desktop). Forwards each JSON-RPC line from stdin to
 //! the running studio's MCP endpoint and prints the reply.
 //!
-//!   zigzag-mcp [--port 7878]
-//!   zigzag-mcp --headless
+//!   blazestitch-mcp [--port 7878]
+//!   blazestitch-mcp --headless
 //!
 //! The studio must be open; requests sent while it isn't get a JSON-RPC error
 //! explaining that, and the bridge keeps running so it works once it's opened.
 //! With `--headless` it runs the studio's tools without a window instead
-//! (`zigzag-studio --mcp-stdio`, found next to this program or on PATH),
+//! (`blazestitch-studio --mcp-stdio`, found next to this program or on PATH),
 //! so an agent can work while the app is closed.
 
 use std::io::{BufRead, Read, Write};
@@ -135,7 +136,7 @@ fn error_reply(line: &str, message: &str) -> Option<String> {
 }
 
 pub fn run() {
-    let mut port: u16 = std::env::var("ZIGZAG_MCP_PORT")
+    let mut port: u16 = std::env::var("BLAZESTITCH_MCP_PORT")
         .or_else(|_| std::env::var("THREADLINE_MCP_PORT"))
         .ok()
         .and_then(|v| v.parse().ok())
@@ -154,12 +155,12 @@ pub fn run() {
             match args.next().and_then(|v| v.parse::<u16>().ok()).filter(|&p| p > 0) {
                 Some(p) => port = p,
                 None => {
-                    eprintln!("zigzag-mcp: --port expects a port number (1-65535)");
+                    eprintln!("blazestitch-mcp: --port expects a port number (1-65535)");
                     std::process::exit(2);
                 }
             }
         } else if a == "--headless" {
-            let name = format!("zigzag-studio{}", std::env::consts::EXE_SUFFIX);
+            let name = format!("blazestitch-studio{}", std::env::consts::EXE_SUFFIX);
             let beside = std::env::current_exe()
                 .ok()
                 .and_then(|p| p.parent().map(|d| d.join(&name)))
@@ -171,7 +172,7 @@ pub fn run() {
             match status {
                 Ok(s) => std::process::exit(s.code().unwrap_or(0)),
                 Err(e) => {
-                    eprintln!("zigzag-mcp: couldn't run {}: {e}", program.display());
+                    eprintln!("blazestitch-mcp: couldn't run {}: {e}", program.display());
                     std::process::exit(1);
                 }
             }
@@ -189,13 +190,13 @@ pub fn run() {
             Ok((202, _)) | Ok((200, _)) => None,
             Ok((code, body)) => error_reply(
                 &line,
-                &format!("ZigZag returned HTTP {code}: {}", body.trim()),
+                &format!("BlazeStitch returned HTTP {code}: {}", body.trim()),
             ),
-            Err(PostError::Failed(e)) => error_reply(&line, &format!("ZigZag didn't answer: {e}")),
+            Err(PostError::Failed(e)) => error_reply(&line, &format!("BlazeStitch didn't answer: {e}")),
             Err(PostError::NotRunning) => error_reply(
                 &line,
                 &format!(
-                    "ZigZag isn't running (nothing on 127.0.0.1:{port}). Open ZigZag, then retry (if it's open, AI features or agent connections may be turned off in its Settings), or configure zigzag-mcp --headless to work without the app."
+                    "BlazeStitch isn't running (nothing on 127.0.0.1:{port}). Open BlazeStitch, then retry (if it's open, AI features or agent connections may be turned off in its Settings), or configure blazestitch-mcp --headless to work without the app."
                 ),
             ),
         };

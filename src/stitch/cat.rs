@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Satin columns for a filled shape by its chordal axis: the
 //! shape's outline, sampled closely, is triangulated (Delaunay), and each
 //! triangle inside it says what it is by how many of its sides are
@@ -10,7 +11,7 @@
 //! The chordal axis transform: L. Prasad, "Morphological analysis of
 //! shapes" (1997); used to find the strokes of glyphs and handwriting.
 //!
-//! How ZigZag reads a filled satin's strokes when `cut` is turned off (see
+//! How BlazeStitch reads a filled satin's strokes when `cut` is turned off (see
 //! `design::part_columns`; with `cut`, the default, the shape is cut into
 //! columns instead).
 

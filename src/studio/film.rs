@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! A lesson saved as a video: the window's frames, as the lesson is played
 //! through again, written to a file as they come.
 //!
@@ -166,7 +167,7 @@ pub struct Recorder {
     seen: Option<f64>,
     /// When the last frame was taken, by the video's clock.
     last: Option<f64>,
-    /// There's no window to take frames of (a copy of ZigZag no one sees
+    /// There's no window to take frames of (a copy of BlazeStitch no one sees
     /// makes the video): each frame wanted is asked for with
     /// [`Recorder::wanted`] and handed over with [`Recorder::give`].
     unseen: bool,
@@ -1428,7 +1429,8 @@ mod tests {
         r.stop_at(Duration::from_millis(3200)).wait()
     }
 
-    const CLIP: Ending = Ending { mp4: include_bytes!("outro/ocean.mp4") };
+    // (BlazeStitch ships no ending clip: these tests need an MP4 of your own.)
+    const CLIP: Ending = Ending { mp4: b"" };
     /// How long the clip is, and the fade before it: seconds.
     const CLIP_LONG: f64 = 70.0 / 30.0 + 0.3;
 
@@ -1497,6 +1499,7 @@ mod tests {
 
     #[cfg(target_os = "macos")]
     #[test]
+    #[ignore = "BlazeStitch ships no ending clip"]
     fn the_macs_encoder_ends_a_video_on_a_clip() {
         let path = scratch("lesson-ending.mp4");
         let saved = record_with(&path, Encoder::System, 2.0, None, Some(CLIP)).unwrap();
@@ -1513,6 +1516,7 @@ mod tests {
 
     #[cfg(target_os = "macos")]
     #[test]
+    #[ignore = "BlazeStitch ships no ending clip"]
     fn a_clip_is_as_large_as_fits_in_a_video_of_another_shape() {
         assert_eq!(system::placed(1920, 1080, 1920, 1080), [0, 0, 1920, 1080]);
         assert_eq!(system::placed(1920, 1080, 1080, 1920), [0, 656, 1080, 608]);
@@ -1531,6 +1535,7 @@ mod tests {
 
     #[cfg(target_os = "macos")]
     #[test]
+    #[ignore = "BlazeStitch ships no ending clip"]
     fn a_clip_that_cant_be_read_leaves_the_lesson_whole() {
         let path = scratch("lesson-no-ending.mp4");
         let saved = record_with(&path, Encoder::System, 2.0, None, Some(Ending { mp4: b"not a film" })).unwrap();
@@ -1542,6 +1547,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "BlazeStitch ships no ending clip"]
     fn ffmpeg_ends_a_video_on_a_clip_where_its_installed() {
         let Some(program) = ffmpeg() else { return };
         let path = scratch("lesson-ffmpeg-ending.mp4");
