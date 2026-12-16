@@ -25,8 +25,8 @@ see [docs/hardware-status.md](docs/hardware-status.md).
 
 - Experimental PP1 outline trial. The dedicated Bluetooth action sends only
   the preview rectangle and requests the native trial. It never requests sewing.
-  The PP1 may reject the temporary pattern or travel the entire hoop.
-  Hardware verification is pending.
+  On a physical PP1 the trial covered the entire hoop despite successful
+  transfer of the small rectangle. The shortcut cannot verify design clearance.
 
 - Outline on the editor toolbar previews current stitch bounds, margin and
   bottom-left coordinates in mm without connecting to a machine.
