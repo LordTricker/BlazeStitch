@@ -1265,6 +1265,7 @@ impl Studio {
             ],
         );
         if trial.kind == TrialKind::DesignArea {
+            crate::theme::caption(ui, tr("Preview only. Select Whole Hoop for a physical trial run."));
             ui.add(
                 egui::Slider::new(&mut trial.margin_mm, 0.0..=protocol::MAX_TRIAL_MARGIN_MM)
                     .step_by(0.5)
@@ -1388,25 +1389,6 @@ impl Studio {
         self.machine.send(&self.ed.design, pen, ctx);
         self.keep_sent();
         Ok(())
-    }
-
-    /// The trial run again. The area it goes round is sent with the design,
-    /// so when that was changed since, the design is sent again (and the
-    /// trial run follows it).
-    fn trial_again(&mut self, ctx: &egui::Context) -> Option<Cmd> {
-        if !self.machine.trial_stale() {
-            return Some(Cmd::Trace);
-        }
-        self.plan_now();
-        let sendable = self.plan_problem().or_else(|| self.send_problem(&self.machine.snapshot()));
-        if let Some(reason) = sendable {
-            self.ws.status = reason;
-            return None;
-        }
-        let pen = zigzag::formats::pen::encode(&self.ed.design);
-        self.machine.send_with(&self.ed.design, pen, ctx, true);
-        self.keep_sent();
-        None
     }
 
     /// What the machine is doing and what to do about it.
@@ -1533,6 +1515,31 @@ impl Studio {
             }),
         }
         self.machine.trial = trial;
+        if trial.kind == protocol::TrialKind::DesignArea
+            && matches!(st, Status::Idle | Status::MaskTraceComplete)
+            && let Some(sent) = self.machine.ours(s)
+        {
+            let layout = if sent.centered {
+                protocol::Layout::centered(sent.pen.bounds)
+            } else {
+                protocol::Layout::as_placed(sent.pen.bounds)
+            };
+            let extent = zigzag::formats::pen::needle_extent(&sent.pen.bytes);
+            if let Some((l, t, r, b)) = layout.trial_box(extent, trial) {
+                let half = protocol::FRAME_HALF[usize::from(layout.frame.min(1))] as f32;
+                let side = ui.available_width().min(128.0);
+                let (frame, _) = ui.allocate_exact_size(Vec2::splat(side), Sense::hover());
+                let point = |x: i32, y: i32| {
+                    frame.center() + Vec2::new(x as f32, y as f32) * (side * self.ws.view.sign() as f32 / (2.0 * half))
+                };
+                let area = Rect::from_two_pos(point(l, t), point(r, b));
+                let painter = ui.painter();
+                painter.rect_stroke(frame, 0., Stroke::new(1., p.secondary), egui::StrokeKind::Inside);
+                painter.rect_filled(area, 0., p.accent.gamma_multiply(0.25));
+                painter.rect_stroke(area, 0., Stroke::new(2., p.accent), egui::StrokeKind::Inside);
+                ui.label(format!("{:.1} × {:.1} mm", (r - l) as f32 / 10., (b - t) as f32 / 10.));
+            }
+        }
     }
 
     pub(crate) fn running_card(
@@ -1567,8 +1574,9 @@ impl Studio {
             Status::Complete => tr("Sew Again"),
             _ => tr("Start"),
         };
-        let can_trace = matches!(st, Status::Idle | Status::MaskTraceComplete)
-            || (st == Status::ReadyToSew && !started);
+        let can_trace = self.machine.trial.kind == protocol::TrialKind::WholeHoop
+            && (matches!(st, Status::Idle | Status::MaskTraceComplete)
+                || (st == Status::ReadyToSew && !started));
         let can_stop =
             !matches!(st, Status::Sewing | Status::MaskTracing | Status::ReceivingData) && !busy;
         let action = Self::playback_bar(
@@ -1585,7 +1593,7 @@ impl Studio {
         );
         let mut ask = match action {
             Some(Playback::Start) => Some(Cmd::Sew),
-            Some(Playback::Trace) => self.trial_again(&ui.ctx().clone()),
+            Some(Playback::Trace) => (self.machine.trial.kind == protocol::TrialKind::WholeHoop).then_some(Cmd::Trace),
             _ => None,
         };
         if needle_movable(st)
@@ -2571,6 +2579,7 @@ mod tests {
     #[test]
     fn the_window_walks_through_a_whole_job_with_the_threads_to_use() {
         let (mut h, _sim) = studio(fast());
+        h.state_mut().machine.trial.kind = protocol::TrialKind::WholeHoop;
         h.state_mut().send_action();
         h.run_steps(2);
         assert!(h.state().machine.open, "Send opens the Skitch window");
@@ -2656,6 +2665,7 @@ mod tests {
             person_s: 0.05,
             needs_homing: false,
         });
+        h.state_mut().machine.trial.kind = protocol::TrialKind::WholeHoop;
         let ctx = h.ctx.clone();
         h.state_mut().machine.open = true;
         h.state_mut().machine.connect(true, &ctx);
@@ -2710,6 +2720,7 @@ mod tests {
             person_s: 0.05,
             needs_homing: false,
         });
+        h.state_mut().machine.trial.kind = protocol::TrialKind::WholeHoop;
         let ctx = h.ctx.clone();
         h.state_mut().machine.open = true;
         h.state_mut().machine.connect(true, &ctx);
@@ -2847,6 +2858,7 @@ mod tests {
             needs_homing: false,
             ..fast()
         });
+        h.state_mut().machine.trial.kind = protocol::TrialKind::WholeHoop;
         // The machine's icon is in the status bar for a machine BlazeStitch
         // sends to; it opens the window.
         h.get_by_label("Skitch status").click();

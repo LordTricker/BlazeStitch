@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Reviewing an agent's work. Notes pinned on the canvas show it where you
 //! mean (a spot, or a box dragged out), go with the next prompt, and stay
 //! until the agent (or you) resolves them. The design as it was before each
@@ -1090,8 +1091,7 @@ impl Studio {
                 && input.dragged_by(crate::canvas_input::Button::Primary));
         if pan {
             let d = input.drag_delta();
-            self.ws.view.center =
-                self.ws.view.center - P::new(d.x as f64, d.y as f64) * (10.0 / self.ws.view.scale as f64);
+            self.ws.view.pan_by(d);
             if space {
                 // (Space was for moving: letting go of it plays nothing.)
                 self.ws.space_pan = Some(true);
@@ -1896,8 +1896,7 @@ impl Studio {
                 view.zoom_at(r, hover, factor);
             }
             if !self.wheel && scroll != Vec2::ZERO {
-                view.center = view.center
-                    - P::new(scroll.x as f64, scroll.y as f64) * (10.0 / view.scale as f64);
+                view.pan_by(scroll);
             }
         }
         if resp.dragged() {
@@ -1907,7 +1906,7 @@ impl Studio {
             } else {
                 &mut self.ws.view
             };
-            view.center = view.center - P::new(d.x as f64, d.y as f64) * (10.0 / view.scale as f64);
+            view.pan_by(d);
             ctx.set_cursor_icon(egui::CursorIcon::Grabbing);
         }
     }

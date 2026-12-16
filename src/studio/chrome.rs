@@ -182,6 +182,23 @@ impl Studio {
                 // (To the left of the rest, when there's a newer BlazeStitch.)
                 ui.add_space(crate::theme::space::XS);
                 self.update_button(ui);
+                // The design as it is drawn, or as the machine has the hoop:
+                // put in with its mounting plate away from the person.
+                ui.add_space(crate::theme::space::S);
+                let mut turned = self.ws.view.flip;
+                if crate::theme::segmented(
+                    ui,
+                    "view-mode",
+                    &mut turned,
+                    &[(false, tr("Design View")), (true, tr("Embroidery View"))],
+                ) {
+                    self.ws.view.flip = turned;
+                    self.ws.status = if turned {
+                        tr("Embroidery View: the hoop as it is put into the machine.").into()
+                    } else {
+                        tr("Design View.").into()
+                    };
+                }
             });
         });
         ui.painter().hline(

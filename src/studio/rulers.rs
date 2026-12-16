@@ -223,9 +223,18 @@ impl Studio {
             painter.vline(left.right(), left.y_range(), Stroke::new(1., pal.separator));
             let font = FontId::proportional(10.);
             let (step, major) = crate::view_tools::grid_steps(&view);
+            // Ticks grow from the canvas edge outward, as in GIMP: short ones
+            // at every step, longer at the half, longest at a labelled
+            // major, whose number sits just beside it. Ticks too close to
+            // tell apart (under 4 points) are left out.
+            let apart = step * view.scale as f64 / 10.0;
             for (v, s, horizontal) in zigzag::editor::canvas::grid_lines(rect, &view, step) {
                 let big = (v / major - (v / major).round()).abs() < 1e-6;
-                let len = if big { 8. } else { 4. };
+                let half = !big && ((v / (major / 2.)) - (v / (major / 2.)).round()).abs() < 1e-6;
+                if !big && !half && apart < 4. {
+                    continue;
+                }
+                let len = if big { STRIP - 4. } else if half { 9. } else { 5. };
                 let stroke = Stroke::new(1., if big { pal.text } else { pal.secondary });
                 if horizontal {
                     painter.hline(rect.left() - len..=rect.left(), s, stroke);
@@ -235,19 +244,20 @@ impl Studio {
                 if big {
                     let text = u.number(u.amount(v));
                     if horizontal {
-                        let galley = painter.layout_no_wrap(text, font.clone(), pal.text);
-                        let at = Pos2::new(outer.left() + 1., s + galley.size().x / 2.);
+                        // (Turned to read upward, just above its tick.)
+                        let galley = painter.layout_no_wrap(text, font.clone(), pal.secondary);
+                        let at = Pos2::new(outer.left() + 2.5, s - 3.);
                         painter.add(
-                            egui::epaint::TextShape::new(at, galley, pal.text)
+                            egui::epaint::TextShape::new(at, galley, pal.secondary)
                                 .with_angle(-std::f32::consts::FRAC_PI_2),
                         );
                     } else {
                         painter.text(
-                            Pos2::new(s, outer.top() + 1.),
-                            Align2::CENTER_TOP,
+                            Pos2::new(s + 3., outer.top() + 2.5),
+                            Align2::LEFT_TOP,
                             text,
                             font.clone(),
-                            pal.text,
+                            pal.secondary,
                         );
                     }
                 }

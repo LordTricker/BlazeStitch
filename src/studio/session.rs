@@ -1427,6 +1427,7 @@ impl Studio {
             self.ws.view = View {
                 center: P { x, y },
                 scale: s as f32,
+                flip: self.ws.view.flip,
             };
             self.fit_pending = false;
         }
@@ -1578,7 +1579,6 @@ impl Studio {
             design: std::sync::Arc::new(design),
             uuid,
             centered: v["centered"].as_bool().unwrap_or(false),
-            trial: Default::default(),
         });
         self.machine.follow = true;
         true

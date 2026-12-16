@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! What the view tools tool keeps between frames (moved from the studio's
 //! `view_tools.rs`).
 
@@ -97,8 +98,8 @@ impl Default for ViewTools {
     fn default() -> Self {
         ViewTools {
             stitch_edit: None,
-            grid: false,
-            rulers: false,
+            grid: true,
+            rulers: true,
             hide_guides: false,
             lock_guides: false,
             density: false,

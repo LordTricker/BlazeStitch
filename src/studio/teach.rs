@@ -4357,12 +4357,12 @@ impl Studio {
                 view.zoom_at(pane, at, factor);
             }
             if !self.wheel && scroll != Vec2::ZERO {
-                view.center = view.center - P::new(scroll.x as f64, scroll.y as f64) * (10.0 / view.scale as f64);
+                view.pan_by(scroll);
             }
         }
         if resp.dragged() {
             let d = resp.drag_delta();
-            view.center = view.center - P::new(d.x as f64, d.y as f64) * (10.0 / view.scale as f64);
+            view.pan_by(d);
             ui.ctx().set_cursor_icon(egui::CursorIcon::Grabbing);
         }
         if resp.double_clicked() {
@@ -6466,7 +6466,7 @@ impl Studio {
                     let gone = by * (t * t * (3.0 - 2.0 * t));
                     let step = gone - d.slid;
                     d.slid = gone;
-                    self.ws.view.center = self.ws.view.center - P::new(step.x as f64, step.y as f64) * (10.0 / self.ws.view.scale as f64);
+                    self.ws.view.pan_by(step);
                     self.fit_pending = false;
                     done = t >= 1.0;
                     if done {

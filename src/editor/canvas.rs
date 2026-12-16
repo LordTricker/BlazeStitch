@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! What's drawn under and over the work on the canvas that isn't a tool's:
 //! the grid, its labels, and the needle points.
 
@@ -96,6 +97,8 @@ pub fn grid_lines(rect: Rect, view: &View, step: f64) -> Vec<(f64, f32, bool)> {
     if !a.x.is_finite() || !a.y.is_finite() || !b.x.is_finite() || !b.y.is_finite() {
         return Vec::new();
     }
+    // The opposite corner is the minimum after a half turn.
+    let (a, b) = if view.flip { (b, a) } else { (a, b) };
     const MAX_LINES: i64 = 2000;
     let mut out = Vec::new();
     let kx0 = (a.x / step).floor();

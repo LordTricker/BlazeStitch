@@ -3394,7 +3394,7 @@ impl Studio {
             }
             if let Some(zone) = zone {
                 let d = zone.center() - rect.center();
-                self.ws.view.center = self.ws.view.center - P::new(d.x as f64, d.y as f64) * (10.0 / self.ws.view.scale as f64);
+                self.ws.view.pan_by(d);
             }
             // (Closer in, for a script's screenshots: BLAZESTITCH_CAPTURE_ZOOM.)
             if self.capture.is_some()
@@ -3428,8 +3428,7 @@ impl Studio {
                 self.ws.view.zoom_at(rect, hover, factor);
             }
             if !self.wheel && scroll != Vec2::ZERO {
-                self.ws.view.center = self.ws.view.center
-                    - P::new(scroll.x as f64, scroll.y as f64) * (10.0 / self.ws.view.scale as f64);
+                self.ws.view.pan_by(scroll);
             }
         }
         let tol = 6.0 * 10.0 / self.ws.view.scale as f64;
@@ -3516,7 +3515,10 @@ impl Studio {
             crate::cloth_view::Ground::of(&self.ed.doc.settings),
         );
         if self.ws.view_tools.grid {
-            crate::view_tools::draw_grid(&painter, rect, &self.ws.view);
+            let view = self.ws.view;
+            let corner = |k| view.to_screen(rect, P::new(hw * k, hh * k));
+            let field = egui::Rect::from_two_pos(corner(-5.0), corner(5.0));
+            crate::view_tools::draw_grid(&painter.with_clip_rect(field), rect, &view);
         }
         self.paint_images(&painter, rect);
         let opts = DrawOptions {

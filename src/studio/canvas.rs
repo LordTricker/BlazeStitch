@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Design canvas: view transform, stitch rendering, selection and hit testing.
 
 use eframe::egui::{self, Color32, Pos2, Rect, Stroke, Vec2};
@@ -142,7 +143,7 @@ impl MeshEntry {
         // Screen q = C + (p - c)·s for design p. With p' = A·p + t:
         // q' = A·(q - C) + C + s·(A·c + t - c).
         let c = view.center;
-        let s = view.scale as f64 / 10.0;
+        let s = view.scale as f64 / 10.0 * view.sign();
         let cx = rect.center().x as f64;
         let cy = rect.center().y as f64;
         let kx = cx + s * (m[0] * c.x + m[2] * c.y + m[4] - c.x);
@@ -215,7 +216,7 @@ pub fn draw_design_cached(
     let ppp = ctx.pixels_per_point();
     let style_key = {
         let mut h = std::collections::hash_map::DefaultHasher::new();
-        (view.scale.to_bits(), ppp.to_bits(), opt.thread_mm.to_bits()).hash(&mut h);
+        (view.scale.to_bits(), view.flip, ppp.to_bits(), opt.thread_mm.to_bits()).hash(&mut h);
         (opt.background, opt.view == StitchView::Lines).hash(&mut h);
         h.finish()
     };
@@ -606,6 +607,7 @@ pub use zigzag::editor::hit::{dist_to_polyline, hit_test, hit_test_where, is_two
 /// ring and mounting plate together, in design units from the field's centre,
 /// and their width and height in mm. For fitting the view to the hoop.
 pub fn hoop_frame_extent(w_mm: f64, h_mm: f64) -> (P, f64, f64) {
+    // (The plate is on the design's lower side in either view.)
     let t = (w_mm.min(h_mm) * 0.16).max(6.0);
     let (ow, oh) = (w_mm + 2.0 * t, h_mm + 2.0 * t);
     let plate = ow * 0.26;
@@ -626,11 +628,17 @@ fn hoop_frame(
     w_mm: f64,
     h_mm: f64,
     dark: bool,
+    flip: bool,
 ) -> Rect {
     let mm = (view.to_screen(rect, P::new(10.0, 0.0)) - view.to_screen(rect, P::default())).x.abs();
     // The ring is a sixth of the field wide, 6 mm at least.
     let t = (w_mm.min(h_mm) * 0.16).max(6.0) as f32 * mm;
     let outer = field.expand(t);
+    // Turned half a turn about the field's centre when the canvas is: the
+    // plate is on the design's lower side, which is then the screen's top.
+    let pivot = field.center();
+    let mp = |p: egui::Pos2| if flip { egui::pos2(2.0 * pivot.x - p.x, 2.0 * pivot.y - p.y) } else { p };
+    let rr = |r: Rect| Rect::from_two_pos(mp(r.min), mp(r.max));
     let (body, edge, light, steel) = if dark {
         (
             Color32::from_rgb(96, 96, 101),
@@ -655,16 +663,17 @@ fn hoop_frame(
         egui::pos2(outer.center().x - plate_w / 2.0, outer.bottom() - t * 0.6),
         Vec2::new(plate_w, plate_h + t * 0.6),
     );
-    painter.rect_filled(plate, t * 0.18, steel);
-    painter.rect_stroke(plate, t * 0.18, Stroke::new(1.0, edge), egui::StrokeKind::Inside);
+    painter.rect_filled(rr(plate), t * 0.18, steel);
+    painter.rect_stroke(rr(plate), t * 0.18, Stroke::new(1.0, edge), egui::StrokeKind::Inside);
     let notch_w = plate_w * 0.34;
     let notch = Rect::from_min_size(
         egui::pos2(outer.center().x - notch_w / 2.0, plate.bottom() - plate_h * 0.62),
         Vec2::new(notch_w, plate_h * 0.62 + 1.0),
     );
-    painter.rect_filled(notch, 0.0, crate::theme::pal(painter.ctx()).desk);
-    painter.rect_stroke(notch, 0.0, Stroke::new(1.0, edge), egui::StrokeKind::Inside);
+    painter.rect_filled(rr(notch), 0.0, crate::theme::pal(painter.ctx()).desk);
+    painter.rect_stroke(rr(notch), 0.0, Stroke::new(1.0, edge), egui::StrokeKind::Inside);
     let screw = |c: egui::Pos2, r: f32| {
+        let c = mp(c);
         painter.circle_filled(c, r, light);
         painter.circle_stroke(c, r, Stroke::new(1.0, edge));
         painter.line_segment([c - Vec2::new(r * 0.55, 0.0), c + Vec2::new(r * 0.55, 0.0)], Stroke::new(1.0, edge));
@@ -689,7 +698,7 @@ fn hoop_frame(
     let strip = |c: egui::Pos2, horizontal: bool| {
         let (len, thick) = (outer.width().min(outer.height()) * 0.36, t * 0.5);
         let size = if horizontal { Vec2::new(len, thick) } else { Vec2::new(thick, len) };
-        let m = Rect::from_center_size(c, size);
+        let m = Rect::from_center_size(mp(c), size);
         painter.rect_filled(m, thick * 0.3, light);
         painter.rect_stroke(m, thick * 0.3, Stroke::new(1.0, edge), egui::StrokeKind::Inside);
     };
@@ -702,11 +711,11 @@ fn hoop_frame(
     let slot = Stroke::new((mm * 0.5).clamp(1.0, 2.5), edge);
     for f in [0.2f32, 0.8] {
         let x = outer.left() + outer.width() * f;
-        painter.line_segment([egui::pos2(x - t * 0.25, outer.top() + mid), egui::pos2(x + t * 0.25, outer.top() + mid)], slot);
-        painter.line_segment([egui::pos2(x - t * 0.25, outer.bottom() - mid), egui::pos2(x + t * 0.25, outer.bottom() - mid)], slot);
+        painter.line_segment([mp(egui::pos2(x - t * 0.25, outer.top() + mid)), mp(egui::pos2(x + t * 0.25, outer.top() + mid))], slot);
+        painter.line_segment([mp(egui::pos2(x - t * 0.25, outer.bottom() - mid)), mp(egui::pos2(x + t * 0.25, outer.bottom() - mid))], slot);
         let y = outer.top() + outer.height() * f;
-        painter.line_segment([egui::pos2(outer.left() + mid, y - t * 0.25), egui::pos2(outer.left() + mid, y + t * 0.25)], slot);
-        painter.line_segment([egui::pos2(outer.right() - mid, y - t * 0.25), egui::pos2(outer.right() - mid, y + t * 0.25)], slot);
+        painter.line_segment([mp(egui::pos2(outer.left() + mid, y - t * 0.25)), mp(egui::pos2(outer.left() + mid, y + t * 0.25))], slot);
+        painter.line_segment([mp(egui::pos2(outer.right() - mid, y - t * 0.25)), mp(egui::pos2(outer.right() - mid, y + t * 0.25))], slot);
     }
     outer
 }
@@ -729,7 +738,7 @@ pub fn draw_hoop(
     let b = view.to_screen(rect, P::new(w_mm * 5.0, h_mm * 5.0));
     let r = Rect::from_two_pos(a, b);
     let radius = (8.0 * view.scale / 8.0).clamp(4.0, 24.0);
-    let frame = hoop_frame(painter, rect, view, r, w_mm, h_mm, p.dark);
+    let frame = hoop_frame(painter, rect, view, r, w_mm, h_mm, p.dark, view.flip);
     let shadow = egui::Shadow {
         offset: [0, 4],
         blur: 18,
@@ -754,6 +763,11 @@ pub fn draw_hoop(
     let s = Stroke::new(1.0, Color32::from_black_alpha(40));
     painter.line_segment([c - Vec2::new(8.0, 0.0), c + Vec2::new(8.0, 0.0)], s);
     painter.line_segment([c - Vec2::new(0.0, 8.0), c + Vec2::new(0.0, 8.0)], s);
+    // Where the trial run, and the needle, start: the field's corner on the
+    // design's lower left (the top right of the hoop as it is put in).
+    let start = view.to_screen(rect, P::new(-w_mm * 5.0, h_mm * 5.0));
+    let ring = (view.scale * 2.2).clamp(5.0, 14.0);
+    painter.circle_stroke(start, ring, Stroke::new(2.0, Color32::from_rgb(230, 40, 40)));
     painter.text(
         frame.left_top() + Vec2::new(2.0, -6.0),
         egui::Align2::LEFT_BOTTOM,
@@ -920,6 +934,7 @@ mod tests {
             let view = View {
                 center: P::new(400.0, 100.0),
                 scale: 10.0,
+                flip: false,
             };
             needle = draw_design_cached(&painter, rect, &view, d, &opt, 1, cache);
         });
@@ -983,6 +998,7 @@ mod tests {
                 let view = View {
                     center: P::new(400.0, 100.0),
                     scale: 10.0,
+                    flip: false,
                 };
                 draw_design_cached(&painter, rect, &view, &d, &opt, 1, &mut None);
             });

@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Two fingers on the canvas: a pinch zooms about the place between them
 //! and a drag pans, whatever the tool, as on any touch screen. (A
 //! trackpad's pinch and scroll come as a zoom and a scroll, and are the
@@ -10,6 +11,7 @@
 
 use crate::app::Studio;
 use eframe::egui::{self, Pos2, TouchPhase, response::Flags};
+#[cfg(test)]
 use zigzag::geom::P;
 
 /// The fingers on the screen, as of the last touch seen. (Kept here, one
@@ -93,8 +95,7 @@ impl Studio {
                         // along with them first, then scaled about where
                         // they are now.
                         let d = to - from;
-                        self.ws.view.center = self.ws.view.center
-                            - P::new(d.x as f64, d.y as f64) * (10.0 / self.ws.view.scale as f64);
+                        self.ws.view.pan_by(d);
                         if was_apart > 1.0 && apart > 1.0 {
                             let canvas = self.ruler_canvas(resp.rect);
                             self.ws.view.zoom_at(canvas, to, apart / was_apart);

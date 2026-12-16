@@ -137,16 +137,9 @@ on the left, what to do on the right, and the steps across the top
   it sits in the studio's hoop, so you can put it high on a cap) or
   **Centered**; the threads to have ready, in sewing order, by Brother
   Embroidery name and number; a "before you sew" checklist; Send Design.
-- **Trial run** (Brother's name for it; on by default after sending): press
-  Accept on the machine and the hoop goes around the trial area without
-  sewing, so you can check it clears the frame's magnets, seams and the brim.
-  Trial Again whenever you rehoop. **Trial area** (in the send form and the
-  ••• menu) is **Design Area** (the default: the box the needle really
-  reaches, as the design is placed, turned and sized in the hoop) or **Whole
-  Hoop** (the frame's whole sewing field), and a **Margin** of 0 to 5 mm
-  (default 0) widens Design Area on every side, never past the frame. The
-  area travels with the design, so changing it after sending sends the design
-  again. **Unverified on a real Skitch**: see
+- **Trial run**. Design Area shows an on-screen preview after sending, including
+  the margin (0-5 mm) clipped to the sewing field. For a physical trial choose
+  **Whole Hoop**, request the trial and press Accept on the machine. See
   [Hardware verification status](hardware-status.md).
 - **Sew:** Start, then press Start on the machine. The picture shows what's
   sewn, faded where it hasn't been yet, with the needle and the thread on

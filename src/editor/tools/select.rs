@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! The Selection tool and the point tools on the canvas: what a click,
 //! a double-click, a drag and a box do, the handles of the selection, the
 //! connections and fill direction lines picked on the canvas, and the
@@ -664,8 +665,7 @@ impl Workspace {
         }
         if pan {
             let d = input.drag_delta();
-            self.view.center =
-                self.view.center - P::new(d.x as f64, d.y as f64) * (10.0 / self.view.scale as f64);
+            self.view.pan_by(d);
         }
 
         self.satin_guide_canvas(ed,input,rect,pan || space);

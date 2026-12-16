@@ -5087,6 +5087,22 @@ msgid "Fabric color"
 msgstr "Stofffarbe"
 
 #: src/studio/chrome.rs
+msgid "Design View"
+msgstr "Design View"
+
+#: src/studio/chrome.rs
+msgid "Embroidery View"
+msgstr "Embroidery View"
+
+#: src/studio/chrome.rs
+msgid "Embroidery View: the hoop as it is put into the machine."
+msgstr "Embroidery View: the hoop as it is put into the machine."
+
+#: src/studio/chrome.rs
+msgid "Design View."
+msgstr "Design View."
+
+#: src/studio/chrome.rs
 msgid "Your machine"
 msgstr "Deine Maschine"
 
@@ -9894,6 +9910,10 @@ msgstr "Design Area"
 #: src/studio/sew.rs
 msgid "Whole Hoop"
 msgstr "Whole Hoop"
+
+#: src/studio/sew.rs
+msgid "Preview only. Select Whole Hoop for a physical trial run."
+msgstr ""
 
 #: src/studio/sew.rs
 msgid "Margin"

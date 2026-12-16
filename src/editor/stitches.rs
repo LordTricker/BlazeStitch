@@ -750,7 +750,7 @@ impl StitchFrames {
             .map(|(_, k)| k.as_slice())
             .unwrap_or(&[]);
 
-        let s = view.scale as f64 / 10.0;
+        let s = view.scale as f64 / 10.0 * view.sign();
         let w = (opt.thread_mm * view.scale).max(1.0);
         let lines = opt.view == StitchView::Lines;
         let ppp = look.pixels_per_point;
@@ -894,7 +894,7 @@ mod material_tests {
             }],
         };
         let info = block_info(&block);
-        let view = View { center: P::new(0., 0.), scale: 10.0 };
+        let view = View { center: P::new(0., 0.), scale: 10.0, flip: false };
         let rect = Rect::from_min_size(Pos2::ZERO, epaint::vec2(100., 100.));
         assert!(!info.visible(&view, rect, rect, crate::geom::IDENTITY, 3.0));
         let m = [1., 0., 0., 1., 38., 0.];

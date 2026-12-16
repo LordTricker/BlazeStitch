@@ -1272,7 +1272,7 @@ impl Studio {
         let after = Before { key: lesson_key(&doc), doc, tool, selected, controls: end["controls"].clone() };
         let view = end["view"].as_array().and_then(|v| {
             let (x, y, scale) = (v.first()?.as_f64()?, v.get(1)?.as_f64()?, v.get(2)?.as_f64()?);
-            (scale > 0.0).then(|| crate::canvas::View { center: P::new(x, y), scale: scale as f32 })
+            (scale > 0.0).then(|| crate::canvas::View { center: P::new(x, y), scale: scale as f32, flip: false })
         });
         self.teach_jump_to_end(&after, view);
         true
@@ -1565,7 +1565,7 @@ pub(super) fn copy_in(dir: &Path) -> Result<Copy, String> {
     let view = match state["view"].as_array().map(Vec::as_slice) {
         Some([x, y, scale]) => match (number(x), number(y), number(scale)) {
             (Some(x), Some(y), Some(scale)) if scale > 0.0 => {
-                Some(crate::canvas::View { center: P::new(x, y), scale: scale as f32 })
+                Some(crate::canvas::View { center: P::new(x, y), scale: scale as f32, flip: false })
             }
             _ => None,
         },

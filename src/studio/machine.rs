@@ -112,8 +112,6 @@ pub struct Sent {
     pub uuid: [u8; 16],
     /// Sent to sew in the middle of the hoop (else where it sat in it).
     pub centered: bool,
-    /// What the trial run went round when it was sent.
-    pub trial: protocol::TrialRun,
     /// The design's bounds (units), worked out once rather than per frame.
     pub bounds: zigzag::geom::Bounds,
 }
@@ -210,12 +208,6 @@ impl Machine {
         self.send_with(design, pen, ctx, self.trace_first);
     }
 
-    /// What the trial run goes round has changed since the design was sent:
-    /// the machine is told it with the design, so it's sent again.
-    pub fn trial_stale(&self) -> bool {
-        self.sent.as_ref().is_some_and(|s| s.trial != self.trial)
-    }
-
     /// [`Machine::send`], with the trial run done after it (or not).
     pub fn send_with(
         &mut self,
@@ -231,7 +223,6 @@ impl Machine {
             design: Arc::new(design.clone()),
             uuid,
             centered: self.centered,
-            trial: self.trial,
             bounds: design.bounds(),
         });
         self.checked = [false; 5];
@@ -245,8 +236,9 @@ impl Machine {
             protocol::Layout::centered(pen.bounds)
         } else {
             protocol::Layout::as_placed(pen.bounds)
-        }
-        .for_trial(zigzag::formats::pen::needle_extent(&pen.bytes), self.trial);
+        };
+        // PP1 traces the entire field even with custom layout corners.
+        let trace = trace && self.trial.kind == protocol::TrialKind::WholeHoop;
         self.ask(Cmd::Upload(pen, layout, uuid, trace), ctx);
     }
 

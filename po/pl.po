@@ -641,7 +641,7 @@ msgstr "Edytowalne połączenia"
 
 #: src/studio/commands.rs
 msgid "Grid Spacing"
-msgstr "Grid Spacing"
+msgstr "Odstęp siatki"
 
 #: src/studio/commands.rs src/studio/dock.rs src/studio/settings.rs src/studio/trace_ui/models.rs
 msgid "Automatic"
@@ -649,7 +649,7 @@ msgstr "Automatyczny"
 
 #: src/studio/commands.rs
 msgid "0.5 mm"
-msgstr "0.5 mm"
+msgstr "0,5 mm"
 
 #: src/studio/commands.rs
 msgid "1 mm"
@@ -4649,11 +4649,11 @@ msgstr "Nie można zaktualizować ściegów ({error}); pokazano ostatni plan."
 
 #: src/studio/app.rs
 msgid "Grid lines every {mm} mm."
-msgstr "Grid lines every {mm} mm."
+msgstr "Linie siatki co {mm} mm."
 
 #: src/studio/app.rs
 msgid "The grid follows the zoom."
-msgstr "The grid follows the zoom."
+msgstr "Siatka dopasowuje się do powiększenia."
 
 #: src/studio/app.rs
 msgid "Showing lengths in {unit}."
@@ -5153,6 +5153,22 @@ msgstr "Tylko gdy ściegi są rysowane na GPU (Ustawienia › Ogólne)."
 #: src/studio/chrome.rs
 msgid "Fabric color"
 msgstr "Kolor tkaniny"
+
+#: src/studio/chrome.rs
+msgid "Design View"
+msgstr "Widok projektu"
+
+#: src/studio/chrome.rs
+msgid "Embroidery View"
+msgstr "Widok haftu"
+
+#: src/studio/chrome.rs
+msgid "Embroidery View: the hoop as it is put into the machine."
+msgstr "Widok haftu: tamborek tak, jak wkłada się go do maszyny."
+
+#: src/studio/chrome.rs
+msgid "Design View."
+msgstr "Widok projektu."
 
 #: src/studio/chrome.rs
 msgid "Your machine"
@@ -7408,23 +7424,23 @@ msgstr[2] "Wyostrzono {n} narożników."
 
 #: src/studio/layout.rs
 msgid "How many times the running stitch goes over its line: more is bolder"
-msgstr "How many times the running stitch goes over its line: more is bolder"
+msgstr "Ile razy ścieg przebiegowy przechodzi po swojej linii: więcej to grubszy obrys"
 
 #: src/studio/layout.rs
 msgid "Distance"
-msgstr "Distance"
+msgstr "Odległość"
 
 #: src/studio/layout.rs
 msgid "The outline follows the edge of each selected shape."
-msgstr "The outline follows the edge of each selected shape."
+msgstr "Obrys biegnie po krawędzi każdego zaznaczonego kształtu."
 
 #: src/studio/layout.rs
 msgid "The outline goes round a new line this far outside each shape (inside, if negative). That line isn't sewn."
-msgstr "The outline goes round a new line this far outside each shape (inside, if negative). That line isn't sewn."
+msgstr "Obrys biegnie wokół nowej linii leżącej tak daleko na zewnątrz każdego kształtu (do wewnątrz, jeśli ujemna). Ta linia nie jest szyta."
 
 #: src/studio/layout.rs
 msgid "Select a filled shape to outline."
-msgstr "Select a filled shape to outline."
+msgstr "Zaznacz wypełniony kształt, aby dodać obrys."
 
 #: src/studio/layout.rs
 msgid "Added {n} outline."
@@ -10020,6 +10036,10 @@ msgid "Whole Hoop"
 msgstr "Cały tamborek"
 
 #: src/studio/sew.rs
+msgid "Preview only. Select Whole Hoop for a physical trial run."
+msgstr "Tylko podgląd. Aby wykonać próbę na maszynie, wybierz cały tamborek."
+
+#: src/studio/sew.rs
 msgid "Margin"
 msgstr "Margines"
 
@@ -10081,7 +10101,7 @@ msgstr "Załóż pierwszą nić"
 
 #: src/studio/sew.rs
 msgid "Trial again with another area:"
-msgstr "Trial again with another area:"
+msgstr "Powtórz próbę z innym obszarem:"
 
 #: src/studio/sew.rs
 msgid "Press Start on the machine"
@@ -11161,7 +11181,7 @@ msgstr "Szerokość obrysu"
 
 #: src/studio/taskbar.rs
 msgid "{n} passes"
-msgstr "{n} passes"
+msgstr "{n} przejść"
 
 #: src/studio/taskbar.rs
 msgid "Remove outline"

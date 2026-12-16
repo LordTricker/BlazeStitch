@@ -11,26 +11,16 @@ license, NOTICE and credits are kept. Everything below ZigZag's own history
 simulated machine and unit tests. They need a test on a physical Brother Skitch (PP1);
 see [docs/hardware-status.md](docs/hardware-status.md).
 
-### Brother Skitch: trial run
+### Workspace and Skitch
 
-- **Fixed (unverified): the trial run no longer has to go around the whole 100 × 100 mm
-  field.** The machine's trial run (`MASK_TRACE`) follows an area that the machine decides.
-  BlazeStitch now tells it the design's real area in the layout it already sends
-  (`LAYOUT_SEND` corner fields). Whether the firmware uses those fields is exactly what
-  needs a hardware test; if it does not, a command to trace a given box must be found by
-  capturing Artspira, and none is guessed here.
-- **New: choose what the trial run goes around.** *Design Area* (default) or *Whole Hoop*
-  (the old behaviour, unchanged), in the send form and in the Skitch window's ••• menu.
-- **New: trial margin of 0 to 5 mm** (default 0), in 0.5 mm steps, held to that range
-  whatever is set.
-- **The area is real:** the box the needle reaches in the pattern (lock stitches and
-  feed moves included), placed as the design is laid out (as placed or centered; rotation
-  and size are already in the stitches), widened by the margin and never past the frame's
-  sewing field (±35 mm for the 70 mm frame, ±50 mm for the 100 mm frame).
-- The trial run does not sew, pierce or use thread: it is the machine's own function, and
-  BlazeStitch sends no jog or move command of its own.
-- Changing the area after the design is on the machine sends the design again with the new
-  area, using the usual upload.
+- Design View keeps the original orientation. Embroidery View turns the canvas
+  180 degrees with the mounting plate above the field. The red ring marks a
+  reference corner. Switching views does not alter the stitches.
+- Grid and rulers are visible by default. Drag from a ruler to add a guide.
+- A PP1 traced the full hoop despite custom layout corners. Design Area now
+  previews the sent pattern's needle extent and a 0-5 mm margin on screen.
+  Select Whole Hoop to request the machine's native physical trial.
+
 
 ### Brother Skitch: Bluetooth
 
@@ -62,17 +52,13 @@ all fixed in code and *unverified* on hardware:
 - The outline row in the task bar offers up to **5 passes** of a running stitch (was single,
   double and triple).
 
-### Skitch window: choosing the trial area
 
-- **Design Area / Whole Hoop** and the **Margin** can be clicked in the Trial card of the
-  Skitch window, before the trial run and after it (to trial again with another area), as
-  well as in the send form and the ••• menu. Unverified on hardware, like the trial area
-  itself.
+- Switch between Design Area preview and Whole Hoop in the Skitch window.
 
 ### The hoop on the canvas
 
 - The hoop is drawn as its frame, as it is put in the machine: a grey ring with its four
-  magnet strips and the mounting plate (notch and screws) **at the bottom**. It is a drawing
+  magnet strips and the mounting plate (notch and screws) at the bottom in Design View and at the top in Embroidery View. It is a drawing
   made for BlazeStitch (the photo of Brother's frame is not used). The sewing field inside
   it is to scale and is the design's own coordinate system, so nothing is mirrored or
   changed in what is sewn. Zoom to fit now takes in the frame and plate.

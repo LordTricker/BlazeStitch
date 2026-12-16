@@ -28,7 +28,7 @@ alongside you. It is written in Rust.
 | Identifiers | `pl.blazecode.blazestitch`, `blazestitch://` links, own settings folder (`%APPDATA%\BlazeStitch`), own installer ID. Installs next to ZigZag without touching it |
 | Updates | Looks at **this repository's** GitHub Releases (release builds only), never at ZigZag's |
 | Online services | None. The sharing, accounts, Cloud Designs and font catalogue of zigzag.diy are not used |
-| Brother Skitch trial run | Choose **Design Area** (default) or **Whole Hoop**, with a 0 to 5 mm margin |
+| Brother Skitch trial run | **Design Area** previews bounds with a 0-5 mm margin. **Whole Hoop** requests a physical trial. |
 | Brother Skitch Bluetooth | Replies are matched to their commands, silent commands are retried, the link reconnects, and a log is kept |
 | Releases | Windows x64 builds from GitHub Actions |
 
@@ -42,7 +42,7 @@ has, treat them as unverified.** They are covered by unit tests and a simulated 
 
 | Feature | Status |
 |---|---|
-| Trial run **Design Area**, margin 0 to 5 mm | **Unverified** on hardware |
+| **Design Area** | Screen preview only. The PP1 traced the full hoop in a user test. |
 | Trial run **Whole Hoop** | Same command as before; behaviour as in ZigZag |
 | Bluetooth retries, reply matching, reconnect, log | **Unverified** on hardware |
 | Upload, sewing, thread-break recovery | Inherited from ZigZag (which reports testing on a real PP1) |

@@ -1,3 +1,4 @@
+// Modified by Oskar Moszczyński (BlazeCode) for BlazeStitch, an independent fork of ZigZag (Apache-2.0). See NOTICE and the Git history for what changed.
 //! Measure and the start and end markers are the editor's
 //! (`zigzag::editor::tools::view_tools`), and the grid and needle points
 //! are drawn by `zigzag::editor::canvas`; what's here is the tools'
@@ -337,6 +338,7 @@ mod tests {
         let view = crate::canvas::View {
             center: P::default(),
             scale: 8.0,
+            flip: false,
         };
         crate::units::set_current(crate::units::Unit::Mm);
         assert_eq!(grid_steps(&view), (10.0, 100.0)); // 1 mm, labels each cm
