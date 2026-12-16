@@ -14,8 +14,9 @@ see [docs/hardware-status.md](docs/hardware-status.md).
 ### Workspace and Skitch
 
 - Design View keeps the original orientation. Embroidery View turns the canvas
-  180 degrees with the mounting plate above the field. The red ring marks a
-  reference corner. Switching views does not alter the stitches.
+  180 degrees with the mounting plate above the field. The lower-left corner
+  in Design View is the origin of both rulers. The cursor readout shows X and Y
+  in millimetres. Switching views does not alter the stitches.
 - Grid and rulers are visible by default. Drag from a ruler to add a guide.
 - A PP1 traced the full hoop despite custom layout corners. Design Area now
   previews the sent pattern's needle extent and a 0-5 mm margin on screen.

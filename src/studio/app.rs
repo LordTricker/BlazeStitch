@@ -3682,7 +3682,7 @@ impl Studio {
             }
         }
         if self.ws.view_tools.grid && outer == rect {
-            crate::view_tools::draw_grid_labels(&painter, rect, &self.ws.view);
+            crate::view_tools::draw_grid_labels(&painter, rect, &self.ws.view, (hw, hh));
         }
         self.view_tools_canvas(ui, &input, &painter, rect);
         // The hint a tool in the core left for this frame.

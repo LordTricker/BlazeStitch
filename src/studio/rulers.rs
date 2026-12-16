@@ -27,7 +27,27 @@ struct Drag {
     rotate: bool,
 }
 
+/// The same physical corner follows the field when the view turns.
+/// Design coordinates use tenths of a millimetre and increase downwards.
+#[derive(Clone, Copy)]
+struct RulerOrigin(P);
+
+impl RulerOrigin {
+    fn coordinates(self, p: P) -> P {
+        P::new(p.x - self.0.x, self.0.y - p.y)
+    }
+
+    fn design_point(self, p: P) -> P {
+        P::new(self.0.x + p.x, self.0.y - p.y)
+    }
+}
+
 impl Studio {
+    fn ruler_origin(&self) -> RulerOrigin {
+        let (width, height) = self.hoop_dims();
+        RulerOrigin(P::new(-5.0 * width, 5.0 * height))
+    }
+
     pub fn ruler_canvas(&self, outer: Rect) -> Rect {
         if self.ws.view_tools.rulers && outer.width().min(outer.height()) > 100. {
             Rect::from_min_max(outer.min + Vec2::splat(STRIP), outer.max)
@@ -207,6 +227,7 @@ impl Studio {
         pointer: Option<Pos2>,
     ) {
         let view = self.ws.view;
+        let origin = self.ruler_origin();
         let pal = crate::theme::pal(painter.ctx());
         let u = crate::units::current();
         let hot = self.rulers.hot;
@@ -228,7 +249,9 @@ impl Studio {
             // major, whose number sits just beside it. Ticks too close to
             // tell apart (under 4 points) are left out.
             let apart = step * view.scale as f64 / 10.0;
-            for (v, s, horizontal) in zigzag::editor::canvas::grid_lines(rect, &view, step) {
+            let ticks = crate::canvas::View { center: view.center - origin.0, ..view };
+            for (v, s, horizontal) in zigzag::editor::canvas::grid_lines(rect, &ticks, step) {
+                let v = if horizontal && v != 0.0 { -v } else { v };
                 let big = (v / major - (v / major).round()).abs() < 1e-6;
                 let half = !big && ((v / (major / 2.)) - (v / (major / 2.)).round()).abs() < 1e-6;
                 if !big && !half && apart < 4. {
@@ -277,8 +300,9 @@ impl Studio {
             );
         }
         let painter = painter.with_clip_rect(rect);
-        let low = view.to_design(rect, rect.min);
-        let high = view.to_design(rect, rect.max);
+        let a = view.to_design(rect, rect.min);
+        let b = view.to_design(rect, rect.max);
+        let (low, high) = if view.flip { (b, a) } else { (a, b) };
         let draw = |g: Guide, active: bool| {
             if let Some(ends) = g.clipped(low, high) {
                 let color = if active {
@@ -316,9 +340,10 @@ impl Studio {
         if let Some(d) = drag {
             draw(d.preview, true);
             let g = d.preview;
+            let position = origin.coordinates(g.origin);
             let label = match g.angle.rem_euclid(180.) {
-                0. => format!("Y  {}", u.fmt(g.origin.y)),
-                90. => format!("X  {}", u.fmt(g.origin.x)),
+                0. => format!("Y  {}", u.fmt(position.y)),
+                90. => format!("X  {}", u.fmt(position.x)),
                 _ => format!("{:.1}°", g.angle),
             };
             if let Some(at) = pointer {
@@ -331,6 +356,21 @@ impl Studio {
                 painter.rect_filled(badge, 4., pal.header);
                 painter.galley(badge.min + Vec2::new(6., 3.), text, pal.text);
             }
+        }
+        if let Some(at) = pointer.filter(|p| rect.contains(*p)) {
+            let pos = origin.coordinates(view.to_design(rect, at));
+            let mm = |v: f64| {
+                let n = (v * 10.0).round() / 100.0;
+                if n == 0.0 { 0.0 } else { n }
+            };
+            let label = format!("X  {:.2} mm    Y  {:.2} mm", mm(pos.x), mm(pos.y));
+            let text = painter.layout_no_wrap(label, FontId::monospace(12.), pal.text);
+            let pad = Vec2::new(8., 5.);
+            let inset = if outer == rect { 24. } else { 8. };
+            let badge = Rect::from_min_size(rect.min + Vec2::splat(inset), text.size() + pad * 2.);
+            painter.rect_filled(badge, 4., pal.header);
+            painter.rect_stroke(badge, 4., Stroke::new(1., pal.separator), egui::StrokeKind::Inside);
+            painter.galley(badge.min + pad, text, pal.text);
         }
     }
 
@@ -348,9 +388,12 @@ impl Studio {
             egui::Grid::new("guide-fields")
                 .spacing([16., 8.])
                 .show(ui, |ui| {
+                    let origin = self.ruler_origin();
+                    let mut position = origin.coordinates(g.origin);
+                    let mut moved = false;
                     for (label, coord) in [
-                        (tr("Origin X"), &mut g.origin.x),
-                        (tr("Origin Y"), &mut g.origin.y),
+                        (tr("Origin X"), &mut position.x),
+                        (tr("Origin Y"), &mut position.y),
                     ] {
                         let id = ui.label(label).id;
                         let mut mm = *coord / 10.;
@@ -360,8 +403,12 @@ impl Studio {
                             .changed()
                         {
                             *coord = mm * 10.;
+                            moved = true;
                         }
                         ui.end_row();
+                    }
+                    if moved {
+                        g.origin = origin.design_point(position);
                     }
                     let id = ui.label(tr("Angle")).id;
                     ui.add(

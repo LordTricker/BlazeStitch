@@ -51,7 +51,7 @@ pub fn draw_grid(overlay: &mut Overlay, rect: Rect, view: &View) {
 
 /// The major grid lines' values along the canvas's top and left edges,
 /// and the unit in the corner where they meet.
-pub fn draw_grid_labels(overlay: &mut Overlay, rect: Rect, view: &View, look: &Look) {
+pub fn draw_grid_labels(overlay: &mut Overlay, rect: Rect, view: &View, look: &Look, hoop: (f64, f64)) {
     let u = crate::editor::units::current();
     let major = grid_steps(view).1;
     let mut tag = |at: Pos2, text: String| {
@@ -69,9 +69,9 @@ pub fn draw_grid_labels(overlay: &mut Overlay, rect: Rect, view: &View, look: &L
     };
     for (v, s, horizontal) in grid_lines(rect, view, major) {
         if horizontal && s > rect.top() + 18.0 {
-            tag(Pos2::new(rect.left() + 2.0, s + 2.0), u.number(u.amount(v)));
+            tag(Pos2::new(rect.left() + 2.0, s + 2.0), u.number(u.amount(hoop.1 * 5.0 - v)));
         } else if !horizontal && s > rect.left() + 24.0 {
-            tag(Pos2::new(s + 2.0, rect.top() + 2.0), u.number(u.amount(v)));
+            tag(Pos2::new(s + 2.0, rect.top() + 2.0), u.number(u.amount(v + hoop.0 * 5.0)));
         }
     }
     tag(

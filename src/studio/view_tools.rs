@@ -24,9 +24,9 @@ pub fn draw_grid(painter: &egui::Painter, rect: Rect, view: &View) {
 }
 
 /// The grid's labels (see `zigzag::editor::canvas::draw_grid_labels`).
-pub fn draw_grid_labels(painter: &egui::Painter, rect: Rect, view: &View) {
+pub fn draw_grid_labels(painter: &egui::Painter, rect: Rect, view: &View, hoop: (f64, f64)) {
     let mut o = zigzag::editor::overlay::Overlay::default();
-    zigzag::editor::canvas::draw_grid_labels(&mut o, rect, view, &crate::canvas::look(painter.ctx()));
+    zigzag::editor::canvas::draw_grid_labels(&mut o, rect, view, &crate::canvas::look(painter.ctx()), hoop);
     crate::canvas::paint_overlay(painter, o);
 }
 

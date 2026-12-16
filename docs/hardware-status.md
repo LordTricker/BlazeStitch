@@ -19,8 +19,8 @@ machine's Accept button is pressed. Respira describes it as a check that "the wh
 embroidery area is accessible". In a PP1 test, changing the layout corners
 still produced a full-field trace. Select **Whole Hoop** for a physical trial.
 **Design Area** only previews the sent design's extent and margin on screen.
-It does not request motion or replace the pattern. The red ring is a visual
-reference and does not set the machine's starting position.
+It does not request motion or replace the pattern. The ruler origin does
+not set the machine's starting position.
 
 ## Unverified on hardware
 

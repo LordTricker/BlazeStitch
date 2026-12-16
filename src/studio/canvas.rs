@@ -763,11 +763,6 @@ pub fn draw_hoop(
     let s = Stroke::new(1.0, Color32::from_black_alpha(40));
     painter.line_segment([c - Vec2::new(8.0, 0.0), c + Vec2::new(8.0, 0.0)], s);
     painter.line_segment([c - Vec2::new(0.0, 8.0), c + Vec2::new(0.0, 8.0)], s);
-    // Where the trial run, and the needle, start: the field's corner on the
-    // design's lower left (the top right of the hoop as it is put in).
-    let start = view.to_screen(rect, P::new(-w_mm * 5.0, h_mm * 5.0));
-    let ring = (view.scale * 2.2).clamp(5.0, 14.0);
-    painter.circle_stroke(start, ring, Stroke::new(2.0, Color32::from_rgb(230, 40, 40)));
     painter.text(
         frame.left_top() + Vec2::new(2.0, -6.0),
         egui::Align2::LEFT_BOTTOM,
