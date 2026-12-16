@@ -549,6 +549,11 @@ impl Studio {
             caption(ui, tr("Checking trial status on the machine…"));
             return;
         }
+        if s.link == Link::Connected && s.doing.is_some() {
+            ui.spinner();
+            caption(ui, s.doing.unwrap_or_default());
+            return;
+        }
         if s.link == Link::Searching || (s.link == Link::Connected && s.status.is_none()) {
             caption(ui, &headline(&s));
             if pending && ui.button(tr("Cancel")).clicked() {

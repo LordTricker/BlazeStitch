@@ -13,6 +13,10 @@ see [docs/hardware-status.md](docs/hardware-status.md).
 
 ### Workspace and Skitch
 
+- Encode the temporary rectangle as a standard PEN pattern for the native
+  trial only. Check the stored pattern and readiness for up to five seconds,
+  log each stage and distinguish transfer failures from trial failures.
+
 - A missing PP1 trial acknowledgement now triggers status polling without
   repeating the motion command. An idle machine times out after eight seconds.
 

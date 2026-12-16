@@ -13144,7 +13144,7 @@ msgstr "Sprawdź stan maszyny przed wysłaniem obrysu."
 
 #: src/studio/sew.rs
 msgid "Experimental. The PP1 may trace the whole hoop. No sewing."
-msgstr "Tryb eksperymentalny. PP1 może objechać cały tamborek. Bez haftowania."
+msgstr "PP1 może objechać cały tamborek. Wysyłany jest tymczasowy wzór. Do próby użyj Accept, nie naciskaj Start."
 
 #: src/studio/sew.rs
 msgid "Choose a 70 or 100 mm Skitch hoop."
@@ -13177,3 +13177,23 @@ msgstr "Sprawdzam stan próby na hafciarce…"
 #: src/studio/sew.rs
 msgid "The PP1 did not confirm the trial. Check the machine before trying again."
 msgstr "PP1 nie potwierdziła próby. Przed ponowieniem sprawdź stan hafciarki."
+
+#: src/studio/machine.rs
+msgid "Increase the outline margin."
+msgstr "Zwiększ margines obrysu."
+
+#: src/studio/machine.rs
+msgid "PP1 is not ready. Nothing was sent."
+msgstr "PP1 nie jest gotowa. Nic nie wysłano."
+
+#: src/studio/machine.rs
+msgid "The loaded pattern changed. Nothing was sent."
+msgstr "Wzór na maszynie zmienił się. Nic nie wysłano."
+
+#: src/studio/machine.rs
+msgid "Outline sent. PP1 is not ready for a trial."
+msgstr "Wysłano obrys. PP1 nie jest gotowa do próby."
+
+#: src/studio/machine.rs
+msgid "PP1 did not confirm the new outline. No trial requested."
+msgstr "PP1 nie potwierdziła zapisu obrysu. Nie wysłano polecenia próby."

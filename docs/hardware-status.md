@@ -25,7 +25,9 @@ not set the machine's starting position.
 ## Standalone outline trial (experimental)
 
 The editor’s Outline panel can connect over BLE and submit a temporary PEN
-rectangle made entirely of feed records. This is separate from the send form.
+rectangle encoded as a standard pattern. Its records are sewable, but the
+shortcut only requests MASK_TRACE and blocks sewing of its temporary pattern.
+Never start sewing with that temporary pattern loaded. This is separate from the send form.
 The rectangle uses the displayed placement, margin and selected 70 or 100 mm hoop.
 The only motion request is the native trial. The PP1 may reject this pattern
 or move across its full range as described on page 22 of the Brother PP1 manual.

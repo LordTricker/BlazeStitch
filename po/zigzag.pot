@@ -13035,3 +13035,23 @@ msgstr ""
 #: src/studio/sew.rs
 msgid "The PP1 did not confirm the trial. Check the machine before trying again."
 msgstr ""
+
+#: src/studio/machine.rs
+msgid "Increase the outline margin."
+msgstr ""
+
+#: src/studio/machine.rs
+msgid "PP1 is not ready. Nothing was sent."
+msgstr ""
+
+#: src/studio/machine.rs
+msgid "The loaded pattern changed. Nothing was sent."
+msgstr ""
+
+#: src/studio/machine.rs
+msgid "Outline sent. PP1 is not ready for a trial."
+msgstr ""
+
+#: src/studio/machine.rs
+msgid "PP1 did not confirm the new outline. No trial requested."
+msgstr ""

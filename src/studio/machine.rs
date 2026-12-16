@@ -560,6 +560,7 @@ fn worker(rx: Receiver<Cmd>, shared: Arc<Mutex<Snapshot>>, ctx: eframe::egui::Co
                             snap.outline_done = false;
                         });
                         let result = (|| -> anyhow::Result<()> {
+                            s.note(format!("outline: preflight frame={frame} bounds={area:?} replace={}", replace.is_some()));
                             let info = s.info()?;
                             let half = protocol::FRAME_HALF[usize::from(frame)];
                             let (l, t, r, b) = area;
@@ -567,34 +568,71 @@ fn worker(rx: Receiver<Cmd>, shared: Arc<Mutex<Snapshot>>, ctx: eframe::egui::Co
                                 && l >= -half && t >= -half && r <= half && b <= half,
                                 "{}", tr("Too big for the hoop."));
                             let pen = zigzag::formats::pen::outline_only(area)
-                                .ok_or_else(|| anyhow::anyhow!("{}", tr("Nothing to sew yet")))?;
+                                .ok_or_else(|| anyhow::anyhow!("{}", tr("Increase the outline margin.")))?;
                             let mut layout = protocol::Layout::as_placed(area);
                             layout.frame = frame;
                             let uuid = new_uuid();
                             let (state, err) = s.state()?;
+                            s.note(format!("outline: before upload {state:?}, code {err:02x}"));
                             anyhow::ensure!(matches!(state, Status::Idle | Status::MaskTraceComplete)
-                                && err == protocol::NO_ERROR && s.checked_pattern_uuid()? == replace,
-                                "{}", tr("Check the machine before sending the outline."));
-                            s.upload(&pen, layout, uuid, |_| {})?;
+                                && err == protocol::NO_ERROR,
+                                "{} ({state:?}, 0x{err:02X})", tr("PP1 is not ready. Nothing was sent."));
+                            let loaded = s.checked_pattern_uuid()?;
+                            if loaded != replace {
+                                update(&mut |snap| snap.uuid = loaded);
+                                anyhow::bail!("{}", tr("The loaded pattern changed. Nothing was sent."));
+                            }
+                            s.note(format!("outline: sending {} PEN records", pen.stitches));
+                            flush_events(s);
+                            s.upload(&pen, layout, uuid, |fraction| {
+                                update(&mut |snap| snap.upload = Some(fraction));
+                            })?;
+                            s.note("outline: upload acknowledged, waiting for the PP1 to register the pattern");
                             update(&mut |snap| {
                                 snap.uuid = Some(uuid);
                                 snap.outline_id = Some(uuid);
-                                snap.status = None;
+                                snap.upload = None;
+                                snap.doing = Some(tr("Checking trial status on the machine…"));
                                 snap.pattern = None;
                                 snap.progress = None;
                             });
-                            anyhow::ensure!(s.checked_pattern_uuid()? == Some(uuid),
-                                "{}", tr("Check the machine before sending the outline."));
-                            let (ready, code) = s.state()?;
-                            anyhow::ensure!(ready == Status::Idle && code == protocol::NO_ERROR,
-                                "{}", tr("Check the machine before sending the outline."));
+                            // PP1 can still report the previous pattern immediately after upload.
+                            // Retry reads only. Never overwrite another job or retry a motion.
+                            let deadline = Instant::now() + Duration::from_secs(5);
+                            loop {
+                                std::thread::sleep(Duration::from_millis(250));
+                                let current = s.checked_pattern_uuid()?;
+                                let (ready, code) = s.state()?;
+                                let matched = current == Some(uuid);
+                                s.note(format!("outline: stored={} matched={matched} status={ready:?} error={code:02x}", current.is_some()));
+                                anyhow::ensure!(code == protocol::NO_ERROR
+                                    && matches!(ready, Status::Idle | Status::ReceivingData | Status::MaskTraceComplete),
+                                    "{} ({ready:?}, 0x{code:02X})", tr("Outline sent. PP1 is not ready for a trial."));
+                                if matched && ready == Status::Idle {
+                                    break;
+                                }
+                                if Instant::now() >= deadline {
+                                    update(&mut |snap| snap.uuid = current);
+                                    anyhow::ensure!(matched, "{}", tr("PP1 did not confirm the new outline. No trial requested."));
+                                    anyhow::bail!("{} ({ready:?})", tr("Outline sent. PP1 is not ready for a trial."));
+                                }
+                            }
+                            s.note("outline: verified, requesting MASK_TRACE once");
+                            flush_events(s);
                             s.outline_mask_trace()?;
                             update(&mut |snap| snap.outline_pending = Some(Instant::now()));
                             Ok(())
                         })();
+                        if let Err(e) = &result {
+                            s.note(format!("outline failed: {e:#}"));
+                        }
+                        flush_events(s);
                         (trc("task", "Starting the trial run"), result)
                     }
                     Cmd::Trace => (trc("task", "Starting the trial run"), s.mask_trace()),
+                    Cmd::Sew if shared.lock().unwrap().outline_id.is_some() => {
+                        (trc("task", "Starting"), Err(anyhow::anyhow!("{}", tr("Send the design"))))
+                    }
                     Cmd::Sew => {
                         rolled_for = None;
                         (trc("task", "Starting"), s.start_sewing())
@@ -673,7 +711,7 @@ fn worker(rx: Receiver<Cmd>, shared: Arc<Mutex<Snapshot>>, ctx: eframe::egui::Co
                 // Only clear our own temporary pattern, after the device reports completion.
                 // Keep the result visible in the small panel even after PP1 returns to Idle.
                 if st == Status::MaskTraceComplete && err == protocol::NO_ERROR
-                    && let Some(id) = have.outline_id && !have.outline_done
+                    && let Some(id) = have.outline_id && !have.outline_done && have.problem.is_none()
                 {
                     let result = (|| -> anyhow::Result<()> {
                         anyhow::ensure!(s.checked_pattern_uuid()? == Some(id)

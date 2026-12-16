@@ -449,30 +449,32 @@ pub fn decode(bytes: &[u8]) -> Vec<(i32, i32, u16, u16)> {
         .collect()
 }
 
-/// Temporary bounds for the native PP1 trial. No stitch, tie or trim records.
-/// This stream is never passed to START_SEWING.
+/// Use the normal PEN encoder so the PP1 sees a nonempty pattern even
+/// when it ignores feed records. This pattern is only for MASK_TRACE.
 pub fn outline_only(bounds: (i32, i32, i32, i32)) -> Option<PenData> {
     let (l, t, r, b) = bounds;
     if l < -500 || t < -500 || r > 500 || b > 500 || l >= r || t >= b {
         return None;
     }
     let corners = [(l, b), (l, t), (r, t), (r, b), (l, b)];
-    let mut bytes = Vec::new();
-    push(&mut bytes, l, b, 0, FEED);
-    for (edge, pair) in corners.windows(2).enumerate() {
+    let mut points = Vec::new();
+    for pair in corners.windows(2) {
         let ((x, y), (x1, y1)) = (pair[0], pair[1]);
-        let n = ((x1 - x).abs() + (y1 - y).abs() + 49) / 50;
-        for i in 1..=n {
-            let end = if edge == 3 && i == n { DATA_END } else { 0 };
-            push(&mut bytes, x + (x1-x)*i/n, y + (y1-y)*i/n, end, FEED);
+        let n = ((x1 - x).abs() + (y1 - y).abs() + 29) / 30;
+        for i in 0..n {
+            points.push(InStitch {
+                x: f64::from(x + (x1 - x) * i / n),
+                y: f64::from(y + (y1 - y) * i / n),
+                cmd: 0,
+                color: 0,
+            });
         }
     }
-    let stitches = bytes.len() / 4;
-    Some(PenData {
-        bytes, bounds, stitches,
-        design_at: vec![0; stitches],
-        blocks: vec![PenBlock { start: 0, end: stitches, block: 0 }],
-    })
+    points.push(InStitch { x: l.into(), y: b.into(), cmd: END, color: 0 });
+    let pen = encode_stitches(&points);
+    // Include any lock records in this check. Reject a tiny outline if they
+    // would reach outside its rectangle, even inside the physical frame.
+    (needle_extent(&pen.bytes) == Some(bounds)).then_some(pen)
 }
 
 /// The box (min_x, min_y, max_x, max_y, units) the needle reaches in a
