@@ -13733,3 +13733,11 @@ msgstr "Replace pattern with outline"
 #: src/studio/sew.rs
 msgid "Send outline only"
 msgstr "Send outline only"
+
+#: src/studio/sew.rs
+msgid "Checking trial status on the machine…"
+msgstr "Checking trial status on the machine…"
+
+#: src/studio/sew.rs
+msgid "The PP1 did not confirm the trial. Check the machine before trying again."
+msgstr "The PP1 did not confirm the trial. Check the machine before trying again."

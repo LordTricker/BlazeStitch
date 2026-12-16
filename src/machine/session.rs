@@ -366,9 +366,17 @@ impl Session {
     /// Never replay a physical trial when its acknowledgement is lost.
     pub fn outline_mask_trace(&mut self) -> Result<()> {
         self.tell(cmd::MACHINE_SETTING_INFO, &[])?;
-        let response = self.request_once(cmd::MASK_TRACE, &[0x00])?;
-        if response[2] != 0 {
-            bail!("MASK_TRACE: 0x{:02x}", response[2]);
+        // The PP1 can return an empty characteristic after a successful write.
+        // Never repeat this command. Subsequent reads of MACHINE_STATE decide.
+        match self.link.request(cmd::MASK_TRACE, &[0x00]) {
+            Ok(r) if r.starts_with(&cmd::MASK_TRACE.to_be_bytes()) && r.len() >= 3 => {
+                self.note(format!("outline MASK_TRACE reply 0x{:02x}", r[2]));
+                if r[2] != 0 {
+                    bail!("MASK_TRACE: 0x{:02x}", r[2]);
+                }
+            }
+            Ok(r) => self.note(format!("outline MASK_TRACE unconfirmed ({} bytes), checking state", r.len())),
+            Err(e) => self.note(format!("outline MASK_TRACE link error: {e:#}, checking state")),
         }
         Ok(())
     }

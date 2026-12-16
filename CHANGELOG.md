@@ -13,6 +13,9 @@ see [docs/hardware-status.md](docs/hardware-status.md).
 
 ### Workspace and Skitch
 
+- A missing PP1 trial acknowledgement now triggers status polling without
+  repeating the motion command. An idle machine times out after eight seconds.
+
 - Experimental PP1 outline trial. The dedicated Bluetooth action sends only
   the preview rectangle and requests the native trial. It never requests sewing.
   The PP1 may reject the temporary pattern or travel the entire hoop.

@@ -544,6 +544,11 @@ impl Studio {
         let pending = self.machine.outline_connecting.is_some_and(|(a, f, since)|
             a == area && f == frame && since.elapsed().as_secs() < 30);
         if !pending { self.machine.outline_connecting = None; }
+        if s.link == Link::Connected && s.outline_pending.is_some() {
+            ui.spinner();
+            caption(ui, tr("Checking trial status on the machine…"));
+            return;
+        }
         if s.link == Link::Searching || (s.link == Link::Connected && s.status.is_none()) {
             caption(ui, &headline(&s));
             if pending && ui.button(tr("Cancel")).clicked() {
@@ -563,6 +568,10 @@ impl Studio {
                 self.machine.connect(false, &ctx);
             }
             return;
+        }
+        if s.outline_failed {
+            ui.colored_label(pal_ui(ui).warning,
+                tr("The PP1 did not confirm the trial. Check the machine before trying again."));
         }
         if let Some(reason) = &s.problem {
             ui.colored_label(pal_ui(ui).error, reason);

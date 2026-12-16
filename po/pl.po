@@ -13169,3 +13169,11 @@ msgstr "Zastąp wzór obrysem"
 #: src/studio/sew.rs
 msgid "Send outline only"
 msgstr "Wyślij tylko obrys"
+
+#: src/studio/sew.rs
+msgid "Checking trial status on the machine…"
+msgstr "Sprawdzam stan próby na hafciarce…"
+
+#: src/studio/sew.rs
+msgid "The PP1 did not confirm the trial. Check the machine before trying again."
+msgstr "PP1 nie potwierdziła próby. Przed ponowieniem sprawdź stan hafciarki."
