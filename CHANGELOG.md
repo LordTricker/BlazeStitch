@@ -13,6 +13,9 @@ see [docs/hardware-status.md](docs/hardware-status.md).
 
 ### Workspace and Skitch
 
+- A matching PP1 upload can proceed to a trial from Idle or MaskTraceComplete.
+  A previous completion cannot finish a fresh request or remove its pattern.
+
 - Encode the temporary rectangle as a standard PEN pattern for the native
   trial only. Check the stored pattern and readiness for up to five seconds,
   log each stage and distinguish transfer failures from trial failures.

@@ -44,6 +44,9 @@ pub struct Snapshot {
     pub outline_done: bool,
     pub outline_pending: Option<Instant>,
     pub outline_failed: bool,
+    // PP1 can keep reporting the previous completion across an upload.
+    // Only a new waiting/running state arms cleanup for this request.
+    outline_started: bool,
     pub info: Option<MachineInfo>,
     /// Stitches since the last service, and ever.
     pub counts: Option<(u32, u32)>,
@@ -75,6 +78,7 @@ impl Default for Snapshot {
             outline_done: false,
             outline_pending: None,
             outline_failed: false,
+            outline_started: false,
             info: None,
             counts: None,
             status: None,
@@ -228,6 +232,7 @@ impl Machine {
             s.problem = None;
             s.outline_done = false;
             s.outline_failed = false;
+            s.outline_started = false;
         }
         self.ask(Cmd::Outline { area, frame, replace }, ctx);
     }
@@ -525,6 +530,7 @@ fn worker(rx: Receiver<Cmd>, shared: Arc<Mutex<Snapshot>>, ctx: eframe::egui::Co
                         update(&mut |snap| {
                             snap.doing = Some(trc("task", "Sending"));
                             snap.upload = Some(0.0);
+                            snap.outline_started = false;
                             snap.outline_id = None;
                             snap.outline_done = false;
                             snap.outline_pending = None;
@@ -608,7 +614,9 @@ fn worker(rx: Receiver<Cmd>, shared: Arc<Mutex<Snapshot>>, ctx: eframe::egui::Co
                                 anyhow::ensure!(code == protocol::NO_ERROR
                                     && matches!(ready, Status::Idle | Status::ReceivingData | Status::MaskTraceComplete),
                                     "{} ({ready:?}, 0x{code:02X})", tr("Outline sent. PP1 is not ready for a trial."));
-                                if matched && ready == Status::Idle {
+                                // Just like Trial Again, MASK_TRACE is allowed from either
+                                // state. PP1 may never return to Idle after a previous trial.
+                                if matched && matches!(ready, Status::Idle | Status::MaskTraceComplete) {
                                     break;
                                 }
                                 if Instant::now() >= deadline {
@@ -690,29 +698,29 @@ fn worker(rx: Receiver<Cmd>, shared: Arc<Mutex<Snapshot>>, ctx: eframe::egui::Co
                 } else {
                     have.uuid
                 };
-                if let Some(since) = have.outline_pending {
-                    let confirmed = matches!(st, Status::WaitingForMaskTrace
-                        | Status::MaskTracing | Status::MaskTraceComplete);
-                    let timeout = since.elapsed() >= Duration::from_secs(8);
-                    if confirmed || timeout || err != protocol::NO_ERROR || st != Status::Idle {
-                        s.note(format!("outline status {st:?}, error 0x{err:02x}, after {:.1}s", since.elapsed().as_secs_f32()));
+                if have.outline_id.is_some() && (have.outline_pending.is_some() || have.outline_failed) {
+                    let active = matches!(st, Status::WaitingForMaskTrace | Status::MaskTracing);
+                    let timed_out = have.outline_pending.is_some_and(|t| t.elapsed() >= Duration::from_secs(8));
+                    let unexpected = !active && !matches!(st, Status::Idle | Status::MaskTraceComplete);
+                    if active || timed_out || (have.outline_pending.is_some() &&
+                        (unexpected || err != protocol::NO_ERROR))
+                    {
+                        s.note(format!("outline: status {st:?}, error {err:02x}, active={active}, timeout={timed_out}"));
                         update(&mut |snap| {
                             snap.outline_pending = None;
                             snap.status = Some(st);
                             snap.error = err;
-                            snap.outline_failed = !confirmed && err == protocol::NO_ERROR;
+                            snap.outline_started = active && err == protocol::NO_ERROR;
+                            snap.outline_failed = !active && err == protocol::NO_ERROR;
                         });
                     }
-                } else if have.outline_failed && matches!(st, Status::WaitingForMaskTrace
-                    | Status::MaskTracing | Status::MaskTraceComplete)
-                {
-                    update(&mut |snap| snap.outline_failed = false);
                 }
-                // Only clear our own temporary pattern, after the device reports completion.
-                // Keep the result visible in the small panel even after PP1 returns to Idle.
+                // A stale 0x22 alone must never remove the uploaded pattern.
                 if st == Status::MaskTraceComplete && err == protocol::NO_ERROR
-                    && let Some(id) = have.outline_id && !have.outline_done && have.problem.is_none()
+                    && have.outline_started && !have.outline_done && have.problem.is_none()
+                    && let Some(id) = have.outline_id
                 {
+                    s.note("outline: completion after a new trial");
                     let result = (|| -> anyhow::Result<()> {
                         anyhow::ensure!(s.checked_pattern_uuid()? == Some(id)
                             && s.state()? == (Status::MaskTraceComplete, protocol::NO_ERROR),
@@ -721,6 +729,7 @@ fn worker(rx: Receiver<Cmd>, shared: Arc<Mutex<Snapshot>>, ctx: eframe::egui::Co
                     })();
                     update(&mut |snap| {
                         snap.outline_done = true;
+                        snap.outline_started = false;
                         snap.outline_pending = None;
                         snap.outline_failed = false;
                         if let Err(e) = &result {
