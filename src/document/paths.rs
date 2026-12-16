@@ -1233,6 +1233,42 @@ impl Document {
         s.params = params;
     }
 
+    /// Append one independent stroke following the combined selection.
+    pub fn stitch_border(&mut self, indices: &[usize], kind: Kind, width: f64,
+                         passes: u32, distance: f64, color: [u8; 3], holes: bool) -> Result<()> {
+        if indices.is_empty() || indices.iter().any(|&i| i >= self.shapes.len())
+            || !matches!(kind, Kind::Run | Kind::Satin | Kind::Blanket)
+            || !(0.0..=20.0).contains(&distance) || !(0.6..=10.0).contains(&width) {
+            bail!("invalid border selection or dimensions");
+        }
+        let areas: Vec<_> = indices.iter().map(|&i| self.area(i)).collect();
+        let boundary = boolean::union(&areas);
+        let mut rings = boolean::offset(&boundary, FillRule::EvenOdd, distance * 10.0);
+        if !holes {
+            rings = boolean::parts(&rings, FillRule::EvenOdd).into_iter()
+                .filter_map(|part| part.into_iter().next()).collect();
+        }
+        let path = bezier::from_rings(&rings, RESULT_TOL);
+        if path.is_empty() {
+            bail!("empty border");
+        }
+        let mut next = self.clone();
+        next.sync()?;
+        let mm = if kind == Kind::Run { 0.25 } else { width };
+        let paint = format!(r#"fill="none" stroke="black" stroke-width="{mm}" stroke-linejoin="round""#);
+        let id = next.insert_shape_painted(&path, None, "border", &paint)?;
+        let params = crate::params::Params {
+            kind: Some(kind),
+            repeats: (kind == Kind::Run).then_some(passes.clamp(1, 9)),
+            ..Default::default()
+        };
+        next.finish_new(&id, color, params)?;
+        next.rev = super::next_rev();
+        next.plan_rev = next.rev;
+        *self = next;
+        Ok(())
+    }
+
     /// Grow shape `index`'s own outline outward by `d` units all round
     /// (inward, negative): the shape itself, where [`Document::offset_path`]
     /// makes a new one. A satin too thin is widened this way. Not text,

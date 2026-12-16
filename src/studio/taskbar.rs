@@ -190,6 +190,7 @@ impl Studio {
         if single.is_some() {
             top.push(action("edit-points", Icon::Direct, tr("Edit Points"), Some(tr("Edit points (Direct Selection, A)"))));
         }
+        top.push(action("stitch-border", Icon::Stitch, tr("Create Border"), Some(tr("Create Border"))));
         top.push(action("round-corners", Icon::RoundCorner, tr("Round Corners"), Some(tr("Round Corners…"))));
         top.push(action("simplify", Icon::Simplify, tr("Simplify"), Some(tr("Simplify… (fewer points, smoother curves)"))));
         // A shape's outline: its button adds one, and then shows the
@@ -389,6 +390,15 @@ impl Studio {
                         self.ws.status = tr("These all have outlines. Select one to set its outline up, or Object › Path › Remove Outline takes them all off.").into();
                     }
                 }
+            }
+            Change::Press("stitch-border") => {
+                self.layout.outline_dialog = Some(crate::layout::OutlineDialog {
+                    border_color: Some([132, 108, 255]),
+                    kind: zigzag::params::Kind::Satin,
+                    width: 1.2,
+                    offset: 0.6,
+                    ..Default::default()
+                });
             }
             Change::Press("remove-outline") => self.remove_outline_selected(),
             Change::Choose("outline-kind", _) | Change::Set("outline-width", _) | Change::Choose("passes", _) => {

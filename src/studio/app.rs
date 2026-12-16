@@ -3385,7 +3385,7 @@ impl Studio {
                 let (c, w, h) = if cfg!(test) {
                     (P::default(), hw, hh)
                 } else {
-                    crate::canvas::hoop_frame_extent(hw, hh)
+                    crate::canvas::hoop_frame_extent(hw, hh, canvas::rim_gaps(hw, hh, &self.prefs.rim_mm))
                 };
                 self.ws.view.fit(into, c, w, h);
             } else {
@@ -3517,6 +3517,7 @@ impl Studio {
             &self.hoop_label_shown(),
             over,
             crate::cloth_view::Ground::of(&self.ed.doc.settings),
+            canvas::rim_gaps(hw, hh, &self.prefs.rim_mm),
         );
         if self.ws.view_tools.grid {
             let view = self.ws.view;

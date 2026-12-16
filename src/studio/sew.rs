@@ -644,6 +644,34 @@ impl Studio {
             .open(&mut open)
             .show(ctx, |ui| {
                 ui.set_width(226.);
+                let (w, h) = self.hoop_dims();
+                if w == h && (w == 70.0 || w == 100.0) {
+                    let slot = usize::from(w == 100.0);
+                    ui.collapsing(tr("Hoop dimensions"), |ui| {
+                        ui.label(format!("{} ? {} mm", w, h));
+                        caption(ui, tr("Measure from the field to the inner rim in mm. Display only."));
+                        if self.prefs.rim_mm[slot].is_none() {
+                            caption(ui, tr("Illustrative gap of 5 mm. Enter your measurements."));
+                        }
+                        let mut gaps = crate::canvas::rim_gaps(w, h, &self.prefs.rim_mm);
+                        let mut changed = false;
+                        egui::Grid::new("rim-measurements").show(ui, |ui| {
+                            for (label, gap) in [tr("Left"), tr("Top"), tr("Right"), tr("Bottom")].into_iter().zip(&mut gaps) {
+                                ui.label(label);
+                                changed |= ui.add(egui::DragValue::new(gap).range(0.0..=40.0).speed(0.1).suffix(" mm")).changed();
+                                ui.end_row();
+                            }
+                        });
+                        if changed {
+                            self.prefs.rim_mm[slot] = Some(gaps);
+                            self.prefs.save();
+                        }
+                        if ui.button(tr("Reset")).clicked() {
+                            self.prefs.rim_mm[slot] = None;
+                            self.prefs.save();
+                        }
+                    });
+                }
                 if bounds.is_empty() {
                     caption(ui, tr("Nothing to sew yet"));
                     return;

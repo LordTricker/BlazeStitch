@@ -1,4 +1,4 @@
-<img src="packaging/macos/AppIcon-dark.png" alt="BlazeStitch app icon: a flame outlined in running stitches" width="160" height="160">
+<img src="packaging/macos/AppIcon-dark.png" alt="BlazeStitch app icon: embroidered BS monogram" width="160" height="160">
 
 # BlazeStitch
 
@@ -24,10 +24,12 @@ alongside you. It is written in Rust.
 
 | Area | BlazeStitch |
 |---|---|
-| Name, logo, colours | Own name, a flame outlined in running stitches, ember-orange accent |
+| Name, logo, colours | Embroidered BS monogram and violet BlazeCode palette |
 | Identifiers | `pl.blazecode.blazestitch`, `blazestitch://` links, own settings folder (`%APPDATA%\BlazeStitch`), own installer ID. Installs next to ZigZag without touching it |
 | Updates | Looks at **this repository's** GitHub Releases (release builds only), never at ZigZag's |
 | Online services | None. The sharing, accounts, Cloud Designs and font catalogue of zigzag.diy are not used |
+| Create Border | Select objects and use the stitch icon to add a separate running, satin or blanket stitch layer around their combined edges. |
+| PP1 hoop display | Outline > Hoop dimensions stores four measured rim gaps per size. The initial 5 mm gap is illustrative. |
 | Brother Skitch trial run | **Design Area** previews bounds with a 0-5 mm margin. **Whole Hoop** requests a physical trial. |
 | Brother Skitch Bluetooth | Replies are matched to their commands, silent commands are retried, the link reconnects, and a log is kept |
 | Releases | Windows x64 builds from GitHub Actions |
@@ -38,11 +40,11 @@ and in [docs/hardware-status.md](docs/hardware-status.md).
 ## Hardware verification status
 
 Keep the full hoop clear for all trials. The observed full-hoop motion
-used the original trial command. The new standalone command is unverified.
+used the original trial command. A PP1 user confirmed the standalone bounded command on their machine.
 
 | Feature | Status |
 |---|---|
-| **Standalone Outline** | Experimental bounded trial (0x0710), unverified on hardware. |
+| **Standalone Outline** | Bounded trial (0x0710) confirmed by one PP1 user. |
 | **Design Area** | Screen preview only. The PP1 traced the full hoop in a user test. |
 | Trial run **Whole Hoop** | Same command as before; behaviour as in ZigZag |
 | Bluetooth retries, reply matching, reconnect, log | **Unverified** on hardware |

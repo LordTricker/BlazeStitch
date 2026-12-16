@@ -151,6 +151,8 @@ pub struct Prefs {
     pub teach_cuts: bool,
     /// The grid spacing, in mm (View › Grid Spacing): 0 follows the zoom.
     pub grid_mm: f64,
+    /// Visual only. Left, top, right, bottom from field to inner rim, per PP1 hoop.
+    pub rim_mm: [Option<[f64; 4]>; 2],
     /// Keep each document's chats with the agent on this computer (see
     /// `history`).
     pub agent_history: bool,
@@ -241,6 +243,7 @@ impl Default for Prefs {
             teach_shape: crate::teach::Shape::Window,
             teach_cuts: true,
             grid_mm: 0.0,
+            rim_mm: [None; 2],
             agent_history: true,
             exports_folder: None,
             export_folder: None,
@@ -483,6 +486,9 @@ impl Prefs {
         if let Some(s) = v["teach_shape"].as_str().and_then(crate::teach::Shape::from_key) {
             p.teach_shape = s;
         }
+        if let Ok(gaps) = serde_json::from_value::<[Option<[f64; 4]>; 2]>(v["rim_mm"].clone()) {
+            p.rim_mm = gaps.map(|row| row.filter(|g| g.iter().all(|v| (0.0..=40.0).contains(v))));
+        }
         if let Some(mm) = v["grid_mm"].as_f64().filter(|mm| mm.is_finite() && (0.0..=100.0).contains(mm)) {
             p.grid_mm = mm;
         }
@@ -572,6 +578,7 @@ impl Prefs {
             "teach_shape": self.teach_shape.key(),
             "teach_cuts": self.teach_cuts,
             "grid_mm": self.grid_mm,
+            "rim_mm": self.rim_mm,
             "agent_history": self.agent_history,
             "exports_folder": self.exports_folder,
             "export_folder": self.export_folder,

@@ -180,7 +180,7 @@ impl Default for Look {
     fn default() -> Self {
         Look {
             desk: Color32::from_gray(232),
-            accent: Color32::from_rgb(255, 128, 48),
+            accent: Color32::from_rgb(132, 108, 255),
             error: Color32::from_rgb(255, 59, 48),
             secondary: Color32::from_gray(110),
             toolbar: Color32::from_gray(246),

@@ -603,15 +603,24 @@ pub fn draw_outline(painter: &egui::Painter, rect: Rect, view: &View, shape: &Sh
 #[allow(unused_imports)]
 pub use zigzag::editor::hit::{dist_to_polyline, hit_test, hit_test_where, is_two_rails, outline_hit_where};
 
+pub fn rim_gaps(w: f64, h: f64, values: &[Option<[f64; 4]>; 2]) -> [f64; 4] {
+    if w == h && (w == 70.0 || w == 100.0) {
+        // Schematic spacing until the user supplies physical measurements.
+        values[usize::from(w == 100.0)].unwrap_or([5.0; 4])
+    } else {
+        [0.0; 4]
+    }
+}
+
 /// What the hoop's frame takes up (see `hoop_frame`): the centre of the
 /// ring and mounting plate together, in design units from the field's centre,
 /// and their width and height in mm. For fitting the view to the hoop.
-pub fn hoop_frame_extent(w_mm: f64, h_mm: f64) -> (P, f64, f64) {
+pub fn hoop_frame_extent(w_mm: f64, h_mm: f64, [l, t_gap, r, b]: [f64; 4]) -> (P, f64, f64) {
     // (The plate is on the design's lower side in either view.)
     let t = (w_mm.min(h_mm) * 0.16).max(6.0);
-    let (ow, oh) = (w_mm + 2.0 * t, h_mm + 2.0 * t);
+    let (ow, oh) = (w_mm + l + r + 2.0 * t, h_mm + t_gap + b + 2.0 * t);
     let plate = ow * 0.26;
-    (P::new(0.0, plate * 10.0 / 2.0), ow, oh + plate)
+    (P::new((r - l) * 5.0, (plate + b - t_gap) * 5.0), ow, oh + plate)
 }
 
 /// The hoop's frame as it's put in the machine, drawn round the sewing
@@ -732,29 +741,37 @@ pub fn draw_hoop(
     label: &str,
     over: bool,
     cloth: crate::cloth_view::Ground,
+    gaps: [f64; 4],
 ) {
     let p = crate::theme::pal(painter.ctx());
     let a = view.to_screen(rect, P::new(-w_mm * 5.0, -h_mm * 5.0));
     let b = view.to_screen(rect, P::new(w_mm * 5.0, h_mm * 5.0));
     let r = Rect::from_two_pos(a, b);
     let radius = (8.0 * view.scale / 8.0).clamp(4.0, 24.0);
-    let frame = hoop_frame(painter, rect, view, r, w_mm, h_mm, p.dark, view.flip);
+    let [left, top, right, bottom] = gaps;
+    let opening = Rect::from_two_pos(
+        view.to_screen(rect, P::new(-w_mm * 5.0 - left * 10.0, -h_mm * 5.0 - top * 10.0)),
+        view.to_screen(rect, P::new(w_mm * 5.0 + right * 10.0, h_mm * 5.0 + bottom * 10.0)),
+    );
+    let frame = hoop_frame(painter, rect, view, opening, w_mm, h_mm, p.dark, view.flip);
     let shadow = egui::Shadow {
         offset: [0, 4],
         blur: 18,
         spread: 0,
         color: Color32::from_black_alpha(if p.dark { 120 } else { 40 }),
     };
-    painter.add(shadow.as_shape(r, radius));
-    crate::cloth_view::fill(painter, r, radius, rect, view, cloth);
+    painter.add(shadow.as_shape(opening, radius));
+    crate::cloth_view::fill(painter, opening, radius, rect, view, cloth);
     let edge = if over {
         p.error
+    } else if gaps != [0.0; 4] {
+        Color32::from_rgb(99, 73, 211)
     } else {
         Color32::from_black_alpha(if p.dark { 90 } else { 45 })
     };
     painter.rect_stroke(
         r,
-        radius,
+        if gaps == [0.0; 4] { radius } else { 0.0 },
         Stroke::new(if over { 2.0 } else { 1.0 }, edge),
         egui::StrokeKind::Outside,
     );

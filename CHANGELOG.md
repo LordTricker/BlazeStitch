@@ -13,9 +13,14 @@ see [docs/hardware-status.md](docs/hardware-status.md).
 
 ### Workspace and Skitch
 
+- Create Border adds a separate stroke around the combined selection with thread
+  colour, stitch type, width or passes, distance and optional inner contours.
+- Show the embroidery field separately from the PP1 rim. Store visual measurements
+  for each side in Outline > Hoop dimensions. Machine coordinates stay unchanged.
+
 - The standalone Bluetooth outline now requests a bounded trial (0x0710)
-  with the rectangle and centre from the uploaded layout. Hardware support
-  is unverified. Regular trials and thread cutting settings are unchanged.
+  with the rectangle and centre from the uploaded layout. One PP1 user
+  confirmed the bounded trial. Regular trials and thread cutting settings are unchanged.
 
 - A matching PP1 upload can proceed to a trial from Idle or MaskTraceComplete.
   A previous completion cannot finish a fresh request or remove its pattern.
@@ -97,8 +102,7 @@ all fixed in code and *unverified* on hardware:
 
 ### Identity and independence
 
-- New name, icon (a flame outlined in running stitches), ember-orange accent and warm
-  neutrals. ZigZag's icon, wordmark, intro video and end-card clips are not used; the
+- New name, embroidered BS monogram and violet BlazeCode palette. ZigZag's icon, wordmark, intro video and end-card clips are not used; the
   promotional media was removed.
 - Own identifiers: `pl.blazecode.blazestitch` (bundle and Linux app id), `blazestitch://`
   links, settings folder `BlazeStitch`, installer ID, `blazestitch`, `blazestitch-studio`

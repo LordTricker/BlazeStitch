@@ -13197,3 +13197,30 @@ msgstr "Wysłano obrys. PP1 nie jest gotowa do próby."
 #: src/studio/machine.rs
 msgid "PP1 did not confirm the new outline. No trial requested."
 msgstr "PP1 nie potwierdziła zapisu obrysu. Nie wysłano polecenia próby."
+
+msgid "Create Border"
+msgstr "Utwórz ramkę"
+
+msgid "Include inner contours"
+msgstr "Obszyj także wewnętrzne kontury"
+
+msgid "Border added"
+msgstr "Dodano ramkę"
+
+msgid "The border follows the selection as a separate layer. Distance is measured to the stitch line."
+msgstr "Ramka powstanie na osobnej warstwie. Odległość mierzymy od krawędzi zaznaczenia do osi szwu."
+
+msgid "Hoop dimensions"
+msgstr "Wymiary tamborka"
+
+msgid "Measure from the field to the inner rim in mm. Display only."
+msgstr "Podaj odległości od pola haftu do wewnętrznej krawędzi tamborka. Zmieniają tylko widok."
+
+msgid "Illustrative gap of 5 mm. Enter your measurements."
+msgstr "Przykładowy odstęp wynosi 5 mm. Wpisz swoje pomiary."
+
+msgid "Top"
+msgstr "Góra"
+
+msgid "Bottom"
+msgstr "Dół"

@@ -133,6 +133,8 @@ pub struct CornerDialog {
 /// far it is from the shape.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct OutlineDialog {
+    pub border_color: Option<[u8; 3]>,
+    pub holes: bool,
     pub kind: zigzag::params::Kind,
     /// Running stitch: how many times it goes over its line (1 to 9).
     pub passes: u32,
@@ -145,6 +147,8 @@ pub struct OutlineDialog {
 impl Default for OutlineDialog {
     fn default() -> Self {
         OutlineDialog {
+            border_color: None,
+            holes: false,
             kind: zigzag::params::Kind::Run,
             passes: 1,
             width: zigzag::params::defaults::OUTLINE_SATIN_WIDTH,
@@ -1140,7 +1144,9 @@ impl Studio {
         };
         let mut open = true;
         let (mut ok, mut cancel) = (false, false);
-        let window = egui::Window::new(tr("Add Outline"))
+        let border = d.border_color.is_some();
+        let title = if border { tr("Create Border") } else { tr("Add Outline") };
+        let window = egui::Window::new(title)
             .id(egui::Id::unique("add-outline"))
             .title_frame(crate::theme::title_frame(ctx))
             .open(&mut open)
@@ -1161,6 +1167,12 @@ impl Studio {
                             ],
                         );
                     });
+                    if let Some(rgb) = &mut d.border_color {
+                        f.row(tr("Thread color"), |ui, _| {
+                            ui.color_edit_button_srgb(rgb);
+                            ui.label(format!("#{:02X}{:02X}{:02X}", rgb[0], rgb[1], rgb[2]));
+                        });
+                    }
                     if d.kind == Kind::Run {
                         f.row(tr("Passes"), |ui, l| {
                             let mut p = d.passes as f64;
@@ -1176,18 +1188,23 @@ impl Studio {
                         });
                     }
                     f.row(tr("Distance"), |ui, l| {
-                        ui.add(crate::units::drag_mm(&mut d.offset, -20.0..=20.0, 0.1))
+                        ui.add(crate::units::drag_mm(&mut d.offset, (if border { 0.0 } else { -20.0 })..=20.0, 0.1))
                             .labelled_by(l);
                     });
                 });
                 crate::theme::caption(
                     ui,
-                    if d.offset.abs() < 0.05 {
+                    if border {
+                        tr("The border follows the selection as a separate layer. Distance is measured to the stitch line.")
+                    } else if d.offset.abs() < 0.05 {
                         tr("The outline follows the edge of each selected shape.")
                     } else {
                         tr("The outline goes round a new line this far outside each shape (inside, if negative). That line isn't sewn.")
                     },
                 );
+                if border {
+                    ui.checkbox(&mut d.holes, tr("Include inner contours"));
+                }
                 ui.add_space(crate::theme::space::S);
                 ui.allocate_ui_with_layout(
                     egui::vec2(ui.available_width(), 24.0),
@@ -1195,7 +1212,7 @@ impl Studio {
                     |ui| {
                         let accent = crate::theme::pal_ui(ui).accent;
                         ok = ui
-                            .add(egui::Button::new(egui::RichText::new(tr("OK")).color(egui::Color32::WHITE)).fill(accent))
+                            .add(egui::Button::new(egui::RichText::new(if border { title } else { tr("OK") }).color(egui::Color32::WHITE)).fill(accent))
                             .clicked()
                             || ui.input(|i| i.key_pressed(Key::Enter));
                         cancel = ui.button(tr("Cancel")).clicked() || ui.input(|i| i.key_pressed(Key::Escape));
@@ -1205,7 +1222,15 @@ impl Studio {
         self.layout.outline_dialog = Some(d);
         if ok {
             self.layout.outline_dialog = None;
-            self.add_outline_styled_selected(d);
+            if let Some(color) = d.border_color {
+                let idx = self.sel_indices();
+                match self.structural(|doc| doc.stitch_border(&idx, d.kind, d.width, d.passes, d.offset, color, d.holes)) {
+                    Ok(()) => self.ws.status = tr("Border added").into(),
+                    Err(e) => self.ws.status = tr!("Couldn't add an outline: {error}", error = format!("{e:#}")),
+                }
+            } else {
+                self.add_outline_styled_selected(d);
+            }
         } else if cancel || !open {
             self.layout.outline_dialog = None;
         }

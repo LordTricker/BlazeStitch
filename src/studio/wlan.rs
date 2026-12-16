@@ -2880,7 +2880,7 @@ fn permission_mock(ui: &mut egui::Ui) {
                     Pos2::new(row.left() + CARD_PAD + 13.0, cy),
                     Vec2::splat(22.0),
                 );
-                painter.rect_filled(icon, 5.5, Color32::from_rgb(255, 128, 48));
+                painter.rect_filled(icon, 5.5, Color32::from_rgb(132, 108, 255));
                 for rad in [3.0, 6.5] {
                     painter.circle_stroke(
                         icon.center(),

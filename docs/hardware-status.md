@@ -21,7 +21,19 @@ still produced a full-field trace. Select **Whole Hoop** for a physical trial.
 It does not request motion or replace the pattern. The ruler origin does
 not set the machine's starting position.
 
-## Standalone outline trial (experimental, unverified)
+## PP1 hoop display
+
+Brother specifies a [maximum embroidery area of 100 by 100 mm](https://www.brother-usa.com/home/sewing-embroidery/skitch).
+The [PP1 manual, pp. 15-16](https://scale.coolshop-cdn.com/product-media.coolshop-cdn.com/23S8AN/f22f682-brother-skitch-pp1_en_apr24.pdf#page=17)
+describes hooping and camera alignment. It gives no four rim clearances.
+The screen uses an illustrative 5 mm gap until measurements are entered.
+These measurements only change the rendering. The grid and coordinates refer
+to the embroidery field. The plastic, magnets and mounting plate are schematic.
+
+## Standalone outline trial (confirmed on one PP1)
+
+The operator confirmed the bounded trial after switching to 0x0710.
+The jump-cut setting and exact physical distances were not recorded.
 
 Only the editor's Outline button requests `0x0710`. It reuses the uploaded
 layout's top left, bottom right and centre in signed little-endian pairs
