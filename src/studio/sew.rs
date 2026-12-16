@@ -660,7 +660,14 @@ impl Studio {
         };
         let (row, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 24.), Sense::hover());
         let mut status = row;
-        status.max.x = stepper(ui, row, at, session.steps()).left() - space::S;
+        let can_repeat = matches!(session, Session::Skitch(s) if self.can_repeat_trial(s));
+        let reviewing = can_repeat && self.machine.repeat_trial;
+        let shown = if reviewing { Step::Trace } else { at };
+        let (strip, back) = stepper(ui, row, shown, session.steps(), can_repeat && !reviewing);
+        if back {
+            self.machine.repeat_trial = true;
+        }
+        status.max.x = strip.left() - space::S;
         let mut ui = ui.new_child(egui::UiBuilder::new()
             .max_rect(status)
             .layout(egui::Layout::left_to_right(egui::Align::Center)));
@@ -1092,7 +1099,33 @@ impl Studio {
         }
     }
 
+    fn can_repeat_trial(&self, s: &Snapshot) -> bool {
+        s.link == Link::Connected && s.status == Some(Status::MaskTraceComplete)
+            && self.machine.ours(s).is_some() && self.at_stitch(s) == 0
+            && s.doing.is_none() && s.upload.is_none() && s.error == protocol::NO_ERROR
+    }
+
     fn skitch_action(&mut self, ui: &mut egui::Ui, s: &Snapshot) {
+        let can_repeat = self.can_repeat_trial(s);
+        if !can_repeat {
+            self.machine.repeat_trial = false;
+        }
+        if self.machine.repeat_trial {
+            // Navigating back never sends a command or changes upload preferences.
+            card(ui, None, |ui| {
+                title(ui, tr("Trial Again"));
+                caption(ui, tr("The needle goes around the outline without sewing, to check where it lands."));
+                let label = format!("{} · {}", tr("Trial Run"), tr("Whole Hoop"));
+                if transport(ui, Icon::Target, &label, true, true).clicked() {
+                    self.machine.ask(Cmd::Trace, ui.ctx());
+                    self.machine.repeat_trial = false;
+                }
+                if ui.button(tr("Cancel")).clicked() {
+                    self.machine.repeat_trial = false;
+                }
+            });
+            return;
+        }
         let ours = self.machine.ours(s).is_some();
         let at = step(s, ours);
         // What went wrong comes first: it's what to sort out on the machine.
@@ -1108,6 +1141,9 @@ impl Studio {
             Step::Send => self.send_card(ui, s),
             Step::Trace | Step::Sew | Step::Done => {
                 self.guide_card(ui, s);
+                if can_repeat && transport(ui, Icon::Target, tr("Trial Again"), true, false).clicked() {
+                    self.machine.repeat_trial = true;
+                }
                 self.controls(ui, s);
             }
         }
@@ -1429,7 +1465,7 @@ impl Studio {
                 if let Some(t) = thread(0) {
                     self.thread_row(ui, &t, &note(0));
                 }
-                caption(ui, tr("Trial again with another area:"));
+                caption(ui, tr("Trial area"));
                 Self::trial_controls(ui, &mut trial);
             }),
             Status::ReadyToSew => card(ui, Some(p.accent), |ui| {
@@ -1575,8 +1611,7 @@ impl Studio {
             _ => tr("Start"),
         };
         let can_trace = self.machine.trial.kind == protocol::TrialKind::WholeHoop
-            && (matches!(st, Status::Idle | Status::MaskTraceComplete)
-                || (st == Status::ReadyToSew && !started));
+            && !busy && (st == Status::Idle || (st == Status::ReadyToSew && !started));
         let can_stop =
             !matches!(st, Status::Sewing | Status::MaskTracing | Status::ReceivingData) && !busy;
         let action = Self::playback_bar(
@@ -2153,7 +2188,8 @@ fn sewn_of(sent: &crate::machine::Sent, k: usize) -> usize {
 }
 
 /// The steps, small: done ones quiet, this one marked, the rest faint.
-fn stepper(ui: &mut egui::Ui, row: Rect, at: Step, steps: &[Step]) -> Rect {
+fn stepper(ui: &mut egui::Ui, row: Rect, at: Step, steps: &[Step], can_repeat: bool) -> (Rect, bool) {
+    let mut back = false;
     let p = pal_ui(ui);
     let here = steps.iter().position(|s| *s == at).unwrap_or(0);
     let font = egui::FontId::proportional(11.0);
@@ -2189,6 +2225,15 @@ fn stepper(ui: &mut egui::Ui, row: Rect, at: Step, steps: &[Step]) -> Rect {
             x += DOT;
         }
         let gw = g.size().x;
+        if can_repeat && steps[k] == Step::Trace {
+            let hit = Rect::from_center_size(Pos2::new(x + gw / 2., y), Vec2::new(gw + 10., 22.));
+            let link = ui.interact(hit, ui.scope_id().with("repeat-trial"), Sense::click())
+                .on_hover_cursor(egui::CursorIcon::PointingHand)
+                .on_hover_text(tr("Trial Again"));
+            link.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, tr("Trial")));
+            ui.painter().hline(x..=x + gw, y + 8., Stroke::new(1., p.accent));
+            back = link.clicked();
+        }
         ui.painter()
             .galley(Pos2::new(x, y - g.size().y / 2.0), g, p.text);
         x += gw;
@@ -2201,7 +2246,7 @@ fn stepper(ui: &mut egui::Ui, row: Rect, at: Step, steps: &[Step]) -> Rect {
             x += GAP;
         }
     }
-    r
+    (r, back)
 }
 
 fn home_card(ui: &mut egui::Ui) {

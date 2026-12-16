@@ -13,6 +13,10 @@ see [docs/hardware-status.md](docs/hardware-status.md).
 
 ### Workspace and Skitch
 
+- Before the first stitch, return to Trial from the Skitch progress bar or
+  choose Trial Again. Confirm Whole Hoop separately to repeat the native
+  trial without sending the design again.
+
 - Design View keeps the original orientation. Embroidery View turns the canvas
   180 degrees with the mounting plate above the field. The lower-left corner
   in Design View is the origin of both rulers. The cursor readout shows X and Y

@@ -10520,10 +10520,6 @@ msgid "Put on the first thread"
 msgstr "Заправте першу нитку"
 
 #: src/studio/sew.rs
-msgid "Trial again with another area:"
-msgstr "Trial again with another area:"
-
-#: src/studio/sew.rs
 msgid "Press Start on the machine"
 msgstr "Натисніть Start на машині"
 

@@ -130,6 +130,8 @@ pub struct Machine {
     pub open: bool,
     /// Do the trial run as soon as the design is on the machine.
     pub trace_first: bool,
+    /// Local navigation only. The device remains at MaskTraceComplete.
+    pub repeat_trial: bool,
     /// Sew it in the middle of the hoop, rather than where it sits in the
     /// studio's hoop.
     pub centered: bool,
@@ -158,6 +160,7 @@ impl Default for Machine {
             follow: true,
             open: false,
             trace_first: true,
+            repeat_trial: false,
             centered: false,
             trial: Default::default(),
             picking: None,
@@ -225,6 +228,7 @@ impl Machine {
             centered: self.centered,
             bounds: design.bounds(),
         });
+        self.repeat_trial = false;
         self.checked = [false; 5];
         self.follow = true;
         {

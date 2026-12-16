@@ -9856,10 +9856,6 @@ msgid "Put on the first thread"
 msgstr "첫 번째 실 끼우기"
 
 #: src/studio/sew.rs
-msgid "Trial again with another area:"
-msgstr "Trial again with another area:"
-
-#: src/studio/sew.rs
 msgid "Press Start on the machine"
 msgstr "자수기의 시작 버튼을 누르십시오"
 

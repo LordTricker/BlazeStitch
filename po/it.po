@@ -9978,10 +9978,6 @@ msgid "Put on the first thread"
 msgstr "Monta il primo filo"
 
 #: src/studio/sew.rs
-msgid "Trial again with another area:"
-msgstr "Trial again with another area:"
-
-#: src/studio/sew.rs
 msgid "Press Start on the machine"
 msgstr "Premi Start sulla macchina"
 

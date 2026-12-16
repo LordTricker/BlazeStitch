@@ -9976,10 +9976,6 @@ msgid "Put on the first thread"
 msgstr "Fädle das erste Garn ein"
 
 #: src/studio/sew.rs
-msgid "Trial again with another area:"
-msgstr "Trial again with another area:"
-
-#: src/studio/sew.rs
 msgid "Press Start on the machine"
 msgstr "Drücke Start an der Maschine"
 

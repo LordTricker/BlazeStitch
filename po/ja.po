@@ -9856,10 +9856,6 @@ msgid "Put on the first thread"
 msgstr "最初の糸をセットしてください"
 
 #: src/studio/sew.rs
-msgid "Trial again with another area:"
-msgstr "Trial again with another area:"
-
-#: src/studio/sew.rs
 msgid "Press Start on the machine"
 msgstr "ミシンのスタートボタンを押してください"
 

@@ -10100,10 +10100,6 @@ msgid "Put on the first thread"
 msgstr "Załóż pierwszą nić"
 
 #: src/studio/sew.rs
-msgid "Trial again with another area:"
-msgstr "Powtórz próbę z innym obszarem:"
-
-#: src/studio/sew.rs
 msgid "Press Start on the machine"
 msgstr "Naciśnij Start na maszynie"
 
@@ -10188,7 +10184,7 @@ msgstr "Przebieg próbny"
 
 #: src/studio/sew.rs
 msgid "Trial Again"
-msgstr "Próba ponownie"
+msgstr "Powtórz próbę"
 
 #: src/studio/sew.rs
 msgid "Needle"
