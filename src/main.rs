@@ -11,7 +11,7 @@ use zigzag::params::FABRICS;
 
 #[derive(Parser)]
 #[command(
-    name = "zigzag",
+    name = "blazestitch",
     version,
     about = "SVG → embroidery (PES, DST, Brother Skitch)"
 )]
