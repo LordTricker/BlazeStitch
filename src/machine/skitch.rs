@@ -32,6 +32,11 @@ const CONNECT_FOR: Duration = Duration::from_secs(28);
 /// well under a second.)
 const REPLY_FOR: Duration = Duration::from_secs(10);
 
+/// How long to wait before each read of a reply, ms: the machine usually
+/// has it ready within 50, and sometimes (just after an upload, or on a
+/// weak link) takes a second.
+const REPLY_POLL_MS: [u64; 7] = [50, 60, 100, 200, 300, 400, 500];
+
 /// How long letting go of it can take.
 const CLOSE_FOR: Duration = Duration::from_secs(3);
 
@@ -169,6 +174,52 @@ impl Skitch {
             .await?;
         sleep(Duration::from_millis(50)).await;
         Ok(self.periph.read(&self.read).await?)
+    }
+
+    /// Write a command and wait for *its* reply. The reply is read, not
+    /// notified, so reading too soon gives the answer to the command before
+    /// (or nothing): the reply characteristic is read again, a little later
+    /// each time, until it starts with the command's own id. What it holds
+    /// at the end is returned whatever it is (a reply a command answers
+    /// without echoing it is still wanted, and the caller checks what it
+    /// needs).
+    async fn exchange(&self, command: u16, payload: &[u8]) -> Result<Vec<u8>> {
+        self.periph
+            .write(
+                &self.write,
+                &protocol::frame(command, payload),
+                WriteType::WithResponse,
+            )
+            .await?;
+        let mut reply = Vec::new();
+        for wait in REPLY_POLL_MS {
+            sleep(Duration::from_millis(wait)).await;
+            reply = self.periph.read(&self.read).await?;
+            if reply.len() >= 2 && reply[..2] == command.to_be_bytes() {
+                break;
+            }
+        }
+        Ok(reply)
+    }
+
+    /// Connect again to the machine this was connected to (the link
+    /// dropped, or went quiet), and find its characteristics again.
+    async fn reconnect(&self) -> Result<()> {
+        if !self.periph.is_connected().await.unwrap_or(false) {
+            self.periph.connect().await?;
+        }
+        self.periph.discover_services().await?;
+        let have = |id: &str| -> Result<()> {
+            let id = Uuid::parse_str(id)?;
+            self.periph
+                .characteristics()
+                .iter()
+                .any(|c| c.uuid == id)
+                .then_some(())
+                .ok_or_else(|| anyhow!("characteristic {id} missing after reconnecting"))
+        };
+        have(protocol::WRITE_CHAR_UUID)?;
+        have(protocol::READ_CHAR_UUID)
     }
 
     /// Read the reply characteristic again, without writing.
@@ -346,8 +397,29 @@ fn reply<T>(
 
 impl super::session::Transport for BleLink {
     fn request(&mut self, command: u16, payload: &[u8]) -> Result<Vec<u8>> {
-        let f = self.skitch.raw(command, payload);
+        let f = self.skitch.exchange(command, payload);
         reply(&self.rt, &mut self.opening, &mut self.silent, f)
+    }
+
+    /// After a command went unanswered, or the link dropped: connect
+    /// again if it's gone, and let go of whatever late reply is waiting,
+    /// so the next command isn't taken for its answer.
+    fn recover(&mut self) -> bool {
+        let skitch = &self.skitch;
+        let ok = self.rt.block_on(async {
+            let connected = matches!(timeout(CLOSE_FOR, skitch.periph.is_connected()).await, Ok(Ok(true)));
+            if connected {
+                let _ = timeout(CLOSE_FOR, skitch.reread()).await;
+                true
+            } else {
+                matches!(timeout(CONNECT_FOR, skitch.reconnect()).await, Ok(Ok(())))
+            }
+        });
+        if ok {
+            self.silent = false;
+            self.opening = None;
+        }
+        ok
     }
 
     fn send(&mut self, command: u16, payload: &[u8]) -> Result<()> {

@@ -469,6 +469,7 @@ impl Studio {
                     problem.as_deref(),
                     &mut self.rehearsal.centered,
                     None,
+                    None,
                 ) {
                     match self.review_zhs() {
                         Ok(f) => {

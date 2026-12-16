@@ -365,6 +365,41 @@ pub fn data_chunks(data: &[u8]) -> Vec<Vec<u8>> {
         .collect()
 }
 
+/// Half the side of the sewing field of each frame, units (0.1 mm): the
+/// 70 mm frame (`frame` 0) and the 100 mm frame (`frame` 1).
+pub const FRAME_HALF: [i32; 2] = [350, 500];
+
+/// The largest margin a trial run can be asked to keep, mm.
+pub const MAX_TRIAL_MARGIN_MM: f32 = 5.0;
+
+/// What the trial run goes around.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum TrialKind {
+    /// The whole sewing field of the frame (what the machine's own trial
+    /// run does when it's told nothing more).
+    WholeHoop,
+    /// The box the needle really reaches: the design as placed, turned and
+    /// sized in the hoop.
+    #[default]
+    DesignArea,
+}
+
+/// A trial run's kind, and how far outside the design it keeps.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct TrialRun {
+    pub kind: TrialKind,
+    /// 0 to [`MAX_TRIAL_MARGIN_MM`].
+    pub margin_mm: f32,
+}
+
+impl TrialRun {
+    /// The margin in units, held to 0..=5 mm (whatever it was set to).
+    pub fn margin_units(self) -> i32 {
+        let m = if self.margin_mm.is_finite() { self.margin_mm } else { 0.0 };
+        (m.clamp(0.0, MAX_TRIAL_MARGIN_MM) * 10.0).round() as i32
+    }
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Layout {
     pub move_x: i16,
@@ -421,6 +456,48 @@ impl Layout {
             ),
             center: ((cx + mx).round() as i16, (cy + my).round() as i16),
         }
+    }
+
+    /// The box a trial run goes round, units from the hoop's center: for
+    /// [`TrialKind::DesignArea`] `extent` (what the needle reaches, in the
+    /// pattern's own coordinates) as this layout places it, plus the margin,
+    /// and never outside the frame's sewing field. For
+    /// [`TrialKind::WholeHoop`], the frame's whole field. `None` with
+    /// nothing to go round.
+    pub fn trial_box(
+        &self,
+        extent: Option<(i32, i32, i32, i32)>,
+        trial: TrialRun,
+    ) -> Option<(i32, i32, i32, i32)> {
+        let half = FRAME_HALF[usize::from(self.frame.min(1))];
+        match trial.kind {
+            TrialKind::WholeHoop => Some((-half, -half, half, half)),
+            TrialKind::DesignArea => {
+                let (l, t, r, b) = extent?;
+                let m = trial.margin_units();
+                let (dx, dy) = (i32::from(self.move_x), i32::from(self.move_y));
+                let c = |v: i32| v.clamp(-half, half);
+                Some((c(l + dx - m), c(t + dy - m), c(r + dx + m), c(b + dy + m)))
+            }
+        }
+    }
+
+    /// This layout with the box a trial run goes round in the corner fields
+    /// the machine is given (the placement, the scale, the frame and the
+    /// center are the sewing's, and stay as they are). A whole-hoop trial
+    /// run sends the layout as it always was.
+    pub fn for_trial(
+        mut self,
+        extent: Option<(i32, i32, i32, i32)>,
+        trial: TrialRun,
+    ) -> Layout {
+        if trial.kind == TrialKind::DesignArea
+            && let Some((l, t, r, b)) = self.trial_box(extent, trial)
+        {
+            self.top_left = (l as i16, t as i16);
+            self.bottom_right = (r as i16, b as i16);
+        }
+        self
     }
 
     pub fn payload(&self) -> [u8; 24] {
@@ -565,6 +642,40 @@ mod tests {
         assert_eq!(chunks[2].len(), 4 + 200 + 1);
         let s: u8 = data[1000..].iter().fold(0u8, |a, &b| a.wrapping_add(b));
         assert_eq!(*chunks[2].last().unwrap(), s);
+    }
+
+    #[test]
+    fn trial_box_follows_the_design_and_stays_in_the_frame() {
+        let a = TrialRun::default();
+        assert_eq!((a.kind, a.margin_units()), (TrialKind::DesignArea, 0));
+        // Centered: moved by (-50, -50), so the box is the design's, moved.
+        let l = Layout::centered((0, 0, 100, 100));
+        assert_eq!(l.trial_box(Some((-5, -5, 105, 100)), a), Some((-55, -55, 55, 50)));
+        // A margin widens it, 5 mm at most (and a mad one is held to that).
+        let m = |mm| TrialRun { margin_mm: mm, ..a };
+        assert_eq!(l.trial_box(Some((0, 0, 100, 100)), m(2.0)), Some((-70, -70, 70, 70)));
+        assert_eq!(m(9.0).margin_units(), 50);
+        assert_eq!(m(-3.0).margin_units(), 0);
+        assert_eq!(m(f32::NAN).margin_units(), 0);
+        // Never past the frame: a design the 70 mm frame just holds.
+        let wide = Layout::centered((-340, -340, 340, 340));
+        assert_eq!(wide.frame, 0);
+        assert_eq!(
+            wide.trial_box(Some((-340, -340, 340, 340)), m(5.0)),
+            Some((-350, -350, 350, 350))
+        );
+        // The whole hoop is the frame's field, whatever the design.
+        let whole = TrialRun { kind: TrialKind::WholeHoop, margin_mm: 3.0 };
+        assert_eq!(l.trial_box(None, whole), Some((-350, -350, 350, 350)));
+        let big = Layout::centered((-400, -400, 400, 400));
+        assert_eq!(big.trial_box(None, whole), Some((-500, -500, 500, 500)));
+        // Nothing to go round.
+        assert_eq!(l.trial_box(None, a), None);
+        // The layout keeps its sewing fields; whole hoop sends it as it was.
+        let t = l.for_trial(Some((0, 0, 100, 100)), m(1.0));
+        assert_eq!((t.move_x, t.frame, t.center), (l.move_x, l.frame, l.center));
+        assert_eq!((t.top_left, t.bottom_right), ((-60, -60), (60, 60)));
+        assert_eq!(l.for_trial(Some((0, 0, 100, 100)), whole), l);
     }
 
     #[test]

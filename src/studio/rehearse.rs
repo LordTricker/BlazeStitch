@@ -581,6 +581,7 @@ impl Studio {
             problem.as_deref(),
             &mut sim.centered,
             Some(&mut sim.trace_first),
+            None,
         ) {
             match self.prepare_rehearsal() {
                 Ok(job) => {

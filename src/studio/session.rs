@@ -1577,6 +1577,7 @@ impl Studio {
             design: std::sync::Arc::new(design),
             uuid,
             centered: v["centered"].as_bool().unwrap_or(false),
+            trial: Default::default(),
         });
         self.machine.follow = true;
         true

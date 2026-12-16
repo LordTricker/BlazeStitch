@@ -717,6 +717,7 @@ impl Studio {
                 &mut self.machine.trace_first,
                 tr("Trial run after sending"),
             ));
+            Self::trial_controls(ui, &mut self.machine.trial);
             ui.add(egui::Checkbox::new(
                 &mut self.machine.auto_show,
                 tr("Show this when the machine needs you"),
@@ -1250,6 +1251,31 @@ impl Studio {
         None
     }
 
+    /// What the trial run goes around, and how far outside it keeps.
+    pub(crate) fn trial_controls(ui: &mut egui::Ui, trial: &mut protocol::TrialRun) {
+        use protocol::TrialKind;
+        crate::theme::segmented(
+            ui,
+            "skitch-trial-kind",
+            &mut trial.kind,
+            &[
+                (TrialKind::DesignArea, tr("Design Area")),
+                (TrialKind::WholeHoop, tr("Whole Hoop")),
+            ],
+        );
+        if trial.kind == TrialKind::DesignArea {
+            ui.add(
+                egui::Slider::new(&mut trial.margin_mm, 0.0..=protocol::MAX_TRIAL_MARGIN_MM)
+                    .step_by(0.5)
+                    .suffix(" mm")
+                    .text(tr("Margin")),
+            )
+            .on_hover_text(tr(
+                "How far outside the design the trial run goes, 0 to 5 mm. It never goes past the frame",
+            ));
+        }
+    }
+
     /// Before sending: the design, the size check, options, Send.
     fn send_card(&mut self, ui: &mut egui::Ui, s: &Snapshot) {
         let problem = self.send_problem(s);
@@ -1259,6 +1285,7 @@ impl Studio {
             problem.as_deref(),
             &mut self.machine.centered,
             Some(&mut self.machine.trace_first),
+            Some(&mut self.machine.trial),
         ) {
             self.send_design(ui.ctx());
         }
@@ -1270,6 +1297,7 @@ impl Studio {
         problem: Option<&str>,
         centered: &mut bool,
         trace_first: Option<&mut bool>,
+        trial: Option<&mut protocol::TrialRun>,
     ) -> bool {
         let p = pal_ui(ui);
         let mut send = false;
@@ -1325,6 +1353,9 @@ impl Studio {
                             "After sending, the needle goes around the design's outline without sewing, so you can check where it lands",
                         ));
                 });
+                if let Some(trial) = trial {
+                    row(ui, tr("Trial area"), &mut |ui| Self::trial_controls(ui, trial));
+                }
             }
             ui.add_space(space::XS);
             ui.add_enabled_ui(problem.is_none(), |ui| {
@@ -1356,6 +1387,25 @@ impl Studio {
         self.machine.send(&self.ed.design, pen, ctx);
         self.keep_sent();
         Ok(())
+    }
+
+    /// The trial run again. The area it goes round is sent with the design,
+    /// so when that was changed since, the design is sent again (and the
+    /// trial run follows it).
+    fn trial_again(&mut self, ctx: &egui::Context) -> Option<Cmd> {
+        if !self.machine.trial_stale() {
+            return Some(Cmd::Trace);
+        }
+        self.plan_now();
+        let sendable = self.plan_problem().or_else(|| self.send_problem(&self.machine.snapshot()));
+        if let Some(reason) = sendable {
+            self.ws.status = reason;
+            return None;
+        }
+        let pen = zigzag::formats::pen::encode(&self.ed.design);
+        self.machine.send_with(&self.ed.design, pen, ctx, true);
+        self.keep_sent();
+        None
     }
 
     /// What the machine is doing and what to do about it.
@@ -1527,7 +1577,7 @@ impl Studio {
         );
         let mut ask = match action {
             Some(Playback::Start) => Some(Cmd::Sew),
-            Some(Playback::Trace) => Some(Cmd::Trace),
+            Some(Playback::Trace) => self.trial_again(&ui.ctx().clone()),
             _ => None,
         };
         if needle_movable(st)
@@ -2422,7 +2472,7 @@ mod tests {
 
         let mut centered = false;
         let mut h = Harness::builder().with_size(Vec2::new(380., 360.)).build_ui(|ui| {
-            Studio::send_form(ui, false, None, &mut centered, None);
+            Studio::send_form(ui, false, None, &mut centered, None, None);
         });
         h.run_steps(2);
         assert!(h.query_by_label("Trace the outline first").is_none());

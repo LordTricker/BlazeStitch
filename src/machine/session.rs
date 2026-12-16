@@ -19,6 +19,12 @@ pub trait Transport: Send {
     fn read(&mut self) -> Result<Vec<u8>> {
         Ok(Vec::new())
     }
+    /// After a command went unanswered or the link dropped: get the link
+    /// working again (connecting again if need be). `false` when it can't
+    /// be, or the link has no way to.
+    fn recover(&mut self) -> bool {
+        false
+    }
     /// Still connected.
     fn connected(&mut self) -> bool;
     fn close(&mut self);
@@ -64,15 +70,89 @@ impl std::fmt::Display for NoAnswer {
 
 impl std::error::Error for NoAnswer {}
 
+/// How many times a command is tried before its failure is reported.
+const ATTEMPTS: usize = 3;
+
+/// How long to wait between tries (grows with each), and between a failed
+/// chunk's.
+const RETRY_PAUSE_MS: u64 = 400;
+
+/// The most events a session keeps for diagnosing a failure.
+const EVENTS_KEPT: usize = 200;
+
+/// The machine answered, but not to what was asked (the answer before
+/// still sitting in the reply characteristic).
+#[derive(Debug)]
+pub struct StaleReply {
+    pub asked: u16,
+    pub got: u16,
+}
+
+impl std::fmt::Display for StaleReply {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(
+            f,
+            "the reply was to {}, not to {}",
+            cmd_name(self.got),
+            cmd_name(self.asked)
+        )
+    }
+}
+
+impl std::error::Error for StaleReply {}
+
+fn cmd_name(c: u16) -> String {
+    cmd::name(c)
+        .map(String::from)
+        .unwrap_or_else(|| format!("0x{c:04x}"))
+}
+
+/// Whether trying a command again can help: the machine was slow or the
+/// link hiccuped, rather than the machine saying no.
+fn worth_retrying(e: &anyhow::Error) -> bool {
+    e.downcast_ref::<NoAnswer>().is_some()
+        || e.downcast_ref::<StaleReply>().is_some()
+        || e.downcast_ref::<EmptyReply>().is_some()
+}
+
+/// A reply with nothing (or less than a status) in it.
+#[derive(Debug)]
+pub struct EmptyReply {
+    pub to: u16,
+    pub len: usize,
+}
+
+impl std::fmt::Display for EmptyReply {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(
+            f,
+            "the machine sent an empty reply to {} ({} bytes)",
+            cmd_name(self.to),
+            self.len
+        )
+    }
+}
+
+impl std::error::Error for EmptyReply {}
+
 pub struct Session {
     link: Box<dyn Transport>,
+    /// What went wrong and was put right, or not (newest last), for
+    /// diagnosing a link that keeps dropping. Taken by
+    /// [`Session::take_events`].
+    events: Vec<String>,
+    started: std::time::Instant,
 }
 
 impl Session {
     /// Start talking over `link`, checking the machine answers (an
     /// unpaired one connects but replies with nothing).
     pub fn open(link: Box<dyn Transport>) -> Result<Session> {
-        let mut s = Session { link };
+        let mut s = Session {
+            link,
+            events: Vec::new(),
+            started: std::time::Instant::now(),
+        };
         match s.link.request(cmd::MACHINE_STATE, &[]) {
             Ok(r) if r.len() >= 3 => Ok(s),
             Ok(_) => {
@@ -91,36 +171,139 @@ impl Session {
         }
     }
 
-    /// A command whose reply we read: it must have one. A machine still
-    /// busy (just after an upload, say) can answer late, so read again
-    /// before giving up.
-    fn request(&mut self, command: u16, payload: &[u8]) -> Result<Vec<u8>> {
+    /// Note something for the diagnostics.
+    pub fn note(&mut self, what: impl AsRef<str>) {
+        if self.events.len() >= EVENTS_KEPT {
+            self.events.remove(0);
+        }
+        let t = self.started.elapsed().as_secs_f32();
+        self.events.push(format!("[{t:8.2}s] {}", what.as_ref()));
+    }
+
+    /// What was noted since last asked (oldest first).
+    pub fn take_events(&mut self) -> Vec<String> {
+        std::mem::take(&mut self.events)
+    }
+
+    /// One try at a command whose reply we read: it must have one, and
+    /// it must be the reply to this command. A machine still busy (just
+    /// after an upload, say) can answer late, so read again before giving
+    /// up.
+    fn request_once(&mut self, command: u16, payload: &[u8]) -> Result<Vec<u8>> {
         let mut r = self.link.request(command, payload)?;
-        for wait in [150, 400] {
-            if r.len() >= 3 {
+        let ours = |r: &[u8]| r.len() >= 3 && r[..2] == command.to_be_bytes();
+        for wait in [150, 400, 800] {
+            if ours(&r) {
                 return Ok(r);
             }
             std::thread::sleep(Duration::from_millis(wait));
             r = self.link.read()?;
         }
-        if r.len() >= 3 {
+        if ours(&r) {
             return Ok(r);
         }
-        bail!(
-            "the machine sent an empty reply to {} ({} bytes)",
-            cmd::name(command)
-                .map(String::from)
-                .unwrap_or_else(|| format!("0x{command:04x}")),
-            r.len()
-        )
+        if r.len() >= 3 {
+            return Err(StaleReply {
+                asked: command,
+                got: u16::from_be_bytes([r[0], r[1]]),
+            }
+            .into());
+        }
+        Err(EmptyReply {
+            to: command,
+            len: r.len(),
+        }
+        .into())
+    }
+
+    /// A command whose reply we read. Tried again (up to [`ATTEMPTS`]
+    /// times, the link put right in between) when the machine was slow or
+    /// the answer was another's: those are commands that can be asked twice.
+    fn request(&mut self, command: u16, payload: &[u8]) -> Result<Vec<u8>> {
+        let mut attempt = 0;
+        loop {
+            attempt += 1;
+            let began = std::time::Instant::now();
+            match self.request_once(command, payload) {
+                Ok(r) => {
+                    if attempt > 1 {
+                        self.note(format!(
+                            "{} answered on try {attempt} after {:.1}s",
+                            cmd_name(command),
+                            began.elapsed().as_secs_f32()
+                        ));
+                    }
+                    return Ok(r);
+                }
+                Err(e) if attempt < ATTEMPTS && worth_retrying(&e) => {
+                    self.note(format!("{}: {e:#}; trying again", cmd_name(command)));
+                    std::thread::sleep(Duration::from_millis(RETRY_PAUSE_MS * attempt as u64));
+                    if !self.link.recover() {
+                        self.note("the link couldn't be put right");
+                        return Err(e.context(format!(
+                            "{} (the link wouldn't come back)",
+                            cmd_name(command)
+                        )));
+                    }
+                }
+                Err(e) => {
+                    self.note(format!(
+                        "{}: {e:#} (after {attempt} {})",
+                        cmd_name(command),
+                        if attempt == 1 { "try" } else { "tries" }
+                    ));
+                    return Err(e);
+                }
+            }
+        }
     }
 
     /// A command whose reply we don't need: a short one is fine (as
     /// Artspira and Respira treat them; the delete and the layout can
     /// answer with less than a status byte).
     fn tell(&mut self, command: u16, payload: &[u8]) -> Result<()> {
-        self.link.request(command, payload)?;
-        Ok(())
+        match self.link.request(command, payload) {
+            Ok(_) => Ok(()),
+            Err(e) if e.downcast_ref::<NoAnswer>().is_some() => {
+                // (Once more, if the link can be put right: these are
+                // commands that are safe to say twice.)
+                self.note(format!("{}: {e:#}; trying again", cmd_name(command)));
+                if self.link.recover() {
+                    self.link.request(command, payload).map(|_| ())
+                } else {
+                    Err(e)
+                }
+            }
+            Err(e) => Err(e),
+        }
+    }
+
+    /// Put a chunk of the design on the link, again if the link hiccups:
+    /// a chunk says where it goes, so sending it twice is harmless.
+    fn send_chunk(&mut self, command: u16, chunk: &[u8]) -> Result<()> {
+        let mut attempt = 0;
+        loop {
+            attempt += 1;
+            match self.link.send(command, chunk) {
+                Ok(()) => return Ok(()),
+                Err(e) if attempt < ATTEMPTS && worth_retrying(&e) => {
+                    self.note(format!("a chunk wasn't taken ({e:#}); sending it again"));
+                    std::thread::sleep(Duration::from_millis(RETRY_PAUSE_MS * attempt as u64));
+                    if !self.link.recover() {
+                        return Err(e.context("the link wouldn't come back during the upload"));
+                    }
+                }
+                Err(e) => return Err(e),
+            }
+        }
+    }
+
+    /// Put the link right after it went quiet or dropped: connect again if
+    /// it's gone. `false` when that wasn't possible.
+    pub fn recover(&mut self) -> bool {
+        let ok = self.link.recover();
+        self.note(if ok { "link recovered" } else { "link not recovered" });
+        ok
     }
 
     pub fn connected(&mut self) -> bool {
@@ -196,7 +379,7 @@ impl Session {
         let chunks = protocol::data_chunks(&pen.bytes);
         let total = chunks.len().max(1);
         for (i, chunk) in chunks.iter().enumerate() {
-            self.link.send(cmd::SEND_DATA, chunk)?;
+            self.send_chunk(cmd::SEND_DATA, chunk)?;
             on_progress((i + 1) as f32 / total as f32);
         }
         std::thread::sleep(self.link.settle());
@@ -264,5 +447,114 @@ mod tests {
         assert!(e.downcast_ref::<NotPaired>().is_none(), "{e:#}");
         assert!(e.downcast_ref::<NoAnswer>().is_some(), "{e:#}");
         assert_eq!(format!("{e:#}"), "waiting: no answer in time");
+    }
+
+    /// A link that answers from a script, one entry per request: `None` is
+    /// silence (a [`NoAnswer`]); bytes are the reply. Counts its recoveries.
+    struct Script {
+        replies: std::collections::VecDeque<Option<Vec<u8>>>,
+        recovered: std::sync::Arc<std::sync::atomic::AtomicUsize>,
+        requests: std::sync::Arc<std::sync::atomic::AtomicUsize>,
+    }
+
+    impl Transport for Script {
+        fn request(&mut self, _: u16, _: &[u8]) -> Result<Vec<u8>> {
+            self.requests.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+            match self.replies.pop_front().flatten() {
+                Some(r) => Ok(r),
+                None => Err(anyhow::Error::new(NoAnswer).context("waiting for the Skitch")),
+            }
+        }
+        fn send(&mut self, _: u16, _: &[u8]) -> Result<()> {
+            Ok(())
+        }
+        fn read(&mut self) -> Result<Vec<u8>> {
+            Ok(self.replies.pop_front().flatten().unwrap_or_default())
+        }
+        fn recover(&mut self) -> bool {
+            self.recovered.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+            true
+        }
+        fn connected(&mut self) -> bool {
+            true
+        }
+        fn close(&mut self) {}
+    }
+
+    fn scripted(
+        replies: Vec<Option<Vec<u8>>>,
+    ) -> (
+        Session,
+        std::sync::Arc<std::sync::atomic::AtomicUsize>,
+        std::sync::Arc<std::sync::atomic::AtomicUsize>,
+    ) {
+        let recovered = std::sync::Arc::new(std::sync::atomic::AtomicUsize::new(0));
+        let requests = std::sync::Arc::new(std::sync::atomic::AtomicUsize::new(0));
+        let link = Script {
+            replies: replies.into(),
+            recovered: recovered.clone(),
+            requests: requests.clone(),
+        };
+        (
+            Session {
+                link: Box::new(link),
+                events: Vec::new(),
+                started: std::time::Instant::now(),
+            },
+            recovered,
+            requests,
+        )
+    }
+
+    const STATE_OK: [u8; 5] = [0x00, 0x01, 0x10, 0x00, 0xdd];
+
+    #[test]
+    fn a_silent_machine_is_asked_again_after_the_link_is_put_right() {
+        let (mut s, recovered, requests) = scripted(vec![None, None, Some(STATE_OK.to_vec())]);
+        let (st, err) = s.state().unwrap();
+        assert_eq!((st, err), (Status::Idle, protocol::NO_ERROR));
+        assert_eq!(requests.load(std::sync::atomic::Ordering::SeqCst), 3);
+        assert_eq!(recovered.load(std::sync::atomic::Ordering::SeqCst), 2);
+        let events = s.take_events().join("
+");
+        assert!(events.contains("MACHINE_STATE") && events.contains("try 3"), "{events}");
+    }
+
+    #[test]
+    fn the_reply_to_another_command_is_never_taken_for_the_answer() {
+        // The progress reply is still in the characteristic: not a state.
+        let stale = vec![0x07, 0x07, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+        let (mut s, _, _) = scripted(vec![
+            Some(stale.clone()),
+            Some(stale.clone()),
+            Some(stale.clone()),
+            Some(stale.clone()),
+            Some(stale.clone()),
+            Some(stale.clone()),
+            Some(stale.clone()),
+            Some(stale.clone()),
+            Some(stale.clone()),
+            Some(stale.clone()),
+            Some(stale.clone()),
+            Some(stale),
+        ]);
+        let e = s.state().unwrap_err();
+        assert!(e.downcast_ref::<StaleReply>().is_some(), "{e:#}");
+        assert!(format!("{e:#}").contains("PATTERN_SEWING_INFO"), "{e:#}");
+        // A reply that arrives late (on a read) is the answer.
+        let (mut s, _, _) = scripted(vec![Some(stale_state()), Some(STATE_OK.to_vec())]);
+        assert!(s.state().is_ok());
+    }
+
+    fn stale_state() -> Vec<u8> {
+        vec![0x07, 0x07, 0]
+    }
+
+    #[test]
+    fn a_machine_that_keeps_quiet_is_given_up_on_after_three_tries() {
+        let (mut s, _, requests) = scripted(vec![None, None, None, None]);
+        let e = s.state().unwrap_err();
+        assert!(e.downcast_ref::<NoAnswer>().is_some(), "{e:#}");
+        assert_eq!(requests.load(std::sync::atomic::Ordering::SeqCst), ATTEMPTS);
     }
 }

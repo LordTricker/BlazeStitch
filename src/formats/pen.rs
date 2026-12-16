@@ -448,6 +448,19 @@ pub fn decode(bytes: &[u8]) -> Vec<(i32, i32, u16, u16)> {
         .collect()
 }
 
+/// The box (min_x, min_y, max_x, max_y, units) the needle reaches in a
+/// PEN stream: every record, lock stitches and feed moves included (unlike
+/// [`PenData::bounds`], which is the stitches of the design alone). `None`
+/// for an empty stream.
+pub fn needle_extent(bytes: &[u8]) -> Option<(i32, i32, i32, i32)> {
+    decode(bytes).into_iter().fold(None, |acc, (x, y, _, _)| {
+        Some(match acc {
+            None => (x, y, x, y),
+            Some((l, t, r, b)) => (l.min(x), t.min(y), r.max(x), b.max(y)),
+        })
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -684,5 +697,20 @@ mod tests {
         let extreme = [st(5000.0, -5000.0, 0, 0), st(5010.0, -5000.0, 0, 0)];
         let dec = decode(&encode_stitches(&extreme).bytes);
         assert_eq!((dec[0].0, dec[0].1), (4095, -4096));
+    }
+
+    #[test]
+    fn the_needle_extent_includes_locks_and_moves() {
+        let input = [
+            st(0.0, 0.0, 0, 0),
+            st(100.0, 0.0, 0, 0),
+            st(100.0, 100.0, 0, 0),
+        ];
+        let pen = encode_stitches(&input);
+        let (l, t, r, b) = needle_extent(&pen.bytes).unwrap();
+        // Everything sewn is inside, and the lock stitches' 0.7 mm may reach past.
+        assert!(l <= pen.bounds.0 && t <= pen.bounds.1 && r >= pen.bounds.2 && b >= pen.bounds.3);
+        assert!(pen.bounds.0 - l <= 8 && pen.bounds.1 - t <= 8 && r - pen.bounds.2 <= 8 && b - pen.bounds.3 <= 8);
+        assert_eq!(needle_extent(&[]), None);
     }
 }

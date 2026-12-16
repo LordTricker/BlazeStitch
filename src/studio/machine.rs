@@ -111,6 +111,8 @@ pub struct Sent {
     pub uuid: [u8; 16],
     /// Sent to sew in the middle of the hoop (else where it sat in it).
     pub centered: bool,
+    /// What the trial run went round when it was sent.
+    pub trial: protocol::TrialRun,
     /// The design's bounds (units), worked out once rather than per frame.
     pub bounds: zigzag::geom::Bounds,
 }
@@ -132,6 +134,8 @@ pub struct Machine {
     /// Sew it in the middle of the hoop, rather than where it sits in the
     /// studio's hoop.
     pub centered: bool,
+    /// What the trial run goes round, and how far outside the design.
+    pub trial: protocol::TrialRun,
     /// A stitch picked on the window's timeline, not yet sent (dragging).
     pub picking: Option<usize>,
     /// Bring the window back when the machine needs you (a thread
@@ -156,6 +160,7 @@ impl Default for Machine {
             open: false,
             trace_first: true,
             centered: false,
+            trial: Default::default(),
             picking: None,
             auto_show: true,
             last_status: None,
@@ -201,6 +206,23 @@ impl Machine {
 
     /// Send `design` (already encoded as `pen`) to the machine.
     pub fn send(&mut self, design: &Design, pen: PenData, ctx: &eframe::egui::Context) {
+        self.send_with(design, pen, ctx, self.trace_first);
+    }
+
+    /// What the trial run goes round has changed since the design was sent:
+    /// the machine is told it with the design, so it's sent again.
+    pub fn trial_stale(&self) -> bool {
+        self.sent.as_ref().is_some_and(|s| s.trial != self.trial)
+    }
+
+    /// [`Machine::send`], with the trial run done after it (or not).
+    pub fn send_with(
+        &mut self,
+        design: &Design,
+        pen: PenData,
+        ctx: &eframe::egui::Context,
+        trace: bool,
+    ) {
         let pen = Arc::new(pen);
         let uuid = new_uuid();
         self.sent = Some(Sent {
@@ -208,6 +230,7 @@ impl Machine {
             design: Arc::new(design.clone()),
             uuid,
             centered: self.centered,
+            trial: self.trial,
             bounds: design.bounds(),
         });
         self.checked = [false; 5];
@@ -217,12 +240,12 @@ impl Machine {
             s.upload = Some(0.0);
             s.problem = None;
         }
-        let trace = self.trace_first;
         let layout = if self.centered {
             protocol::Layout::centered(pen.bounds)
         } else {
             protocol::Layout::as_placed(pen.bounds)
-        };
+        }
+        .for_trial(zigzag::formats::pen::needle_extent(&pen.bytes), self.trial);
         self.ask(Cmd::Upload(pen, layout, uuid, trace), ctx);
     }
 
@@ -346,16 +369,71 @@ fn ble_link() -> anyhow::Result<Box<dyn Transport>> {
     )
 }
 
+/// Status polls that may fail in a row before the machine is called lost
+/// (and the link is tried again).
+const POLL_FAILS: u32 = 3;
+
+/// The Bluetooth log: what the link did, for working out why it dropped.
+pub fn bluetooth_log_path() -> Option<std::path::PathBuf> {
+    crate::dock::config_file("skitch-bluetooth.log")
+}
+
+/// Sentence that points to the log, for an error that needs it.
+fn settings_dir_hint() -> String {
+    bluetooth_log_path()
+        .map(|p| format!("
+{}", tr!("Bluetooth log: {path}", path = p.display().to_string())))
+        .unwrap_or_default()
+}
+
+/// Add the session's notes to the Bluetooth log (kept short: it's cut to
+/// its newest half when it passes 256 KB).
+fn flush_events(s: &mut Session) {
+    let events = s.take_events();
+    if events.is_empty() {
+        return;
+    }
+    use std::io::Write;
+    let Some(path) = bluetooth_log_path() else { return };
+    if std::fs::metadata(&path).is_ok_and(|m| m.len() > 256 * 1024)
+        && let Ok(old) = std::fs::read_to_string(&path)
+    {
+        let keep = old.len() / 2;
+        let from = old.ceil_char_boundary(keep);
+        let tail = old[from..].split_once('\n').map_or("", |(_, rest)| rest);
+        let _ = std::fs::write(&path, tail);
+    }
+    if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(&path) {
+        let _ = writeln!(f, "-- {}", chrono_free_stamp());
+        for e in events {
+            let _ = writeln!(f, "{e}");
+        }
+    }
+}
+
+/// Seconds since the epoch, as the log's time mark (no date crate needed).
+fn chrono_free_stamp() -> String {
+    std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| format!("unix {}", d.as_secs()))
+        .unwrap_or_default()
+}
+
 fn worker(rx: Receiver<Cmd>, shared: Arc<Mutex<Snapshot>>, ctx: eframe::egui::Context) {
     let mut session: Option<Session> = None;
     let mut last_counts = Instant::now();
     // The thread error the needle was already moved back for.
     let mut rolled_for: Option<u8> = None;
+    // Status polls failed in a row.
+    let mut fails = 0u32;
     let update = |f: &mut dyn FnMut(&mut Snapshot)| {
         f(&mut shared.lock().unwrap());
         ctx.request_repaint();
     };
     loop {
+        if let Some(s) = session.as_mut() {
+            flush_events(s);
+        }
         let wait = interval(shared.lock().unwrap().status);
         let cmd = match rx.recv_timeout(wait) {
             Ok(c) => Some(c),
@@ -393,7 +471,7 @@ fn worker(rx: Receiver<Cmd>, shared: Arc<Mutex<Snapshot>>, ctx: eframe::egui::Co
                         } else if e.downcast_ref::<NotFound>().is_some() {
                             Link::NotFound
                         } else {
-                            Link::Failed(format!("{e:#}"))
+                            Link::Failed(format!("{e:#}{}", settings_dir_hint()))
                         };
                         update(&mut |s| s.link = link.clone());
                     }
@@ -489,6 +567,7 @@ fn worker(rx: Receiver<Cmd>, shared: Arc<Mutex<Snapshot>>, ctx: eframe::egui::Co
         let Some(s) = session.as_mut() else { continue };
         match s.state() {
             Ok((st, err)) => {
+                fails = 0;
                 let progress = if has_progress(st) {
                     s.progress().ok()
                 } else {
@@ -550,16 +629,39 @@ fn worker(rx: Receiver<Cmd>, shared: Arc<Mutex<Snapshot>>, ctx: eframe::egui::Co
                 });
             }
             Err(e) => {
-                if !s.connected() || session.as_mut().is_some_and(|s| s.state().is_err()) {
-                    if let Some(mut s) = session.take() {
-                        s.close();
+                // One poll that fails isn't a lost machine: Bluetooth drops
+                // a read now and then. It's lost once it's failed a few
+                // times in a row and the link couldn't be put right.
+                fails += 1;
+                s.note(format!("status poll failed ({fails}): {e:#}"));
+                if fails >= POLL_FAILS || !s.connected() {
+                    update(&mut |snap| snap.doing = Some(trc("task", "Reconnecting to the machine")));
+                    let mut back = false;
+                    for pause in [1u64, 2, 4] {
+                        std::thread::sleep(Duration::from_secs(pause));
+                        s.note("reconnecting");
+                        if s.recover() && s.state().is_ok() {
+                            back = true;
+                            break;
+                        }
                     }
-                    let msg = format!("{e:#}");
-                    update(&mut |snap| {
-                        snap.link = Link::Lost(msg.clone());
-                        snap.doing = None;
-                        snap.upload = None;
-                    });
+                    if back {
+                        fails = 0;
+                        s.note("reconnected");
+                        update(&mut |snap| snap.doing = None);
+                    } else {
+                        let log = settings_dir_hint();
+                        if let Some(mut s) = session.take() {
+                            flush_events(&mut s);
+                            s.close();
+                        }
+                        let msg = format!("{e:#}{log}");
+                        update(&mut |snap| {
+                            snap.link = Link::Lost(msg.clone());
+                            snap.doing = None;
+                            snap.upload = None;
+                        });
+                    }
                 }
             }
         }
