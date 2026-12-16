@@ -364,19 +364,23 @@ impl Session {
     }
 
     /// Never replay a physical trial when its acknowledgement is lost.
-    pub fn outline_mask_trace(&mut self) -> Result<()> {
+    pub fn outline_mask_trace(&mut self, layout: Layout) -> Result<()> {
         self.tell(cmd::MACHINE_SETTING_INFO, &[])?;
         // The PP1 can return an empty characteristic after a successful write.
         // Never repeat this command. Subsequent reads of MACHINE_STATE decide.
-        match self.link.request(cmd::MASK_TRACE, &[0x00]) {
-            Ok(r) if r.starts_with(&cmd::MASK_TRACE.to_be_bytes()) && r.len() >= 3 => {
-                self.note(format!("outline MASK_TRACE reply 0x{:02x}", r[2]));
+        // 0x0710 uses only the last three XY pairs of the uploaded layout:
+        // top left, bottom right and centre, signed LE in 0.1 mm.
+        let payload = layout.payload();
+        self.note(format!("outline 0x0710 bounds {:02x?}", &payload[12..]));
+        match self.link.request(cmd::MASK_TRACE_1, &payload[12..]) {
+            Ok(r) if r.starts_with(&cmd::MASK_TRACE_1.to_be_bytes()) && r.len() >= 3 => {
+                self.note(format!("outline MASK_TRACE_1 reply 0x{:02x}", r[2]));
                 if r[2] != 0 {
-                    bail!("MASK_TRACE: 0x{:02x}", r[2]);
+                    bail!("MASK_TRACE_1: 0x{:02x}", r[2]);
                 }
             }
-            Ok(r) => self.note(format!("outline MASK_TRACE unconfirmed ({} bytes), checking state", r.len())),
-            Err(e) => self.note(format!("outline MASK_TRACE link error: {e:#}, checking state")),
+            Ok(r) => self.note(format!("outline MASK_TRACE_1 unconfirmed ({} bytes), checking state", r.len())),
+            Err(e) => self.note(format!("outline MASK_TRACE_1 link error: {e:#}, checking state")),
         }
         Ok(())
     }

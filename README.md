@@ -37,11 +37,12 @@ and in [docs/hardware-status.md](docs/hardware-status.md).
 
 ## Hardware verification status
 
-None of the changes below has been tried on a physical Brother Skitch PP1 yet. **Until it
-has, treat them as unverified.** They are covered by unit tests and a simulated machine only.
+Keep the full hoop clear for all trials. The observed full-hoop motion
+used the original trial command. The new standalone command is unverified.
 
 | Feature | Status |
 |---|---|
+| **Standalone Outline** | Experimental bounded trial (0x0710), unverified on hardware. |
 | **Design Area** | Screen preview only. The PP1 traced the full hoop in a user test. |
 | Trial run **Whole Hoop** | Same command as before; behaviour as in ZigZag |
 | Bluetooth retries, reply matching, reconnect, log | **Unverified** on hardware |

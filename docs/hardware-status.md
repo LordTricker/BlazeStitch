@@ -7,11 +7,10 @@ physical machine. This page lists what has not been.
 ## What is known about the protocol
 
 The Skitch's Bluetooth LE protocol was reverse-engineered by others (see
-[NOTICE](../NOTICE)). Commands BlazeStitch uses are the ones Brother's Artspira app
-sends, as [Respira](https://github.com/jhbruhn/respira) documents them. No command
-was invented for this fork. The commands that make the machine move are the
-inherited ones: `MASK_TRACE` (trial run), `START_SEWING`, and
-`NEEDLE_MODE_INSTRUCTIONS` (go to a stitch while paused, also used to back up over
+[NOTICE](../NOTICE)). [Respira](https://github.com/jhbruhn/respira) documents
+the original trial and sewing workflow. Motion requests include the two
+trial variants below, `START_SEWING` and `NEEDLE_MODE_INSTRUCTIONS`
+(go to a stitch while paused, also used to back up over
 a thread break). BlazeStitch sends no jog or free-move command.
 
 `MASK_TRACE` (0x0704, payload `00`) starts the machine's own trial run after the
@@ -22,7 +21,18 @@ still produced a full-field trace. Select **Whole Hoop** for a physical trial.
 It does not request motion or replace the pattern. The ruler origin does
 not set the machine's starting position.
 
-## Standalone outline trial (confirmed full-field motion)
+## Standalone outline trial (experimental, unverified)
+
+Only the editor's Outline button requests `0x0710`. It reuses the uploaded
+layout's top left, bottom right and centre in signed little-endian pairs
+of 0.1 mm units relative to the hoop centre. The
+[Skitch PP1 Studio protocol notes](https://github.com/leomargontier/Skitch-PP1-Studio/blob/main/docs/PROTOCOL.md)
+associate this variant with jump cutting disabled. BlazeStitch leaves
+machine settings untouched. Support with jump cutting enabled is unknown.
+The app sends one request with no automatic fallback to `0x0704`.
+The regular sewing workflow continues to use `0x0704`.
+
+### Previous standalone behaviour with 0x0704
 
 On 2026-12-16 a PP1 accepted a 29.9 by 8.6 mm rectangle in a 100 mm hoop.
 The Bluetooth log confirmed the new pattern ID, a single native trial request,
@@ -31,9 +41,11 @@ around the entire hoop. The log does not measure the path. This agrees with
 [Brother's PP1 trial instructions](https://support.brother.com/g/s/hf/htmldoc/hsm/om/pp1/en/pages/04_1340535.html).
 Do not use this shortcut to verify clearance around the design alone.
 
+## Temporary pattern handling
+
 The editor’s Outline panel can connect over BLE and submit a temporary PEN
 rectangle encoded as a standard pattern. Its records are sewable, but the
-shortcut only requests MASK_TRACE and blocks sewing of its temporary pattern.
+shortcut only requests a trial and blocks sewing of its temporary pattern.
 Never start sewing with that temporary pattern loaded. This is separate from the send form.
 The rectangle uses the displayed placement, margin and selected 70 or 100 mm hoop.
 The only motion request is the native trial. The PP1 may reject this pattern

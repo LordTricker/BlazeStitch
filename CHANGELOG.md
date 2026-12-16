@@ -7,11 +7,15 @@ BlazeStitch is an independent fork of [ZigZag](https://github.com/simpsoka/zigza
 license, NOTICE and credits are kept. Everything below ZigZag's own history
 (further down) is the upstream project's, unchanged.
 
-**Hardware status.** Items marked *unverified* have been tested only against the
-simulated machine and unit tests. They need a test on a physical Brother Skitch (PP1);
+**Hardware status.** Items marked *unverified* need confirmation on a physical Brother Skitch (PP1).
+For details,
 see [docs/hardware-status.md](docs/hardware-status.md).
 
 ### Workspace and Skitch
+
+- The standalone Bluetooth outline now requests a bounded trial (0x0710)
+  with the rectangle and centre from the uploaded layout. Hardware support
+  is unverified. Regular trials and thread cutting settings are unchanged.
 
 - A matching PP1 upload can proceed to a trial from Idle or MaskTraceComplete.
   A previous completion cannot finish a fresh request or remove its pattern.
@@ -25,7 +29,7 @@ see [docs/hardware-status.md](docs/hardware-status.md).
 
 - Experimental PP1 outline trial. The dedicated Bluetooth action sends only
   the preview rectangle and requests the native trial. It never requests sewing.
-  On a physical PP1 the trial covered the entire hoop despite successful
+  On a physical PP1 the previous 0x0704 trial covered the entire hoop despite successful
   transfer of the small rectangle. The shortcut cannot verify design clearance.
 
 - Outline on the editor toolbar previews current stitch bounds, margin and

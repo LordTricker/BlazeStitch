@@ -625,9 +625,9 @@ fn worker(rx: Receiver<Cmd>, shared: Arc<Mutex<Snapshot>>, ctx: eframe::egui::Co
                                     anyhow::bail!("{} ({ready:?})", tr("Outline sent. PP1 is not ready for a trial."));
                                 }
                             }
-                            s.note("outline: verified, requesting MASK_TRACE once");
+                            s.note("outline: verified, requesting bounded trace 0x0710 once");
                             flush_events(s);
-                            s.outline_mask_trace()?;
+                            s.outline_mask_trace(layout)?;
                             update(&mut |snap| snap.outline_pending = Some(Instant::now()));
                             Ok(())
                         })();
