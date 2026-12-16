@@ -186,9 +186,10 @@ impl Studio {
                 // put in with its mounting plate away from the person.
                 ui.add_space(crate::theme::space::S);
                 if ui.selectable_label(self.quick_outline, trc("stitch", "Outline"))
-                    .on_hover_text(tr("Preview"))
+                    .on_hover_text("Skitch · Bluetooth")
                     .clicked()
                 {
+                    self.machine.outline_connecting = None;
                     self.quick_outline = !self.quick_outline;
                     if self.quick_outline {
                         self.machine.open = false;

@@ -12998,3 +12998,35 @@ msgstr "Zoom %"
 #: src/studio/zoom.rs
 msgid "Zoom level"
 msgstr "Niveau de zoom"
+
+#: src/studio/machine.rs src/studio/sew.rs
+msgid "Check the machine before sending the outline."
+msgstr "Check the machine before sending the outline."
+
+#: src/studio/sew.rs
+msgid "Experimental. The PP1 may trace the whole hoop. No sewing."
+msgstr "Experimental. The PP1 may trace the whole hoop. No sewing."
+
+#: src/studio/sew.rs
+msgid "Choose a 70 or 100 mm Skitch hoop."
+msgstr "Choose a 70 or 100 mm Skitch hoop."
+
+#: src/studio/sew.rs
+msgid "The outline needs a width and a height. Add a margin."
+msgstr "The outline needs a width and a height. Add a margin."
+
+#: src/studio/sew.rs
+msgid "Connect and send outline"
+msgstr "Connect and send outline"
+
+#: src/studio/sew.rs
+msgid "The loaded pattern will be replaced on the machine."
+msgstr "The loaded pattern will be replaced on the machine."
+
+#: src/studio/sew.rs
+msgid "Replace pattern with outline"
+msgstr "Replace pattern with outline"
+
+#: src/studio/sew.rs
+msgid "Send outline only"
+msgstr "Send outline only"

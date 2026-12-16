@@ -356,6 +356,23 @@ impl Session {
         Ok((id != [0; 16]).then_some(id))
     }
 
+    /// A short reply must never be treated as permission to replace a job.
+    pub fn checked_pattern_uuid(&mut self) -> Result<Option<[u8; 16]>> {
+        let r = self.request(cmd::PATTERN_UUID_REQUEST, &[])?;
+        let id: [u8; 16] = r.get(2..18).ok_or_else(|| anyhow!("short pattern UUID reply"))?.try_into()?;
+        Ok((id != [0; 16]).then_some(id))
+    }
+
+    /// Never replay a physical trial when its acknowledgement is lost.
+    pub fn outline_mask_trace(&mut self) -> Result<()> {
+        self.tell(cmd::MACHINE_SETTING_INFO, &[])?;
+        let response = self.request_once(cmd::MASK_TRACE, &[0x00])?;
+        if response[2] != 0 {
+            bail!("MASK_TRACE: 0x{:02x}", response[2]);
+        }
+        Ok(())
+    }
+
     pub fn delete_pattern(&mut self) -> Result<()> {
         self.tell(cmd::EMB_SEWING_DATA_DELETE, &[])
     }

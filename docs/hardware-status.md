@@ -22,6 +22,18 @@ still produced a full-field trace. Select **Whole Hoop** for a physical trial.
 It does not request motion or replace the pattern. The ruler origin does
 not set the machine's starting position.
 
+## Standalone outline trial (experimental)
+
+The editor’s Outline panel can connect over BLE and submit a temporary PEN
+rectangle made entirely of feed records. This is separate from the send form.
+The rectangle uses the displayed placement, margin and selected 70 or 100 mm hoop.
+The only motion request is the native trial. The PP1 may reject this pattern
+or move across its full range as described on page 22 of the Brother PP1 manual.
+Keep the full field clear. Homing and Accept remain under machine control.
+Replacing a loaded pattern needs a separate click and does not restore it.
+After completion the app attempts to remove only its own temporary pattern.
+No sewing or thread steps follow. This has not been verified on hardware.
+
 ## Unverified on hardware
 
 | Change | What it does | What to test |

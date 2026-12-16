@@ -13,6 +13,11 @@ see [docs/hardware-status.md](docs/hardware-status.md).
 
 ### Workspace and Skitch
 
+- Experimental PP1 outline trial. The dedicated Bluetooth action sends only
+  the preview rectangle and requests the native trial. It never requests sewing.
+  The PP1 may reject the temporary pattern or travel the entire hoop.
+  Hardware verification is pending.
+
 - Outline on the editor toolbar previews current stitch bounds, margin and
   bottom-left coordinates in mm without connecting to a machine.
 - The compact Skitch window shows the outline directly over the pattern.

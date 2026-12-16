@@ -518,7 +518,100 @@ impl Studio {
         }
     }
 
-    /// Local, live stitch bounds. No connection or machine command is involved.
+    /// The preview is local. Only the dedicated Bluetooth button starts a trial.
+    fn outline_bluetooth(&mut self, ui: &mut egui::Ui, b: zigzag::geom::Bounds) {
+        let s = self.machine.snapshot();
+        let ctx = ui.ctx().clone();
+        ui.separator();
+        ui.strong("Skitch · Bluetooth");
+        caption(ui, tr("Experimental. The PP1 may trace the whole hoop. No sewing."));
+        let area = (b.min.x.floor() as i32, b.min.y.floor() as i32,
+                    b.max.x.ceil() as i32, b.max.y.ceil() as i32);
+        let frame = match self.hoop_dims() {
+            (70.0, 70.0) => 0u8,
+            (100.0, 100.0) => 1u8,
+            _ => {
+                self.machine.outline_connecting = None;
+                caption(ui, tr("Choose a 70 or 100 mm Skitch hoop."));
+                return;
+            }
+        };
+        if area.0 >= area.2 || area.1 >= area.3 {
+            self.machine.outline_connecting = None;
+            caption(ui, tr("The outline needs a width and a height. Add a margin."));
+            return;
+        }
+        let pending = self.machine.outline_connecting.is_some_and(|(a, f, since)|
+            a == area && f == frame && since.elapsed().as_secs() < 30);
+        if !pending { self.machine.outline_connecting = None; }
+        if s.link == Link::Searching || (s.link == Link::Connected && s.status.is_none()) {
+            caption(ui, &headline(&s));
+            if pending && ui.button(tr("Cancel")).clicked() {
+                self.machine.outline_connecting = None;
+            }
+            return;
+        }
+        self.machine.outline_connecting = None;
+        if s.link != Link::Connected {
+            if let Link::Failed(e) | Link::Lost(e) = &s.link {
+                ui.label(e);
+            } else if s.link != Link::Off {
+                caption(ui, &headline(&s));
+            }
+            if primary(ui, tr("Connect and send outline")).clicked() {
+                self.machine.outline_connecting = Some((area, frame, std::time::Instant::now()));
+                self.machine.connect(false, &ctx);
+            }
+            return;
+        }
+        if let Some(reason) = &s.problem {
+            ui.colored_label(pal_ui(ui).error, reason);
+        }
+        if s.sim {
+            caption(ui, tr("Check the machine before sending the outline."));
+            return;
+        }
+        if s.doing.is_some() || s.upload.is_some() {
+            ui.spinner();
+            caption(ui, &headline(&s));
+            return;
+        }
+        if s.status == Some(Status::Initial) || s.error == 0x72 {
+            home_card(ui);
+            return;
+        }
+        if s.error != protocol::NO_ERROR {
+            if let Some(help) = protocol::error_help(s.error) {
+                error_card(ui, s.error, &help);
+            }
+            return;
+        }
+        match s.status {
+            Some(Status::WaitingForMaskTrace) => { caption(ui, tr("Press Accept on the machine")); }
+            Some(Status::Idle | Status::MaskTraceComplete) => {
+                if s.outline_done && s.problem.is_none() {
+                    ui.strong(tr("Trial run done"));
+                }
+                let replace = s.uuid.is_some() && s.uuid != s.outline_id;
+                if replace {
+                    caption(ui, tr("The loaded pattern will be replaced on the machine."));
+                }
+                let label = if replace {
+                    tr("Replace pattern with outline")
+                } else if s.outline_done {
+                    tr("Trial Again")
+                } else {
+                    tr("Send outline only")
+                };
+                if primary(ui, label).clicked() || (pending && !replace && s.problem.is_none()) {
+                    self.machine.outline(area, frame, s.uuid, &ctx);
+                }
+            }
+            _ => { caption(ui, &headline(&s)); }
+        }
+    }
+
+    /// Draw current stitch bounds and keep the shortcut independent of the sewing window.
     pub(crate) fn quick_outline_panel(&mut self, painter: &egui::Painter, rect: Rect) {
         let ctx = painter.ctx();
         let mut open = true;
@@ -528,7 +621,7 @@ impl Studio {
             self.design_bounds()
         };
         let mut outline = None;
-        egui::Window::new(format!("{} · {}", zigzag::i18n::trc("stitch", "Outline"), tr("Preview")))
+        egui::Window::new(zigzag::i18n::trc("stitch", "Outline"))
             .id(egui::Id::unique("quick-outline"))
             .default_pos(rect.right_top() + Vec2::new(-258., 10.))
             .default_width(226.)
@@ -571,11 +664,19 @@ impl Studio {
                 if ui.button(tr("Zoom to Fit")).clicked() {
                     self.request_fit();
                 }
+                if !outside && self.ed.drag_preview.is_none() && cfg!(feature = "ble") {
+                    self.outline_bluetooth(ui, b);
+                } else {
+                    self.machine.outline_connecting = None;
+                }
                 let view = self.ws.view;
                 let area = Rect::from_two_pos(view.to_screen(rect, b.min), view.to_screen(rect, b.max));
                 outline = Some((area, if outside { pal.error } else { pal.accent }));
             });
         self.quick_outline = open;
+        if !open || bounds.is_empty() || !self.plan_is_current() {
+            self.machine.outline_connecting = None;
+        }
         if let Some((area, color)) = outline {
             painter.rect_stroke(area, 0., Stroke::new(2., color), egui::StrokeKind::Outside);
         }

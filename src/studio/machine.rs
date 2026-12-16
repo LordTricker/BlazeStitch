@@ -40,6 +40,8 @@ pub struct Snapshot {
     pub link: Link,
     /// Talking to the simulated machine.
     pub sim: bool,
+    pub outline_id: Option<[u8; 16]>,
+    pub outline_done: bool,
     pub info: Option<MachineInfo>,
     /// Stitches since the last service, and ever.
     pub counts: Option<(u32, u32)>,
@@ -67,6 +69,8 @@ impl Default for Snapshot {
         Snapshot {
             link: Link::Off,
             sim: false,
+            outline_id: None,
+            outline_done: false,
             info: None,
             counts: None,
             status: None,
@@ -91,6 +95,8 @@ pub enum Cmd {
     /// run if asked.
     Upload(Arc<PenData>, protocol::Layout, [u8; 16], bool),
     Trace,
+    /// Native trace of a temporary pattern, never a sewing job.
+    Outline { area: (i32, i32, i32, i32), frame: u8, replace: Option<[u8; 16]> },
     /// Take the design off the machine (ending the job).
     Delete,
     Sew,
@@ -132,6 +138,7 @@ pub struct Machine {
     pub trace_first: bool,
     /// Local navigation only. The device remains at MaskTraceComplete.
     pub repeat_trial: bool,
+    pub outline_connecting: Option<((i32, i32, i32, i32), u8, Instant)>,
     /// Sew it in the middle of the hoop, rather than where it sits in the
     /// studio's hoop.
     pub centered: bool,
@@ -161,6 +168,7 @@ impl Default for Machine {
             open: false,
             trace_first: true,
             repeat_trial: false,
+            outline_connecting: None,
             centered: false,
             trial: Default::default(),
             picking: None,
@@ -204,6 +212,19 @@ impl Machine {
         }
         self.shared.lock().unwrap().link = Link::Searching;
         self.ask(Cmd::Connect(sim), ctx);
+    }
+
+    pub fn outline(&mut self, area: (i32, i32, i32, i32), frame: u8,
+        replace: Option<[u8; 16]>, ctx: &eframe::egui::Context) {
+        {
+            let mut s = self.shared.lock().unwrap();
+            if s.link != Link::Connected || s.sim || s.doing.is_some() || s.upload.is_some()
+                || s.uuid != replace || frame > 1 { return; }
+            s.doing = Some(trc("task", "Sending"));
+            s.problem = None;
+            s.outline_done = false;
+        }
+        self.ask(Cmd::Outline { area, frame, replace }, ctx);
     }
 
     /// Send `design` (already encoded as `pen`) to the machine.
@@ -484,6 +505,7 @@ fn worker(rx: Receiver<Cmd>, shared: Arc<Mutex<Snapshot>>, ctx: eframe::egui::Co
             Some(cmd) => {
                 let Some(s) = session.as_mut() else {
                     update(&mut |snap| {
+                        snap.doing = None;
                         snap.problem = Some(tr("Not connected to the machine.").into());
                         snap.upload = None;
                     });
@@ -494,6 +516,8 @@ fn worker(rx: Receiver<Cmd>, shared: Arc<Mutex<Snapshot>>, ctx: eframe::egui::Co
                         update(&mut |snap| {
                             snap.doing = Some(trc("task", "Sending"));
                             snap.upload = Some(0.0);
+                            snap.outline_id = None;
+                            snap.outline_done = false;
                             snap.problem = None;
                         });
                         let mut last = 0.0;
@@ -517,6 +541,45 @@ fn worker(rx: Receiver<Cmd>, shared: Arc<Mutex<Snapshot>>, ctx: eframe::egui::Co
                             Ok(()) if trace => (trc("task", "Starting the trial run"), s.mask_trace()),
                             r => (trc("task", "Sending"), r),
                         }
+                    }
+                    Cmd::Outline { area, frame, replace } => {
+                        update(&mut |snap| {
+                            snap.doing = Some(trc("task", "Sending"));
+                            snap.problem = None;
+                            snap.outline_done = false;
+                        });
+                        let result = (|| -> anyhow::Result<()> {
+                            let info = s.info()?;
+                            let half = protocol::FRAME_HALF[usize::from(frame)];
+                            let (l, t, r, b) = area;
+                            anyhow::ensure!(i32::from(info.max_width.min(info.max_height)) >= half * 2
+                                && l >= -half && t >= -half && r <= half && b <= half,
+                                "{}", tr("Too big for the hoop."));
+                            let pen = zigzag::formats::pen::outline_only(area)
+                                .ok_or_else(|| anyhow::anyhow!("{}", tr("Nothing to sew yet")))?;
+                            let mut layout = protocol::Layout::as_placed(area);
+                            layout.frame = frame;
+                            let uuid = new_uuid();
+                            let (state, err) = s.state()?;
+                            anyhow::ensure!(matches!(state, Status::Idle | Status::MaskTraceComplete)
+                                && err == protocol::NO_ERROR && s.checked_pattern_uuid()? == replace,
+                                "{}", tr("Check the machine before sending the outline."));
+                            s.upload(&pen, layout, uuid, |_| {})?;
+                            update(&mut |snap| {
+                                snap.uuid = Some(uuid);
+                                snap.outline_id = Some(uuid);
+                                snap.status = None;
+                                snap.pattern = None;
+                                snap.progress = None;
+                            });
+                            anyhow::ensure!(s.checked_pattern_uuid()? == Some(uuid),
+                                "{}", tr("Check the machine before sending the outline."));
+                            let (ready, code) = s.state()?;
+                            anyhow::ensure!(ready == Status::Idle && code == protocol::NO_ERROR,
+                                "{}", tr("Check the machine before sending the outline."));
+                            s.outline_mask_trace()
+                        })();
+                        (trc("task", "Starting the trial run"), result)
                     }
                     Cmd::Trace => (trc("task", "Starting the trial run"), s.mask_trace()),
                     Cmd::Sew => {
@@ -576,6 +639,30 @@ fn worker(rx: Receiver<Cmd>, shared: Arc<Mutex<Snapshot>>, ctx: eframe::egui::Co
                 } else {
                     have.uuid
                 };
+                // Only clear our own temporary pattern, after the device reports completion.
+                // Keep the result visible in the small panel even after PP1 returns to Idle.
+                if st == Status::MaskTraceComplete && err == protocol::NO_ERROR
+                    && let Some(id) = have.outline_id && !have.outline_done
+                {
+                    let result = (|| -> anyhow::Result<()> {
+                        anyhow::ensure!(s.checked_pattern_uuid()? == Some(id)
+                            && s.state()? == (Status::MaskTraceComplete, protocol::NO_ERROR),
+                            "{}", tr("Check the machine before sending the outline."));
+                        s.delete_pattern()
+                    })();
+                    update(&mut |snap| {
+                        snap.outline_done = true;
+                        if let Err(e) = &result {
+                            snap.problem = Some(format!("{e:#}"));
+                        } else {
+                            snap.uuid = None;
+                            snap.outline_id = None;
+                            snap.pattern = None;
+                            snap.status = None;
+                        }
+                    });
+                    continue;
+                }
                 let pattern =
                     if uuid.is_some() && have.pattern.is_none_or(|p| p.total_stitches == 0) {
                         s.pattern_info().ok()

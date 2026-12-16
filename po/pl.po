@@ -13137,3 +13137,35 @@ msgstr "Powiększenie %"
 #: src/studio/zoom.rs
 msgid "Zoom level"
 msgstr "Poziom powiększenia"
+
+#: src/studio/machine.rs src/studio/sew.rs
+msgid "Check the machine before sending the outline."
+msgstr "Sprawdź stan maszyny przed wysłaniem obrysu."
+
+#: src/studio/sew.rs
+msgid "Experimental. The PP1 may trace the whole hoop. No sewing."
+msgstr "Tryb eksperymentalny. PP1 może objechać cały tamborek. Bez haftowania."
+
+#: src/studio/sew.rs
+msgid "Choose a 70 or 100 mm Skitch hoop."
+msgstr "Wybierz tamborek Skitch 70 lub 100 mm."
+
+#: src/studio/sew.rs
+msgid "The outline needs a width and a height. Add a margin."
+msgstr "Obrys musi mieć szerokość i wysokość. Dodaj margines."
+
+#: src/studio/sew.rs
+msgid "Connect and send outline"
+msgstr "Połącz i wyślij obrys"
+
+#: src/studio/sew.rs
+msgid "The loaded pattern will be replaced on the machine."
+msgstr "Wczytany wzór na maszynie zostanie zastąpiony obrysem."
+
+#: src/studio/sew.rs
+msgid "Replace pattern with outline"
+msgstr "Zastąp wzór obrysem"
+
+#: src/studio/sew.rs
+msgid "Send outline only"
+msgstr "Wyślij tylko obrys"

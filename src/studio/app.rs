@@ -3701,6 +3701,8 @@ impl Studio {
         self.draw_issue_spot(&ctx, &painter, rect);
         if self.quick_outline && !self.machine.open {
             self.quick_outline_panel(&painter, rect);
+        } else {
+            self.machine.outline_connecting = None;
         }
         self.draw_rulers(&outer_painter, outer, rect, ruler_pointer);
         self.draw_snap(&painter, rect);
